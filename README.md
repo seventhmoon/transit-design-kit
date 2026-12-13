@@ -64,6 +64,9 @@ Every map can be emitted in four synchronized formats:
 
 ### 4. Regional Topological &amp; 2D Stopping-Pattern Networks (`jr_west` preset)
 <p align="center">
+  <img src="assets/previews/london-overground-jr-west.svg" width="880" alt="London Overground All 6 Named Lines in JR West Style Preview">
+</p>
+<p align="center">
   <img src="assets/previews/thameslink-jr-stopping.svg" width="880" alt="Thameslink JR-Style 2D Stopping-Pattern Network Map Preview">
 </p>
 <p align="center">

@@ -1,0 +1,1337 @@
+{
+  "meta": {
+    "title": "London Overground Route Map",
+    "subtitle": "ロンドン・オーバーグラウンド全6路線図 (JR西日本スタイル)",
+    "operator": "Transport for London"
+  },
+  "style": {
+    "preset": "jr_west",
+    "accent_color": "#EE7B1A",
+    "track_width": 6.0,
+    "track_gap": 2.0
+  },
+  "layout": {
+    "type": "octilinear_network",
+    "grid_size": 48,
+    "corner_radius": 16
+  },
+  "zones": [
+    {
+      "name": "Oyster & Contactless Area (Zones 1–9 · Watford · Cheshunt)",
+      "rect": [
+        0.2,
+        -0.7,
+        27.5,
+        24.7
+      ],
+      "label_at": [
+        19.0,
+        0.25
+      ]
+    }
+  ],
+  "water_bodies": [
+    {
+      "name": "River Thames",
+      "type": "river",
+      "width": 18,
+      "color": "#93C5FD",
+      "points": [
+        [
+          0.4,
+          15.55
+        ],
+        [
+          2.5,
+          15.55
+        ],
+        [
+          3.4,
+          15.85
+        ],
+        [
+          6.8,
+          15.85
+        ],
+        [
+          8.4,
+          15.1
+        ],
+        [
+          18.5,
+          15.1
+        ],
+        [
+          20.2,
+          14.15
+        ],
+        [
+          26.8,
+          14.15
+        ]
+      ],
+      "label_at": [
+        10.8,
+        14.7
+      ]
+    }
+  ],
+  "context_lines": [
+    {
+      "id": "ctx_elizabeth",
+      "name": "Elizabeth Line",
+      "points": [
+        [
+          9.8,
+          13.1
+        ],
+        [
+          14.8,
+          13.1
+        ],
+        [
+          17.5,
+          12.25
+        ],
+        [
+          21.1,
+          10.7
+        ],
+        [
+          25.8,
+          9.2
+        ]
+      ]
+    },
+    {
+      "id": "ctx_district_c2c",
+      "name": "District / c2c",
+      "points": [
+        [
+          14.8,
+          13.1
+        ],
+        [
+          23.2,
+          11.65
+        ],
+        [
+          25.8,
+          11.65
+        ]
+      ]
+    }
+  ],
+  "transfer_clusters": [
+    {
+      "stations": [
+        "hackney_downs",
+        "hackney_central"
+      ],
+      "out_of_gate": true
+    },
+    {
+      "stations": [
+        "dalston_kingsland",
+        "dalston_jct"
+      ],
+      "out_of_gate": true
+    },
+    {
+      "stations": [
+        "walthamstow_central",
+        "walthamstow_qr"
+      ],
+      "out_of_gate": true
+    }
+  ],
+  "annotations": [
+    {
+      "station": "wandsworth_rd",
+      "dx": 8,
+      "dy": 42,
+      "text": "Limited early/late parliamentary\ntrains run to Battersea Park"
+    }
+  ],
+  "stations": [
+    {
+      "id": "watford_jct",
+      "name": "Watford Junction",
+      "name_secondary": "⇄ LNWR · Avanti",
+      "x": 1.6,
+      "y": 0.4,
+      "hub": true
+    },
+    {
+      "id": "watford_high_st",
+      "name": "Watford High Street",
+      "x": 1.6,
+      "y": 1.12,
+      "label_pos": "E"
+    },
+    {
+      "id": "bushey",
+      "name": "Bushey",
+      "x": 1.6,
+      "y": 1.72,
+      "label_pos": "E"
+    },
+    {
+      "id": "carpenders_park",
+      "name": "Carpenders Park",
+      "x": 1.6,
+      "y": 2.32,
+      "label_pos": "E"
+    },
+    {
+      "id": "hatch_end",
+      "name": "Hatch End",
+      "x": 1.6,
+      "y": 2.92,
+      "label_pos": "E"
+    },
+    {
+      "id": "headstone_lane",
+      "name": "Headstone Lane",
+      "x": 1.6,
+      "y": 3.52,
+      "label_pos": "E"
+    },
+    {
+      "id": "harrow_wealdstone",
+      "name": "Harrow & Wealdstone",
+      "name_secondary": "⇄ Bakerloo · LNWR",
+      "x": 1.6,
+      "y": 4.22,
+      "hub": true
+    },
+    {
+      "id": "kenton",
+      "name": "Kenton",
+      "x": 1.6,
+      "y": 4.92,
+      "label_pos": "E"
+    },
+    {
+      "id": "south_kenton",
+      "name": "South Kenton",
+      "x": 1.6,
+      "y": 5.5,
+      "label_pos": "E"
+    },
+    {
+      "id": "north_wembley",
+      "name": "North Wembley",
+      "x": 1.6,
+      "y": 6.08,
+      "label_pos": "E"
+    },
+    {
+      "id": "wembley_central",
+      "name": "Wembley Central",
+      "name_secondary": "⇄ Bakerloo · Southern",
+      "x": 1.6,
+      "y": 6.68,
+      "label_pos": "E"
+    },
+    {
+      "id": "stonebridge_park",
+      "name": "Stonebridge Park",
+      "x": 1.6,
+      "y": 7.3,
+      "label_pos": "E"
+    },
+    {
+      "id": "harlesden",
+      "name": "Harlesden",
+      "x": 1.6,
+      "y": 7.92,
+      "label_pos": "E"
+    },
+    {
+      "id": "willesden_jct",
+      "name": "Willesden Junction",
+      "name_secondary": "⇄ Bakerloo Line",
+      "x": 3.2,
+      "y": 9.1,
+      "hub": true
+    },
+    {
+      "id": "kensal_green",
+      "name": "Kensal Green",
+      "x": 4.8,
+      "y": 9.95,
+      "label_pos": "NE"
+    },
+    {
+      "id": "queens_park",
+      "name": "Queen's Park",
+      "name_secondary": "⇄ Bakerloo",
+      "x": 5.9,
+      "y": 10.55,
+      "label_pos": "SW"
+    },
+    {
+      "id": "kilburn_high_rd",
+      "name": "Kilburn High Road",
+      "x": 7.0,
+      "y": 11.1,
+      "label_pos": "NE"
+    },
+    {
+      "id": "south_hampstead",
+      "name": "South Hampstead",
+      "x": 8.0,
+      "y": 11.55,
+      "label_pos": "S"
+    },
+    {
+      "id": "euston",
+      "name": "London Euston",
+      "name_secondary": "⇄ Tube · Avanti · LNWR",
+      "x": 9.8,
+      "y": 11.55,
+      "hub": true
+    },
+    {
+      "id": "richmond",
+      "name": "Richmond",
+      "name_secondary": "⇄ District · SWR",
+      "x": 1.2,
+      "y": 16.3,
+      "hub": true
+    },
+    {
+      "id": "kew_gardens",
+      "name": "Kew Gardens",
+      "name_secondary": "⇄ District",
+      "x": 1.2,
+      "y": 14.7,
+      "label_pos": "E"
+    },
+    {
+      "id": "gunnersbury",
+      "name": "Gunnersbury",
+      "x": 1.2,
+      "y": 13.8,
+      "label_pos": "E"
+    },
+    {
+      "id": "south_acton",
+      "name": "South Acton",
+      "x": 1.2,
+      "y": 12.75,
+      "label_pos": "E"
+    },
+    {
+      "id": "acton_central",
+      "name": "Acton Central",
+      "x": 1.8,
+      "y": 11.55,
+      "label_pos": "W"
+    },
+    {
+      "id": "clapham_jct",
+      "name": "Clapham Junction",
+      "name_secondary": "⇄ SWR · Southern",
+      "x": 4.5,
+      "y": 17.6,
+      "hub": true
+    },
+    {
+      "id": "imperial_wharf",
+      "name": "Imperial Wharf",
+      "x": 3.8,
+      "y": 15.05,
+      "label_pos": "E"
+    },
+    {
+      "id": "west_brompton",
+      "name": "West Brompton",
+      "name_secondary": "⇄ District",
+      "x": 3.8,
+      "y": 14.0,
+      "label_pos": "E"
+    },
+    {
+      "id": "kensington_olympia",
+      "name": "Kensington (Olympia)",
+      "x": 3.8,
+      "y": 12.95,
+      "label_pos": "E"
+    },
+    {
+      "id": "shepherds_bush",
+      "name": "Shepherd's Bush",
+      "name_secondary": "⇄ Central Line",
+      "x": 3.8,
+      "y": 11.85,
+      "label_pos": "E"
+    },
+    {
+      "id": "kensal_rise",
+      "name": "Kensal Rise",
+      "x": 4.3,
+      "y": 8.4,
+      "label_pos": "SE"
+    },
+    {
+      "id": "brondesbury_park",
+      "name": "Brondesbury Park",
+      "x": 5.3,
+      "y": 7.9,
+      "label_pos": "S"
+    },
+    {
+      "id": "brondesbury",
+      "name": "Brondesbury",
+      "x": 6.4,
+      "y": 7.4,
+      "label_pos": "NW"
+    },
+    {
+      "id": "west_hampstead",
+      "name": "West Hampstead",
+      "name_secondary": "⇄ Jubilee · Thameslink",
+      "x": 7.6,
+      "y": 7.4,
+      "label_pos": "S"
+    },
+    {
+      "id": "finchley_rd_frognal",
+      "name": "Finchley Rd & Frognal",
+      "x": 8.8,
+      "y": 7.0,
+      "label_pos": "NW"
+    },
+    {
+      "id": "hampstead_heath",
+      "name": "Hampstead Heath",
+      "x": 9.7,
+      "y": 6.6,
+      "label_pos": "NW"
+    },
+    {
+      "id": "gospel_oak",
+      "name": "Gospel Oak",
+      "x": 10.8,
+      "y": 6.6,
+      "hub": true
+    },
+    {
+      "id": "kentish_town_west",
+      "name": "Kentish Town West",
+      "x": 10.8,
+      "y": 7.65,
+      "label_pos": "W"
+    },
+    {
+      "id": "camden_road",
+      "name": "Camden Road",
+      "x": 10.8,
+      "y": 8.5,
+      "label_pos": "W"
+    },
+    {
+      "id": "caledonian_rd",
+      "name": "Caledonian Rd & Barnsbury",
+      "x": 11.4,
+      "y": 9.3,
+      "label_pos": "SW"
+    },
+    {
+      "id": "highbury_islington",
+      "name": "Highbury & Islington",
+      "name_secondary": "⇄ Victoria · Great Northern",
+      "x": 12.7,
+      "y": 9.3,
+      "hub": true
+    },
+    {
+      "id": "canonbury",
+      "name": "Canonbury",
+      "x": 14.3,
+      "y": 9.3,
+      "interchange": true,
+      "label_pos": "SW"
+    },
+    {
+      "id": "dalston_kingsland",
+      "name": "Dalston Kingsland",
+      "x": 15.6,
+      "y": 8.95,
+      "label_pos": "N"
+    },
+    {
+      "id": "hackney_central",
+      "name": "Hackney Central",
+      "x": 18.2,
+      "y": 9.0,
+      "label_pos": "SE"
+    },
+    {
+      "id": "homerton",
+      "name": "Homerton",
+      "x": 19.6,
+      "y": 9.0,
+      "label_pos": "N"
+    },
+    {
+      "id": "hackney_wick",
+      "name": "Hackney Wick",
+      "x": 20.5,
+      "y": 9.75,
+      "label_pos": "NE"
+    },
+    {
+      "id": "stratford",
+      "name": "Stratford",
+      "name_secondary": "⇄ Elizabeth · Central · Jubilee · DLR",
+      "x": 21.1,
+      "y": 10.7,
+      "hub": true
+    },
+    {
+      "id": "upper_holloway",
+      "name": "Upper Holloway",
+      "x": 11.4,
+      "y": 5.95,
+      "label_pos": "W"
+    },
+    {
+      "id": "crouch_hill",
+      "name": "Crouch Hill",
+      "x": 12.2,
+      "y": 5.55,
+      "label_pos": "NW"
+    },
+    {
+      "id": "harringay_gl",
+      "name": "Harringay Green Lanes",
+      "x": 13.6,
+      "y": 5.55,
+      "label_pos": "S"
+    },
+    {
+      "id": "south_tottenham",
+      "name": "South Tottenham",
+      "x": 16.1,
+      "y": 5.85,
+      "label_pos": "S"
+    },
+    {
+      "id": "blackhorse_rd",
+      "name": "Blackhorse Road",
+      "name_secondary": "⇄ Victoria Line",
+      "x": 17.5,
+      "y": 5.85,
+      "label_pos": "N"
+    },
+    {
+      "id": "walthamstow_qr",
+      "name": "Walthamstow Queen's Rd",
+      "x": 19.4,
+      "y": 6.45,
+      "label_pos": "SW"
+    },
+    {
+      "id": "leyton_midland",
+      "name": "Leyton Midland Road",
+      "x": 21.2,
+      "y": 6.75,
+      "label_pos": "NE"
+    },
+    {
+      "id": "leytonstone_hr",
+      "name": "Leytonstone High Road",
+      "x": 22.0,
+      "y": 7.85,
+      "label_pos": "E"
+    },
+    {
+      "id": "wanstead_park",
+      "name": "Wanstead Park",
+      "name_secondary": "⇄ Forest Gate (Eliz.)",
+      "x": 22.6,
+      "y": 8.75,
+      "label_pos": "E"
+    },
+    {
+      "id": "woodgrange_park",
+      "name": "Woodgrange Park",
+      "x": 22.8,
+      "y": 9.75,
+      "label_pos": "E"
+    },
+    {
+      "id": "barking",
+      "name": "Barking",
+      "name_secondary": "⇄ District · H&C · c2c",
+      "x": 23.2,
+      "y": 11.65,
+      "hub": true
+    },
+    {
+      "id": "barking_riverside",
+      "name": "Barking Riverside",
+      "name_secondary": "⇄ River Bus Pier",
+      "x": 23.2,
+      "y": 13.55,
+      "hub": true
+    },
+    {
+      "id": "liverpool_st",
+      "name": "London Liverpool Street",
+      "name_secondary": "⇄ Elizabeth · Tube · Greater Anglia",
+      "x": 17.5,
+      "y": 12.25,
+      "hub": true
+    },
+    {
+      "id": "bethnal_green_lo",
+      "name": "Bethnal Green",
+      "x": 17.5,
+      "y": 11.35,
+      "label_pos": "W"
+    },
+    {
+      "id": "cambridge_heath",
+      "name": "Cambridge Heath",
+      "x": 17.5,
+      "y": 10.65,
+      "label_pos": "W"
+    },
+    {
+      "id": "london_fields",
+      "name": "London Fields",
+      "x": 17.5,
+      "y": 9.95,
+      "label_pos": "W"
+    },
+    {
+      "id": "hackney_downs",
+      "name": "Hackney Downs",
+      "x": 17.5,
+      "y": 8.35,
+      "interchange": true,
+      "label_pos": "W"
+    },
+    {
+      "id": "rectory_road",
+      "name": "Rectory Road",
+      "x": 15.2,
+      "y": 7.65,
+      "label_pos": "W"
+    },
+    {
+      "id": "stoke_newington",
+      "name": "Stoke Newington",
+      "x": 15.2,
+      "y": 7.0,
+      "label_pos": "W"
+    },
+    {
+      "id": "stamford_hill",
+      "name": "Stamford Hill",
+      "x": 15.2,
+      "y": 6.35,
+      "label_pos": "W"
+    },
+    {
+      "id": "seven_sisters",
+      "name": "Seven Sisters",
+      "name_secondary": "⇄ Victoria Line",
+      "x": 15.2,
+      "y": 4.85,
+      "hub": true
+    },
+    {
+      "id": "bruce_grove",
+      "name": "Bruce Grove",
+      "x": 15.2,
+      "y": 4.05,
+      "label_pos": "W"
+    },
+    {
+      "id": "white_hart_lane",
+      "name": "White Hart Lane",
+      "x": 15.2,
+      "y": 3.45,
+      "label_pos": "W"
+    },
+    {
+      "id": "silver_street",
+      "name": "Silver Street",
+      "x": 15.2,
+      "y": 2.85,
+      "label_pos": "W"
+    },
+    {
+      "id": "edmonton_green",
+      "name": "Edmonton Green",
+      "x": 15.2,
+      "y": 2.2,
+      "interchange": true,
+      "label_pos": "W"
+    },
+    {
+      "id": "bush_hill_park",
+      "name": "Bush Hill Park",
+      "x": 13.6,
+      "y": 1.45,
+      "label_pos": "W"
+    },
+    {
+      "id": "enfield_town",
+      "name": "Enfield Town",
+      "x": 13.6,
+      "y": 0.6,
+      "hub": true
+    },
+    {
+      "id": "southbury",
+      "name": "Southbury",
+      "x": 16.4,
+      "y": 1.6,
+      "label_pos": "E"
+    },
+    {
+      "id": "turkey_street",
+      "name": "Turkey Street",
+      "x": 16.4,
+      "y": 1.0,
+      "label_pos": "E"
+    },
+    {
+      "id": "theobalds_grove",
+      "name": "Theobalds Grove",
+      "x": 16.4,
+      "y": 0.42,
+      "label_pos": "E"
+    },
+    {
+      "id": "cheshunt",
+      "name": "Cheshunt",
+      "name_secondary": "⇄ Greater Anglia",
+      "x": 16.4,
+      "y": -0.25,
+      "hub": true
+    },
+    {
+      "id": "clapton",
+      "name": "Clapton",
+      "x": 18.6,
+      "y": 7.65,
+      "label_pos": "E"
+    },
+    {
+      "id": "st_james_st",
+      "name": "St James Street",
+      "x": 19.7,
+      "y": 7.25,
+      "label_pos": "SE"
+    },
+    {
+      "id": "walthamstow_central",
+      "name": "Walthamstow Central",
+      "name_secondary": "⇄ Victoria Line",
+      "x": 19.7,
+      "y": 5.65,
+      "hub": true
+    },
+    {
+      "id": "wood_street",
+      "name": "Wood Street",
+      "x": 19.7,
+      "y": 4.75,
+      "label_pos": "E"
+    },
+    {
+      "id": "highams_park",
+      "name": "Highams Park",
+      "x": 19.7,
+      "y": 4.05,
+      "label_pos": "E"
+    },
+    {
+      "id": "chingford",
+      "name": "Chingford",
+      "x": 19.7,
+      "y": 3.25,
+      "hub": true
+    },
+    {
+      "id": "romford",
+      "name": "Romford",
+      "name_secondary": "⇄ Elizabeth · Greater Anglia",
+      "x": 25.8,
+      "y": 9.2,
+      "hub": true
+    },
+    {
+      "id": "emerson_park",
+      "name": "Emerson Park",
+      "x": 25.8,
+      "y": 10.42,
+      "label_pos": "E"
+    },
+    {
+      "id": "upminster",
+      "name": "Upminster",
+      "name_secondary": "⇄ District · c2c",
+      "x": 25.8,
+      "y": 11.65,
+      "hub": true
+    },
+    {
+      "id": "dalston_jct",
+      "name": "Dalston Junction",
+      "x": 14.8,
+      "y": 9.95,
+      "label_pos": "W"
+    },
+    {
+      "id": "haggerston",
+      "name": "Haggerston",
+      "x": 14.8,
+      "y": 10.65,
+      "label_pos": "W"
+    },
+    {
+      "id": "hoxton",
+      "name": "Hoxton",
+      "x": 14.8,
+      "y": 11.35,
+      "label_pos": "W"
+    },
+    {
+      "id": "shoreditch_hs",
+      "name": "Shoreditch High Street",
+      "x": 14.8,
+      "y": 12.05,
+      "label_pos": "W"
+    },
+    {
+      "id": "whitechapel",
+      "name": "Whitechapel",
+      "name_secondary": "⇄ Elizabeth · District · H&C",
+      "x": 14.8,
+      "y": 13.1,
+      "hub": true
+    },
+    {
+      "id": "shadwell",
+      "name": "Shadwell",
+      "name_secondary": "⇄ DLR",
+      "x": 14.8,
+      "y": 13.95,
+      "label_pos": "W"
+    },
+    {
+      "id": "wapping",
+      "name": "Wapping",
+      "x": 14.8,
+      "y": 14.6,
+      "label_pos": "W"
+    },
+    {
+      "id": "rotherhithe",
+      "name": "Rotherhithe",
+      "x": 14.8,
+      "y": 15.65,
+      "label_pos": "W"
+    },
+    {
+      "id": "canada_water",
+      "name": "Canada Water",
+      "name_secondary": "⇄ Jubilee Line",
+      "x": 14.8,
+      "y": 16.45,
+      "hub": true
+    },
+    {
+      "id": "surrey_quays",
+      "name": "Surrey Quays",
+      "x": 14.8,
+      "y": 17.25,
+      "interchange": true,
+      "label_pos": "NE"
+    },
+    {
+      "id": "queens_rd_peckham",
+      "name": "Queens Rd Peckham",
+      "x": 13.1,
+      "y": 17.6,
+      "label_pos": "S"
+    },
+    {
+      "id": "peckham_rye",
+      "name": "Peckham Rye",
+      "name_secondary": "⇄ Thameslink",
+      "x": 11.2,
+      "y": 17.6,
+      "label_pos": "N"
+    },
+    {
+      "id": "denmark_hill",
+      "name": "Denmark Hill",
+      "name_secondary": "⇄ Thameslink",
+      "x": 9.7,
+      "y": 17.6,
+      "label_pos": "S"
+    },
+    {
+      "id": "clapham_high_st",
+      "name": "Clapham High Street",
+      "name_secondary": "⇄ Clapham North",
+      "x": 8.0,
+      "y": 17.6,
+      "label_pos": "N"
+    },
+    {
+      "id": "wandsworth_rd",
+      "name": "Wandsworth Road",
+      "x": 6.5,
+      "y": 17.6,
+      "label_pos": "S"
+    },
+    {
+      "id": "new_cross",
+      "name": "New Cross",
+      "name_secondary": "⇄ Southeastern",
+      "x": 17.4,
+      "y": 18.05,
+      "hub": true
+    },
+    {
+      "id": "new_cross_gate",
+      "name": "New Cross Gate",
+      "name_secondary": "⇄ Southern",
+      "x": 14.8,
+      "y": 18.35,
+      "label_pos": "E"
+    },
+    {
+      "id": "brockley",
+      "name": "Brockley",
+      "x": 14.8,
+      "y": 18.95,
+      "label_pos": "E"
+    },
+    {
+      "id": "honor_oak_park",
+      "name": "Honor Oak Park",
+      "x": 14.8,
+      "y": 19.65,
+      "label_pos": "E"
+    },
+    {
+      "id": "forest_hill",
+      "name": "Forest Hill",
+      "x": 14.8,
+      "y": 20.35,
+      "label_pos": "E"
+    },
+    {
+      "id": "sydenham",
+      "name": "Sydenham",
+      "x": 14.8,
+      "y": 21.05,
+      "interchange": true,
+      "label_pos": "E"
+    },
+    {
+      "id": "crystal_palace",
+      "name": "Crystal Palace",
+      "name_secondary": "⇄ Southern",
+      "x": 12.2,
+      "y": 21.95,
+      "hub": true
+    },
+    {
+      "id": "penge_west",
+      "name": "Penge West",
+      "x": 14.8,
+      "y": 21.8,
+      "label_pos": "E"
+    },
+    {
+      "id": "anerley",
+      "name": "Anerley",
+      "x": 14.8,
+      "y": 22.48,
+      "label_pos": "E"
+    },
+    {
+      "id": "norwood_jct",
+      "name": "Norwood Junction",
+      "name_secondary": "⇄ Thameslink · Southern",
+      "x": 14.8,
+      "y": 23.18,
+      "label_pos": "E"
+    },
+    {
+      "id": "west_croydon",
+      "name": "West Croydon",
+      "name_secondary": "⇄ Tramlink · Southern",
+      "x": 14.8,
+      "y": 24.05,
+      "hub": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "lioness",
+      "name": "Lioness Line",
+      "name_secondary": "Euston – Watford Junction",
+      "symbol": "L",
+      "color": "#EAA200",
+      "badge_at": [
+        2.25,
+        8.45
+      ],
+      "stations": [
+        "watford_jct",
+        "watford_high_st",
+        "bushey",
+        "carpenders_park",
+        "hatch_end",
+        "headstone_lane",
+        "harrow_wealdstone",
+        "kenton",
+        "south_kenton",
+        "north_wembley",
+        "wembley_central",
+        "stonebridge_park",
+        "harlesden",
+        "willesden_jct",
+        "kensal_green",
+        "queens_park",
+        "kilburn_high_rd",
+        "south_hampstead",
+        "euston"
+      ]
+    },
+    {
+      "id": "mildmay",
+      "name": "Mildmay Line",
+      "name_secondary": "Stratford – Richmond / Clapham Jct",
+      "symbol": "M",
+      "color": "#0077AD",
+      "segments": [
+        {
+          "badge_at": [
+            18.9,
+            9.0
+          ],
+          "stations": [
+            "willesden_jct",
+            "kensal_rise",
+            "brondesbury_park",
+            "brondesbury",
+            "west_hampstead",
+            "finchley_rd_frognal",
+            "hampstead_heath",
+            "gospel_oak",
+            "kentish_town_west",
+            "camden_road",
+            "caledonian_rd",
+            "highbury_islington",
+            "canonbury",
+            "dalston_kingsland",
+            "hackney_central",
+            "homerton",
+            "hackney_wick",
+            "stratford"
+          ]
+        },
+        {
+          "badge_at": [
+            2.45,
+            10.4
+          ],
+          "stations": [
+            "richmond",
+            "kew_gardens",
+            "gunnersbury",
+            "south_acton",
+            "acton_central",
+            "willesden_jct"
+          ]
+        },
+        {
+          "stations": [
+            "clapham_jct",
+            "imperial_wharf",
+            "west_brompton",
+            "kensington_olympia",
+            "shepherds_bush",
+            "willesden_jct"
+          ],
+          "waypoints": {
+            "clapham_jct->imperial_wharf": [
+              [
+                3.8,
+                16.6
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "windrush",
+      "name": "Windrush Line",
+      "name_secondary": "Highbury & Islington – Croydon / Clapham",
+      "symbol": "W",
+      "color": "#ED1B00",
+      "segments": [
+        {
+          "badge_at": [
+            14.8,
+            15.1
+          ],
+          "stations": [
+            "highbury_islington",
+            "canonbury",
+            "dalston_jct",
+            "haggerston",
+            "hoxton",
+            "shoreditch_hs",
+            "whitechapel",
+            "shadwell",
+            "wapping",
+            "rotherhithe",
+            "canada_water",
+            "surrey_quays"
+          ]
+        },
+        {
+          "badge_at": [
+            12.2,
+            17.6
+          ],
+          "stations": [
+            "surrey_quays",
+            "queens_rd_peckham",
+            "peckham_rye",
+            "denmark_hill",
+            "clapham_high_st",
+            "wandsworth_rd",
+            "clapham_jct"
+          ],
+          "waypoints": {
+            "surrey_quays->queens_rd_peckham": [
+              [
+                14.4,
+                17.6
+              ]
+            ]
+          }
+        },
+        {
+          "stations": [
+            "surrey_quays",
+            "new_cross"
+          ],
+          "waypoints": {
+            "surrey_quays->new_cross": [
+              [
+                16.5,
+                17.25
+              ]
+            ]
+          }
+        },
+        {
+          "badge_at": [
+            14.8,
+            20.7
+          ],
+          "stations": [
+            "surrey_quays",
+            "new_cross_gate",
+            "brockley",
+            "honor_oak_park",
+            "forest_hill",
+            "sydenham",
+            "penge_west",
+            "anerley",
+            "norwood_jct",
+            "west_croydon"
+          ]
+        },
+        {
+          "stations": [
+            "sydenham",
+            "crystal_palace"
+          ],
+          "waypoints": {
+            "sydenham->crystal_palace": [
+              [
+                13.1,
+                21.05
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "weaver",
+      "name": "Weaver Line",
+      "name_secondary": "Liverpool St – Enfield / Cheshunt / Chingford",
+      "symbol": "V",
+      "color": "#823A62",
+      "segments": [
+        {
+          "badge_at": [
+            17.5,
+            9.4
+          ],
+          "stations": [
+            "liverpool_st",
+            "bethnal_green_lo",
+            "cambridge_heath",
+            "london_fields",
+            "hackney_downs"
+          ]
+        },
+        {
+          "badge_at": [
+            15.2,
+            4.45
+          ],
+          "stations": [
+            "hackney_downs",
+            "rectory_road",
+            "stoke_newington",
+            "stamford_hill",
+            "seven_sisters",
+            "bruce_grove",
+            "white_hart_lane",
+            "silver_street",
+            "edmonton_green"
+          ],
+          "waypoints": {
+            "hackney_downs->rectory_road": [
+              [
+                15.9,
+                8.35
+              ]
+            ]
+          }
+        },
+        {
+          "stations": [
+            "edmonton_green",
+            "bush_hill_park",
+            "enfield_town"
+          ],
+          "waypoints": {
+            "edmonton_green->bush_hill_park": [
+              [
+                14.35,
+                2.2
+              ]
+            ]
+          }
+        },
+        {
+          "stations": [
+            "edmonton_green",
+            "southbury",
+            "turkey_street",
+            "theobalds_grove",
+            "cheshunt"
+          ],
+          "waypoints": {
+            "edmonton_green->southbury": [
+              [
+                15.8,
+                2.2
+              ]
+            ]
+          }
+        },
+        {
+          "badge_at": [
+            19.7,
+            6.4
+          ],
+          "stations": [
+            "hackney_downs",
+            "clapton",
+            "st_james_st",
+            "walthamstow_central",
+            "wood_street",
+            "highams_park",
+            "chingford"
+          ],
+          "waypoints": {
+            "hackney_downs->clapton": [
+              [
+                17.95,
+                8.35
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "suffragette",
+      "name": "Suffragette Line",
+      "name_secondary": "Gospel Oak – Barking Riverside",
+      "symbol": "S",
+      "color": "#279E54",
+      "badge_at": [
+        23.2,
+        12.6
+      ],
+      "stations": [
+        "gospel_oak",
+        "upper_holloway",
+        "crouch_hill",
+        "harringay_gl",
+        "south_tottenham",
+        "blackhorse_rd",
+        "walthamstow_qr",
+        "leyton_midland",
+        "leytonstone_hr",
+        "wanstead_park",
+        "woodgrange_park",
+        "barking",
+        "barking_riverside"
+      ],
+      "waypoints": {
+        "harringay_gl->south_tottenham": [
+          [
+            14.5,
+            5.55
+          ],
+          [
+            14.8,
+            5.85
+          ]
+        ]
+      }
+    },
+    {
+      "id": "liberty",
+      "name": "Liberty Line",
+      "name_secondary": "Romford – Upminster",
+      "symbol": "B",
+      "color": "#5D6061",
+      "badge_at": [
+        25.8,
+        9.8
+      ],
+      "stations": [
+        "romford",
+        "emerson_park",
+        "upminster"
+      ]
+    }
+  ]
+}

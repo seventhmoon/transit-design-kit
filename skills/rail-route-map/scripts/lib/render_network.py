@@ -309,6 +309,8 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
                     "waypoints": seg.get("waypoints") or ln.get("waypoints") or {},
                     "bend": seg.get("bend", ln.get("bend", "straight" if is_geo else "hv45")),
                     "loop": bool(ln.get("loop", False)) and len(sub_segs) == 1,
+                    "is_primary_segment": (s_idx == 0),
+                    "badge_at": seg.get("badge_at", ln.get("badge_at") if s_idx == 0 else None),
                 }
             )
 
@@ -360,6 +362,7 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
     # Track station visit positions (exact offset coordinates!) for capsules, hubs, and ticks
     station_visits: Dict[str, List[Dict[str, Any]]] = {s["id"]: [] for s in stations}
     segment_obstacles: List[Tuple[Point, Point, float]] = []
+    placed_bboxes: List[Rect] = []
 
     # 6. Render Tracks (stitching consecutive hops of equal offset for smooth continuous fillets!)
     for r_idx, run in enumerate(expanded_runs):
@@ -438,20 +441,38 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
 
         # Optional inline line-symbol badges placed along tracks (JR West / JR Central style)
         if style.get("inline_line_badges", style.get("preset") in ("jr_west",)) and run["line"].get("symbol") and hop_geoms:
-            mid_hop = hop_geoms[len(hop_geoms) // 2][1]
-            if len(mid_hop) >= 2 and math.hypot(mid_hop[-1][0] - mid_hop[0][0], mid_hop[-1][1] - mid_hop[0][1]) >= 105.0:
-                mx = 0.5 * (mid_hop[0][0] + mid_hop[-1][0])
-                my = 0.5 * (mid_hop[0][1] + mid_hop[-1][1])
+            explicit_bat = run.get("badge_at")
+            if explicit_bat:
+                mx, my = proj_fn(explicit_bat)
                 draw_line_symbol_badge(
-                    canvas,
-                    mx,
-                    my,
-                    run["line"]["symbol"],
-                    run["color"],
-                    style.get("line_badge_style", "jr_square"),
-                    scale=0.92,
-                    layer="stations",
+                    canvas, mx, my, run["line"]["symbol"], run["color"],
+                    style.get("line_badge_style", "jr_square"), scale=0.92, layer="stations",
                 )
+                placed_bboxes.append((mx - 11.0, my - 11.0, mx + 11.0, my + 11.0))
+            elif run["is_primary_segment"] and not run["line"].get("badge_at"):
+                best_hop = max(
+                    hop_geoms,
+                    key=lambda hg: sum(
+                        math.hypot(hg[1][k + 1][0] - hg[1][k][0], hg[1][k + 1][1] - hg[1][k][1])
+                        for k in range(len(hg[1]) - 1)
+                    ),
+                )[1]
+                best_seg_i = max(
+                    range(len(best_hop) - 1),
+                    key=lambda k: math.hypot(best_hop[k + 1][0] - best_hop[k][0], best_hop[k + 1][1] - best_hop[k][1]),
+                )
+                seg_len = math.hypot(
+                    best_hop[best_seg_i + 1][0] - best_hop[best_seg_i][0],
+                    best_hop[best_seg_i + 1][1] - best_hop[best_seg_i][1],
+                )
+                if seg_len >= 56.0:
+                    mx = 0.5 * (best_hop[best_seg_i][0] + best_hop[best_seg_i + 1][0])
+                    my = 0.5 * (best_hop[best_seg_i][1] + best_hop[best_seg_i + 1][1])
+                    draw_line_symbol_badge(
+                        canvas, mx, my, run["line"]["symbol"], run["color"],
+                        style.get("line_badge_style", "jr_square"), scale=0.92, layer="stations",
+                    )
+                    placed_bboxes.append((mx - 11.0, my - 11.0, mx + 11.0, my + 11.0))
 
     # Deduplicate station_visits per (sid, run_index) so interior nodes along a run get one averaged position
     for sid_k, raw_vlist in list(station_visits.items()):
@@ -468,7 +489,6 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
         station_visits[sid_k] = merged_v
 
     # 7. Draw Multi-Station Transfer Clusters (e.g., Umeda / Nishi-Umeda / Higashi-Umeda, Otemachi / Tokyo)
-    placed_bboxes: List[Rect] = []
     clustered_sids: set[str] = set()
     for cl in spec.get("transfer_clusters") or []:
         member_ids = [str(m) for m in (cl.get("stations") or []) if str(m) in st_xy]
@@ -992,7 +1012,7 @@ def _draw_geographic_and_zone_backdrops(
             canvas.add(
                 "zones",
                 f'<rect x="{fmt(rx_x)}" y="{fmt(rx_y)}" width="{fmt(rw)}" height="{fmt(rh)}" '
-                f'rx="{fmt(float(zn.get("radius", 18.0)))}" fill="{esc(zn.get("fill", z_fill))}" '
+                f'rx="{fmt(float(zn.get("radius", 18.0)))}" fill="{esc(zn.get("fill", z_fill))}" fill-opacity="0.46" '
                 f'stroke="{esc(zn.get("stroke", z_stroke))}" stroke-width="1.4" stroke-dasharray="6,4"/>',
             )
             lx, ly = rx_x + 14.0, rx_y + 20.0
@@ -1003,7 +1023,7 @@ def _draw_geographic_and_zone_backdrops(
             pd = fillet_polyline_path(pts, base_radius=float(zn.get("radius", 22.0)), closed=True)
             canvas.add(
                 "zones",
-                f'<path d="{pd}" fill="{esc(zn.get("fill", z_fill))}" '
+                f'<path d="{pd}" fill="{esc(zn.get("fill", z_fill))}" fill-opacity="0.46" '
                 f'stroke="{esc(zn.get("stroke", z_stroke))}" stroke-width="1.4" stroke-dasharray="6,4"/>',
             )
             lx, ly = pts[0][0] + 12.0, pts[0][1] + 18.0

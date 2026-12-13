@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1759.8" height="1408.8" viewBox="0 0 1759.8 1408.8" role="img" aria-label="London Overground Route Map">
+  <title>London Overground Route Map</title>
+  <defs>
+    <style>
+      svg { font-family: 'Inter', 'Helvetica Neue', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Yu Gothic', Arial, sans-serif; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+      .halo { paint-order: stroke fill; stroke: #FFFFFF; stroke-width: 3.6px; stroke-linejoin: round; stroke-linecap: round; }
+      .halo-white { paint-order: stroke fill; stroke: #FFFFFF; stroke-width: 3.4px; stroke-linejoin: round; }
+      .station-node { cursor: pointer; }
+      .route-track, .service-band { transition: opacity 0.18s ease; }
+    </style>
+    <filter id="shadow-soft" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+    <pattern id="hatch-cable" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#FFFFFF" stroke-width="2.2"/></pattern>
+  </defs>
+  <rect id="canvas-bg" x="0" y="0" width="1759.8" height="1408.8" fill="#FFFFFF"/>
+  <g id="layer-backdrop">
+    <path d="M 391.6 893.4 L 488.18 893.4 A 26 26 0 0 1 496.4 894.73 L 531.59 906.47 A 26 26 0 0 0 539.81 907.8 L 693 907.8 A 26 26 0 0 0 704.04 905.34 L 770.35 874.26 A 26 26 0 0 1 781.39 871.8 L 1253.62 871.8 A 26 26 0 0 0 1266.31 868.5 L 1336.08 829.5 A 26 26 0 0 1 1348.77 826.2 L 1658.8 826.2" fill="none" stroke="#93C5FD" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+    <text x="890.8" y="852.6" text-anchor="middle" font-size="10" font-style="italic" font-weight="700" fill="#0369A1" opacity="0.78">River Thames</text>
+  </g>
+  <g id="layer-zones">
+    <rect x="382" y="113.4" width="1310.4" height="1219.2" rx="18" fill="#F0F9FF" fill-opacity="0.46" stroke="#7DD3FC" stroke-width="1.4" stroke-dasharray="6,4"/>
+    <text x="1284.4" y="159" font-size="10.5" font-weight="800" fill="#64748B">Oyster &amp; Contactless Area (Zones 1–9 · Watford · Cheshunt)</text>
+  </g>
+  <g id="layer-context">
+    <path d="M 842.8 775.8 L 1080.83 775.8 A 12.8 12.8 0 0 0 1084.67 775.21 L 1211.77 735.2 A 12.8 12.8 0 0 0 1212.99 734.74 L 1384.62 660.85 A 12.8 12.8 0 0 1 1385.79 660.41 L 1610.8 588.6" fill="none" stroke="#CBD5E1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+    <text class="halo" x="1218.4" y="730" font-size="8.2" font-weight="600" fill="#94A3B8">Elizabeth Line</text>
+    <path d="M 1082.8 775.8 L 1484.91 706.39 A 12.8 12.8 0 0 1 1487.09 706.2 L 1610.8 706.2" fill="none" stroke="#CBD5E1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+    <text class="halo" x="1492" y="701.2" font-size="8.2" font-weight="600" fill="#94A3B8">District / c2c</text>
+  </g>
+  <g id="layer-tracks">
+    <path d="M 449.2 166.2 L 449.2 200.76 L 449.2 229.56 L 449.2 258.36 L 449.2 287.16 L 449.2 315.96 L 449.2 349.56 L 449.2 383.16 L 449.2 411 L 449.2 438.84 L 449.2 467.64 L 449.2 497.4 L 449.2 517.89 A 9.27 9.27 0 0 0 458.47 527.16 L 462.73 527.16 A 16 16 0 0 1 474.04 531.85 L 526 583.8 L 562.11 619.91 A 16 16 0 0 0 573.42 624.6 L 602.8 624.6 L 620.17 624.6 A 16 16 0 0 1 631.48 629.29 L 655.6 653.4 L 677.31 675.11 A 16 16 0 0 0 688.62 679.8 L 708.4 679.8 L 728.17 679.8 A 16 16 0 0 1 739.48 684.49 L 751.71 696.71 A 16 16 0 0 0 763.02 701.4 L 842.8 701.4" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="lioness" stroke="#EAA200" stroke-width="6"/>
+    <path d="M 526 583.8 L 554.91 554.89 A 16 16 0 0 1 566.22 550.2 L 572.17 550.2 A 16 16 0 0 0 583.48 545.51 L 598.11 530.89 A 16 16 0 0 1 609.42 526.2 L 620.17 526.2 A 16 16 0 0 0 631.48 521.51 L 646.11 506.89 A 16 16 0 0 1 657.42 502.2 L 679.6 502.2 L 730.57 502.2 A 16 16 0 0 0 741.88 497.51 L 751.71 487.69 A 16 16 0 0 1 763.02 483 L 794.8 483 L 812.17 483 A 16 16 0 0 0 823.48 478.31 L 833.31 468.49 A 16 16 0 0 1 844.62 463.8 L 874.8 463.8 A 16 16 0 0 1 890.8 479.8 L 890.8 514.2 L 890.8 548.37 A 16 16 0 0 0 895.48 559.69 L 916.47 580.68 A 10.66 10.66 0 0 1 919.6 588.22 L 919.6 588.98 A 4.42 4.42 0 0 0 924.01 593.4 L 982 593.4" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="mildmay" stroke="#0077AD" stroke-width="6"/>
+    <path d="M 982 597.4 L 1058.8 597.4" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="mildmay" stroke="#0077AD" stroke-width="6"/>
+    <path d="M 1058.8 593.4 L 1097.77 593.4 A 16 16 0 0 0 1109.08 588.71 L 1116.51 581.29 A 16 16 0 0 1 1127.82 576.6 L 1242.03 576.6 A 3.77 3.77 0 0 1 1244.7 577.7 L 1244.89 577.9 A 3.77 3.77 0 0 0 1247.56 579 L 1306.57 579 A 16 16 0 0 1 1317.88 583.69 L 1346.85 612.66 A 8 8 0 0 0 1352.51 615 L 1353.08 615 A 3.31 3.31 0 0 1 1356.4 618.31 L 1356.4 625.17 A 16 16 0 0 0 1361.08 636.49 L 1385.2 660.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="mildmay" stroke="#0077AD" stroke-width="6"/>
+    <path d="M 430 929.4 L 430 852.6 L 430 809.4 L 430 765.63 A 16 16 0 0 1 434.68 754.31 L 454.11 734.89 A 16 16 0 0 0 458.8 723.57 L 458.8 701.4 L 458.8 657.63 A 16 16 0 0 1 463.48 646.31 L 526 583.8" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="mildmay" stroke="#0077AD" stroke-width="6"/>
+    <path d="M 588.4 991.8 L 557.69 947.93 A 16 16 0 0 1 554.8 938.76 L 554.8 869.4 L 554.8 819 L 554.8 768.6 L 554.8 715.8 L 554.8 619.23 A 16 16 0 0 0 550.11 607.91 L 526 583.8" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="mildmay" stroke="#0077AD" stroke-width="6"/>
+    <path d="M 982 589.4 L 1058.8 589.4" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="windrush" stroke="#ED1B00" stroke-width="6"/>
+    <path d="M 1058.8 593.4 L 1058.8 597.29 A 8 8 0 0 0 1061.14 602.94 L 1078.11 619.91 A 16 16 0 0 1 1082.8 631.23 L 1082.8 658.2 L 1082.8 691.8 L 1082.8 725.4 L 1082.8 775.8 L 1082.8 816.6 L 1082.8 847.8 L 1082.8 898.2 L 1082.8 936.6 L 1082.8 975" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="windrush" stroke="#ED1B00" stroke-width="6"/>
+    <path d="M 1082.8 975 L 1068.12 987.84 A 16 16 0 0 1 1057.58 991.8 L 1001.2 991.8 L 910 991.8 L 838 991.8 L 756.4 991.8 L 684.4 991.8 L 588.4 991.8" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="windrush" stroke="#ED1B00" stroke-width="6"/>
+    <path d="M 1082.8 975 L 1158.31 975 A 16 16 0 0 1 1168.94 979.04 L 1207.6 1013.4" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="windrush" stroke="#ED1B00" stroke-width="6"/>
+    <path d="M 1082.8 975 L 1082.8 1027.8 L 1082.8 1056.6 L 1082.8 1090.2 L 1082.8 1123.8 L 1082.8 1157.4 L 1082.8 1193.4 L 1082.8 1226.04 L 1082.8 1259.64 L 1082.8 1301.4" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="windrush" stroke="#ED1B00" stroke-width="6"/>
+    <path d="M 1082.8 1157.4 L 1007.82 1157.4 A 16 16 0 0 0 996.51 1162.09 L 958 1200.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="windrush" stroke="#ED1B00" stroke-width="6"/>
+    <path d="M 1212.4 735 L 1212.4 691.8 L 1212.4 658.2 L 1212.4 624.6 L 1212.4 547.8" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="weaver" stroke="#823A62" stroke-width="6"/>
+    <path d="M 1212.4 547.8 L 1142.22 547.8 A 16 16 0 0 1 1130.91 543.11 L 1106.68 518.89 A 16 16 0 0 1 1102 507.57 L 1102 483 L 1102 451.8 L 1102 379.8 L 1102 341.4 L 1102 312.6 L 1102 283.8 L 1102 252.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="weaver" stroke="#823A62" stroke-width="6"/>
+    <path d="M 1102 252.6 L 1067.82 252.6 A 16 16 0 0 1 1056.51 247.91 L 1029.88 221.29 A 16 16 0 0 1 1025.2 209.97 L 1025.2 175.8" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="weaver" stroke="#823A62" stroke-width="6"/>
+    <path d="M 1102 252.6 L 1124.17 252.6 A 16 16 0 0 0 1135.48 247.91 L 1154.91 228.49 A 16 16 0 0 0 1159.6 217.17 L 1159.6 195 L 1159.6 167.16 L 1159.6 135" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="weaver" stroke="#823A62" stroke-width="6"/>
+    <path d="M 1212.4 547.8 L 1227.02 547.8 A 16 16 0 0 0 1238.74 542.69 L 1260.45 519.31 A 16 16 0 0 1 1272.17 514.2 L 1292.17 514.2 A 16 16 0 0 0 1303.48 509.51 L 1313.31 499.69 A 16 16 0 0 0 1318 488.37 L 1318 418.2 L 1318 375 L 1318 341.4 L 1318 303" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="weaver" stroke="#823A62" stroke-width="6"/>
+    <path d="M 890.8 463.8 L 890.8 462.5 A 2.67 2.67 0 0 1 891.58 460.62 L 919.6 432.6 L 934.11 418.09 A 16 16 0 0 1 945.42 413.4 L 958 413.4 L 1025.2 413.4 L 1061.77 413.4 A 16 16 0 0 1 1073.08 418.09 L 1078.11 423.11 A 16 16 0 0 0 1089.42 427.8 L 1145.2 427.8 L 1212.4 427.8 L 1268.17 427.8 A 16 16 0 0 1 1279.48 432.49 L 1303.6 456.6 L 1313.31 466.31 A 16 16 0 0 0 1324.62 471 L 1383.37 471 A 6.62 6.62 0 0 1 1390 477.62 L 1390 478.78 A 15.99 15.99 0 0 0 1394.68 490.08 L 1423.71 519.12 A 15.99 15.99 0 0 1 1428.4 530.42 L 1428.4 531.58 A 15.99 15.99 0 0 0 1433.08 542.88 L 1452.51 562.31 A 16 16 0 0 1 1457.2 573.63 L 1457.2 599.15 A 15.08 15.08 0 0 0 1461.61 609.82 L 1466.8 615 L 1481.31 629.51 A 16 16 0 0 1 1486 640.83 L 1486 706.2 L 1486 797.4" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="suffragette" stroke="#279E54" stroke-width="6"/>
+    <path d="M 1610.8 588.6 L 1610.8 647.16 L 1610.8 706.2" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="liberty" stroke="#5D6061" stroke-width="6"/>
+  </g>
+  <g id="layer-interchanges">
+    <rect x="1199.4" y="534.8" width="59.6" height="57.2" rx="12" fill="#FFFFFF" fill-opacity="0.94" stroke="#1E293B" stroke-width="2.2" stroke-dasharray="5,3.5" filter="url(#shadow-soft)"/>
+    <rect x="1069.8" y="563.6" width="64.4" height="74" rx="12" fill="#FFFFFF" fill-opacity="0.94" stroke="#1E293B" stroke-width="2.2" stroke-dasharray="5,3.5" filter="url(#shadow-soft)"/>
+    <rect x="1290.6" y="405.2" width="40.4" height="64.4" rx="12" fill="#FFFFFF" fill-opacity="0.94" stroke="#1E293B" stroke-width="2.2" stroke-dasharray="5,3.5" filter="url(#shadow-soft)"/>
+    <g class="station-node" data-station-id="watford_jct"><rect x="390.09" y="152.2" width="118.2" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="449.2" y="164.7" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Watford Junction</text><text x="449.2" y="175.4" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ LNWR · Avanti</text></g>
+    <g class="station-node" data-station-id="harrow_wealdstone"><rect x="380.04" y="335.56" width="138.32" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="449.2" y="348.06" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Harrow &amp; Wealdstone</text><text x="449.2" y="358.76" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ Bakerloo · LNWR</text></g>
+    <g class="station-node" data-station-id="willesden_jct"><rect x="462.87" y="569.8" width="126.25" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="526" y="582.3" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Willesden Junction</text><text x="526" y="593" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ Bakerloo Line</text></g>
+    <g class="station-node" data-station-id="euston"><rect x="785.55" y="687.4" width="114.49" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="842.8" y="699.9" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">London Euston</text><text x="842.8" y="710.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ Tube · Avanti · LNWR</text></g>
+    <g class="station-node" data-station-id="richmond"><rect x="387.71" y="915.4" width="84.56" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="430" y="927.9" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Richmond</text><text x="430" y="938.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ District · SWR</text></g>
+    <g class="station-node" data-station-id="clapham_jct"><rect x="530.03" y="977.8" width="116.74" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="588.4" y="990.3" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Clapham Junction</text><text x="588.4" y="1001" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ SWR · Southern</text></g>
+    <g class="station-node" data-station-id="gospel_oak"><rect x="848.4" y="453.3" width="84.8" height="21" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="890.8" y="467.8" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Gospel Oak</text></g>
+    <g class="station-node" data-station-id="highbury_islington"><rect x="914.79" y="578.4" width="134.41" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="982" y="590.9" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Highbury &amp; Islington</text><text x="982" y="601.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ Victoria · Great Northern</text></g>
+    <rect class="station-node" data-station-id="canonbury" x="-7.48" y="-5.48" width="14.96" height="10.96" rx="5.48" transform="translate(1058.8,593.4) rotate(90)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <g class="station-node" data-station-id="stratford"><rect x="1299.61" y="646.6" width="171.17" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="1385.2" y="659.1" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Stratford</text><text x="1385.2" y="669.8" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ Elizabeth · Central · Jubilee · DLR</text></g>
+    <g class="station-node" data-station-id="barking"><rect x="1432.32" y="692.2" width="107.35" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="1486" y="704.7" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Barking</text><text x="1486" y="715.4" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ District · H&amp;C · c2c</text></g>
+    <g class="station-node" data-station-id="barking_riverside"><rect x="1424.27" y="783.4" width="123.44" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="1486" y="795.9" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Barking Riverside</text><text x="1486" y="806.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ River Bus Pier</text></g>
+    <g class="station-node" data-station-id="liverpool_st"><rect x="1129.91" y="721" width="164.97" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="1212.4" y="733.5" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">London Liverpool Street</text><text x="1212.4" y="744.2" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ Elizabeth · Tube · Greater Anglia</text></g>
+    <circle class="station-node" data-station-id="hackney_downs" cx="1212.4" cy="547.8" r="5.48" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <g class="station-node" data-station-id="seven_sisters"><rect x="1052.34" y="365.8" width="99.31" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="1102" y="378.3" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Seven Sisters</text><text x="1102" y="389" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ Victoria Line</text></g>
+    <circle class="station-node" data-station-id="edmonton_green" cx="1102" cy="252.6" r="5.48" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <g class="station-node" data-station-id="enfield_town"><rect x="978.89" y="165.3" width="92.6" height="21" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="1025.2" y="179.8" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Enfield Town</text></g>
+    <g class="station-node" data-station-id="cheshunt"><rect x="1116.2" y="121" width="86.8" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="1159.6" y="133.5" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Cheshunt</text><text x="1159.6" y="144.2" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ Greater Anglia</text></g>
+    <g class="station-node" data-station-id="walthamstow_central"><rect x="1251.52" y="404.2" width="132.95" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="1318" y="416.7" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Walthamstow Central</text><text x="1318" y="427.4" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ Victoria Line</text></g>
+    <g class="station-node" data-station-id="chingford"><rect x="1279.62" y="292.5" width="76.76" height="21" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="1318" y="307" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Chingford</text></g>
+    <g class="station-node" data-station-id="romford"><rect x="1543.36" y="574.6" width="134.87" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="1610.8" y="587.1" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Romford</text><text x="1610.8" y="597.8" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ Elizabeth · Greater Anglia</text></g>
+    <g class="station-node" data-station-id="upminster"><rect x="1570.19" y="692.2" width="81.21" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="1610.8" y="704.7" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Upminster</text><text x="1610.8" y="715.4" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ District · c2c</text></g>
+    <g class="station-node" data-station-id="whitechapel"><rect x="1017.38" y="761.8" width="130.83" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="1082.8" y="774.3" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Whitechapel</text><text x="1082.8" y="785" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ Elizabeth · District · H&amp;C</text></g>
+    <g class="station-node" data-station-id="canada_water"><rect x="1034.42" y="922.6" width="96.75" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="1082.8" y="935.1" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Canada Water</text><text x="1082.8" y="945.8" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ Jubilee Line</text></g>
+    <circle class="station-node" data-station-id="surrey_quays" cx="1082.8" cy="975" r="5.48" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <g class="station-node" data-station-id="new_cross"><rect x="1167.94" y="999.4" width="79.32" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="1207.6" y="1011.9" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">New Cross</text><text x="1207.6" y="1022.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ Southeastern</text></g>
+    <circle class="station-node" data-station-id="sydenham" cx="1082.8" cy="1157.4" r="5.48" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <g class="station-node" data-station-id="crystal_palace"><rect x="906.33" y="1186.6" width="103.33" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="958" y="1199.1" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Crystal Palace</text><text x="958" y="1209.8" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ Southern</text></g>
+    <g class="station-node" data-station-id="west_croydon"><rect x="1029.03" y="1287.4" width="107.53" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="1082.8" y="1299.9" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">West Croydon</text><text x="1082.8" y="1310.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">⇄ Tramlink · Southern</text></g>
+  </g>
+  <g id="layer-stations">
+    <rect x="472.81" y="545.01" width="15.18" height="15.18" rx="2.39" fill="#EAA200"/><text x="480.4" y="555.64" text-anchor="middle" font-size="8.46" font-weight="800" fill="#111827">L</text>
+    <rect x="1272.01" y="571.41" width="15.18" height="15.18" rx="2.39" fill="#0077AD"/><text x="1279.6" y="582.04" text-anchor="middle" font-size="8.46" font-weight="800" fill="#FFFFFF">M</text>
+    <rect x="482.41" y="638.61" width="15.18" height="15.18" rx="2.39" fill="#0077AD"/><text x="490" y="649.24" text-anchor="middle" font-size="8.46" font-weight="800" fill="#FFFFFF">M</text>
+    <rect x="1075.21" y="864.21" width="15.18" height="15.18" rx="2.39" fill="#ED1B00"/><text x="1082.8" y="874.84" text-anchor="middle" font-size="8.46" font-weight="800" fill="#FFFFFF">W</text>
+    <rect x="950.41" y="984.21" width="15.18" height="15.18" rx="2.39" fill="#ED1B00"/><text x="958" y="994.84" text-anchor="middle" font-size="8.46" font-weight="800" fill="#FFFFFF">W</text>
+    <rect x="1075.21" y="1133.01" width="15.18" height="15.18" rx="2.39" fill="#ED1B00"/><text x="1082.8" y="1143.64" text-anchor="middle" font-size="8.46" font-weight="800" fill="#FFFFFF">W</text>
+    <rect x="1204.81" y="590.61" width="15.18" height="15.18" rx="2.39" fill="#823A62"/><text x="1212.4" y="601.24" text-anchor="middle" font-size="8.46" font-weight="800" fill="#FFFFFF">V</text>
+    <rect x="1094.41" y="353.01" width="15.18" height="15.18" rx="2.39" fill="#823A62"/><text x="1102" y="363.64" text-anchor="middle" font-size="8.46" font-weight="800" fill="#FFFFFF">V</text>
+    <rect x="1310.41" y="446.61" width="15.18" height="15.18" rx="2.39" fill="#823A62"/><text x="1318" y="457.24" text-anchor="middle" font-size="8.46" font-weight="800" fill="#FFFFFF">V</text>
+    <rect x="1478.41" y="744.21" width="15.18" height="15.18" rx="2.39" fill="#279E54"/><text x="1486" y="754.84" text-anchor="middle" font-size="8.46" font-weight="800" fill="#FFFFFF">S</text>
+    <rect x="1603.21" y="609.81" width="15.18" height="15.18" rx="2.39" fill="#5D6061"/><text x="1610.8" y="620.44" text-anchor="middle" font-size="8.46" font-weight="800" fill="#FFFFFF">B</text>
+    <g class="station-node" data-station-id="watford_high_st"><circle cx="449.2" cy="200.76" r="3.17" fill="#FFFFFF" stroke="#EAA200" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="bushey"><circle cx="449.2" cy="229.56" r="3.17" fill="#FFFFFF" stroke="#EAA200" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="carpenders_park"><circle cx="449.2" cy="258.36" r="3.17" fill="#FFFFFF" stroke="#EAA200" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="hatch_end"><circle cx="449.2" cy="287.16" r="3.17" fill="#FFFFFF" stroke="#EAA200" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="headstone_lane"><circle cx="449.2" cy="315.96" r="3.17" fill="#FFFFFF" stroke="#EAA200" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="kenton"><circle cx="449.2" cy="383.16" r="3.17" fill="#FFFFFF" stroke="#EAA200" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="south_kenton"><circle cx="449.2" cy="411" r="3.17" fill="#FFFFFF" stroke="#EAA200" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="north_wembley"><circle cx="449.2" cy="438.84" r="3.17" fill="#FFFFFF" stroke="#EAA200" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="wembley_central"><circle cx="449.2" cy="467.64" r="3.17" fill="#FFFFFF" stroke="#EAA200" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="stonebridge_park"><circle cx="449.2" cy="497.4" r="3.17" fill="#FFFFFF" stroke="#EAA200" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="harlesden"><circle cx="449.2" cy="527.16" r="3.17" fill="#FFFFFF" stroke="#EAA200" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="kensal_green"><circle cx="602.8" cy="624.6" r="3.17" fill="#FFFFFF" stroke="#EAA200" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="queens_park"><circle cx="655.6" cy="653.4" r="3.17" fill="#FFFFFF" stroke="#EAA200" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="kilburn_high_rd"><circle cx="708.4" cy="679.8" r="3.17" fill="#FFFFFF" stroke="#EAA200" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="south_hampstead"><circle cx="756.4" cy="701.4" r="3.17" fill="#FFFFFF" stroke="#EAA200" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="kew_gardens"><circle cx="430" cy="852.6" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="gunnersbury"><circle cx="430" cy="809.4" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="south_acton"><circle cx="430" cy="759" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="acton_central"><circle cx="458.8" cy="701.4" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="imperial_wharf"><circle cx="554.8" cy="869.4" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="west_brompton"><circle cx="554.8" cy="819" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="kensington_olympia"><circle cx="554.8" cy="768.6" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="shepherds_bush"><circle cx="554.8" cy="715.8" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="kensal_rise"><circle cx="578.8" cy="550.2" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="brondesbury_park"><circle cx="626.8" cy="526.2" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="brondesbury"><circle cx="679.6" cy="502.2" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="west_hampstead"><circle cx="737.2" cy="502.2" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="finchley_rd_frognal"><circle cx="794.8" cy="483" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="hampstead_heath"><circle cx="838" cy="463.8" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="kentish_town_west"><circle cx="890.8" cy="514.2" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="camden_road"><circle cx="890.8" cy="555" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="caledonian_rd"><circle cx="919.6" cy="593.4" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="dalston_kingsland"><circle cx="1121.2" cy="576.6" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="hackney_central"><circle cx="1246" cy="579" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="homerton"><circle cx="1313.2" cy="579" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="hackney_wick"><circle cx="1356.4" cy="615" r="3.17" fill="#FFFFFF" stroke="#0077AD" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="upper_holloway"><circle cx="919.6" cy="432.6" r="3.17" fill="#FFFFFF" stroke="#279E54" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="crouch_hill"><circle cx="958" cy="413.4" r="3.17" fill="#FFFFFF" stroke="#279E54" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="harringay_gl"><circle cx="1025.2" cy="413.4" r="3.17" fill="#FFFFFF" stroke="#279E54" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="south_tottenham"><circle cx="1145.2" cy="427.8" r="3.17" fill="#FFFFFF" stroke="#279E54" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="blackhorse_rd"><circle cx="1212.4" cy="427.8" r="3.17" fill="#FFFFFF" stroke="#279E54" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="walthamstow_qr"><circle cx="1303.6" cy="456.6" r="3.17" fill="#FFFFFF" stroke="#279E54" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="leyton_midland"><circle cx="1390" cy="471" r="3.17" fill="#FFFFFF" stroke="#279E54" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="leytonstone_hr"><circle cx="1428.4" cy="523.8" r="3.17" fill="#FFFFFF" stroke="#279E54" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="wanstead_park"><circle cx="1457.2" cy="567" r="3.17" fill="#FFFFFF" stroke="#279E54" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="woodgrange_park"><circle cx="1466.8" cy="615" r="3.17" fill="#FFFFFF" stroke="#279E54" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="bethnal_green_lo"><circle cx="1212.4" cy="691.8" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="cambridge_heath"><circle cx="1212.4" cy="658.2" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="london_fields"><circle cx="1212.4" cy="624.6" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="rectory_road"><circle cx="1102" cy="514.2" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="stoke_newington"><circle cx="1102" cy="483" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="stamford_hill"><circle cx="1102" cy="451.8" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="bruce_grove"><circle cx="1102" cy="341.4" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="white_hart_lane"><circle cx="1102" cy="312.6" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="silver_street"><circle cx="1102" cy="283.8" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="bush_hill_park"><circle cx="1025.2" cy="216.6" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="southbury"><circle cx="1159.6" cy="223.8" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="turkey_street"><circle cx="1159.6" cy="195" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="theobalds_grove"><circle cx="1159.6" cy="167.16" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="clapton"><circle cx="1265.2" cy="514.2" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="st_james_st"><circle cx="1318" cy="495" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="wood_street"><circle cx="1318" cy="375" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="highams_park"><circle cx="1318" cy="341.4" r="3.17" fill="#FFFFFF" stroke="#823A62" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="emerson_park"><circle cx="1610.8" cy="647.16" r="3.17" fill="#FFFFFF" stroke="#5D6061" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="dalston_jct"><circle cx="1082.8" cy="624.6" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="haggerston"><circle cx="1082.8" cy="658.2" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="hoxton"><circle cx="1082.8" cy="691.8" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="shoreditch_hs"><circle cx="1082.8" cy="725.4" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="shadwell"><circle cx="1082.8" cy="816.6" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="wapping"><circle cx="1082.8" cy="847.8" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="rotherhithe"><circle cx="1082.8" cy="898.2" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="queens_rd_peckham"><circle cx="1001.2" cy="991.8" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="peckham_rye"><circle cx="910" cy="991.8" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="denmark_hill"><circle cx="838" cy="991.8" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="clapham_high_st"><circle cx="756.4" cy="991.8" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="wandsworth_rd"><circle cx="684.4" cy="991.8" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="new_cross_gate"><circle cx="1082.8" cy="1027.8" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="brockley"><circle cx="1082.8" cy="1056.6" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="honor_oak_park"><circle cx="1082.8" cy="1090.2" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="forest_hill"><circle cx="1082.8" cy="1123.8" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="penge_west"><circle cx="1082.8" cy="1193.4" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="anerley"><circle cx="1082.8" cy="1226.04" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="norwood_jct"><circle cx="1082.8" cy="1259.64" r="3.17" fill="#FFFFFF" stroke="#ED1B00" stroke-width="1.8"/></g>
+  </g>
+  <g id="layer-labels">
+    <text class="station-node halo" data-station-id="watford_high_st" x="459.36" y="204.26" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Watford High Street</text>
+    <text class="station-node halo" data-station-id="bushey" x="459.36" y="233.06" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Bushey</text>
+    <text class="station-node halo" data-station-id="carpenders_park" x="459.36" y="261.86" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Carpenders Park</text>
+    <text class="station-node halo" data-station-id="hatch_end" x="459.36" y="290.66" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Hatch End</text>
+    <text class="station-node halo" data-station-id="headstone_lane" x="459.36" y="319.46" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Headstone Lane</text>
+    <text class="station-node halo" data-station-id="kenton" x="459.36" y="386.66" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Kenton</text>
+    <text class="station-node halo" data-station-id="south_kenton" x="459.36" y="414.5" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">South Kenton</text>
+    <text class="station-node halo" data-station-id="north_wembley" x="459.36" y="442.34" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">North Wembley</text>
+    <g class="station-node" data-station-id="wembley_central"><text class="halo" x="459.36" y="471.14" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Wembley Central</text><text class="halo" x="459.36" y="480.94" text-anchor="start" font-size="8" font-weight="600" fill="#4B5563">⇄ Bakerloo · Southern</text></g>
+    <text class="station-node halo" data-station-id="stonebridge_park" x="459.36" y="500.9" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Stonebridge Park</text>
+    <text class="station-node halo" data-station-id="harlesden" x="459.36" y="530.66" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Harlesden</text>
+    <text class="station-node halo" data-station-id="kensal_green" x="611.96" y="616.53" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Kensal Green</text>
+    <g class="station-node" data-station-id="queens_park"><text class="halo" x="646.43" y="669.57" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Queen&#x27;s Park</text><text class="halo" x="646.43" y="679.37" text-anchor="end" font-size="8" font-weight="600" fill="#4B5563">⇄ Bakerloo</text></g>
+    <text class="station-node halo" data-station-id="kilburn_high_rd" x="717.56" y="671.73" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Kilburn High Road</text>
+    <text class="station-node halo" data-station-id="south_hampstead" x="756.4" y="721.07" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">South Hampstead</text>
+    <g class="station-node" data-station-id="kew_gardens"><text class="halo" x="440.16" y="856.1" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Kew Gardens</text><text class="halo" x="440.16" y="865.9" text-anchor="start" font-size="8" font-weight="600" fill="#4B5563">⇄ District</text></g>
+    <text class="station-node halo" data-station-id="gunnersbury" x="440.16" y="812.9" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Gunnersbury</text>
+    <text class="station-node halo" data-station-id="south_acton" x="440.16" y="762.5" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">South Acton</text>
+    <text class="station-node halo" data-station-id="acton_central" x="448.63" y="704.9" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Acton Central</text>
+    <text class="station-node halo" data-station-id="imperial_wharf" x="564.96" y="872.9" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Imperial Wharf</text>
+    <g class="station-node" data-station-id="west_brompton"><text class="halo" x="564.96" y="822.5" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">West Brompton</text><text class="halo" x="564.96" y="832.3" text-anchor="start" font-size="8" font-weight="600" fill="#4B5563">⇄ District</text></g>
+    <text class="station-node halo" data-station-id="kensington_olympia" x="564.96" y="772.1" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Kensington (Olympia)</text>
+    <g class="station-node" data-station-id="shepherds_bush"><text class="halo" x="564.96" y="719.3" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Shepherd&#x27;s Bush</text><text class="halo" x="564.96" y="729.1" text-anchor="start" font-size="8" font-weight="600" fill="#4B5563">⇄ Central Line</text></g>
+    <text class="station-node halo" data-station-id="kensal_rise" x="587.96" y="566.37" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Kensal Rise</text>
+    <text class="station-node halo" data-station-id="brondesbury_park" x="626.8" y="545.87" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Brondesbury Park</text>
+    <text class="station-node halo" data-station-id="brondesbury" x="670.43" y="494.13" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Brondesbury</text>
+    <g class="station-node" data-station-id="west_hampstead"><text class="halo" x="737.2" y="521.87" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">West Hampstead</text><text class="halo" x="737.2" y="531.67" text-anchor="middle" font-size="8" font-weight="600" fill="#4B5563">⇄ Jubilee · Thameslink</text></g>
+    <text class="station-node halo" data-station-id="finchley_rd_frognal" x="785.63" y="474.93" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Finchley Rd &amp; Frognal</text>
+    <text class="station-node halo" data-station-id="hampstead_heath" x="828.83" y="455.73" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Hampstead Heath</text>
+    <text class="station-node halo" data-station-id="kentish_town_west" x="880.63" y="517.7" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Kentish Town West</text>
+    <text class="station-node halo" data-station-id="camden_road" x="880.63" y="558.5" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Camden Road</text>
+    <text class="station-node halo" data-station-id="caledonian_rd" x="910.43" y="609.57" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Caledonian Rd &amp; Barnsbury</text>
+    <text class="station-node halo" data-station-id="canonbury" x="1046.82" y="614.38" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">Canonbury</text>
+    <text class="station-node halo" data-station-id="dalston_kingsland" x="1121.2" y="566.53" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Dalston Kingsland</text>
+    <text class="station-node halo" data-station-id="hackney_central" x="1255.16" y="595.17" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Hackney Central</text>
+    <text class="station-node halo" data-station-id="homerton" x="1313.2" y="568.93" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Homerton</text>
+    <text class="station-node halo" data-station-id="hackney_wick" x="1365.56" y="606.93" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Hackney Wick</text>
+    <text class="station-node halo" data-station-id="upper_holloway" x="909.43" y="436.1" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Upper Holloway</text>
+    <text class="station-node halo" data-station-id="crouch_hill" x="948.83" y="405.33" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Crouch Hill</text>
+    <text class="station-node halo" data-station-id="harringay_gl" x="1025.2" y="433.07" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Harringay Green Lanes</text>
+    <text class="station-node halo" data-station-id="south_tottenham" x="1145.2" y="447.47" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">South Tottenham</text>
+    <g class="station-node" data-station-id="blackhorse_rd"><text class="halo" x="1212.4" y="408.23" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Blackhorse Road</text><text class="halo" x="1212.4" y="418.03" text-anchor="middle" font-size="8" font-weight="600" fill="#4B5563">⇄ Victoria Line</text></g>
+    <text class="station-node halo" data-station-id="walthamstow_qr" x="1294.43" y="472.77" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Walthamstow Queen&#x27;s Rd</text>
+    <text class="station-node halo" data-station-id="leyton_midland" x="1399.16" y="462.93" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Leyton Midland Road</text>
+    <text class="station-node halo" data-station-id="leytonstone_hr" x="1438.56" y="527.3" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Leytonstone High Road</text>
+    <g class="station-node" data-station-id="wanstead_park"><text class="halo" x="1467.36" y="570.5" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Wanstead Park</text><text class="halo" x="1467.36" y="580.3" text-anchor="start" font-size="8" font-weight="600" fill="#4B5563">⇄ Forest Gate (Eliz.)</text></g>
+    <text class="station-node halo" data-station-id="woodgrange_park" x="1476.96" y="618.5" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Woodgrange Park</text>
+    <text class="station-node halo" data-station-id="bethnal_green_lo" x="1202.23" y="695.3" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Bethnal Green</text>
+    <text class="station-node halo" data-station-id="cambridge_heath" x="1202.23" y="661.7" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Cambridge Heath</text>
+    <text class="station-node halo" data-station-id="london_fields" x="1202.23" y="628.1" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">London Fields</text>
+    <text class="station-node halo" data-station-id="hackney_downs" x="1201.42" y="551.3" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">Hackney Downs</text>
+    <text class="station-node halo" data-station-id="rectory_road" x="1091.83" y="517.7" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Rectory Road</text>
+    <text class="station-node halo" data-station-id="stoke_newington" x="1091.83" y="486.5" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Stoke Newington</text>
+    <text class="station-node halo" data-station-id="stamford_hill" x="1091.83" y="455.3" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Stamford Hill</text>
+    <text class="station-node halo" data-station-id="bruce_grove" x="1091.83" y="344.9" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Bruce Grove</text>
+    <text class="station-node halo" data-station-id="white_hart_lane" x="1091.83" y="316.1" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">White Hart Lane</text>
+    <text class="station-node halo" data-station-id="silver_street" x="1091.83" y="287.3" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Silver Street</text>
+    <text class="station-node halo" data-station-id="edmonton_green" x="1091.02" y="256.1" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">Edmonton Green</text>
+    <text class="station-node halo" data-station-id="bush_hill_park" x="1015.03" y="220.1" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Bush Hill Park</text>
+    <text class="station-node halo" data-station-id="southbury" x="1169.76" y="227.3" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Southbury</text>
+    <text class="station-node halo" data-station-id="turkey_street" x="1169.76" y="198.5" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Turkey Street</text>
+    <text class="station-node halo" data-station-id="theobalds_grove" x="1169.76" y="170.66" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Theobalds Grove</text>
+    <text class="station-node halo" data-station-id="clapton" x="1275.36" y="517.7" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Clapton</text>
+    <text class="station-node halo" data-station-id="st_james_st" x="1327.16" y="511.17" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">St James Street</text>
+    <text class="station-node halo" data-station-id="wood_street" x="1328.16" y="378.5" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Wood Street</text>
+    <text class="station-node halo" data-station-id="highams_park" x="1328.16" y="344.9" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Highams Park</text>
+    <text class="station-node halo" data-station-id="emerson_park" x="1620.96" y="650.66" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Emerson Park</text>
+    <text class="station-node halo" data-station-id="dalston_jct" x="1072.63" y="628.1" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Dalston Junction</text>
+    <text class="station-node halo" data-station-id="haggerston" x="1072.63" y="661.7" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Haggerston</text>
+    <text class="station-node halo" data-station-id="hoxton" x="1072.63" y="695.3" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Hoxton</text>
+    <text class="station-node halo" data-station-id="shoreditch_hs" x="1072.63" y="728.9" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Shoreditch High Street</text>
+    <g class="station-node" data-station-id="shadwell"><text class="halo" x="1072.63" y="820.1" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Shadwell</text><text class="halo" x="1072.63" y="829.9" text-anchor="end" font-size="8" font-weight="600" fill="#4B5563">⇄ DLR</text></g>
+    <text class="station-node halo" data-station-id="wapping" x="1072.63" y="851.3" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Wapping</text>
+    <text class="station-node halo" data-station-id="rotherhithe" x="1072.63" y="901.7" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Rotherhithe</text>
+    <text class="station-node halo" data-station-id="surrey_quays" x="1092.78" y="964.72" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">Surrey Quays</text>
+    <text class="station-node halo" data-station-id="queens_rd_peckham" x="1001.2" y="1011.47" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Queens Rd Peckham</text>
+    <g class="station-node" data-station-id="peckham_rye"><text class="halo" x="910" y="972.23" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Peckham Rye</text><text class="halo" x="910" y="982.03" text-anchor="middle" font-size="8" font-weight="600" fill="#4B5563">⇄ Thameslink</text></g>
+    <g class="station-node" data-station-id="denmark_hill"><text class="halo" x="838" y="1011.47" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Denmark Hill</text><text class="halo" x="838" y="1021.27" text-anchor="middle" font-size="8" font-weight="600" fill="#4B5563">⇄ Thameslink</text></g>
+    <g class="station-node" data-station-id="clapham_high_st"><text class="halo" x="756.4" y="972.23" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Clapham High Street</text><text class="halo" x="756.4" y="982.03" text-anchor="middle" font-size="8" font-weight="600" fill="#4B5563">⇄ Clapham North</text></g>
+    <text class="station-node halo" data-station-id="wandsworth_rd" x="684.4" y="1011.47" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Wandsworth Road</text>
+    <g class="station-node" data-station-id="new_cross_gate"><text class="halo" x="1092.96" y="1031.3" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">New Cross Gate</text><text class="halo" x="1092.96" y="1041.1" text-anchor="start" font-size="8" font-weight="600" fill="#4B5563">⇄ Southern</text></g>
+    <text class="station-node halo" data-station-id="brockley" x="1092.96" y="1060.1" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Brockley</text>
+    <text class="station-node halo" data-station-id="honor_oak_park" x="1092.96" y="1093.7" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Honor Oak Park</text>
+    <text class="station-node halo" data-station-id="forest_hill" x="1092.96" y="1127.3" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Forest Hill</text>
+    <text class="station-node halo" data-station-id="sydenham" x="1093.78" y="1160.9" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">Sydenham</text>
+    <text class="station-node halo" data-station-id="penge_west" x="1092.96" y="1196.9" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Penge West</text>
+    <text class="station-node halo" data-station-id="anerley" x="1092.96" y="1229.54" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Anerley</text>
+    <g class="station-node" data-station-id="norwood_jct"><text class="halo" x="1092.96" y="1263.14" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Norwood Junction</text><text class="halo" x="1092.96" y="1272.94" text-anchor="start" font-size="8" font-weight="600" fill="#4B5563">⇄ Thameslink · Southern</text></g>
+  </g>
+  <g id="layer-callouts">
+    <line x1="684.4" y1="991.8" x2="692.4" y2="1033.8" stroke="#64748B" stroke-width="1.0" stroke-dasharray="2.5,2.5"/>
+    <rect x="686.4" y="1023.8" width="153.2" height="31" rx="4" fill="#FFFFFF" fill-opacity="0.93" stroke="#94A3B8" stroke-width="0.9"/>
+    <text x="693.4" y="1033.8" font-size="8.5" font-weight="600" fill="#334155">Limited early/late parliamentary</text>
+    <text x="693.4" y="1045.3" font-size="8.5" font-weight="600" fill="#334155">trains run to Battersea Park</text>
+  </g>
+  <g id="layer-legend">
+    <rect x="12" y="12" width="330" height="1384.8" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><rect x="24" y="26" width="8" height="22" rx="2" fill="#EE7B1A"/><text x="38" y="44" font-size="18" font-weight="900" fill="#0F172A">London Overground Route Map</text>
+    <text x="38" y="60" font-size="10.2" font-weight="600" fill="#475569">ロンドン・オーバーグラウンド全6路線図 (JR西日本スタイル)</text>
+    <line x1="24" y1="70" x2="326" y2="70" stroke="#E2E8F0" stroke-width="1"/>
+    <g data-line-id="lioness">
+    <rect x="26.75" y="83.75" width="16.5" height="16.5" rx="2.6" fill="#EAA200"/><text x="35" y="95.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#111827">L</text>
+    <text x="52" y="90" font-size="10.6" font-weight="800" fill="#111827">Lioness Line</text><text x="52" y="101.5" font-size="8.8" font-weight="600" fill="#64748B">Euston – Watford Junction</text><line x1="24" y1="111" x2="326" y2="111" stroke="#F1F5F9" stroke-width="1"/></g>
+    <g data-line-id="mildmay">
+    <rect x="26.75" y="115.75" width="16.5" height="16.5" rx="2.6" fill="#0077AD"/><text x="35" y="127.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FFFFFF">M</text>
+    <text x="52" y="122" font-size="10.6" font-weight="800" fill="#111827">Mildmay Line</text><text x="52" y="133.5" font-size="8.8" font-weight="600" fill="#64748B">Stratford – Richmond / Clapham Jct</text><line x1="24" y1="143" x2="326" y2="143" stroke="#F1F5F9" stroke-width="1"/></g>
+    <g data-line-id="windrush">
+    <rect x="26.75" y="147.75" width="16.5" height="16.5" rx="2.6" fill="#ED1B00"/><text x="35" y="159.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FFFFFF">W</text>
+    <text x="52" y="154" font-size="10.6" font-weight="800" fill="#111827">Windrush Line</text><text x="52" y="165.5" font-size="8.8" font-weight="600" fill="#64748B">Highbury &amp; Islington – Croydon / Clapham</text><line x1="24" y1="175" x2="326" y2="175" stroke="#F1F5F9" stroke-width="1"/></g>
+    <g data-line-id="weaver">
+    <rect x="26.75" y="179.75" width="16.5" height="16.5" rx="2.6" fill="#823A62"/><text x="35" y="191.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FFFFFF">V</text>
+    <text x="52" y="186" font-size="10.6" font-weight="800" fill="#111827">Weaver Line</text><text x="52" y="197.5" font-size="8.8" font-weight="600" fill="#64748B">Liverpool St – Enfield / Cheshunt / Chingford</text><line x1="24" y1="207" x2="326" y2="207" stroke="#F1F5F9" stroke-width="1"/></g>
+    <g data-line-id="suffragette">
+    <rect x="26.75" y="211.75" width="16.5" height="16.5" rx="2.6" fill="#279E54"/><text x="35" y="223.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FFFFFF">S</text>
+    <text x="52" y="218" font-size="10.6" font-weight="800" fill="#111827">Suffragette Line</text><text x="52" y="229.5" font-size="8.8" font-weight="600" fill="#64748B">Gospel Oak – Barking Riverside</text><line x1="24" y1="239" x2="326" y2="239" stroke="#F1F5F9" stroke-width="1"/></g>
+    <g data-line-id="liberty">
+    <rect x="26.75" y="243.75" width="16.5" height="16.5" rx="2.6" fill="#5D6061"/><text x="35" y="255.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FFFFFF">B</text>
+    <text x="52" y="250" font-size="10.6" font-weight="800" fill="#111827">Liberty Line</text><text x="52" y="261.5" font-size="8.8" font-weight="600" fill="#64748B">Romford – Upminster</text><line x1="24" y1="271" x2="326" y2="271" stroke="#F1F5F9" stroke-width="1"/></g>
+  </g>
+</svg>
