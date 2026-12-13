@@ -20,6 +20,8 @@ Not all train route maps answer the same question:
 
 LLMs asked to hand-write raw `<svg>` coordinates for 40+ stations, concentric 45°/90° parallel line bends, or Hankyu split-pillar station boxes almost always produce misaligned curves and overlapping labels. **`rail-route-map`** combines an agent research & cartographic QA workflow with a **100% Python 3 stdlib deterministic SVG + Interactive HTML compiler** (zero `pip install` required).
 
+- **[Open-Data &amp; GTFS Integration](skills/rail-route-map/references/data-research-playbook.md)** — Bundled zero-dependency [`gtfs_extract.py`](skills/rail-route-map/scripts/gtfs_extract.py) + live TfL/ODPT/OSM open-data playbook so maps use current timetables and newly opened stations rather than stale memory.
+
 ---
 
 ## Output Formats
@@ -161,12 +163,13 @@ rail-route-map/
         │   ├── render_route_map.py                 # Main SVG + HTML + PDF/PNG compiler CLI
         │   ├── validate_spec.py                    # Schema & topology validator CLI
         │   ├── export_map.py                       # Zero-pip PDF & high-DPI PNG exporter
+        │   ├── gtfs_extract.py                     # Zero-pip GTFS .zip stopping-pattern extractor
         │   └── lib/                                # Modular layout engines & presets
         ├── references/
         │   ├── schema.md                           # Full .route-map.json specification
         │   ├── style-catalog.md                    # Cartographic rules & official hex palettes
-        │   └── data-research-playbook.md           # Real-world transit accuracy checklist
-        └── examples/                               # 6 runnable showcase specifications
+        │   └── data-research-playbook.md           # Live open-data & transit accuracy checklist
+        └── examples/                               # 9 runnable showcase specifications
 ```
 
 ---
