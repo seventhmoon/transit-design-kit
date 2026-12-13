@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "title": "JR Hokkaido Intercity & Limited Express Network",
+    "subtitle": "北海道主要特急路線図 · Geographic Coordinate Projection + Limited Express Travel-Time Cards",
+    "operator": "JR Hokkaido"
+  },
+  "style": {
+    "preset": "jr_regional",
+    "accent_color": "#03C13C"
+  },
+  "layout": {
+    "type": "geographic_overlay",
+    "map_width": 860,
+    "map_height": 560
+  },
+  "landmasses": [
+    {
+      "points": [
+        [41.42, 140.05], [41.75, 140.95], [42.30, 140.30], [42.65, 140.10], [43.30, 140.40],
+        [43.25, 141.25], [44.10, 141.60], [45.45, 141.65], [45.52, 141.95], [44.30, 143.40],
+        [43.95, 144.45], [44.30, 145.30], [43.35, 145.80], [42.95, 144.40], [42.00, 143.20],
+        [42.55, 141.60], [42.30, 140.95], [41.80, 141.15], [41.45, 140.85]
+      ]
+    }
+  ],
+  "service_cards": [
+    {
+      "at": [42.02, 141.55],
+      "title": "Ltd. Exp. Hokuto",
+      "sublabel": "特急北斗",
+      "route": "01 Sapporo ⇔ H75 Hakodate",
+      "duration": "Travel time: approx. 3 hr 50 min",
+      "badge": "All seats reserved",
+      "color": "#0072BC"
+    },
+    {
+      "at": [44.65, 142.55],
+      "title": "Ltd. Exp. Kamui / Lilac",
+      "sublabel": "特急カムイ・ライラック",
+      "route": "01 Sapporo ⇔ A28 Asahikawa",
+      "duration": "Travel time: approx. 1 hr 25 min",
+      "badge": "Every 30 min",
+      "color": "#F39800"
+    },
+    {
+      "at": [42.50, 143.80],
+      "title": "Ltd. Exp. Ōzora",
+      "sublabel": "特急おおぞら",
+      "route": "01 Sapporo ⇔ K53 Kushiro",
+      "duration": "Travel time: approx. 4 hr 10 min",
+      "badge": "All seats reserved",
+      "color": "#52A630"
+    }
+  ],
+  "stations": [
+    { "id": "hakodate", "name": "Hakodate", "name_secondary": "函館", "code": "H75", "lat": 41.773, "lon": 140.726, "interchange": true, "label_pos": "E" },
+    { "id": "shin_hakodate", "name": "Shin-Hakodate-Hokuto", "name_secondary": "新函館北斗", "code": "H70", "lat": 41.904, "lon": 140.648, "interchange": true, "label_pos": "NE", "transfers": ["Hokkaido Shinkansen"] },
+    { "id": "toya", "name": "Tōya", "name_secondary": "洞爺", "code": "H41", "lat": 42.571, "lon": 140.773, "label_pos": "W" },
+    { "id": "noboribetsu", "name": "Noboribetsu", "name_secondary": "登別", "code": "H28", "lat": 42.453, "lon": 141.158, "label_pos": "SE" },
+    { "id": "minami_chitose", "name": "Minami-Chitose", "name_secondary": "南千歳", "code": "H14", "lat": 42.808, "lon": 141.675, "interchange": true, "label_pos": "W" },
+    { "id": "new_chitose", "name": "New Chitose Airport", "name_secondary": "新千歳空港", "code": "AP15", "lat": 42.787, "lon": 141.681, "label_pos": "SE" },
+    { "id": "sapporo", "name": "Sapporo", "name_secondary": "札幌", "code": "01", "three_letter_code": "SAP", "lat": 43.068, "lon": 141.350, "hub": true, "label_pos": "SE" },
+    { "id": "otaru", "name": "Otaru", "name_secondary": "小樽", "code": "S15", "lat": 43.197, "lon": 140.993, "label_pos": "NW" },
+    { "id": "kutchan", "name": "Kutchan (Niseko)", "name_secondary": "倶知安", "code": "S23", "lat": 42.901, "lon": 140.745, "label_pos": "W" },
+    { "id": "takikawa", "name": "Takikawa", "name_secondary": "滝川", "code": "A21", "lat": 43.555, "lon": 141.900, "label_pos": "W" },
+    { "id": "asahikawa", "name": "Asahikawa", "name_secondary": "旭川", "code": "A28", "lat": 43.762, "lon": 142.358, "interchange": true, "label_pos": "NW" },
+    { "id": "furano", "name": "Furano", "name_secondary": "富良野", "code": "T30", "lat": 43.346, "lon": 142.391, "label_pos": "W" },
+    { "id": "nayoro", "name": "Nayoro", "name_secondary": "名寄", "code": "W48", "lat": 44.349, "lon": 142.465, "label_pos": "W" },
+    { "id": "wakkanai", "name": "Wakkanai", "name_secondary": "稚内", "code": "W80", "lat": 45.417, "lon": 141.677, "label_pos": "E" },
+    { "id": "engaru", "name": "Engaru", "name_secondary": "遠軽", "code": "A50", "lat": 44.060, "lon": 143.520, "label_pos": "N" },
+    { "id": "abashiri", "name": "Abashiri", "name_secondary": "網走", "code": "A69", "lat": 44.019, "lon": 144.254, "interchange": true, "label_pos": "NE" },
+    { "id": "tomamu", "name": "Tomamu", "name_secondary": "トマム", "code": "K22", "lat": 43.055, "lon": 142.611, "label_pos": "S" },
+    { "id": "obihiro", "name": "Obihiro", "name_secondary": "帯広", "code": "K31", "lat": 42.918, "lon": 143.202, "label_pos": "S" },
+    { "id": "kushiro", "name": "Kushiro", "name_secondary": "釧路", "code": "K53", "lat": 42.990, "lon": 144.382, "interchange": true, "label_pos": "SE" },
+    { "id": "nemuro", "name": "Nemuro", "name_secondary": "根室", "code": "B72", "lat": 43.327, "lon": 145.582, "label_pos": "N" }
+  ],
+  "lines": [
+    {
+      "id": "shinkansen", "name": "Hokkaidō Shinkansen", "name_secondary": "北海道新幹線",
+      "color": "#03C13C", "track_style": "shinkansen",
+      "stations": ["hakodate", "shin_hakodate"],
+      "waypoints": { "hakodate->shin_hakodate": [[41.40, 140.55]] }
+    },
+    {
+      "id": "hakodate_south", "name": "Hakodate · Muroran · Chitose", "symbol": "H", "color": "#0072BC",
+      "stations": ["hakodate", "shin_hakodate", "toya", "noboribetsu", "minami_chitose", "sapporo"]
+    },
+    {
+      "id": "airport_branch", "name": "New Chitose Airport Branch", "symbol": "AP", "color": "#00A0E9",
+      "stations": ["minami_chitose", "new_chitose"]
+    },
+    {
+      "id": "otaru_line", "name": "Hakodate Line (Otaru/Niseko)", "symbol": "S", "color": "#D93A49",
+      "stations": ["kutchan", "otaru", "sapporo"]
+    },
+    {
+      "id": "hakodate_north", "name": "Hakodate Line (Asahikawa)", "symbol": "A", "color": "#F39800",
+      "stations": ["sapporo", "takikawa", "asahikawa"]
+    },
+    {
+      "id": "furano_line", "name": "Furano Line", "symbol": "F", "color": "#9C5E31",
+      "stations": ["asahikawa", "furano"]
+    },
+    {
+      "id": "soya_line", "name": "Sōya Main Line", "symbol": "W", "color": "#7E57C2",
+      "stations": ["asahikawa", "nayoro", "wakkanai"]
+    },
+    {
+      "id": "sekihoku", "name": "Sekihoku Main Line", "symbol": "A", "color": "#EA5514",
+      "stations": ["asahikawa", "engaru", "abashiri"]
+    },
+    {
+      "id": "sekisho_nemuro", "name": "Sekishō · Nemuro Main Line", "symbol": "K", "color": "#52A630",
+      "stations": ["minami_chitose", "tomamu", "obihiro", "kushiro", "nemuro"]
+    },
+    {
+      "id": "senmo", "name": "Senmō Main Line", "symbol": "B", "color": "#D9468F",
+      "stations": ["abashiri", "kushiro"]
+    }
+  ]
+}

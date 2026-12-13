@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1242.2" height="805" viewBox="0 0 1242.2 805" role="img" aria-label="JR Line Route Map">
+  <title>JR Line Route Map</title>
+  <defs>
+    <style>
+      svg { font-family: 'Inter', 'Helvetica Neue', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Yu Gothic', Arial, sans-serif; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+      .halo { paint-order: stroke fill; stroke: #FFFFFF; stroke-width: 3.6px; stroke-linejoin: round; stroke-linecap: round; }
+      .halo-white { paint-order: stroke fill; stroke: #FFFFFF; stroke-width: 3.4px; stroke-linejoin: round; }
+      .station-node { cursor: pointer; }
+      .route-track, .service-band { transition: opacity 0.18s ease; }
+    </style>
+    <filter id="shadow-soft" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+    <pattern id="hatch-cable" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#FFFFFF" stroke-width="2.2"/></pattern>
+  </defs>
+  <rect id="canvas-bg" x="0" y="0" width="1242.2" height="805" fill="#FFFFFF"/>
+  <g id="layer-backdrop">
+    <path d="M 1046.8 94.4 L 1092.6 94.4 A 18 18 0 0 1 1110.6 112.4 L 1110.6 238.8 A 18 18 0 0 1 1092.6 256.8 L 1014.45 256.8 A 18 18 0 0 1 996.99 243.17 L 983.54 189.35 A 18 18 0 0 1 983 184.98 L 983 112.4 A 18 18 0 0 1 1001 94.4 Z" fill="#BAE6FD" opacity="0.65"/>
+    <text x="1046.8" y="169.8" text-anchor="middle" font-size="10" font-style="italic" font-weight="700" fill="#0369A1" opacity="0.78">Lake Biwa</text>
+    <path d="M 458.1 465.6 L 565.88 465.6 A 18 18 0 0 1 581.98 475.55 L 620.01 551.62 A 18 18 0 0 1 620.92 565.56 L 575.39 697.09 A 18 18 0 0 1 558.38 709.2 L 357.2 709.2 A 18 18 0 0 1 339.2 691.2 L 339.2 483.6 A 18 18 0 0 1 357.2 465.6 Z" fill="#BAE6FD" opacity="0.65"/>
+    <text x="455.2" y="581.6" text-anchor="middle" font-size="10" font-style="italic" font-weight="700" fill="#0369A1" opacity="0.78">Osaka Bay</text>
+  </g>
+  <g id="layer-zones">
+    <rect x="350.8" y="106" width="765.6" height="591.6" rx="18" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.4" stroke-dasharray="6,4"/>
+    <text x="364.8" y="126" font-size="10.5" font-weight="800" fill="#64748B">ICOCA Card Area</text>
+  </g>
+  <g id="layer-tracks">
+    <path d="M 374 384.4 L 438.81 308.79 A 16 16 0 0 1 450.96 303.2 L 577 303.2 L 756.8 303.2 L 879.07 303.2 A 16 16 0 0 0 888.67 300 L 926.53 271.6 A 16 16 0 0 1 936.13 268.4 L 1022.77 268.4 A 16 16 0 0 0 1034.09 263.71 L 1093.2 204.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="shinkansen" stroke="#1E40AF" stroke-width="6"/>
+    <path d="M 374 384.4 L 438.81 308.79 A 16 16 0 0 1 450.96 303.2 L 577 303.2 L 756.8 303.2 L 879.07 303.2 A 16 16 0 0 0 888.67 300 L 926.53 271.6 A 16 16 0 0 1 936.13 268.4 L 1022.77 268.4 A 16 16 0 0 0 1034.09 263.71 L 1093.2 204.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="shinkansen" stroke="#FFFFFF" stroke-width="3.36"/>
+    <path d="M 374 384.4 L 438.81 308.79 A 16 16 0 0 1 450.96 303.2 L 577 303.2 L 756.8 303.2 L 879.07 303.2 A 16 16 0 0 0 888.67 300 L 926.53 271.6 A 16 16 0 0 1 936.13 268.4 L 1022.77 268.4 A 16 16 0 0 0 1034.09 263.71 L 1093.2 204.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="shinkansen" stroke="#1E40AF" stroke-width="3.36" stroke-linecap="butt" stroke-dasharray="5.4,5.4"/>
+    <path d="M 374 384.4 L 443.6 384.4 L 507.4 384.4 L 577 384.4 L 664 384.4" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="tokaido_sanyo" stroke="#0072BC" stroke-width="6"/>
+    <path d="M 664 380.4 L 745.2 380.4" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="tokaido_sanyo" stroke="#0072BC" stroke-width="6"/>
+    <path d="M 745.2 384.4 L 745.2 321.43 A 16 16 0 0 1 749.89 310.11 L 752.11 307.89 A 16 16 0 0 1 763.43 303.2 L 831.37 303.2 A 16 16 0 0 0 842.69 298.51 L 868.11 273.09 A 16 16 0 0 1 879.43 268.4 L 930.8 268.4 L 1022.77 268.4 A 16 16 0 0 0 1034.09 263.71 L 1093.2 204.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="tokaido_sanyo" stroke="#0072BC" stroke-width="6"/>
+    <path d="M 930.8 268.4 L 930.8 257.63 A 16 16 0 0 1 935.49 246.31 L 966.71 215.09 A 16 16 0 0 0 971.4 203.77 L 971.4 135" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="kosei" stroke="#00A8E5" stroke-width="6"/>
+    <path d="M 930.8 268.4 L 930.8 296.57 A 16 16 0 0 0 935.49 307.89 L 972.51 344.91 A 16 16 0 0 1 977.2 356.23 L 977.2 465.6 L 977.2 535.2" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="nara" stroke="#A55B2A" stroke-width="6"/>
+    <path d="M 930.8 268.4 L 854.29 191.89 A 16 16 0 0 0 842.97 187.2 L 826.4 187.2 L 798.23 187.2 A 16 16 0 0 1 786.91 182.51 L 756.8 152.4" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="sagano" stroke="#7E6B9F" stroke-width="6"/>
+    <path d="M 745.2 388.4 L 664 388.4" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="takarazuka" stroke="#F6B400" stroke-width="6"/>
+    <path d="M 664 384.4 L 610.69 331.09 A 16 16 0 0 1 606 319.77 L 606 210.4 L 606 135" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="takarazuka" stroke="#F6B400" stroke-width="6"/>
+    <path d="M 664 384.4 L 715.37 384.4 A 16 16 0 0 1 726.69 389.09 L 752.11 414.51 A 16 16 0 0 0 763.43 419.2 L 838 419.2 L 913.4 419.2 L 944.11 419.2 A 16 16 0 0 1 958.42 428.04 L 977.2 465.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="jr_tozai" stroke="#E5177B" stroke-width="6"/>
+    <path d="M 745.2 384.4 L 822 384.4 A 16 16 0 0 1 838 400.4 L 838 419.2 L 838 519.2 A 16 16 0 0 1 822 535.2 L 768.4 535.2" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="osaka_loop" stroke="#E60012" stroke-width="6"/>
+    <path d="M 768.4 531.2 L 698.8 531.2" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="osaka_loop" stroke="#E60012" stroke-width="6"/>
+    <path d="M 698.8 535.2 L 680 535.2 A 16 16 0 0 1 664 519.2 L 664 454 L 664 419.67 A 16 16 0 0 1 675.6 404.28 L 745.2 384.4" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="osaka_loop" stroke="#E60012" stroke-width="6"/>
+    <path d="M 664 454 L 594.4 454" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="yumesaki" stroke="#1E3A8A" stroke-width="6"/>
+    <path d="M 698.8 488.8 L 698.8 535.2" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="yamatoji" stroke="#009944" stroke-width="6"/>
+    <path d="M 698.8 539.2 L 768.4 539.2" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="yamatoji" stroke="#009944" stroke-width="6"/>
+    <path d="M 768.4 535.2 L 884.4 535.2 L 977.2 535.2" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="yamatoji" stroke="#009944" stroke-width="6"/>
+    <path d="M 768.4 535.2 L 749.89 553.71 A 16 16 0 0 0 745.2 565.03 L 745.2 592.37 A 16 16 0 0 1 740.51 603.69 L 703.49 640.71 A 16 16 0 0 0 698.8 652.03 L 698.8 697.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="hanwa" stroke="#F39800" stroke-width="6"/>
+    <path d="M 698.8 645.4 L 611.8 645.4" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="airport" stroke="#0284C7" stroke-width="6"/>
+  </g>
+  <g id="layer-interchanges">
+    <g class="station-node" data-station-id="himeji"><rect x="347" y="370.4" width="54" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="374" y="382.9" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Himeji</text><text x="374" y="393.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">姫路</text></g>
+    <g class="station-node" data-station-id="shin_kobe"><rect x="538.07" y="289.2" width="77.85" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="577" y="301.7" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Shin-Kōbe</text><text x="577" y="312.4" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">新神戸</text></g>
+    <g class="station-node" data-station-id="sannomiya"><rect x="538.62" y="370.4" width="76.76" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="577" y="382.9" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Sannomiya</text><text x="577" y="393.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">三ノ宮</text></g>
+    <g class="station-node" data-station-id="amagasaki"><rect x="625.62" y="370.4" width="76.76" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="664" y="382.9" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Amagasaki</text><text x="664" y="393.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">尼崎</text></g>
+    <g class="station-node" data-station-id="takarazuka"><rect x="562.93" y="196.4" width="86.14" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="606" y="208.9" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Takarazuka</text><text x="606" y="219.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">宝塚</text></g>
+    <g class="station-node" data-station-id="shin_osaka"><rect x="714.52" y="289.2" width="84.56" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="756.8" y="301.7" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Shin-Ōsaka</text><text x="756.8" y="312.4" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">新大阪</text></g>
+    <g class="station-node" data-station-id="osaka"><rect x="718.2" y="370.4" width="54" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="745.2" y="382.9" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Ōsaka</text><text x="745.2" y="393.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">大阪</text></g>
+    <circle class="station-node" data-station-id="nishikujo" cx="664" cy="454" r="5.48" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="shin_imamiya" x="-9.48" y="-5.48" width="18.96" height="10.96" rx="5.48" transform="translate(698.8,535.2) rotate(90)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <g class="station-node" data-station-id="tennoji"><rect x="738.07" y="521.2" width="60.67" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="768.4" y="533.7" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Tennōji</text><text x="768.4" y="544.4" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">天王寺</text></g>
+    <g class="station-node" data-station-id="kyobashi"><rect x="802.97" y="405.2" width="70.05" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="838" y="417.7" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Kyōbashi</text><text x="838" y="428.4" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">京橋</text></g>
+    <g class="station-node" data-station-id="kyoto"><rect x="903.8" y="254.4" width="54" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="930.8" y="266.9" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Kyōto</text><text x="930.8" y="277.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">京都</text></g>
+    <circle class="station-node" data-station-id="kusatsu" cx="1029.4" cy="268.4" r="5.48" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <g class="station-node" data-station-id="maibara"><rect x="1060.8" y="190.6" width="64.81" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="1093.2" y="203.1" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Maibara</text><text x="1093.2" y="213.8" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">米原</text></g>
+    <circle class="station-node" data-station-id="kizu" cx="977.2" cy="465.6" r="5.48" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <g class="station-node" data-station-id="nara"><rect x="950.2" y="521.2" width="54" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="977.2" y="533.7" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Nara</text><text x="977.2" y="544.4" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">奈良</text></g>
+    <circle class="station-node" data-station-id="hineno" cx="698.8" cy="645.4" r="5.48" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <g class="station-node" data-station-id="kix"><rect x="558.79" y="631.4" width="106.01" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="611.8" y="643.9" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Kansai-Airport</text><text x="611.8" y="654.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">関西空港</text></g>
+    <g class="station-node" data-station-id="wakayama"><rect x="661.7" y="683.6" width="74.2" height="28" rx="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6" filter="url(#shadow-soft)"/>
+    <text x="698.8" y="696.1" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Wakayama</text><text x="698.8" y="706.8" text-anchor="middle" font-size="8.2" font-weight="600" fill="#CBD5E1">和歌山</text></g>
+  </g>
+  <g id="layer-stations">
+    <rect x="969.61" y="400.01" width="15.18" height="15.18" rx="2.39" fill="#A55B2A"/><text x="977.2" y="410.64" text-anchor="middle" font-size="8.46" font-weight="800" fill="#FFFFFF">D</text>
+    <rect x="627.41" y="289.81" width="15.18" height="15.18" rx="2.39" fill="#F6B400"/><text x="635" y="300.44" text-anchor="middle" font-size="8.46" font-weight="800" fill="#111827">G</text>
+    <rect x="818.81" y="527.61" width="15.18" height="15.18" rx="2.39" fill="#009944"/><text x="826.4" y="538.24" text-anchor="middle" font-size="8.46" font-weight="800" fill="#FFFFFF">Q</text>
+    <g class="station-node" data-station-id="kakogawa"><circle cx="443.6" cy="384.4" r="3.17" fill="#FFFFFF" stroke="#0072BC" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="akashi"><circle cx="507.4" cy="384.4" r="3.17" fill="#FFFFFF" stroke="#0072BC" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="sanda"><circle cx="606" cy="135" r="3.17" fill="#FFFFFF" stroke="#F6B400" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="kitashinchi"><circle cx="756.8" cy="419.2" r="3.17" fill="#FFFFFF" stroke="#E5177B" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="universal"><circle cx="594.4" cy="454" r="3.17" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="jr_namba"><circle cx="698.8" cy="488.8" r="3.17" fill="#FFFFFF" stroke="#009944" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="shijonawate"><circle cx="913.4" cy="419.2" r="3.17" fill="#FFFFFF" stroke="#E5177B" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="takatsuki"><circle cx="838" cy="303.2" r="3.17" fill="#FFFFFF" stroke="#0072BC" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="kameoka"><circle cx="826.4" cy="187.2" r="3.17" fill="#FFFFFF" stroke="#7E6B9F" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="sonobe"><circle cx="756.8" cy="152.4" r="3.17" fill="#FFFFFF" stroke="#7E6B9F" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="otsukyo"><circle cx="971.4" cy="210.4" r="3.17" fill="#FFFFFF" stroke="#00A8E5" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="omi_imazu"><circle cx="971.4" cy="135" r="3.17" fill="#FFFFFF" stroke="#00A8E5" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="uji"><circle cx="977.2" cy="349.6" r="3.17" fill="#FFFFFF" stroke="#A55B2A" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="oji"><circle cx="884.4" cy="535.2" r="3.17" fill="#FFFFFF" stroke="#009944" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="sakaishi"><circle cx="745.2" cy="599" r="3.17" fill="#FFFFFF" stroke="#F39800" stroke-width="1.8"/></g>
+  </g>
+  <g id="layer-labels">
+    <g class="station-node" data-station-id="kakogawa"><text class="halo" x="443.6" y="364.83" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Kakogawa</text><text class="halo" x="443.6" y="374.63" text-anchor="middle" font-size="8" font-weight="600" fill="#4B5563">加古川</text></g>
+    <g class="station-node" data-station-id="akashi"><text class="halo" x="507.4" y="364.83" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Akashi</text><text class="halo" x="507.4" y="374.63" text-anchor="middle" font-size="8" font-weight="600" fill="#4B5563">明石</text></g>
+    <g class="station-node" data-station-id="sanda"><text class="halo" x="616.17" y="138.5" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Sanda</text><text class="halo" x="616.17" y="148.3" text-anchor="start" font-size="8" font-weight="600" fill="#4B5563">三田</text></g>
+    <g class="station-node" data-station-id="kitashinchi"><text class="halo" x="765.97" y="435.37" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Kitashinchi</text><text class="halo" x="765.97" y="445.17" text-anchor="start" font-size="8" font-weight="600" fill="#4B5563">北新地</text></g>
+    <g class="station-node" data-station-id="nishikujo"><text class="halo" x="653.02" y="457.5" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">Nishikujō</text><text class="halo" x="653.02" y="467.3" text-anchor="end" font-size="8" font-weight="600" fill="#4B5563">西九条</text></g>
+    <g class="station-node" data-station-id="universal"><text class="halo" x="594.4" y="434.43" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Universal City / Sakurajima</text><text class="halo" x="594.4" y="444.23" text-anchor="middle" font-size="8" font-weight="600" fill="#4B5563">桜島</text></g>
+    <g class="station-node" data-station-id="shin_imamiya"><text class="halo" x="685.82" y="538.7" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">Shin-Imamiya</text><text class="halo" x="685.82" y="548.5" text-anchor="end" font-size="8" font-weight="600" fill="#4B5563">新今宮</text></g>
+    <g class="station-node" data-station-id="jr_namba"><text class="halo" x="708.97" y="492.3" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">JR-Namba</text><text class="halo" x="708.97" y="502.1" text-anchor="start" font-size="8" font-weight="600" fill="#4B5563">JR難波</text></g>
+    <g class="station-node" data-station-id="shijonawate"><text class="halo" x="913.4" y="399.63" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Shijōnawate</text><text class="halo" x="913.4" y="409.43" text-anchor="middle" font-size="8" font-weight="600" fill="#4B5563">四条畷</text></g>
+    <g class="station-node" data-station-id="takatsuki"><text class="halo" x="838" y="322.87" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Takatsuki</text><text class="halo" x="838" y="332.67" text-anchor="middle" font-size="8" font-weight="600" fill="#4B5563">高槻</text></g>
+    <g class="station-node" data-station-id="kameoka"><text class="halo" x="826.4" y="167.63" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Kameoka</text><text class="halo" x="826.4" y="177.43" text-anchor="middle" font-size="8" font-weight="600" fill="#4B5563">亀岡</text></g>
+    <g class="station-node" data-station-id="sonobe"><text class="halo" x="746.63" y="155.9" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Sonobe</text><text class="halo" x="746.63" y="165.7" text-anchor="end" font-size="8" font-weight="600" fill="#4B5563">園部</text></g>
+    <g class="station-node" data-station-id="otsukyo"><text class="halo" x="961.23" y="213.9" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Ōtsukyō</text><text class="halo" x="961.23" y="223.7" text-anchor="end" font-size="8" font-weight="600" fill="#4B5563">大津京</text></g>
+    <g class="station-node" data-station-id="omi_imazu"><text class="halo" x="961.23" y="138.5" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Ōmi-Imazu</text><text class="halo" x="961.23" y="148.3" text-anchor="end" font-size="8" font-weight="600" fill="#4B5563">近江今津</text></g>
+    <g class="station-node" data-station-id="kusatsu"><text class="halo" x="1029.4" y="288.88" text-anchor="middle" font-size="10.8" font-weight="800" fill="#111827">Kusatsu</text><text class="halo" x="1029.4" y="298.68" text-anchor="middle" font-size="8" font-weight="600" fill="#4B5563">草津</text></g>
+    <g class="station-node" data-station-id="uji"><text class="halo" x="987.37" y="353.1" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Uji</text><text class="halo" x="987.37" y="362.9" text-anchor="start" font-size="8" font-weight="600" fill="#4B5563">宇治</text></g>
+    <g class="station-node" data-station-id="kizu"><text class="halo" x="988.18" y="469.1" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">Kizu</text><text class="halo" x="988.18" y="478.9" text-anchor="start" font-size="8" font-weight="600" fill="#4B5563">木津</text></g>
+    <g class="station-node" data-station-id="oji"><text class="halo" x="884.4" y="515.63" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Ōji</text><text class="halo" x="884.4" y="525.43" text-anchor="middle" font-size="8" font-weight="600" fill="#4B5563">王寺</text></g>
+    <g class="station-node" data-station-id="sakaishi"><text class="halo" x="755.37" y="602.5" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Sakaishi</text><text class="halo" x="755.37" y="612.3" text-anchor="start" font-size="8" font-weight="600" fill="#4B5563">堺市</text></g>
+    <g class="station-node" data-station-id="hineno"><text class="halo" x="708.78" y="662.38" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">Hineno</text><text class="halo" x="708.78" y="672.18" text-anchor="start" font-size="8" font-weight="600" fill="#4B5563">日根野</text></g>
+  </g>
+  <g id="layer-legend">
+    <rect x="12" y="12" width="274" height="781" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><rect x="24" y="26" width="8" height="22" rx="2" fill="#0072BC"/><text x="38" y="44" font-size="18" font-weight="900" fill="#0F172A">JR Line Route Map</text>
+    <text x="38" y="60" font-size="10.2" font-weight="600" fill="#475569">JR線 近畿エリア路線図</text>
+    <line x1="24" y1="70" x2="270" y2="70" stroke="#E2E8F0" stroke-width="1"/>
+    <g data-line-id="shinkansen">
+    <path d="M 25 92 L 45 92" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke="#1E40AF" stroke-width="6"/>
+    <path d="M 25 92 L 45 92" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke="#FFFFFF" stroke-width="3.36"/>
+    <path d="M 25 92 L 45 92" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke="#1E40AF" stroke-width="3.36" stroke-linecap="butt" stroke-dasharray="5.4,5.4"/>
+    <text x="52" y="90" font-size="10.6" font-weight="800" fill="#111827">Tōkaidō-San&#x27;yō Shinkansen</text><text x="52" y="101.5" font-size="8.8" font-weight="600" fill="#64748B">新幹線</text><line x1="24" y1="111" x2="270" y2="111" stroke="#F1F5F9" stroke-width="1"/></g>
+    <g data-line-id="tokaido_sanyo">
+    <rect x="26.75" y="115.75" width="16.5" height="16.5" rx="2.6" fill="#0072BC"/><text x="35" y="127.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FFFFFF">A</text>
+    <text x="52" y="122" font-size="10.6" font-weight="800" fill="#111827">Biwako · JR Kyōto · JR Kōbe</text><text x="52" y="133.5" font-size="8.8" font-weight="600" fill="#64748B">琵琶湖・京都・神戸線</text><line x1="24" y1="143" x2="270" y2="143" stroke="#F1F5F9" stroke-width="1"/></g>
+    <g data-line-id="kosei">
+    <rect x="26.75" y="147.75" width="16.5" height="16.5" rx="2.6" fill="#00A8E5"/><text x="35" y="159.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FFFFFF">B</text>
+    <text x="52" y="154" font-size="10.6" font-weight="800" fill="#111827">Kosei Line</text><text x="52" y="165.5" font-size="8.8" font-weight="600" fill="#64748B">湖西線</text><line x1="24" y1="175" x2="270" y2="175" stroke="#F1F5F9" stroke-width="1"/></g>
+    <g data-line-id="nara">
+    <rect x="26.75" y="179.75" width="16.5" height="16.5" rx="2.6" fill="#A55B2A"/><text x="35" y="191.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FFFFFF">D</text>
+    <text x="52" y="186" font-size="10.6" font-weight="800" fill="#111827">Nara Line</text><text x="52" y="197.5" font-size="8.8" font-weight="600" fill="#64748B">奈良線</text><line x1="24" y1="207" x2="270" y2="207" stroke="#F1F5F9" stroke-width="1"/></g>
+    <g data-line-id="sagano">
+    <rect x="26.75" y="211.75" width="16.5" height="16.5" rx="2.6" fill="#7E6B9F"/><text x="35" y="223.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FFFFFF">E</text>
+    <text x="52" y="218" font-size="10.6" font-weight="800" fill="#111827">Sagano Line</text><text x="52" y="229.5" font-size="8.8" font-weight="600" fill="#64748B">嵯峨野線</text><line x1="24" y1="239" x2="270" y2="239" stroke="#F1F5F9" stroke-width="1"/></g>
+    <g data-line-id="takarazuka">
+    <rect x="26.75" y="243.75" width="16.5" height="16.5" rx="2.6" fill="#F6B400"/><text x="35" y="255.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#111827">G</text>
+    <text x="52" y="250" font-size="10.6" font-weight="800" fill="#111827">JR Takarazuka Line</text><text x="52" y="261.5" font-size="8.8" font-weight="600" fill="#64748B">JR宝塚線</text><line x1="24" y1="271" x2="270" y2="271" stroke="#F1F5F9" stroke-width="1"/></g>
+    <g data-line-id="jr_tozai">
+    <rect x="26.75" y="275.75" width="16.5" height="16.5" rx="2.6" fill="#E5177B"/><text x="35" y="287.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FFFFFF">H</text>
+    <text x="52" y="282" font-size="10.6" font-weight="800" fill="#111827">JR Tōzai · Gakkentoshi</text><text x="52" y="293.5" font-size="8.8" font-weight="600" fill="#64748B">JR東西・学研都市線</text><line x1="24" y1="303" x2="270" y2="303" stroke="#F1F5F9" stroke-width="1"/></g>
+    <g data-line-id="osaka_loop">
+    <rect x="26.75" y="307.75" width="16.5" height="16.5" rx="2.6" fill="#E60012"/><text x="35" y="319.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FFFFFF">O</text>
+    <text x="52" y="314" font-size="10.6" font-weight="800" fill="#111827">Ōsaka Loop Line</text><text x="52" y="325.5" font-size="8.8" font-weight="600" fill="#64748B">大阪環状線</text><line x1="24" y1="335" x2="270" y2="335" stroke="#F1F5F9" stroke-width="1"/></g>
+    <g data-line-id="yumesaki">
+    <rect x="26.75" y="339.75" width="16.5" height="16.5" rx="2.6" fill="#1E3A8A"/><text x="35" y="351.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FFFFFF">P</text>
+    <text x="52" y="346" font-size="10.6" font-weight="800" fill="#111827">JR Yumesaki Line</text><text x="52" y="357.5" font-size="8.8" font-weight="600" fill="#64748B">JRゆめ咲線</text><line x1="24" y1="367" x2="270" y2="367" stroke="#F1F5F9" stroke-width="1"/></g>
+    <g data-line-id="yamatoji">
+    <rect x="26.75" y="371.75" width="16.5" height="16.5" rx="2.6" fill="#009944"/><text x="35" y="383.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FFFFFF">Q</text>
+    <text x="52" y="378" font-size="10.6" font-weight="800" fill="#111827">Yamatoji Line</text><text x="52" y="389.5" font-size="8.8" font-weight="600" fill="#64748B">大和路線</text><line x1="24" y1="399" x2="270" y2="399" stroke="#F1F5F9" stroke-width="1"/></g>
+    <g data-line-id="hanwa">
+    <rect x="26.75" y="403.75" width="16.5" height="16.5" rx="2.6" fill="#F39800"/><text x="35" y="415.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#111827">R</text>
+    <text x="52" y="410" font-size="10.6" font-weight="800" fill="#111827">Hanwa Line</text><text x="52" y="421.5" font-size="8.8" font-weight="600" fill="#64748B">阪和線</text><line x1="24" y1="431" x2="270" y2="431" stroke="#F1F5F9" stroke-width="1"/></g>
+    <g data-line-id="airport">
+    <rect x="26.75" y="435.75" width="16.5" height="16.5" rx="2.6" fill="#0284C7"/><text x="35" y="447.3" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FFFFFF">S</text>
+    <text x="52" y="442" font-size="10.6" font-weight="800" fill="#111827">Kansai-Airport Line</text><text x="52" y="453.5" font-size="8.8" font-weight="600" fill="#64748B">関西空港線</text><line x1="24" y1="463" x2="270" y2="463" stroke="#F1F5F9" stroke-width="1"/></g>
+  </g>
+</svg>

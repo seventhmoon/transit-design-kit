@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="906.43" height="1272.1" viewBox="0 0 906.43 1272.1" role="img" aria-label="南海線・空港線  Nankai Line &amp; Airport Line">
+  <title>南海線・空港線  Nankai Line &amp; Airport Line</title>
+  <defs>
+    <style>
+      svg { font-family: 'Inter', 'Helvetica Neue', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Yu Gothic', Arial, sans-serif; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+      .halo { paint-order: stroke fill; stroke: #FFFFFF; stroke-width: 3.6px; stroke-linejoin: round; stroke-linecap: round; }
+      .halo-white { paint-order: stroke fill; stroke: #FFFFFF; stroke-width: 3.4px; stroke-linejoin: round; }
+      .station-node { cursor: pointer; }
+      .route-track, .service-band { transition: opacity 0.18s ease; }
+    </style>
+    <filter id="shadow-soft" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+    <pattern id="hatch-cable" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#FFFFFF" stroke-width="2.2"/></pattern>
+  </defs>
+  <rect id="canvas-bg" x="0" y="0" width="906.43" height="1272.1" fill="#FFFFFF"/>
+  <g id="layer-tracks">
+    <path class="service-band" data-service-id="local" d="M 410 781.7 L 410 898.1 A 18 18 0 0 1 392 916.1 L 320 916.1" fill="none" stroke="#5A6670" stroke-width="11" stroke-linecap="round"/>
+    <line class="service-band" data-service-id="local" x1="410" y1="242.7" x2="410" y2="1175.1" stroke="#5A6670" stroke-width="11" stroke-linecap="round"/>
+    <line class="service-band" data-service-id="semi_exp" x1="425" y1="242.7" x2="425" y2="1055.1" stroke="#0075C2" stroke-width="11" stroke-linecap="round"/>
+    <line class="service-band" data-service-id="sub_exp" x1="440" y1="242.7" x2="440" y2="1175.1" stroke="#00A95F" stroke-width="11" stroke-linecap="round"/>
+    <path class="service-band" data-service-id="airport_exp" d="M 455 781.7 L 455 868.1 A 63 63 0 0 1 392 931.1 L 320 931.1" fill="none" stroke="#F39800" stroke-width="11" stroke-linecap="round"/>
+    <line class="service-band" data-service-id="airport_exp" x1="455" y1="242.7" x2="455" y2="781.7" stroke="#F39800" stroke-width="11" stroke-linecap="round"/>
+    <line class="service-band" data-service-id="express" x1="470" y1="242.7" x2="470" y2="1175.1" stroke="#EA5514" stroke-width="11" stroke-linecap="round"/>
+    <line class="service-band" data-service-id="southern" x1="485" y1="242.7" x2="485" y2="1175.1" stroke="#E6002D" stroke-width="11" stroke-linecap="round"/>
+    <path class="service-band" data-service-id="rapit" d="M 500 781.7 L 500 838.1 A 108 108 0 0 1 392 946.1 L 320 946.1" fill="none" stroke="#B91C1C" stroke-width="11" stroke-linecap="round"/>
+    <line class="service-band" data-service-id="rapit" x1="500" y1="242.7" x2="500" y2="781.7" stroke="#B91C1C" stroke-width="11" stroke-linecap="round"/>
+    <path d="M 410 340.7 L 410 370.7 A 10 10 0 0 1 400 380.7 L 218 380.7" fill="none" stroke="#5A6670" stroke-width="9.9" stroke-linecap="round"/>
+  </g>
+  <g id="layer-stations">
+    <circle class="station-node" data-station-id="rinku_town" data-service-id="local" cx="364" cy="916.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="kansai_airport" data-service-id="local" cx="330" cy="916.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="namba" data-service-id="local" cx="410" cy="250.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="shin_imamiya" data-service-id="local" cx="410" cy="280.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="tengachaya" data-service-id="local" cx="410" cy="310.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="kishinosatotamade" data-service-id="local" cx="410" cy="340.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="sumiyoshitaisha" data-service-id="local" cx="410" cy="511.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="suminoe" data-service-id="local" cx="410" cy="541.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="sakai" data-service-id="local" cx="410" cy="571.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="hamaderakoen" data-service-id="local" cx="410" cy="601.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="hagoromo" data-service-id="local" cx="410" cy="631.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="izumiotsu" data-service-id="local" cx="410" cy="661.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="haruki" data-service-id="local" cx="410" cy="691.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="kishiwada" data-service-id="local" cx="410" cy="721.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="kaizuka" data-service-id="local" cx="410" cy="751.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="izumisano" data-service-id="local" cx="410" cy="781.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="hagurazaki" data-service-id="local" cx="410" cy="1047.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="ozaki" data-service-id="local" cx="410" cy="1077.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="misakikoen" data-service-id="local" cx="410" cy="1107.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="wakayamadaigakumae" data-service-id="local" cx="410" cy="1137.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="wakayamashi" data-service-id="local" cx="410" cy="1167.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="namba" data-service-id="semi_exp" cx="425" cy="250.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="shin_imamiya" data-service-id="semi_exp" cx="425" cy="280.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="tengachaya" data-service-id="semi_exp" cx="425" cy="310.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="sakai" data-service-id="semi_exp" cx="425" cy="571.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="hamaderakoen" data-service-id="semi_exp" cx="425" cy="601.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="hagoromo" data-service-id="semi_exp" cx="425" cy="631.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="izumiotsu" data-service-id="semi_exp" cx="425" cy="661.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="haruki" data-service-id="semi_exp" cx="425" cy="691.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="kishiwada" data-service-id="semi_exp" cx="425" cy="721.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="kaizuka" data-service-id="semi_exp" cx="425" cy="751.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="izumisano" data-service-id="semi_exp" cx="425" cy="781.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="hagurazaki" data-service-id="semi_exp" cx="425" cy="1047.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="namba" data-service-id="sub_exp" cx="440" cy="250.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="shin_imamiya" data-service-id="sub_exp" cx="440" cy="280.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="tengachaya" data-service-id="sub_exp" cx="440" cy="310.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="sakai" data-service-id="sub_exp" cx="440" cy="571.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="hagoromo" data-service-id="sub_exp" cx="440" cy="631.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="izumiotsu" data-service-id="sub_exp" cx="440" cy="661.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="haruki" data-service-id="sub_exp" cx="440" cy="691.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="kishiwada" data-service-id="sub_exp" cx="440" cy="721.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="kaizuka" data-service-id="sub_exp" cx="440" cy="751.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="izumisano" data-service-id="sub_exp" cx="440" cy="781.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="hagurazaki" data-service-id="sub_exp" cx="440" cy="1047.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="ozaki" data-service-id="sub_exp" cx="440" cy="1077.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="misakikoen" data-service-id="sub_exp" cx="440" cy="1107.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="wakayamadaigakumae" data-service-id="sub_exp" cx="440" cy="1137.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="wakayamashi" data-service-id="sub_exp" cx="440" cy="1167.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="rinku_town" data-service-id="airport_exp" cx="364" cy="931.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="kansai_airport" data-service-id="airport_exp" cx="330" cy="931.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="namba" data-service-id="airport_exp" cx="455" cy="250.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="shin_imamiya" data-service-id="airport_exp" cx="455" cy="280.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="tengachaya" data-service-id="airport_exp" cx="455" cy="310.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="sakai" data-service-id="airport_exp" cx="455" cy="571.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="hagoromo" data-service-id="airport_exp" cx="455" cy="631.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="izumiotsu" data-service-id="airport_exp" cx="455" cy="661.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="haruki" data-service-id="airport_exp" cx="455" cy="691.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="kishiwada" data-service-id="airport_exp" cx="455" cy="721.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="kaizuka" data-service-id="airport_exp" cx="455" cy="751.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="izumisano" data-service-id="airport_exp" cx="455" cy="781.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="namba" data-service-id="express" cx="470" cy="250.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="shin_imamiya" data-service-id="express" cx="470" cy="280.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="tengachaya" data-service-id="express" cx="470" cy="310.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="sakai" data-service-id="express" cx="470" cy="571.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="hagoromo" data-service-id="express" cx="470" cy="631.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="izumiotsu" data-service-id="express" cx="470" cy="661.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="kishiwada" data-service-id="express" cx="470" cy="721.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="kaizuka" data-service-id="express" cx="470" cy="751.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="izumisano" data-service-id="express" cx="470" cy="781.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="ozaki" data-service-id="express" cx="470" cy="1077.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="misakikoen" data-service-id="express" cx="470" cy="1107.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="wakayamadaigakumae" data-service-id="express" cx="470" cy="1137.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="wakayamashi" data-service-id="express" cx="470" cy="1167.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="namba" data-service-id="southern" cx="485" cy="250.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="shin_imamiya" data-service-id="southern" cx="485" cy="280.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="tengachaya" data-service-id="southern" cx="485" cy="310.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="sakai" data-service-id="southern" cx="485" cy="571.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="kishiwada" data-service-id="southern" cx="485" cy="721.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="izumisano" data-service-id="southern" cx="485" cy="781.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="ozaki" data-service-id="southern" cx="485" cy="1077.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="misakikoen" data-service-id="southern" cx="485" cy="1107.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="wakayamadaigakumae" data-service-id="southern" cx="485" cy="1137.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="wakayamashi" data-service-id="southern" cx="485" cy="1167.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="rinku_town" data-service-id="rapit" cx="364" cy="946.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="kansai_airport" data-service-id="rapit" cx="330" cy="946.1" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="namba" data-service-id="rapit" cx="500" cy="250.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="shin_imamiya" data-service-id="rapit" cx="500" cy="280.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="tengachaya" data-service-id="rapit" cx="500" cy="310.7" r="3.19" fill="#FFFFFF"/>
+    <circle class="station-node" data-station-id="sakai" data-service-id="rapit" cx="500" cy="571.7" r="3.69" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.7"/>
+    <circle class="station-node" data-station-id="kishiwada" data-service-id="rapit" cx="500" cy="721.7" r="3.69" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.7"/>
+    <circle class="station-node" data-station-id="izumisano" data-service-id="rapit" cx="500" cy="781.7" r="3.19" fill="#FFFFFF"/>
+    <circle cx="364" cy="380.7" r="2.8" fill="#FFFFFF"/>
+    <g class="station-node" data-station-id="nishitengachaya"><circle cx="364" cy="399.7" r="9.24" fill="#FFFFFF" stroke="#5A6670" stroke-width="2.11"/><text x="364" y="397.68" text-anchor="middle" font-size="5.46" font-weight="700" fill="#111827">NK</text><text x="364" y="404.98" text-anchor="middle" font-size="5.1" font-weight="800" fill="#111827">06-1</text></g>
+    <circle cx="330" cy="380.7" r="2.8" fill="#FFFFFF"/>
+    <g class="station-node" data-station-id="tsumori"><circle cx="330" cy="399.7" r="9.24" fill="#FFFFFF" stroke="#5A6670" stroke-width="2.11"/><text x="330" y="397.68" text-anchor="middle" font-size="5.46" font-weight="700" fill="#111827">NK</text><text x="330" y="404.98" text-anchor="middle" font-size="5.1" font-weight="800" fill="#111827">06-2</text></g>
+    <circle cx="296" cy="380.7" r="2.8" fill="#FFFFFF"/>
+    <g class="station-node" data-station-id="kizugawa"><circle cx="296" cy="399.7" r="9.24" fill="#FFFFFF" stroke="#5A6670" stroke-width="2.11"/><text x="296" y="397.68" text-anchor="middle" font-size="5.46" font-weight="700" fill="#111827">NK</text><text x="296" y="404.98" text-anchor="middle" font-size="5.1" font-weight="800" fill="#111827">06-3</text></g>
+    <circle cx="262" cy="380.7" r="2.8" fill="#FFFFFF"/>
+    <g class="station-node" data-station-id="ashiharacho"><circle cx="262" cy="399.7" r="9.24" fill="#FFFFFF" stroke="#5A6670" stroke-width="2.11"/><text x="262" y="397.68" text-anchor="middle" font-size="5.46" font-weight="700" fill="#111827">NK</text><text x="262" y="404.98" text-anchor="middle" font-size="5.1" font-weight="800" fill="#111827">06-4</text></g>
+    <circle cx="228" cy="380.7" r="2.8" fill="#FFFFFF"/>
+    <g class="station-node" data-station-id="shiomibashi"><circle cx="228" cy="399.7" r="9.24" fill="#FFFFFF" stroke="#5A6670" stroke-width="2.11"/><text x="228" y="397.68" text-anchor="middle" font-size="5.46" font-weight="700" fill="#111827">NK</text><text x="228" y="404.98" text-anchor="middle" font-size="5.1" font-weight="800" fill="#111827">06-5</text></g>
+    <g class="station-node" data-station-id="rinku_town"><circle cx="364" cy="896.1" r="9.24" fill="#FFFFFF" stroke="#ED6D00" stroke-width="2.11"/><text x="364" y="894.08" text-anchor="middle" font-size="5.46" font-weight="700" fill="#111827">NK</text><text x="364" y="901.38" text-anchor="middle" font-size="6.34" font-weight="800" fill="#111827">31</text></g>
+    <g class="station-node" data-station-id="kansai_airport"><circle cx="330" cy="896.1" r="9.24" fill="#FFFFFF" stroke="#ED6D00" stroke-width="2.11"/><text x="330" y="894.08" text-anchor="middle" font-size="5.46" font-weight="700" fill="#111827">NK</text><text x="330" y="901.38" text-anchor="middle" font-size="6.34" font-weight="800" fill="#111827">32</text></g>
+    <g class="station-node" data-station-id="namba"><circle cx="388" cy="250.7" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="248.52" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="256.4" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">01</text></g>
+    <g class="station-node" data-station-id="shin_imamiya"><circle cx="388" cy="280.7" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="278.52" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="286.4" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">03</text></g>
+    <g class="station-node" data-station-id="tengachaya"><circle cx="388" cy="310.7" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="308.52" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="316.4" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">05</text></g>
+    <g class="station-node" data-station-id="kishinosatotamade"><circle cx="388" cy="340.7" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="338.52" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="346.4" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">06</text></g>
+    <g class="station-node" data-station-id="sumiyoshitaisha"><circle cx="388" cy="511.7" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="509.52" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="517.4" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">08</text></g>
+    <g class="station-node" data-station-id="suminoe"><circle cx="388" cy="541.7" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="539.52" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="547.4" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">09</text></g>
+    <g class="station-node" data-station-id="sakai"><circle cx="388" cy="571.7" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="569.52" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="577.4" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">11</text></g>
+    <g class="station-node" data-station-id="hamaderakoen"><circle cx="388" cy="601.7" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="599.52" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="607.4" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">15</text></g>
+    <g class="station-node" data-station-id="hagoromo"><circle cx="388" cy="631.7" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="629.52" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="637.4" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">16</text></g>
+    <g class="station-node" data-station-id="izumiotsu"><circle cx="388" cy="661.7" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="659.52" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="667.4" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">20</text></g>
+    <g class="station-node" data-station-id="haruki"><circle cx="388" cy="691.7" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="689.52" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="697.4" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">22</text></g>
+    <g class="station-node" data-station-id="kishiwada"><circle cx="388" cy="721.7" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="719.52" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="727.4" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">24</text></g>
+    <g class="station-node" data-station-id="kaizuka"><circle cx="388" cy="751.7" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="749.52" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="757.4" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">26</text></g>
+    <g class="station-node" data-station-id="izumisano"><circle cx="388" cy="781.7" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="779.52" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="787.4" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">30</text></g>
+    <g class="station-node" data-station-id="hagurazaki"><circle cx="388" cy="1047.1" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="1044.92" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="1052.8" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">33</text></g>
+    <g class="station-node" data-station-id="ozaki"><circle cx="388" cy="1077.1" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="1074.92" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="1082.8" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">37</text></g>
+    <g class="station-node" data-station-id="misakikoen"><circle cx="388" cy="1107.1" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="1104.92" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="1112.8" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">41</text></g>
+    <g class="station-node" data-station-id="wakayamadaigakumae"><circle cx="388" cy="1137.1" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="1134.92" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="1142.8" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">43</text></g>
+    <g class="station-node" data-station-id="wakayamashi"><circle cx="388" cy="1167.1" r="9.97" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.28"/><text x="388" y="1164.92" text-anchor="middle" font-size="5.89" font-weight="700" fill="#111827">NK</text><text x="388" y="1172.8" text-anchor="middle" font-size="6.84" font-weight="800" fill="#111827">45</text></g>
+  </g>
+  <g id="layer-labels">
+    <text x="218" y="371.7" text-anchor="start" font-size="9.2" font-weight="800" fill="#5A6670">Shiomibashi Branch / 汐見橋線</text>
+    <text class="station-node" data-station-id="nishitengachaya" x="368" y="424.7" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">西</text>
+    <text class="station-node" data-station-id="nishitengachaya" x="368" y="435.2" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">天</text>
+    <text class="station-node" data-station-id="nishitengachaya" x="368" y="445.7" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">下</text>
+    <text class="station-node" data-station-id="nishitengachaya" x="368" y="456.2" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">茶</text>
+    <text class="station-node" data-station-id="nishitengachaya" x="368" y="466.7" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">屋</text>
+    <text class="station-node" data-station-id="nishitengachaya" x="359" y="419.7" transform="rotate(-90 359 419.7)" text-anchor="end" font-size="8.0" font-weight="600" fill="#4B5563">Nishitengachaya</text>
+    <text class="station-node" data-station-id="tsumori" x="334" y="424.7" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">津</text>
+    <text class="station-node" data-station-id="tsumori" x="334" y="435.2" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">守</text>
+    <text class="station-node" data-station-id="tsumori" x="325" y="419.7" transform="rotate(-90 325 419.7)" text-anchor="end" font-size="8.0" font-weight="600" fill="#4B5563">Tsumori</text>
+    <text class="station-node" data-station-id="kizugawa" x="300" y="424.7" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">木</text>
+    <text class="station-node" data-station-id="kizugawa" x="300" y="435.2" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">津</text>
+    <text class="station-node" data-station-id="kizugawa" x="300" y="445.7" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">川</text>
+    <text class="station-node" data-station-id="kizugawa" x="291" y="419.7" transform="rotate(-90 291 419.7)" text-anchor="end" font-size="8.0" font-weight="600" fill="#4B5563">Kizugawa</text>
+    <text class="station-node" data-station-id="ashiharacho" x="266" y="424.7" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">芦</text>
+    <text class="station-node" data-station-id="ashiharacho" x="266" y="435.2" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">原</text>
+    <text class="station-node" data-station-id="ashiharacho" x="266" y="445.7" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">町</text>
+    <text class="station-node" data-station-id="ashiharacho" x="257" y="419.7" transform="rotate(-90 257 419.7)" text-anchor="end" font-size="8.0" font-weight="600" fill="#4B5563">Ashiharacho</text>
+    <text class="station-node" data-station-id="shiomibashi" x="232" y="424.7" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">汐</text>
+    <text class="station-node" data-station-id="shiomibashi" x="232" y="435.2" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">見</text>
+    <text class="station-node" data-station-id="shiomibashi" x="232" y="445.7" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">橋</text>
+    <text class="station-node" data-station-id="shiomibashi" x="223" y="419.7" transform="rotate(-90 223 419.7)" text-anchor="end" font-size="8.0" font-weight="600" fill="#4B5563">Shiomibashi</text>
+    <text x="322" y="964.1" text-anchor="start" font-size="10" font-weight="800" fill="#ED6D00">Airport Line / 空港線</text>
+    <text class="station-node" data-station-id="rinku_town" x="368" y="818.1" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">り</text>
+    <text class="station-node" data-station-id="rinku_town" x="368" y="828.6" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">ん</text>
+    <text class="station-node" data-station-id="rinku_town" x="368" y="839.1" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">く</text>
+    <text class="station-node" data-station-id="rinku_town" x="368" y="849.6" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">う</text>
+    <text class="station-node" data-station-id="rinku_town" x="368" y="860.1" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">タ</text>
+    <text class="station-node" data-station-id="rinku_town" x="368" y="870.6" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">ウ</text>
+    <text class="station-node" data-station-id="rinku_town" x="368" y="881.1" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">ン</text>
+    <text class="station-node" data-station-id="rinku_town" x="359" y="879.1" transform="rotate(-90 359 879.1)" text-anchor="start" font-size="8.0" font-weight="600" fill="#4B5563">Rinku Town</text>
+    <text class="station-node" data-station-id="kansai_airport" x="334" y="849.6" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">関</text>
+    <text class="station-node" data-station-id="kansai_airport" x="334" y="860.1" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">西</text>
+    <text class="station-node" data-station-id="kansai_airport" x="334" y="870.6" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">空</text>
+    <text class="station-node" data-station-id="kansai_airport" x="334" y="881.1" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1A1A1A">港</text>
+    <text class="station-node" data-station-id="kansai_airport" x="325" y="879.1" transform="rotate(-90 325 879.1)" text-anchor="start" font-size="8.0" font-weight="600" fill="#4B5563">Kansai Airport</text>
+    <text class="station-node halo" data-station-id="namba" x="369.88" y="249.2" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">なんば</text><text class="station-node halo" data-station-id="namba" x="369.88" y="260.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Namba</text>
+    <text class="station-node halo" data-station-id="shin_imamiya" x="369.88" y="279.2" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">新今宮</text><text class="station-node halo" data-station-id="shin_imamiya" x="369.88" y="290.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Shin-Imamiya</text>
+    <text class="station-node halo" data-station-id="tengachaya" x="369.88" y="309.2" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">天下茶屋</text><text class="station-node halo" data-station-id="tengachaya" x="369.88" y="320.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Tengachaya</text>
+    <text class="station-node halo" data-station-id="kishinosatotamade" x="369.88" y="339.2" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">岸里玉出</text><text class="station-node halo" data-station-id="kishinosatotamade" x="369.88" y="350.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Kishinosatotamade</text>
+    <text class="station-node halo" data-station-id="sumiyoshitaisha" x="369.88" y="510.2" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">住吉大社</text><text class="station-node halo" data-station-id="sumiyoshitaisha" x="369.88" y="521.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Sumiyoshitaisha</text>
+    <text class="station-node halo" data-station-id="suminoe" x="369.88" y="540.2" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">住ノ江</text><text class="station-node halo" data-station-id="suminoe" x="369.88" y="551.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Suminoe</text>
+    <text class="station-node halo" data-station-id="sakai" x="369.88" y="570.2" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">堺</text><text class="station-node halo" data-station-id="sakai" x="369.88" y="581.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Sakai</text>
+    <text class="station-node halo" data-station-id="hamaderakoen" x="369.88" y="600.2" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">浜寺公園</text><text class="station-node halo" data-station-id="hamaderakoen" x="369.88" y="611.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Hamaderakoen</text>
+    <text class="station-node halo" data-station-id="hagoromo" x="369.88" y="630.2" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">羽衣</text><text class="station-node halo" data-station-id="hagoromo" x="369.88" y="641.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Hagoromo</text>
+    <text class="station-node halo" data-station-id="izumiotsu" x="369.88" y="660.2" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">泉大津</text><text class="station-node halo" data-station-id="izumiotsu" x="369.88" y="671.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Izumiotsu</text>
+    <text class="station-node halo" data-station-id="haruki" x="369.88" y="690.2" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">春木</text><text class="station-node halo" data-station-id="haruki" x="369.88" y="701.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Haruki</text>
+    <text class="station-node halo" data-station-id="kishiwada" x="369.88" y="720.2" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">岸和田</text><text class="station-node halo" data-station-id="kishiwada" x="369.88" y="731.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Kishiwada</text>
+    <text class="station-node halo" data-station-id="kaizuka" x="369.88" y="750.2" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">貝塚</text><text class="station-node halo" data-station-id="kaizuka" x="369.88" y="761.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Kaizuka</text>
+    <text class="station-node halo" data-station-id="izumisano" x="369.88" y="780.2" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">泉佐野</text><text class="station-node halo" data-station-id="izumisano" x="369.88" y="791.2" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Izumisano</text>
+    <text class="station-node halo" data-station-id="hagurazaki" x="369.88" y="1045.6" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">羽倉崎</text><text class="station-node halo" data-station-id="hagurazaki" x="369.88" y="1056.6" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Hagurazaki</text>
+    <text class="station-node halo" data-station-id="ozaki" x="369.88" y="1075.6" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">尾崎</text><text class="station-node halo" data-station-id="ozaki" x="369.88" y="1086.6" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Ozaki</text>
+    <text class="station-node halo" data-station-id="misakikoen" x="369.88" y="1105.6" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">みさき公園</text><text class="station-node halo" data-station-id="misakikoen" x="369.88" y="1116.6" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Misakikoen</text>
+    <text class="station-node halo" data-station-id="wakayamadaigakumae" x="369.88" y="1135.6" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">和歌山大学前</text><text class="station-node halo" data-station-id="wakayamadaigakumae" x="369.88" y="1146.6" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Wakayamadaigakumae</text>
+    <text class="station-node halo" data-station-id="wakayamashi" x="369.88" y="1165.6" text-anchor="end" font-size="11.5" font-weight="800" fill="#1A1A1A">和歌山市</text><text class="station-node halo" data-station-id="wakayamashi" x="369.88" y="1176.6" text-anchor="end" font-size="8.8" font-weight="600" fill="#4B5563">Wakayamashi</text>
+  </g>
+  <g id="layer-callouts">
+    <line x1="508.25" y1="250.7" x2="534" y2="250.7" stroke="#9CA3AF" stroke-width="1.0"/>
+    <text x="540" y="254.2" font-size="9.2" font-weight="600" fill="#4B5563">Subway Midosuji / Yotsubashi / Sennichimae · Kintetsu · Hanshin</text>
+    <line x1="508.25" y1="280.7" x2="534" y2="280.7" stroke="#9CA3AF" stroke-width="1.0"/>
+    <text x="540" y="284.2" font-size="9.2" font-weight="600" fill="#4B5563">JR Osaka Loop Line · Yamatoji Line</text>
+    <line x1="508.25" y1="310.7" x2="534" y2="310.7" stroke="#9CA3AF" stroke-width="1.0"/>
+    <text x="540" y="314.2" font-size="9.2" font-weight="600" fill="#4B5563">Nankai Koya Line · Subway Sakaisuji Line</text>
+    <line x1="508.25" y1="511.7" x2="534" y2="511.7" stroke="#9CA3AF" stroke-width="1.0"/>
+    <text x="540" y="515.2" font-size="9.2" font-weight="600" fill="#4B5563">Hankai Tramway</text>
+    <line x1="508.25" y1="601.7" x2="534" y2="601.7" stroke="#9CA3AF" stroke-width="1.0"/>
+    <text x="540" y="605.2" font-size="9.2" font-weight="600" fill="#4B5563">Hankai Tramway</text>
+    <line x1="508.25" y1="631.7" x2="534" y2="631.7" stroke="#9CA3AF" stroke-width="1.0"/>
+    <text x="540" y="635.2" font-size="9.2" font-weight="600" fill="#4B5563">JR Hanwa Line (Higashi-Hagoromo)</text>
+    <line x1="508.25" y1="751.7" x2="534" y2="751.7" stroke="#9CA3AF" stroke-width="1.0"/>
+    <text x="540" y="755.2" font-size="9.2" font-weight="600" fill="#4B5563">Mizuma Railway</text>
+    <line x1="508.25" y1="1107.1" x2="534" y2="1107.1" stroke="#9CA3AF" stroke-width="1.0"/>
+    <text x="540" y="1110.6" font-size="9.2" font-weight="600" fill="#4B5563">Nankai Tanagawa Line</text>
+    <line x1="508.25" y1="1167.1" x2="534" y2="1167.1" stroke="#9CA3AF" stroke-width="1.0"/>
+    <text x="540" y="1170.6" font-size="9.2" font-weight="600" fill="#4B5563">JR Kisei Line · Nankai Wakayamako Line</text>
+  </g>
+  <g id="layer-legend">
+    <rect x="28.69" y="22.69" width="20.62" height="20.62" rx="3.25" fill="#0068B7"/><text x="39" y="37.12" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">NK</text>
+    <text x="58" y="40" font-size="22" font-weight="800" fill="#1A1A1A">南海線・空港線  Nankai Line &amp; Airport Line</text>
+    <text x="58" y="62" font-size="13" font-weight="600" fill="#4B5563">Stopping Pattern Route Map · Namba – Kansai Airport / Wakayamashi</text>
+    <g data-service-id="local"><text x="413.5" y="224.7" transform="rotate(-90 413.5 224.7)" text-anchor="start" font-size="10.5" font-weight="700" fill="#5A6670">普通  Local</text></g>
+    <g data-service-id="semi_exp"><text x="428.5" y="224.7" transform="rotate(-90 428.5 224.7)" text-anchor="start" font-size="10.5" font-weight="700" fill="#0075C2">準急  Semi-Express</text></g>
+    <g data-service-id="sub_exp"><text x="443.5" y="224.7" transform="rotate(-90 443.5 224.7)" text-anchor="start" font-size="10.5" font-weight="700" fill="#00A95F">区間急行  Sub-Express</text></g>
+    <g data-service-id="airport_exp"><text x="458.5" y="224.7" transform="rotate(-90 458.5 224.7)" text-anchor="start" font-size="10.5" font-weight="700" fill="#F39800">空港急行  Airport Express</text></g>
+    <g data-service-id="express"><text x="473.5" y="224.7" transform="rotate(-90 473.5 224.7)" text-anchor="start" font-size="10.5" font-weight="700" fill="#EA5514">急行  Express</text></g>
+    <g data-service-id="southern"><text x="488.5" y="224.7" transform="rotate(-90 488.5 224.7)" text-anchor="start" font-size="10.5" font-weight="700" fill="#E6002D">サザン  Ltd. Exp. SOUTHERN</text></g>
+    <g data-service-id="rapit"><text x="503.5" y="224.7" transform="rotate(-90 503.5 224.7)" text-anchor="start" font-size="10.5" font-weight="700" fill="#B91C1C">ラピート  Ltd. Exp. rapi:t</text></g>
+    <rect x="28" y="1220.1" width="386.97" height="28" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/><circle cx="43" cy="1234.1" r="4.2" fill="#FFFFFF" stroke="#0068B7" stroke-width="2.0"/><text x="55" y="1237.6" font-size="9.5" font-weight="600" fill="#334155">Hollow circle (○): rapi:t β stops (rapi:t α passes straight to Izumisano)</text>
+  </g>
+</svg>

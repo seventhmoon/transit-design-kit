@@ -1,0 +1,252 @@
+{
+  "meta": {
+    "title": "南海線・空港線  Nankai Line & Airport Line",
+    "subtitle": "Stopping Pattern Route Map · Namba – Kansai Airport / Wakayamashi",
+    "operator": "Nankai Electric Railway",
+    "symbol": "NK",
+    "conditional_note": "Hollow circle (○): rapi:t β stops (rapi:t α passes straight to Izumisano)"
+  },
+  "style": {
+    "preset": "nankai",
+    "accent_color": "#0068B7"
+  },
+  "layout": {
+    "type": "vertical_corridor",
+    "station_pitch": 30,
+    "band_pitch": 15
+  },
+  "stations": [
+    {
+      "id": "namba",
+      "name": "なんば",
+      "name_secondary": "Namba",
+      "code": "NK01",
+      "transfers": ["Subway Midosuji / Yotsubashi / Sennichimae", "Kintetsu · Hanshin"]
+    },
+    {
+      "id": "shin_imamiya",
+      "name": "新今宮",
+      "name_secondary": "Shin-Imamiya",
+      "code": "NK03",
+      "transfers": ["JR Osaka Loop Line · Yamatoji Line"]
+    },
+    {
+      "id": "tengachaya",
+      "name": "天下茶屋",
+      "name_secondary": "Tengachaya",
+      "code": "NK05",
+      "transfers": ["Nankai Koya Line", "Subway Sakaisuji Line"]
+    },
+    {
+      "id": "kishinosatotamade",
+      "name": "岸里玉出",
+      "name_secondary": "Kishinosatotamade",
+      "code": "NK06"
+    },
+    {
+      "id": "sumiyoshitaisha",
+      "name": "住吉大社",
+      "name_secondary": "Sumiyoshitaisha",
+      "code": "NK08",
+      "transfers": ["Hankai Tramway"]
+    },
+    {
+      "id": "suminoe",
+      "name": "住ノ江",
+      "name_secondary": "Suminoe",
+      "code": "NK09"
+    },
+    {
+      "id": "sakai",
+      "name": "堺",
+      "name_secondary": "Sakai",
+      "code": "NK11"
+    },
+    {
+      "id": "hamaderakoen",
+      "name": "浜寺公園",
+      "name_secondary": "Hamaderakoen",
+      "code": "NK15",
+      "transfers": ["Hankai Tramway"]
+    },
+    {
+      "id": "hagoromo",
+      "name": "羽衣",
+      "name_secondary": "Hagoromo",
+      "code": "NK16",
+      "transfers": ["JR Hanwa Line (Higashi-Hagoromo)"]
+    },
+    {
+      "id": "izumiotsu",
+      "name": "泉大津",
+      "name_secondary": "Izumiotsu",
+      "code": "NK20"
+    },
+    {
+      "id": "haruki",
+      "name": "春木",
+      "name_secondary": "Haruki",
+      "code": "NK22"
+    },
+    {
+      "id": "kishiwada",
+      "name": "岸和田",
+      "name_secondary": "Kishiwada",
+      "code": "NK24"
+    },
+    {
+      "id": "kaizuka",
+      "name": "貝塚",
+      "name_secondary": "Kaizuka",
+      "code": "NK26",
+      "transfers": ["Mizuma Railway"]
+    },
+    {
+      "id": "izumisano",
+      "name": "泉佐野",
+      "name_secondary": "Izumisano",
+      "code": "NK30"
+    },
+    {
+      "id": "hagurazaki",
+      "name": "羽倉崎",
+      "name_secondary": "Hagurazaki",
+      "code": "NK33"
+    },
+    {
+      "id": "ozaki",
+      "name": "尾崎",
+      "name_secondary": "Ozaki",
+      "code": "NK37"
+    },
+    {
+      "id": "misakikoen",
+      "name": "みさき公園",
+      "name_secondary": "Misakikoen",
+      "code": "NK41",
+      "transfers": ["Nankai Tanagawa Line"]
+    },
+    {
+      "id": "wakayamadaigakumae",
+      "name": "和歌山大学前",
+      "name_secondary": "Wakayamadaigakumae",
+      "code": "NK43"
+    },
+    {
+      "id": "wakayamashi",
+      "name": "和歌山市",
+      "name_secondary": "Wakayamashi",
+      "code": "NK45",
+      "transfers": ["JR Kisei Line", "Nankai Wakayamako Line"]
+    }
+  ],
+  "branches": [
+    {
+      "id": "shiomibashi",
+      "name": "Shiomibashi Branch / 汐見橋線",
+      "from_station": "kishinosatotamade",
+      "side": "left",
+      "color": "#5A6670",
+      "stations": [
+        { "id": "nishitengachaya", "name": "西天下茶屋", "name_secondary": "Nishitengachaya", "code": "NK06-1" },
+        { "id": "tsumori", "name": "津守", "name_secondary": "Tsumori", "code": "NK06-2" },
+        { "id": "kizugawa", "name": "木津川", "name_secondary": "Kizugawa", "code": "NK06-3" },
+        { "id": "ashiharacho", "name": "芦原町", "name_secondary": "Ashiharacho", "code": "NK06-4" },
+        { "id": "shiomibashi", "name": "汐見橋", "name_secondary": "Shiomibashi", "code": "NK06-5" }
+      ]
+    },
+    {
+      "id": "airport",
+      "name": "Airport Line / 空港線",
+      "from_station": "izumisano",
+      "side": "left",
+      "color": "#ED6D00",
+      "stations": [
+        { "id": "rinku_town", "name": "りんくうタウン", "name_secondary": "Rinku Town", "code": "NK31" },
+        { "id": "kansai_airport", "name": "関西空港", "name_secondary": "Kansai Airport", "code": "NK32" }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "local",
+      "name": "Local",
+      "sublabel": "普通",
+      "color": "#5A6670",
+      "stops": [
+        "namba", "shin_imamiya", "tengachaya", "kishinosatotamade", "sumiyoshitaisha",
+        "suminoe", "sakai", "hamaderakoen", "hagoromo", "izumiotsu", "haruki",
+        "kishiwada", "kaizuka", "izumisano", "rinku_town", "kansai_airport",
+        "hagurazaki", "ozaki", "misakikoen", "wakayamadaigakumae", "wakayamashi"
+      ]
+    },
+    {
+      "id": "semi_exp",
+      "name": "Semi-Express",
+      "sublabel": "準急",
+      "color": "#0075C2",
+      "stops": [
+        "namba", "shin_imamiya", "tengachaya", "sakai", "hamaderakoen",
+        "hagoromo", "izumiotsu", "haruki", "kishiwada", "kaizuka", "izumisano", "hagurazaki"
+      ]
+    },
+    {
+      "id": "sub_exp",
+      "name": "Sub-Express",
+      "sublabel": "区間急行",
+      "color": "#00A95F",
+      "stops": [
+        "namba", "shin_imamiya", "tengachaya", "sakai", "hagoromo", "izumiotsu",
+        "haruki", "kishiwada", "kaizuka", "izumisano", "hagurazaki", "ozaki",
+        "misakikoen", "wakayamadaigakumae", "wakayamashi"
+      ]
+    },
+    {
+      "id": "airport_exp",
+      "name": "Airport Express",
+      "sublabel": "空港急行",
+      "color": "#F39800",
+      "stops": [
+        "namba", "shin_imamiya", "tengachaya", "sakai", "hagoromo", "izumiotsu",
+        "haruki", "kishiwada", "kaizuka", "izumisano", "rinku_town", "kansai_airport"
+      ]
+    },
+    {
+      "id": "express",
+      "name": "Express",
+      "sublabel": "急行",
+      "color": "#EA5514",
+      "stops": [
+        "namba", "shin_imamiya", "tengachaya", "sakai", "hagoromo", "izumiotsu",
+        "kishiwada", "kaizuka", "izumisano", "ozaki", "misakikoen",
+        "wakayamadaigakumae", "wakayamashi"
+      ]
+    },
+    {
+      "id": "southern",
+      "name": "Ltd. Exp. SOUTHERN",
+      "sublabel": "サザン",
+      "color": "#E6002D",
+      "stops": [
+        "namba", "shin_imamiya", "tengachaya", "sakai", "kishiwada", "izumisano",
+        "ozaki", "misakikoen", "wakayamadaigakumae", "wakayamashi"
+      ]
+    },
+    {
+      "id": "rapit",
+      "name": "Ltd. Exp. rapi:t",
+      "sublabel": "ラピート",
+      "color": "#B91C1C",
+      "stops": {
+        "namba": "stop",
+        "shin_imamiya": "stop",
+        "tengachaya": "stop",
+        "sakai": "conditional",
+        "kishiwada": "conditional",
+        "izumisano": "stop",
+        "rinku_town": "stop",
+        "kansai_airport": "stop"
+      }
+    }
+  ]
+}

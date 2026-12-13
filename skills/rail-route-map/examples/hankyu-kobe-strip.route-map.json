@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "title": "阪急神戸本線  Hankyu Kobe Main Line",
+    "subtitle": "Horizontal Split-Pillar Stopping Pattern Diagram (with Kobe Kosoku Through-Service)",
+    "operator": "Hankyu Corporation",
+    "symbol": "HK"
+  },
+  "style": {
+    "preset": "hankyu"
+  },
+  "layout": {
+    "type": "horizontal_strip",
+    "station_pitch": 46,
+    "pillar_width": 31
+  },
+  "stations": [
+    { "id": "umeda", "name": "大阪梅田", "name_secondary": "Umeda", "code": "HK01", "transfers": ["JR · Metro · Hanshin"] },
+    { "id": "nakatsu", "name": "中津", "name_secondary": "Nakatsu", "code": "HK02" },
+    { "id": "juso", "name": "十三", "name_secondary": "Juso", "code": "HK03", "transfers": ["Takarazuka · Kyoto"] },
+    { "id": "kanzakigawa", "name": "神崎川", "name_secondary": "Kanzakigawa", "code": "HK04" },
+    { "id": "sonoda", "name": "園田", "name_secondary": "Sonoda", "code": "HK05" },
+    { "id": "tsukaguchi", "name": "塚口", "name_secondary": "Tsukaguchi", "code": "HK06" },
+    { "id": "mukonoso", "name": "武庫之荘", "name_secondary": "Mukonoso", "code": "HK07" },
+    { "id": "nishinomiya", "name": "西宮北口", "name_secondary": "Nishinomiya", "code": "HK08", "transfers": ["Imazu Line"] },
+    { "id": "shukugawa", "name": "夙川", "name_secondary": "Shukugawa", "code": "HK09" },
+    { "id": "ashiyagawa", "name": "芦屋川", "name_secondary": "Ashiyagawa", "code": "HK10" },
+    { "id": "okamoto", "name": "岡本", "name_secondary": "Okamoto", "code": "HK11" },
+    { "id": "mikage", "name": "御影", "name_secondary": "Mikage", "code": "HK12" },
+    { "id": "rokko", "name": "六甲", "name_secondary": "Rokko", "code": "HK13" },
+    { "id": "ojikoen", "name": "王子公園", "name_secondary": "Oji-koen", "code": "HK14" },
+    { "id": "kasuganomichi", "name": "春日野道", "name_secondary": "Kasuganomichi", "code": "HK15" },
+    { "id": "sannomiya", "name": "神戸三宮", "name_secondary": "Sannomiya", "code": "HK16", "transfers": ["JR · Subway · Port Liner"] },
+    { "id": "hanakuma", "name": "花隈", "name_secondary": "Hanakuma", "code": "HK17" },
+    { "id": "kosoku_kobe", "name": "高速神戸", "name_secondary": "Kosoku Kobe", "code": "HS35", "muted": true },
+    { "id": "shinkaichi", "name": "新開地", "name_secondary": "Shinkaichi", "code": "HS36", "muted": true, "transfers": ["Shintetsu"] }
+  ],
+  "branches": [
+    {
+      "id": "itami",
+      "name": "伊丹線 Itami Line",
+      "from_station": "tsukaguchi",
+      "side": "top",
+      "direction": "left",
+      "color": "#18181B",
+      "stations": [
+        { "id": "inano", "name": "稲野", "code": "HK18" },
+        { "id": "shin_itami", "name": "新伊丹", "code": "HK19" },
+        { "id": "itami", "name": "伊丹", "code": "HK20" }
+      ]
+    },
+    {
+      "id": "koyo",
+      "name": "甲陽線 Koyo Line",
+      "from_station": "shukugawa",
+      "side": "top",
+      "direction": "right",
+      "color": "#18181B",
+      "stations": [
+        { "id": "kurakuenguchi", "name": "苦楽園口", "code": "HK29" },
+        { "id": "koyoen", "name": "甲陽園", "code": "HK30" }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "ltd_exp",
+      "name": "Ltd. Exp.",
+      "sublabel": "特急",
+      "color": "#D94E28",
+      "pattern": "solid",
+      "stops": ["umeda", "juso", "nishinomiya", "shukugawa", "okamoto", "sannomiya", "hanakuma", "kosoku_kobe", "shinkaichi"]
+    },
+    {
+      "id": "comm_ltd_exp",
+      "name": "Commuter Ltd. Exp.",
+      "sublabel": "通勤特急",
+      "color": "#D94E28",
+      "pattern": "pinstripe",
+      "stops": ["umeda", "juso", "tsukaguchi", "nishinomiya", "shukugawa", "okamoto", "sannomiya", "hanakuma", "kosoku_kobe", "shinkaichi"]
+    },
+    {
+      "id": "semi_ltd_exp",
+      "name": "Semi-Ltd. Exp.",
+      "sublabel": "準特急",
+      "color": "#D94E28",
+      "pattern": "dotted_center",
+      "stops": ["umeda", "juso", "tsukaguchi", "nishinomiya", "shukugawa", "okamoto", "rokko", "sannomiya", "hanakuma", "kosoku_kobe", "shinkaichi"]
+    },
+    {
+      "id": "express",
+      "name": "Express",
+      "sublabel": "急行",
+      "color": "#EAA825",
+      "pattern": "solid",
+      "stops": ["umeda", "juso", "tsukaguchi", "nishinomiya", "shukugawa", "ashiyagawa", "okamoto", "mikage", "rokko", "ojikoen", "kasuganomichi", "sannomiya"]
+    },
+    {
+      "id": "rapid",
+      "name": "Rapid (Skips Tsukaguchi!)",
+      "sublabel": "快速",
+      "color": "#2B83C6",
+      "pattern": "chevron_left",
+      "stops": ["umeda", "juso", "mukonoso", "nishinomiya", "shukugawa", "okamoto", "rokko", "sannomiya"]
+    },
+    {
+      "id": "local",
+      "name": "Local",
+      "sublabel": "普通",
+      "color": "#18181B",
+      "pattern": "solid",
+      "stops": [
+        "umeda", "nakatsu", "juso", "kanzakigawa", "sonoda", "tsukaguchi", "mukonoso",
+        "nishinomiya", "shukugawa", "ashiyagawa", "okamoto", "mikage", "rokko",
+        "ojikoen", "kasuganomichi", "sannomiya", "hanakuma", "kosoku_kobe", "shinkaichi"
+      ]
+    }
+  ]
+}

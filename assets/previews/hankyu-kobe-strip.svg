@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1181.72" height="478" viewBox="0 0 1181.72 478" role="img" aria-label="阪急神戸本線  Hankyu Kobe Main Line">
+  <title>阪急神戸本線  Hankyu Kobe Main Line</title>
+  <defs>
+    <style>
+      svg { font-family: 'Inter', 'Helvetica Neue', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Yu Gothic', Arial, sans-serif; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+      .halo { paint-order: stroke fill; stroke: #FFFFFF; stroke-width: 3.6px; stroke-linejoin: round; stroke-linecap: round; }
+      .halo-white { paint-order: stroke fill; stroke: #FFFFFF; stroke-width: 3.4px; stroke-linejoin: round; }
+      .station-node { cursor: pointer; }
+      .route-track, .service-band { transition: opacity 0.18s ease; }
+    </style>
+    <filter id="shadow-soft" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+    <pattern id="hatch-cable" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#FFFFFF" stroke-width="2.2"/></pattern>
+    <pattern id="pinstripe-d94e28" width="4" height="8" patternUnits="userSpaceOnUse"><rect width="4" height="8" fill="#D94E28"/><rect x="2.4" y="0" width="1.2" height="8" fill="#FFFFFF" fill-opacity="0.88"/></pattern>
+  </defs>
+  <rect id="canvas-bg" x="0" y="0" width="1181.72" height="478" fill="#FFFFFF"/>
+  <g id="layer-tracks">
+    <rect class="service-band" data-service-id="ltd_exp" x="203.72" y="203" width="887" height="11" rx="3.85" fill="#D94E28"/>
+    <rect class="service-band" data-service-id="comm_ltd_exp" x="203.72" y="218" width="887" height="11" rx="3.85" fill="url(#pinstripe-d94e28)" stroke="#D94E28" stroke-width="0.8"/>
+    <rect class="service-band" data-service-id="semi_ltd_exp" x="203.72" y="233" width="887" height="11" rx="3.85" fill="#D94E28"/>
+    <line class="service-band" data-service-id="semi_ltd_exp" x1="209.72" y1="238.5" x2="1084.72" y2="238.5" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="0.5,6.5"/>
+    <rect class="service-band" data-service-id="express" x="203.72" y="248" width="749" height="11" rx="3.85" fill="#EAA825"/>
+    <rect class="service-band" data-service-id="rapid" x="203.72" y="263" width="749" height="11" rx="3.85" fill="#2B83C6"/>
+    <path class="service-band" data-service-id="rapid" d="M 222.72 265.5 L 217.72 268.5 L 222.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 250.72 265.5 L 245.72 268.5 L 250.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 278.72 265.5 L 273.72 268.5 L 278.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 306.72 265.5 L 301.72 268.5 L 306.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 334.72 265.5 L 329.72 268.5 L 334.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 362.72 265.5 L 357.72 268.5 L 362.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 390.72 265.5 L 385.72 268.5 L 390.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 418.72 265.5 L 413.72 268.5 L 418.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 446.72 265.5 L 441.72 268.5 L 446.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 474.72 265.5 L 469.72 268.5 L 474.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 502.72 265.5 L 497.72 268.5 L 502.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 530.72 265.5 L 525.72 268.5 L 530.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 558.72 265.5 L 553.72 268.5 L 558.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 586.72 265.5 L 581.72 268.5 L 586.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 614.72 265.5 L 609.72 268.5 L 614.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 642.72 265.5 L 637.72 268.5 L 642.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 670.72 265.5 L 665.72 268.5 L 670.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 698.72 265.5 L 693.72 268.5 L 698.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 726.72 265.5 L 721.72 268.5 L 726.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 754.72 265.5 L 749.72 268.5 L 754.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 782.72 265.5 L 777.72 268.5 L 782.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 810.72 265.5 L 805.72 268.5 L 810.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 838.72 265.5 L 833.72 268.5 L 838.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 866.72 265.5 L 861.72 268.5 L 866.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 894.72 265.5 L 889.72 268.5 L 894.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="service-band" data-service-id="rapid" d="M 922.72 265.5 L 917.72 268.5 L 922.72 271.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect class="service-band" data-service-id="local" x="203.72" y="278" width="887" height="11" rx="3.85" fill="#18181B"/>
+    <path d="M 463.22 201 L 439.22 142.5 L 329.27 142.5" fill="none" stroke="#18181B" stroke-width="9.35" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 601.22 201 L 625.22 142.5 L 697.17 142.5" fill="none" stroke="#18181B" stroke-width="9.35" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g id="layer-stations">
+    <rect class="station-node" data-station-id="umeda" x="217.72" y="200.4" width="31" height="182.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="nakatsu" x="263.72" y="275.4" width="31" height="107.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="juso" x="309.72" y="200.4" width="31" height="182.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="kanzakigawa" x="355.72" y="275.4" width="31" height="107.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="sonoda" x="401.72" y="275.4" width="31" height="107.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="tsukaguchi" x="447.72" y="215.4" width="31" height="46.2" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="tsukaguchi" x="447.72" y="275.4" width="31" height="107.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="mukonoso" x="493.72" y="260.4" width="31" height="122.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="nishinomiya" x="539.72" y="200.4" width="31" height="182.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="shukugawa" x="585.72" y="200.4" width="31" height="182.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="ashiyagawa" x="631.72" y="245.4" width="31" height="16.2" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="ashiyagawa" x="631.72" y="275.4" width="31" height="107.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="okamoto" x="677.72" y="200.4" width="31" height="182.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="mikage" x="723.72" y="245.4" width="31" height="16.2" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="mikage" x="723.72" y="275.4" width="31" height="107.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="rokko" x="769.72" y="230.4" width="31" height="152.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="ojikoen" x="815.72" y="245.4" width="31" height="16.2" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="ojikoen" x="815.72" y="275.4" width="31" height="107.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="kasuganomichi" x="861.72" y="245.4" width="31" height="16.2" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="kasuganomichi" x="861.72" y="275.4" width="31" height="107.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="sannomiya" x="907.72" y="200.4" width="31" height="182.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="hanakuma" x="953.72" y="200.4" width="31" height="46.2" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="hanakuma" x="953.72" y="275.4" width="31" height="107.6" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="kosoku_kobe" x="999.72" y="200.4" width="31" height="46.2" rx="3.2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="kosoku_kobe" x="999.72" y="275.4" width="31" height="107.6" rx="3.2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="shinkaichi" x="1045.72" y="200.4" width="31" height="46.2" rx="3.2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="shinkaichi" x="1045.72" y="275.4" width="31" height="107.6" rx="3.2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="inano" x="415.27" y="93" width="27.9" height="84" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="shin_itami" x="377.27" y="93" width="27.9" height="84" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="itami" x="339.27" y="93" width="27.9" height="84" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="kurakuenguchi" x="621.27" y="93" width="27.9" height="84" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+    <rect class="station-node" data-station-id="koyoen" x="659.27" y="93" width="27.9" height="84" rx="3.2" fill="#FFFFFF" stroke="#52525B" stroke-width="1.35"/>
+  </g>
+  <g id="layer-labels">
+    <text data-service-id="ltd_exp" x="199.72" y="211.58" text-anchor="end" font-size="11" font-weight="800" fill="#D94E28">特急 Ltd. Exp.</text>
+    <text data-service-id="comm_ltd_exp" x="199.72" y="226.58" text-anchor="end" font-size="11" font-weight="800" fill="#D94E28">通勤特急 Commuter Ltd. Exp.</text>
+    <text data-service-id="semi_ltd_exp" x="199.72" y="241.58" text-anchor="end" font-size="11" font-weight="800" fill="#D94E28">準特急 Semi-Ltd. Exp.</text>
+    <text data-service-id="express" x="199.72" y="256.58" text-anchor="end" font-size="11" font-weight="800" fill="#EAA825">急行 Express</text>
+    <text data-service-id="rapid" x="199.72" y="271.58" text-anchor="end" font-size="11" font-weight="800" fill="#2B83C6">快速 Rapid (Skips Tsukaguchi!)</text>
+    <text data-service-id="local" x="199.72" y="286.58" text-anchor="end" font-size="11" font-weight="800" fill="#18181B">普通 Local</text>
+    <text class="station-node" data-station-id="umeda" x="229.42" y="267.58" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">大</text>
+    <text class="station-node" data-station-id="umeda" x="229.42" y="281.36" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">阪</text>
+    <text class="station-node" data-station-id="umeda" x="229.42" y="295.14" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">梅</text>
+    <text class="station-node" data-station-id="umeda" x="229.42" y="308.92" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">田</text>
+    <text class="station-node" data-station-id="umeda" x="241.72" y="283.7" transform="rotate(-90 241.72 283.7)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Umeda</text>
+    <text class="station-node" data-station-id="umeda" x="233.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK01</text>
+    <text class="station-node" data-station-id="nakatsu" x="275.42" y="318.86" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">中</text>
+    <text class="station-node" data-station-id="nakatsu" x="275.42" y="332.64" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">津</text>
+    <text class="station-node" data-station-id="nakatsu" x="287.72" y="321.2" transform="rotate(-90 287.72 321.2)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Nakatsu</text>
+    <text class="station-node" data-station-id="nakatsu" x="279.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK02</text>
+    <text class="station-node" data-station-id="juso" x="321.42" y="281.36" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">十</text>
+    <text class="station-node" data-station-id="juso" x="321.42" y="295.14" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">三</text>
+    <text class="station-node" data-station-id="juso" x="333.72" y="283.7" transform="rotate(-90 333.72 283.7)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Juso</text>
+    <text class="station-node" data-station-id="juso" x="325.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK03</text>
+    <text class="station-node" data-station-id="kanzakigawa" x="367.42" y="311.97" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">神</text>
+    <text class="station-node" data-station-id="kanzakigawa" x="367.42" y="325.75" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">崎</text>
+    <text class="station-node" data-station-id="kanzakigawa" x="367.42" y="339.53" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">川</text>
+    <text class="station-node" data-station-id="kanzakigawa" x="379.72" y="321.2" transform="rotate(-90 379.72 321.2)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Kanzakigawa</text>
+    <text class="station-node" data-station-id="kanzakigawa" x="371.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK04</text>
+    <text class="station-node" data-station-id="sonoda" x="413.42" y="318.86" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">園</text>
+    <text class="station-node" data-station-id="sonoda" x="413.42" y="332.64" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">田</text>
+    <text class="station-node" data-station-id="sonoda" x="425.72" y="321.2" transform="rotate(-90 425.72 321.2)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Sonoda</text>
+    <text class="station-node" data-station-id="sonoda" x="417.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK05</text>
+    <text class="station-node" data-station-id="tsukaguchi" x="459.42" y="318.86" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">塚</text>
+    <text class="station-node" data-station-id="tsukaguchi" x="459.42" y="332.64" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">口</text>
+    <text class="station-node" data-station-id="tsukaguchi" x="471.72" y="321.2" transform="rotate(-90 471.72 321.2)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Tsukaguchi</text>
+    <text class="station-node" data-station-id="tsukaguchi" x="463.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK06</text>
+    <text class="station-node" data-station-id="mukonoso" x="505.42" y="297.58" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">武</text>
+    <text class="station-node" data-station-id="mukonoso" x="505.42" y="311.36" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">庫</text>
+    <text class="station-node" data-station-id="mukonoso" x="505.42" y="325.14" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">之</text>
+    <text class="station-node" data-station-id="mukonoso" x="505.42" y="338.92" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">荘</text>
+    <text class="station-node" data-station-id="mukonoso" x="517.72" y="313.7" transform="rotate(-90 517.72 313.7)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Mukonoso</text>
+    <text class="station-node" data-station-id="mukonoso" x="509.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK07</text>
+    <text class="station-node" data-station-id="nishinomiya" x="551.42" y="267.58" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">西</text>
+    <text class="station-node" data-station-id="nishinomiya" x="551.42" y="281.36" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">宮</text>
+    <text class="station-node" data-station-id="nishinomiya" x="551.42" y="295.14" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">北</text>
+    <text class="station-node" data-station-id="nishinomiya" x="551.42" y="308.92" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">口</text>
+    <text class="station-node" data-station-id="nishinomiya" x="563.72" y="283.7" transform="rotate(-90 563.72 283.7)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Nishinomiya</text>
+    <text class="station-node" data-station-id="nishinomiya" x="555.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK08</text>
+    <text class="station-node" data-station-id="shukugawa" x="597.42" y="281.36" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">夙</text>
+    <text class="station-node" data-station-id="shukugawa" x="597.42" y="295.14" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">川</text>
+    <text class="station-node" data-station-id="shukugawa" x="609.72" y="283.7" transform="rotate(-90 609.72 283.7)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Shukugawa</text>
+    <text class="station-node" data-station-id="shukugawa" x="601.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK09</text>
+    <text class="station-node" data-station-id="ashiyagawa" x="643.42" y="311.97" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">芦</text>
+    <text class="station-node" data-station-id="ashiyagawa" x="643.42" y="325.75" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">屋</text>
+    <text class="station-node" data-station-id="ashiyagawa" x="643.42" y="339.53" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">川</text>
+    <text class="station-node" data-station-id="ashiyagawa" x="655.72" y="321.2" transform="rotate(-90 655.72 321.2)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Ashiyagawa</text>
+    <text class="station-node" data-station-id="ashiyagawa" x="647.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK10</text>
+    <text class="station-node" data-station-id="okamoto" x="689.42" y="281.36" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">岡</text>
+    <text class="station-node" data-station-id="okamoto" x="689.42" y="295.14" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">本</text>
+    <text class="station-node" data-station-id="okamoto" x="701.72" y="283.7" transform="rotate(-90 701.72 283.7)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Okamoto</text>
+    <text class="station-node" data-station-id="okamoto" x="693.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK11</text>
+    <text class="station-node" data-station-id="mikage" x="735.42" y="318.86" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">御</text>
+    <text class="station-node" data-station-id="mikage" x="735.42" y="332.64" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">影</text>
+    <text class="station-node" data-station-id="mikage" x="747.72" y="321.2" transform="rotate(-90 747.72 321.2)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Mikage</text>
+    <text class="station-node" data-station-id="mikage" x="739.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK12</text>
+    <text class="station-node" data-station-id="rokko" x="781.42" y="296.36" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">六</text>
+    <text class="station-node" data-station-id="rokko" x="781.42" y="310.14" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">甲</text>
+    <text class="station-node" data-station-id="rokko" x="793.72" y="298.7" transform="rotate(-90 793.72 298.7)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Rokko</text>
+    <text class="station-node" data-station-id="rokko" x="785.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK13</text>
+    <text class="station-node" data-station-id="ojikoen" x="827.42" y="305.08" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">王</text>
+    <text class="station-node" data-station-id="ojikoen" x="827.42" y="318.86" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">子</text>
+    <text class="station-node" data-station-id="ojikoen" x="827.42" y="332.64" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">公</text>
+    <text class="station-node" data-station-id="ojikoen" x="827.42" y="346.42" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">園</text>
+    <text class="station-node" data-station-id="ojikoen" x="839.72" y="321.2" transform="rotate(-90 839.72 321.2)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Oji-koen</text>
+    <text class="station-node" data-station-id="ojikoen" x="831.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK14</text>
+    <text class="station-node" data-station-id="kasuganomichi" x="873.42" y="305.08" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">春</text>
+    <text class="station-node" data-station-id="kasuganomichi" x="873.42" y="318.86" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">日</text>
+    <text class="station-node" data-station-id="kasuganomichi" x="873.42" y="332.64" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">野</text>
+    <text class="station-node" data-station-id="kasuganomichi" x="873.42" y="346.42" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">道</text>
+    <text class="station-node" data-station-id="kasuganomichi" x="885.72" y="321.2" transform="rotate(-90 885.72 321.2)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Kasuganomichi</text>
+    <text class="station-node" data-station-id="kasuganomichi" x="877.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK15</text>
+    <text class="station-node" data-station-id="sannomiya" x="919.42" y="267.58" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">神</text>
+    <text class="station-node" data-station-id="sannomiya" x="919.42" y="281.36" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">戸</text>
+    <text class="station-node" data-station-id="sannomiya" x="919.42" y="295.14" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">三</text>
+    <text class="station-node" data-station-id="sannomiya" x="919.42" y="308.92" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">宮</text>
+    <text class="station-node" data-station-id="sannomiya" x="931.72" y="283.7" transform="rotate(-90 931.72 283.7)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Sannomiya</text>
+    <text class="station-node" data-station-id="sannomiya" x="923.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK16</text>
+    <text class="station-node" data-station-id="hanakuma" x="965.42" y="318.86" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">花</text>
+    <text class="station-node" data-station-id="hanakuma" x="965.42" y="332.64" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">隈</text>
+    <text class="station-node" data-station-id="hanakuma" x="977.72" y="321.2" transform="rotate(-90 977.72 321.2)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Hanakuma</text>
+    <text class="station-node" data-station-id="hanakuma" x="969.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK17</text>
+    <text class="station-node" data-station-id="kosoku_kobe" x="1011.42" y="305.08" text-anchor="middle" font-size="13" font-weight="800" fill="#64748B">高</text>
+    <text class="station-node" data-station-id="kosoku_kobe" x="1011.42" y="318.86" text-anchor="middle" font-size="13" font-weight="800" fill="#64748B">速</text>
+    <text class="station-node" data-station-id="kosoku_kobe" x="1011.42" y="332.64" text-anchor="middle" font-size="13" font-weight="800" fill="#64748B">神</text>
+    <text class="station-node" data-station-id="kosoku_kobe" x="1011.42" y="346.42" text-anchor="middle" font-size="13" font-weight="800" fill="#64748B">戸</text>
+    <text class="station-node" data-station-id="kosoku_kobe" x="1023.72" y="321.2" transform="rotate(-90 1023.72 321.2)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Kosoku Kobe</text>
+    <text class="station-node" data-station-id="kosoku_kobe" x="1015.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#64748B">HS35</text>
+    <text class="station-node" data-station-id="shinkaichi" x="1057.42" y="311.97" text-anchor="middle" font-size="13" font-weight="800" fill="#64748B">新</text>
+    <text class="station-node" data-station-id="shinkaichi" x="1057.42" y="325.75" text-anchor="middle" font-size="13" font-weight="800" fill="#64748B">開</text>
+    <text class="station-node" data-station-id="shinkaichi" x="1057.42" y="339.53" text-anchor="middle" font-size="13" font-weight="800" fill="#64748B">地</text>
+    <text class="station-node" data-station-id="shinkaichi" x="1069.72" y="321.2" transform="rotate(-90 1069.72 321.2)" text-anchor="middle" font-size="7.6" font-weight="600" fill="#64748B">Shinkaichi</text>
+    <text class="station-node" data-station-id="shinkaichi" x="1061.22" y="378.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#64748B">HS36</text>
+    <text x="391.22" y="85" text-anchor="middle" font-size="10.5" font-weight="800" fill="#18181B">« 伊丹線 Itami Line »</text>
+    <text class="station-node" data-station-id="inano" x="429.22" y="124.66" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">稲</text>
+    <text class="station-node" data-station-id="inano" x="429.22" y="138.44" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">野</text>
+    <text class="station-node" data-station-id="inano" x="429.22" y="172.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK18</text>
+    <text class="station-node" data-station-id="shin_itami" x="391.22" y="117.77" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">新</text>
+    <text class="station-node" data-station-id="shin_itami" x="391.22" y="131.55" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">伊</text>
+    <text class="station-node" data-station-id="shin_itami" x="391.22" y="145.33" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">丹</text>
+    <text class="station-node" data-station-id="shin_itami" x="391.22" y="172.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK19</text>
+    <text class="station-node" data-station-id="itami" x="353.22" y="124.66" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">伊</text>
+    <text class="station-node" data-station-id="itami" x="353.22" y="138.44" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">丹</text>
+    <text class="station-node" data-station-id="itami" x="353.22" y="172.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK20</text>
+    <text x="654.22" y="85" text-anchor="middle" font-size="10.5" font-weight="800" fill="#18181B">« 甲陽線 Koyo Line »</text>
+    <text class="station-node" data-station-id="kurakuenguchi" x="635.22" y="110.88" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">苦</text>
+    <text class="station-node" data-station-id="kurakuenguchi" x="635.22" y="124.66" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">楽</text>
+    <text class="station-node" data-station-id="kurakuenguchi" x="635.22" y="138.44" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">園</text>
+    <text class="station-node" data-station-id="kurakuenguchi" x="635.22" y="152.22" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">口</text>
+    <text class="station-node" data-station-id="kurakuenguchi" x="635.22" y="172.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK29</text>
+    <text class="station-node" data-station-id="koyoen" x="673.22" y="117.77" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">甲</text>
+    <text class="station-node" data-station-id="koyoen" x="673.22" y="131.55" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">陽</text>
+    <text class="station-node" data-station-id="koyoen" x="673.22" y="145.33" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">園</text>
+    <text class="station-node" data-station-id="koyoen" x="673.22" y="172.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#111827">HK30</text>
+  </g>
+  <g id="layer-callouts">
+    <line x1="233.22" y1="384" x2="233.22" y2="397" stroke="#64748B" stroke-width="1.1"/><text x="233.22" y="407" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">JR · Metro · Hanshin</text>
+    <line x1="325.22" y1="384" x2="325.22" y2="397" stroke="#64748B" stroke-width="1.1"/><text x="325.22" y="407" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Takarazuka · Kyoto</text>
+    <line x1="555.22" y1="384" x2="555.22" y2="397" stroke="#64748B" stroke-width="1.1"/><text x="555.22" y="407" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Imazu Line</text>
+    <line x1="923.22" y1="384" x2="923.22" y2="397" stroke="#64748B" stroke-width="1.1"/><text x="923.22" y="407" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">JR · Subway · Port Liner</text>
+    <line x1="1061.22" y1="384" x2="1061.22" y2="397" stroke="#64748B" stroke-width="1.1"/><text x="1061.22" y="407" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Shintetsu</text>
+  </g>
+  <g id="layer-legend">
+    <text x="24" y="32" font-size="19" font-weight="800" fill="#111827">阪急神戸本線  Hankyu Kobe Main Line</text>
+    <text x="24" y="50" font-size="11.5" font-weight="600" fill="#4B5563">Horizontal Split-Pillar Stopping Pattern Diagram (with Kobe Kosoku Through-Service)</text>
+  </g>
+</svg>

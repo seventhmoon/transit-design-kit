@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "Tokyo Metro Ginza Line  東京メトロ銀座線",
+    "subtitle": "G01 Shibuya ⇔ G19 Asakusa · In-Car Route & Transfer Guide (approx. 34 min end-to-end)",
+    "operator": "Tokyo Metro",
+    "symbol": "G"
+  },
+  "style": {
+    "preset": "in_car_lcd",
+    "badge_style": "circle_ring",
+    "accent_color": "#FF9500"
+  },
+  "layout": {
+    "type": "in_car_lcd",
+    "station_pitch": 62
+  },
+  "lines": [
+    {
+      "id": "ginza",
+      "name": "Ginza Line",
+      "symbol": "G",
+      "color": "#FF9500"
+    }
+  ],
+  "stations": [
+    {
+      "id": "g01", "name": "Shibuya", "name_secondary": "渋谷", "code": "G01",
+      "transfers": [
+        { "name": "Hanzomon", "symbol": "Z", "color": "#8F76D6" },
+        { "name": "Fukutoshin", "symbol": "F", "color": "#9C5E31" },
+        { "name": "Yamanote", "symbol": "JY", "color": "#69A81D" }
+      ]
+    },
+    {
+      "id": "g02", "name": "Omote-sando", "name_secondary": "表参道", "code": "G02", "travel_minutes_from_prev": 2,
+      "transfers": [
+        { "name": "Chiyoda", "symbol": "C", "color": "#00BB85" },
+        { "name": "Hanzomon", "symbol": "Z", "color": "#8F76D6" }
+      ]
+    },
+    { "id": "g03", "name": "Gaienmae", "name_secondary": "外苑前", "code": "G03", "travel_minutes_from_prev": 2 },
+    {
+      "id": "g04", "name": "Aoyama-itchome", "name_secondary": "青山一丁目", "code": "G04", "travel_minutes_from_prev": 2,
+      "transfers": [
+        { "name": "Hanzomon", "symbol": "Z", "color": "#8F76D6" },
+        { "name": "Toei Oedo", "symbol": "E", "color": "#CE045B" }
+      ]
+    },
+    {
+      "id": "g05", "name": "Akasaka-mitsuke", "name_secondary": "赤坂見附", "code": "G05", "travel_minutes_from_prev": 2,
+      "transfers": [
+        { "name": "Marunouchi", "symbol": "M", "color": "#F62E36" },
+        { "name": "Yurakucho", "symbol": "Y", "color": "#C1A470" },
+        { "name": "Namboku", "symbol": "N", "color": "#00AC9B" }
+      ]
+    },
+    {
+      "id": "g06", "name": "Tameike-sanno", "name_secondary": "溜池山王", "code": "G06", "travel_minutes_from_prev": 2,
+      "transfers": [
+        { "name": "Namboku", "symbol": "N", "color": "#00AC9B" },
+        { "name": "Chiyoda", "symbol": "C", "color": "#00BB85" }
+      ]
+    },
+    { "id": "g07", "name": "Toranomon", "name_secondary": "虎ノ門", "code": "G07", "travel_minutes_from_prev": 2 },
+    {
+      "id": "g08", "name": "Shimbashi", "name_secondary": "新橋", "code": "G08", "travel_minutes_from_prev": 2,
+      "transfers": [
+        { "name": "Toei Asakusa", "symbol": "A", "color": "#EC6E65" },
+        { "name": "JR Lines", "symbol": "SMB", "color": "#008940" }
+      ]
+    },
+    {
+      "id": "g09", "name": "Ginza", "name_secondary": "銀座", "code": "G09", "travel_minutes_from_prev": 2,
+      "transfers": [
+        { "name": "Marunouchi", "symbol": "M", "color": "#F62E36" },
+        { "name": "Hibiya", "symbol": "H", "color": "#8E8E87" }
+      ]
+    },
+    { "id": "g10", "name": "Kyobashi", "name_secondary": "京橋", "code": "G10", "travel_minutes_from_prev": 2 },
+    {
+      "id": "g11", "name": "Nihombashi", "name_secondary": "日本橋", "code": "G11", "travel_minutes_from_prev": 1,
+      "transfers": [
+        { "name": "Tozai", "symbol": "T", "color": "#009BBF" },
+        { "name": "Toei Asakusa", "symbol": "A", "color": "#EC6E65" }
+      ]
+    },
+    {
+      "id": "g12", "name": "Mitsukoshimae", "name_secondary": "三越前", "code": "G12", "travel_minutes_from_prev": 2,
+      "transfers": [
+        { "name": "Hanzomon", "symbol": "Z", "color": "#8F76D6" },
+        { "name": "Sobu Rapid", "symbol": "JO", "color": "#0070B9" }
+      ]
+    },
+    {
+      "id": "g13", "name": "Kanda", "name_secondary": "神田", "code": "G13", "travel_minutes_from_prev": 1,
+      "transfers": [
+        { "name": "Chuo Rapid", "symbol": "JC", "color": "#F15A22" },
+        { "name": "Yamanote", "symbol": "JY", "color": "#69A81D" }
+      ]
+    },
+    { "id": "g14", "name": "Suehirocho", "name_secondary": "末広町", "code": "G14", "travel_minutes_from_prev": 2 },
+    {
+      "id": "g15", "name": "Ueno-hirokoji", "name_secondary": "上野広小路", "code": "G15", "travel_minutes_from_prev": 2,
+      "transfers": [
+        { "name": "Hibiya", "symbol": "H", "color": "#8E8E87" },
+        { "name": "Toei Oedo", "symbol": "E", "color": "#CE045B" }
+      ]
+    },
+    {
+      "id": "g16", "name": "Ueno", "name_secondary": "上野", "code": "G16", "travel_minutes_from_prev": 1,
+      "transfers": [
+        { "name": "Hibiya", "symbol": "H", "color": "#8E8E87" },
+        { "name": "Shinkansen", "symbol": "UEN", "color": "#008940" }
+      ]
+    },
+    { "id": "g17", "name": "Inaricho", "name_secondary": "稲荷町", "code": "G17", "travel_minutes_from_prev": 2 },
+    { "id": "g18", "name": "Tawaramachi", "name_secondary": "田原町", "code": "G18", "travel_minutes_from_prev": 2 },
+    {
+      "id": "g19", "name": "Asakusa", "name_secondary": "浅草", "code": "G19", "travel_minutes_from_prev": 2,
+      "transfers": [
+        { "name": "Toei Asakusa", "symbol": "A", "color": "#EC6E65" },
+        { "name": "Tobu Skytree", "symbol": "TS", "color": "#0F6CC8" }
+      ]
+    }
+  ]
+}

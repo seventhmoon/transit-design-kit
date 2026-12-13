@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "title": "London Frequency Map (West & Central Corridor)",
+    "subtitle": "Weekday Off-Peak Service Intensity · Stroke Width = Trains Per Hour (tph)",
+    "operator": "TfL & National Rail"
+  },
+  "style": {
+    "preset": "london_frequency"
+  },
+  "layout": {
+    "type": "frequency_network",
+    "grid_size": 62,
+    "corner_radius": 18
+  },
+  "water_bodies": [
+    {
+      "name": "River Thames",
+      "type": "river",
+      "width": 17,
+      "points": [[0.5, 7.4], [3.5, 7.4], [5.2, 6.8], [7.8, 6.8], [9.4, 6.0], [13.5, 6.0], [15.0, 6.6]],
+      "label_at": [12.1, 6.42]
+    }
+  ],
+  "annotations": [
+    {
+      "station": "heathrow_t4",
+      "dx": -85,
+      "dy": 32,
+      "text": "One-way clockwise loop:\nPiccadilly 6 tph -> T2&3"
+    },
+    {
+      "station": "reading",
+      "dx": 6,
+      "dy": -40,
+      "text": "GWR Fast: 8 tph nonstop\nElizabeth Line: 4 tph stopping"
+    }
+  ],
+  "stations": [
+    { "id": "reading", "name": "Reading", "x": 0.6, "y": 4.0, "interchange": true, "terminus": true, "label_pos": "S" },
+    { "id": "slough", "name": "Slough", "x": 2.0, "y": 4.0, "label_pos": "S" },
+    { "id": "uxbridge", "name": "Uxbridge", "x": 2.2, "y": 1.6, "terminus": true, "label_pos": "W" },
+    { "id": "rayners_lane", "name": "Rayners Lane", "x": 3.4, "y": 1.6, "interchange": true, "label_pos": "N" },
+    { "id": "acton_town", "name": "Acton Town", "x": 4.6, "y": 5.2, "interchange": true, "label_pos": "NW" },
+    { "id": "ealing_broadway", "name": "Ealing Broadway", "x": 4.6, "y": 4.0, "interchange": true, "label_pos": "NW" },
+
+    { "id": "heathrow_t5", "name": "Heathrow T5", "x": 1.4, "y": 5.8, "interchange": true, "terminus": true, "label_pos": "W" },
+    { "id": "heathrow_23", "name": "Heathrow T2 & 3", "x": 2.7, "y": 5.8, "interchange": true, "label_pos": "N" },
+    { "id": "heathrow_t4", "name": "Heathrow T4", "x": 2.7, "y": 6.8, "interchange": true, "label_pos": "W" },
+    { "id": "hatton_cross", "name": "Hatton Cross", "x": 3.7, "y": 5.8, "interchange": true, "label_pos": "S" },
+
+    { "id": "richmond", "name": "Richmond", "x": 4.2, "y": 7.0, "interchange": true, "terminus": true, "label_pos": "SE" },
+    { "id": "hammersmith", "name": "Hammersmith", "x": 5.8, "y": 5.4, "interchange": true, "label_pos": "S" },
+    { "id": "earls_court", "name": "Earl's Court", "x": 6.8, "y": 5.6, "interchange": true, "label_pos": "SE" },
+
+    { "id": "paddington", "name": "Paddington", "x": 6.8, "y": 4.0, "interchange": true, "terminus": true, "label_pos": "NW" },
+    { "id": "baker_st", "name": "Baker Street", "x": 7.8, "y": 3.0, "interchange": true, "label_pos": "NW" },
+    { "id": "oxford_circus", "name": "Oxford Circus", "x": 8.6, "y": 4.0, "interchange": true, "label_pos": "NW" },
+    { "id": "bond_st", "name": "Bond Street", "x": 8.0, "y": 4.0, "interchange": true, "label_pos": "S" },
+    { "id": "green_park", "name": "Green Park", "x": 8.6, "y": 5.0, "interchange": true, "label_pos": "W" },
+    { "id": "victoria", "name": "Victoria", "x": 8.6, "y": 6.1, "interchange": true, "terminus": true, "label_pos": "W" },
+    { "id": "brixton", "name": "Brixton", "x": 8.6, "y": 8.0, "terminus": true, "label_pos": "S" },
+
+    { "id": "euston", "name": "Euston", "x": 9.1, "y": 2.2, "interchange": true, "terminus": true, "label_pos": "W" },
+    { "id": "kings_cross", "name": "King's Cross St Pancras", "x": 10.2, "y": 2.2, "interchange": true, "terminus": true, "label_pos": "NE" },
+    { "id": "highbury", "name": "Highbury & Islington", "x": 11.2, "y": 1.3, "interchange": true, "label_pos": "E" },
+    { "id": "finsbury_park", "name": "Finsbury Park", "x": 11.2, "y": 0.4, "interchange": true, "label_pos": "E" },
+
+    { "id": "tottenham_ct_rd", "name": "Tottenham Ct Rd", "x": 9.5, "y": 4.0, "interchange": true, "label_pos": "SE" },
+    { "id": "westminster", "name": "Westminster", "x": 9.6, "y": 5.7, "interchange": true, "label_pos": "NE" },
+    { "id": "waterloo", "name": "Waterloo", "x": 10.3, "y": 6.4, "interchange": true, "terminus": true, "label_pos": "SW" },
+    { "id": "farringdon", "name": "Farringdon", "x": 10.7, "y": 3.2, "interchange": true, "label_pos": "N" },
+    { "id": "bank", "name": "Bank / Monument", "x": 11.4, "y": 4.6, "interchange": true, "label_pos": "SW" },
+    { "id": "london_bridge", "name": "London Bridge", "x": 11.5, "y": 6.4, "interchange": true, "terminus": true, "label_pos": "SE" },
+    { "id": "liverpool_st", "name": "Liverpool Street", "x": 12.1, "y": 3.6, "interchange": true, "terminus": true, "label_pos": "NE" },
+    { "id": "whitechapel", "name": "Whitechapel", "x": 13.2, "y": 3.6, "interchange": true, "label_pos": "SE" },
+    { "id": "stratford", "name": "Stratford", "x": 14.5, "y": 2.4, "interchange": true, "label_pos": "E" },
+    { "id": "canary_wharf", "name": "Canary Wharf", "x": 13.8, "y": 5.4, "interchange": true, "label_pos": "S" },
+    { "id": "custom_house", "name": "Custom House", "x": 15.0, "y": 4.8, "interchange": true, "label_pos": "E" }
+  ],
+  "lines": [
+    {
+      "id": "victoria",
+      "name": "Victoria Line",
+      "color": "#0098D4",
+      "tph": 28,
+      "stations": ["brixton", "victoria", "green_park", "oxford_circus", "euston", "kings_cross", "highbury", "finsbury_park"]
+    },
+    {
+      "id": "central",
+      "name": "Central Line",
+      "color": "#E32017",
+      "tph": 24,
+      "segments": [
+        { "stations": ["ealing_broadway", "bond_st", "oxford_circus", "tottenham_ct_rd", "bank", "liverpool_st", "stratford"], "tph": 24 }
+      ]
+    },
+    {
+      "id": "elizabeth",
+      "name": "Elizabeth Line",
+      "color": "#6950A1",
+      "tph": 20,
+      "segments": [
+        { "stations": ["paddington", "bond_st", "tottenham_ct_rd", "farringdon", "liverpool_st", "whitechapel"], "tph": 20 },
+        { "stations": ["whitechapel", "stratford"], "tph": 10 },
+        { "stations": ["whitechapel", "canary_wharf", "custom_house"], "tph": 10 },
+        { "stations": ["ealing_broadway", "paddington"], "tph": 10 },
+        { "stations": ["reading", "slough", "ealing_broadway"], "tph": 4 },
+        { "stations": ["heathrow_t5", "heathrow_23", "ealing_broadway"], "tph": 4 },
+        { "stations": ["heathrow_t4", "heathrow_23"], "tph": 4 }
+      ]
+    },
+    {
+      "id": "jubilee",
+      "name": "Jubilee Line",
+      "color": "#868F98",
+      "tph": 24,
+      "stations": ["baker_st", "bond_st", "green_park", "westminster", "waterloo", "london_bridge", "canary_wharf", "stratford"]
+    },
+    {
+      "id": "piccadilly",
+      "name": "Piccadilly Line",
+      "color": "#003688",
+      "tph": 21,
+      "segments": [
+        { "stations": ["acton_town", "hammersmith", "earls_court", "green_park", "kings_cross", "finsbury_park"], "tph": 21 },
+        { "stations": ["uxbridge", "rayners_lane", "acton_town"], "tph": 6 },
+        { "stations": ["hatton_cross", "acton_town"], "tph": 12 },
+        { "stations": ["heathrow_t5", "heathrow_23", "hatton_cross"], "tph": 6 },
+        { "stations": ["hatton_cross", "heathrow_t4", "heathrow_23"], "tph": 6, "one_way": true }
+      ]
+    },
+    {
+      "id": "district",
+      "name": "District Line",
+      "color": "#00782A",
+      "tph": 15,
+      "segments": [
+        { "stations": ["earls_court", "victoria", "westminster", "bank", "whitechapel"], "tph": 16 },
+        { "stations": ["ealing_broadway", "acton_town", "hammersmith", "earls_court"], "tph": 6 },
+        { "stations": ["richmond", "hammersmith"], "tph": 6 }
+      ]
+    },
+    {
+      "id": "metropolitan",
+      "name": "Metropolitan Line",
+      "color": "#9B0056",
+      "tph": 12,
+      "segments": [
+        { "stations": ["uxbridge", "rayners_lane", "baker_st", "kings_cross", "farringdon", "liverpool_st"], "tph": 8 }
+      ]
+    },
+    {
+      "id": "dlr",
+      "name": "Docklands Light Railway",
+      "color": "#00A4A7",
+      "track_style": "cased",
+      "tph": 12,
+      "stations": ["bank", "canary_wharf", "custom_house", "stratford"]
+    },
+    {
+      "id": "mildmay",
+      "name": "Overground (Mildmay)",
+      "color": "#0077AD",
+      "track_style": "cased",
+      "tph": 4,
+      "stations": ["richmond", "acton_town", "highbury", "stratford"],
+      "waypoints": { "acton_town->highbury": [[4.6, 1.3]] }
+    },
+    {
+      "id": "gwr",
+      "name": "Great Western Fast",
+      "color": "#0A493E",
+      "tph": 8,
+      "stations": ["reading", "paddington"],
+      "waypoints": { "reading->paddington": [[2.0, 3.3], [5.8, 3.3]] }
+    }
+  ]
+}

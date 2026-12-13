@@ -1,0 +1,167 @@
+<p align="center">
+  <img src="assets/logo.svg" width="108" height="108" alt="Rail &amp; Transit Route Map Designer Logo">
+</p>
+
+<h1 align="center">Rail &amp; Transit Route Map Designer</h1>
+
+<p align="center">
+  <strong>An open-source AI agent skill &amp; zero-dependency vector cartography engine for railway, subway, and transit route maps.</strong><br>
+  Service stopping-pattern diagrams (Nankai · Hankyu · In-Car LCD) · Topological network schematics (JR Group · Tokyo Metro · Toei · Osaka Metro) · Frequency-encoded (<code>tph</code>) maps (London / Beck) · Geographic rail overlays
+</p>
+
+---
+
+## Why This Skill Exists
+
+Not all train route maps answer the same question:
+- A **regional or metro network map** (*JR West, Tokyo Metro + Toei Subway, Osaka Metro*) shows lines, line letters, station numbers, fare/IC zones, and transfer hubs — **without** showing whether Rapid or Limited Express trains skip your station.
+- A **corridor stopping-pattern diagram** (*Nankai vertical dot matrix, Hankyu horizontal split-pillar strip*) separates `Local`, `Semi-Express`, `Rapid`, `Express`, `Commuter Ltd. Exp.`, and named `Limited Express` liners into parallel colored/patterned bands so riders see every stop (`●`), conditional stop (`○`), skipped station, and through-running branch at a glance.
+- A **frequency network schematic** (*London Frequency Map*) encodes real off-peak waiting times directly into **stroke width (`1 tph` to `24+ tph`)**, dashes for peak/irregular routes, one-way loop arrows, and major termini (`=`).
+
+LLMs asked to hand-write raw `<svg>` coordinates for 40+ stations, concentric 45°/90° parallel line bends, or Hankyu split-pillar station boxes almost always produce misaligned curves and overlapping labels. **`rail-route-map`** combines an agent research & cartographic QA workflow with a **100% Python 3 stdlib deterministic SVG + Interactive HTML compiler** (zero `pip install` required).
+
+---
+
+## Output Formats
+
+Every map can be emitted in four synchronized formats:
+1. **Clean Editable Vector SVG (`.svg`)** — Grouped semantic layers (`layer-backdrop`, `layer-zones`, `layer-context`, `layer-tracks`, `layer-interchanges`, `layer-stations`, `layer-labels`, `layer-callouts`, `layer-legend`) ready for Illustrator, Figma, Inkscape, or print.
+2. **Vector PDF & Retina PNG (`.pdf`, `.png`)** — Auto-exported via local headless Chrome/Chromium/Edge/Brave, `resvg`, `rsvg-convert`, Inkscape, or macOS QuickLook.
+3. **Standalone Interactive HTML Viewer (`.html`)** — Zero-CDN offline single-file app with cursor-centered pan/zoom, instant station/code search, hover station inspector cards, and **clickable line / service-tier highlight pills**.
+4. **Declarative Transit Data Spec (`.route-map.json`)** — Validated, human-editable JSON source stored alongside rendered maps for effortless updates or style switching.
+
+---
+
+## 6 Layout Engines &amp; 10 Operator Presets
+
+| Layout Engine (`layout.type`) | Built-in Presets (`style.preset`) | Best For &amp; Signature Cartography |
+| :--- | :--- | :--- |
+| **`vertical_corridor`** | `nankai` | Parallel vertical service bands, solid `●` &amp; conditional `○` stop markers, circular station-code rings (`NK01`), concentric 90°-curved through-branches, cable-car hatching, right-hand transfer hairlines. |
+| **`horizontal_strip`** | `hankyu` | Stacked horizontal service bars (`solid`, `pinstripe`, `dotted_center`, `chevron_left`/`right`) with vertical **split-pillar station boxes** that physically span stopping services and gap cleanly over passing services. |
+| **`in_car_lcd`** | `in_car_lcd` | Single-line over-door / in-car LCD strip with dark header banner, sequential station badges (`G01`), inter-station travel minutes, angled bilingual names, and colored transfer chips below. |
+| **`octilinear_network`** | `jr_west`, `jr_east`, `jr_central`, `tokyo_subway`, `osaka_metro` | `0°/45°/90°` octilinear geometry with concentric corner fillets, auto-bundled shared corridors, Shinkansen sleeper tracks, dark JR hub capsules (`TYO`, `SJK`), solid/dashed transfer frames, muted context rail, water &amp; IC zones. |
+| **`frequency_network`** | `london_frequency` | Beck octilinear schematic scaling track width by trains per hour (`1 tph` → `24+ tph`), variable-width parallel ribbon packing, `=` termini, one-way arrows, and 3-panel Key + Frequency Staircase + Operators footer. |
+| **`geographic_overlay`** | `jr_regional` | Equirectangular `cos(lat)` geographic projection over landmass/coastline polygons with regional badges (`JR Hokkaido`, `JR Kyushu`, `JR Shikoku`) and Limited Express travel-time callout cards. |
+
+---
+
+## Preview Gallery
+
+### 1. Vertical Corridor Stopping-Pattern Matrix (`nankai` preset)
+<p align="center">
+  <img src="assets/previews/nankai-airport-corridor.svg" width="680" alt="Nankai Vertical Corridor Stopping Map Preview">
+</p>
+
+### 2. Horizontal Split-Pillar Stopping Strip (`hankyu` preset)
+<p align="center">
+  <img src="assets/previews/hankyu-kobe-strip.svg" width="860" alt="Hankyu Horizontal Split-Pillar Stopping Strip Preview">
+</p>
+
+### 3. Frequency-Encoded Octilinear Network (`london_frequency` preset)
+<p align="center">
+  <img src="assets/previews/london-central-frequency.svg" width="860" alt="London Frequency Network Map Preview">
+</p>
+
+### 4. Regional Topological Network (`jr_west` preset)
+<p align="center">
+  <img src="assets/previews/jr-west-kinki-network.svg" width="860" alt="JR West Kinki Urban Network Preview">
+</p>
+
+### 5. Orthogonal Urban Subway Grid (`osaka_metro` preset)
+<p align="center">
+  <img src="assets/previews/osaka-metro-grid.svg" width="860" alt="Osaka Metro Grid Route Map Preview">
+</p>
+
+### 6. In-Car LCD Single-Line Route Strip (`in_car_lcd` preset) &amp; Geographic Overlay (`jr_regional` preset)
+<p align="center">
+  <img src="assets/previews/tokyo-ginza-lcd.svg" width="860" alt="Tokyo Metro Ginza Line In-Car LCD Strip Preview">
+</p>
+<p align="center">
+  <img src="assets/previews/jr-hokkaido-regional.svg" width="860" alt="JR Hokkaido Regional Geographic Overlay Preview">
+</p>
+
+---
+
+## Installation
+
+### Universal Agent Skills CLI (`npx skills` — Claude Code, Codex, Cursor, Gemini CLI, Antigravity)
+
+```bash
+npx skills add seventhmoon/rail-route-map
+```
+
+### Antigravity Plugin (`agy`)
+
+```bash
+agy plugin install https://github.com/seventhmoon/rail-route-map
+```
+
+Or clone and symlink locally for live editing:
+
+```bash
+git clone https://github.com/seventhmoon/rail-route-map.git
+ln -s "$(pwd)/rail-route-map" ~/.gemini/config/plugins/rail-route-map
+```
+
+---
+
+## Example Prompts
+
+- *"Draw a Hankyu-style horizontal split-pillar stopping pattern map for the Keihan Main Line (Yodoyabashi to Demachiyanagi) in bilingual Japanese & English, and export SVG, PDF, PNG, and interactive HTML."*
+- *"Create a Nankai-style vertical stopping-pattern diagram for the Odakyu Odawara & Enoshima Lines showing Local, Express, Rapid Express, and Romancecar stops."*
+- *"Draw a London-style weekday off-peak frequency (`tph`) route map for the Hong Kong MTR urban lines."*
+- *"Generate an Osaka Metro style orthogonal subway map for a fictional 5-line city metro with station numbers, river backdrop, and an out-of-gate central transfer hub."*
+- *"Draw a JR East style route map of the Yamanote Loop, Chuo Rapid, Chuo-Sobu Local, and Keihin-Tohoku lines with 3-letter hub codes (`TYO`, `SJK`, `SBY`, `IKB`, `UEN`)."*
+
+---
+
+## Standalone CLI Usage
+
+All tools live under `skills/rail-route-map/scripts/` and require only Python 3.9+ standard library:
+
+```bash
+# 1. Validate a .route-map.json specification
+python3 skills/rail-route-map/scripts/validate_spec.py \
+  skills/rail-route-map/examples/hankyu-kobe-strip.route-map.json
+
+# 2. Render SVG + Interactive HTML + 2x Retina PNG + Vector PDF in one command
+python3 skills/rail-route-map/scripts/render_route_map.py \
+  skills/rail-route-map/examples/london-central-frequency.route-map.json \
+  --all --scale 2.0
+
+# 3. Re-render an existing network spec under a different operator preset
+python3 skills/rail-route-map/scripts/render_route_map.py \
+  skills/rail-route-map/examples/jr-west-kinki-network.route-map.json \
+  --preset jr_central --svg /tmp/kinki-central-style.svg
+```
+
+---
+
+## Repository Structure
+
+```text
+rail-route-map/
+├── plugin.json                                     # Antigravity plugin manifest
+├── assets/
+│   ├── logo.svg                                    # Plugin / repository vector icon
+│   └── previews/                                   # Rendered SVG showcase gallery
+└── skills/
+    └── rail-route-map/
+        ├── SKILL.md                                # Core agent workflow & QA checklist
+        ├── scripts/
+        │   ├── render_route_map.py                 # Main SVG + HTML + PDF/PNG compiler CLI
+        │   ├── validate_spec.py                    # Schema & topology validator CLI
+        │   ├── export_map.py                       # Zero-pip PDF & high-DPI PNG exporter
+        │   └── lib/                                # Modular layout engines & presets
+        ├── references/
+        │   ├── schema.md                           # Full .route-map.json specification
+        │   ├── style-catalog.md                    # Cartographic rules & official hex palettes
+        │   └── data-research-playbook.md           # Real-world transit accuracy checklist
+        └── examples/                               # 6 runnable showcase specifications
+```
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).

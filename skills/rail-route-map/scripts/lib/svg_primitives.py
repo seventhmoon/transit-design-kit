@@ -1,0 +1,578 @@
+"""Core SVG document builder, geometric polyline offset/fillet math, and transit badge primitives."""
+
+from __future__ import annotations
+import html
+import math
+import re
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+Point = Tuple[float, float]
+
+LAYER_ORDER = [
+    "backdrop",
+    "zones",
+    "context",
+    "tracks",
+    "interchanges",
+    "stations",
+    "labels",
+    "callouts",
+    "legend",
+]
+
+
+def esc(text: Any) -> str:
+    return html.escape(str(text if text is not None else ""), quote=True)
+
+
+def fmt(val: float) -> str:
+    s = f"{val:.2f}"
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    return "0" if s == "-0" else s
+
+
+def is_cjk_char(ch: str) -> bool:
+    cp = ord(ch)
+    return (
+        0x3000 <= cp <= 0x9FFF
+        or 0xF900 <= cp <= 0xFAFF
+        or 0xFF00 <= cp <= 0xFF60
+        or 0xAC00 <= cp <= 0xD7AF
+    )
+
+
+def has_cjk(text: str) -> bool:
+    return any(is_cjk_char(c) for c in text)
+
+
+def is_cjk_only(text: str) -> bool:
+    cleaned = text.strip()
+    return bool(cleaned) and all(is_cjk_char(c) or c in "・ー（）()/- " for c in cleaned)
+
+
+def estimate_text_width(text: str, font_size: float, bold: bool = False) -> float:
+    if not text:
+        return 0.0
+    total = 0.0
+    for ch in text:
+        if is_cjk_char(ch):
+            total += 1.02 * font_size
+        elif ch in "iltIj1.,:;!|' ":
+            total += 0.33 * font_size
+        elif ch in "MW@%QGO":
+            total += 0.76 * font_size
+        elif ch.isupper():
+            total += 0.64 * font_size
+        else:
+            total += 0.55 * font_size
+    return total * (1.06 if bold else 1.0)
+
+
+def luminance(hex_color: str) -> float:
+    c = hex_color.lstrip("#")
+    if len(c) == 3:
+        c = "".join(ch * 2 for ch in c)
+    if len(c) != 6:
+        return 0.0
+    r, g, b = int(c[0:2], 16) / 255.0, int(c[2:4], 16) / 255.0, int(c[4:6], 16) / 255.0
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast_text_color(bg_hex: str) -> str:
+    return "#111827" if luminance(bg_hex) > 0.60 else "#FFFFFF"
+
+
+def split_station_code(code: str) -> Tuple[str, str]:
+    """Split 'NK01', 'JY 17', 'M16', 'NK06-5', 'CA68' into (prefix, number)."""
+    code = code.strip()
+    m = re.match(r"^([A-Za-z]+)\s*[-_]?\s*([0-9][0-9A-Za-z\-]*)$", code)
+    if m:
+        return m.group(1), m.group(2)
+    parts = code.split()
+    if len(parts) == 2:
+        return parts[0], parts[1]
+    return "", code
+
+
+def dedupe_consecutive(points: Sequence[Point], eps: float = 0.25) -> List[Point]:
+    out: List[Point] = []
+    for p in points:
+        if not out or math.hypot(p[0] - out[-1][0], p[1] - out[-1][1]) > eps:
+            out.append((float(p[0]), float(p[1])))
+    return out
+
+
+def offset_polyline(points: Sequence[Point], offset: float) -> List[Point]:
+    """Shift a 2D polyline laterally by `offset` px (+ shifts toward screen-left normal (-dy, dx))."""
+    pts = dedupe_consecutive(points)
+    if len(pts) < 2 or abs(offset) < 1e-4:
+        return list(pts)
+
+    normals: List[Point] = []
+    for i in range(len(pts) - 1):
+        dx = pts[i + 1][0] - pts[i][0]
+        dy = pts[i + 1][1] - pts[i][1]
+        length = math.hypot(dx, dy) or 1.0
+        normals.append((-dy / length, dx / length))
+
+    result: List[Point] = []
+    # Start vertex
+    result.append((pts[0][0] + offset * normals[0][0], pts[0][1] + offset * normals[0][1]))
+
+    # Interior miter/bisector vertices
+    for i in range(1, len(pts) - 1):
+        n1 = normals[i - 1]
+        n2 = normals[i]
+        denom = 1.0 + (n1[0] * n2[0] + n1[1] * n2[1])
+        if denom < 0.25:
+            # Near-180 reversal: clamp miter
+            vx, vy = offset * n2[0], offset * n2[1]
+        else:
+            k = offset / denom
+            vx, vy = k * (n1[0] + n2[0]), k * (n1[1] + n2[1])
+            mag = math.hypot(vx, vy)
+            max_mag = abs(offset) * 2.6
+            if mag > max_mag and mag > 0:
+                vx *= max_mag / mag
+                vy *= max_mag / mag
+        result.append((pts[i][0] + vx, pts[i][1] + vy))
+
+    # End vertex
+    nl = normals[-1]
+    result.append((pts[-1][0] + offset * nl[0], pts[-1][1] + offset * nl[1]))
+    return result
+
+
+def fillet_polyline_path(
+    points: Sequence[Point],
+    base_radius: float = 16.0,
+    concentric_offset: float = 0.0,
+    closed: bool = False,
+) -> str:
+    """Convert a polyline (already shifted if needed) into an SVG path with concentric circular-arc fillets."""
+    pts = dedupe_consecutive(points)
+    if not pts:
+        return ""
+    if len(pts) == 1:
+        return f"M {fmt(pts[0][0])} {fmt(pts[0][1])}"
+    if len(pts) == 2 and not closed:
+        return f"M {fmt(pts[0][0])} {fmt(pts[0][1])} L {fmt(pts[1][0])} {fmt(pts[1][1])}"
+
+    n = len(pts)
+    cmds: List[str] = []
+
+    if closed and n >= 3:
+        # Start at midpoint of first segment so every corner including vertex 0 is filleted
+        mx = 0.5 * (pts[0][0] + pts[1][0])
+        my = 0.5 * (pts[0][1] + pts[1][1])
+        cmds.append(f"M {fmt(mx)} {fmt(my)}")
+        indices = [i % n for i in range(1, n + 1)]
+        for idx_pos, curr_i in enumerate(indices):
+            prev_pt = pts[(curr_i - 1) % n]
+            curr_pt = pts[curr_i]
+            next_pt = pts[(curr_i + 1) % n]
+            _append_fillet_corner(cmds, prev_pt, curr_pt, next_pt, base_radius, concentric_offset)
+        cmds.append("Z")
+        return " ".join(cmds)
+
+    cmds.append(f"M {fmt(pts[0][0])} {fmt(pts[0][1])}")
+    for i in range(1, n - 1):
+        _append_fillet_corner(cmds, pts[i - 1], pts[i], pts[i + 1], base_radius, concentric_offset)
+    cmds.append(f"L {fmt(pts[-1][0])} {fmt(pts[-1][1])}")
+    return " ".join(cmds)
+
+
+def _append_fillet_corner(
+    cmds: List[str],
+    a: Point,
+    b: Point,
+    c: Point,
+    base_radius: float,
+    concentric_offset: float,
+) -> None:
+    ux, uy = a[0] - b[0], a[1] - b[1]
+    wx, wy = c[0] - b[0], c[1] - b[1]
+    len_u = math.hypot(ux, uy)
+    len_w = math.hypot(wx, wy)
+    if len_u < 1e-3 or len_w < 1e-3 or base_radius <= 0.5:
+        cmds.append(f"L {fmt(b[0])} {fmt(b[1])}")
+        return
+
+    ux /= len_u
+    uy /= len_u
+    wx /= len_w
+    wy /= len_w
+
+    dot = max(-1.0, min(1.0, ux * wx + uy * wy))
+    alpha = math.acos(dot)
+    if alpha > 3.06 or alpha < 0.18:
+        cmds.append(f"L {fmt(b[0])} {fmt(b[1])}")
+        return
+
+    # Forward vectors t1 = -u, t2 = w
+    t1x, t1y = -ux, -uy
+    t2x, t2y = wx, wy
+    cross = t1x * t2y - t1y * t2x
+    turn_sign = 1.0 if cross > 0 else -1.0
+
+    r_eff = max(2.5, base_radius - turn_sign * concentric_offset)
+    half_tan = math.tan(0.5 * alpha)
+    if half_tan < 1e-4:
+        cmds.append(f"L {fmt(b[0])} {fmt(b[1])}")
+        return
+
+    tan_dist = r_eff / half_tan
+    max_tan = 0.46 * min(len_u, len_w)
+    if tan_dist > max_tan:
+        tan_dist = max_tan
+        r_eff = tan_dist * half_tan
+
+    tin_x = b[0] + ux * tan_dist
+    tin_y = b[1] + uy * tan_dist
+    tout_x = b[0] + wx * tan_dist
+    tout_y = b[1] + wy * tan_dist
+    sweep = 1 if cross > 0 else 0
+
+    cmds.append(f"L {fmt(tin_x)} {fmt(tin_y)}")
+    cmds.append(f"A {fmt(r_eff)} {fmt(r_eff)} 0 0 {sweep} {fmt(tout_x)} {fmt(tout_y)}")
+
+
+class SvgCanvas:
+    """Layered SVG document builder with semantic vector groups and CSS tokens."""
+
+    def __init__(self, width: float, height: float, style: Dict[str, Any], title: str = "Route Map") -> None:
+        self.width = max(200.0, float(width))
+        self.height = max(160.0, float(height))
+        self.style = style
+        self.title = title
+        self.defs: List[str] = []
+        self._def_ids: set[str] = set()
+        self.layers: Dict[str, List[str]] = {name: [] for name in LAYER_ORDER}
+        self._init_standard_defs()
+
+    def _init_standard_defs(self) -> None:
+        self.add_def(
+            "shadow-soft",
+            '<filter id="shadow-soft" x="-10%" y="-10%" width="120%" height="120%">'
+            '<feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.12"/>'
+            "</filter>",
+        )
+        self.add_def(
+            "hatch-cable",
+            '<pattern id="hatch-cable" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+            '<line x1="0" y1="0" x2="0" y2="6" stroke="#FFFFFF" stroke-width="2.2"/>'
+            "</pattern>",
+        )
+
+    def add_def(self, def_id: str, markup: str) -> str:
+        if def_id not in self._def_ids:
+            self._def_ids.add(def_id)
+            self.defs.append(markup)
+        return def_id
+
+    def ensure_pinstripe_pattern(self, color: str) -> str:
+        clean = color.lstrip("#").lower()
+        pid = f"pinstripe-{clean}"
+        if pid not in self._def_ids:
+            self.add_def(
+                pid,
+                f'<pattern id="{pid}" width="4" height="8" patternUnits="userSpaceOnUse">'
+                f'<rect width="4" height="8" fill="{esc(color)}"/>'
+                f'<rect x="2.4" y="0" width="1.2" height="8" fill="#FFFFFF" fill-opacity="0.88"/>'
+                f"</pattern>",
+            )
+        return pid
+
+    def add(self, layer: str, markup: str) -> None:
+        if layer not in self.layers:
+            self.layers[layer] = []
+        self.layers[layer].append(markup)
+
+    def render(self) -> str:
+        font_family = self.style.get("font_family", "sans-serif")
+        bg = self.style.get("background", "#FFFFFF")
+        w_str, h_str = fmt(self.width), fmt(self.height)
+        lines: List[str] = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{w_str}" height="{h_str}" '
+            f'viewBox="0 0 {w_str} {h_str}" role="img" aria-label="{esc(self.title)}">',
+            f"  <title>{esc(self.title)}</title>",
+            "  <defs>",
+            "    <style>",
+            f"      svg {{ font-family: {font_family}; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }}",
+            f"      .halo {{ paint-order: stroke fill; stroke: {esc(bg)}; stroke-width: 3.6px; stroke-linejoin: round; stroke-linecap: round; }}",
+            "      .halo-white { paint-order: stroke fill; stroke: #FFFFFF; stroke-width: 3.4px; stroke-linejoin: round; }",
+            "      .station-node { cursor: pointer; }",
+            "      .route-track, .service-band { transition: opacity 0.18s ease; }",
+            "    </style>",
+        ]
+        for d in self.defs:
+            lines.append(f"    {d}")
+        lines.append("  </defs>")
+        lines.append(f'  <rect id="canvas-bg" x="0" y="0" width="{w_str}" height="{h_str}" fill="{esc(bg)}"/>')
+        for lname in LAYER_ORDER:
+            items = self.layers.get(lname, [])
+            if items:
+                lines.append(f'  <g id="layer-{lname}">')
+                for item in items:
+                    lines.append(f"    {item}")
+                lines.append("  </g>")
+        lines.append("</svg>")
+        return "\n".join(lines) + "\n"
+
+
+def draw_track_path(
+    canvas: SvgCanvas,
+    path_d: str,
+    color: str,
+    width: float,
+    track_style: str = "solid",
+    dasharray: str = "",
+    line_id: str = "",
+    service_id: str = "",
+    layer: str = "tracks",
+    linecap: str = "round",
+    points_for_markers: Optional[Sequence[Point]] = None,
+) -> None:
+    """Render a transit track or service band in any supported style (solid, shinkansen, cased, dashed, one_way)."""
+    if not path_d:
+        return
+    attrs = ['class="route-track"', f'fill="none"', f'stroke-linejoin="round"', f'stroke-linecap="{esc(linecap)}"']
+    if line_id:
+        attrs.append(f'data-line-id="{esc(line_id)}"')
+    if service_id:
+        attrs.append(f'data-service-id="{esc(service_id)}"')
+    base_attr = " ".join(attrs)
+
+    if track_style == "shinkansen":
+        outer_w = max(4.5, width)
+        inner_w = max(2.2, outer_w * 0.56)
+        tie_len = max(4.0, outer_w * 0.9)
+        canvas.add(layer, f'<path d="{path_d}" {base_attr} stroke="{esc(color)}" stroke-width="{fmt(outer_w)}"/>')
+        canvas.add(layer, f'<path d="{path_d}" {base_attr} stroke="#FFFFFF" stroke-width="{fmt(inner_w)}"/>')
+        canvas.add(
+            layer,
+            f'<path d="{path_d}" {base_attr} stroke="{esc(color)}" stroke-width="{fmt(inner_w)}" '
+            f'stroke-linecap="butt" stroke-dasharray="{fmt(tie_len)},{fmt(tie_len)}"/>',
+        )
+    elif track_style in ("cased", "double_track"):
+        outer_w = max(4.0, width)
+        inner_w = max(1.6, outer_w * 0.42)
+        canvas.add(layer, f'<path d="{path_d}" {base_attr} stroke="{esc(color)}" stroke-width="{fmt(outer_w)}"/>')
+        canvas.add(layer, f'<path d="{path_d}" {base_attr} stroke="#FFFFFF" stroke-width="{fmt(inner_w)}"/>')
+    else:
+        da = dasharray
+        if not da:
+            if track_style == "dashed":
+                da = f"{fmt(width * 1.6)},{fmt(width * 1.1)}"
+            elif track_style == "dotted":
+                da = f"{fmt(max(1.5, width * 0.35))},{fmt(max(3.0, width * 1.1))}"
+        da_attr = f' stroke-dasharray="{esc(da)}"' if da else ""
+        canvas.add(layer, f'<path d="{path_d}" {base_attr} stroke="{esc(color)}" stroke-width="{fmt(width)}"{da_attr}/>')
+
+    if (track_style == "one_way" or points_for_markers) and points_for_markers and len(points_for_markers) >= 2:
+        _draw_midpoint_chevrons(canvas, points_for_markers, width, color, line_id, layer)
+
+
+def _draw_midpoint_chevrons(
+    canvas: SvgCanvas,
+    pts: Sequence[Point],
+    width: float,
+    color: str,
+    line_id: str,
+    layer: str,
+) -> None:
+    for i in range(len(pts) - 1):
+        dx = pts[i + 1][0] - pts[i][0]
+        dy = pts[i + 1][1] - pts[i][1]
+        seg_len = math.hypot(dx, dy)
+        if seg_len < 28.0:
+            continue
+        mx = 0.5 * (pts[i][0] + pts[i + 1][0])
+        my = 0.5 * (pts[i][1] + pts[i + 1][1])
+        ang = math.degrees(math.atan2(dy, dx))
+        sz = max(2.6, min(5.0, width * 0.45))
+        stroke_c = "#FFFFFF" if width >= 5.0 else color
+        sw = 1.6 if width >= 5.0 else 1.4
+        data_attr = f' data-line-id="{esc(line_id)}"' if line_id else ""
+        canvas.add(
+            layer,
+            f'<path d="M {fmt(-sz)} {fmt(-sz * 0.75)} L {fmt(sz * 0.5)} 0 L {fmt(-sz)} {fmt(sz * 0.75)}" '
+            f'transform="translate({fmt(mx)},{fmt(my)}) rotate({fmt(ang)})" '
+            f'fill="none" stroke="{esc(stroke_c)}" stroke-width="{fmt(sw)}" '
+            f'stroke-linecap="round" stroke-linejoin="round"{data_attr}/>',
+        )
+
+
+def draw_station_badge(
+    canvas: SvgCanvas,
+    cx: float,
+    cy: float,
+    code: str,
+    color: str,
+    badge_style: str = "circle_ring",
+    scale: float = 1.0,
+    station_id: str = "",
+    layer: str = "stations",
+    tick_angle_deg: float = 0.0,
+    track_width: float = 6.0,
+) -> Tuple[float, float]:
+    """Draw a station marker or numbering badge at (cx, cy). Returns (half_w, half_h) bounding extent."""
+    data_attr = f' class="station-node" data-station-id="{esc(station_id)}"' if station_id else ' class="station-node"'
+    prefix, num = split_station_code(code)
+
+    if badge_style == "circle_ring" and code:
+        r = 10.5 * scale
+        sw = 2.4 * scale
+        parts = [f'<g{data_attr}>']
+        parts.append(
+            f'<circle cx="{fmt(cx)}" cy="{fmt(cy)}" r="{fmt(r)}" fill="#FFFFFF" '
+            f'stroke="{esc(color)}" stroke-width="{fmt(sw)}"/>'
+        )
+        if prefix and num:
+            parts.append(
+                f'<text x="{fmt(cx)}" y="{fmt(cy - 2.3 * scale)}" text-anchor="middle" '
+                f'font-size="{fmt(6.2 * scale)}" font-weight="700" fill="#111827">{esc(prefix)}</text>'
+            )
+            num_fs = (7.2 if len(num) <= 2 else 5.8) * scale
+            parts.append(
+                f'<text x="{fmt(cx)}" y="{fmt(cy + 6.0 * scale)}" text-anchor="middle" '
+                f'font-size="{fmt(num_fs)}" font-weight="800" fill="#111827">{esc(num)}</text>'
+            )
+        else:
+            parts.append(
+                f'<text x="{fmt(cx)}" y="{fmt(cy + 3.0 * scale)}" text-anchor="middle" '
+                f'font-size="{fmt(7.6 * scale)}" font-weight="800" fill="#111827">{esc(code)}</text>'
+            )
+        parts.append("</g>")
+        canvas.add(layer, "".join(parts))
+        return (r + sw * 0.5, r + sw * 0.5)
+
+    if badge_style == "filled_pill" and code:
+        label = f"{prefix}{num}" if prefix else code
+        fs = 7.8 * scale
+        w = max(21.0 * scale, estimate_text_width(label, fs, bold=True) + 7.5 * scale)
+        h = 13.0 * scale
+        tc = contrast_text_color(color)
+        canvas.add(
+            layer,
+            f'<g{data_attr}>'
+            f'<rect x="{fmt(cx - w / 2)}" y="{fmt(cy - h / 2)}" width="{fmt(w)}" height="{fmt(h)}" '
+            f'rx="{fmt(h / 2)}" fill="{esc(color)}" stroke="#FFFFFF" stroke-width="{fmt(1.2 * scale)}"/>'
+            f'<text x="{fmt(cx)}" y="{fmt(cy + 2.8 * scale)}" text-anchor="middle" '
+            f'font-size="{fmt(fs)}" font-weight="800" fill="{tc}">{esc(label)}</text>'
+            f"</g>",
+        )
+        return (w / 2 + 1.0, h / 2 + 1.0)
+
+    if badge_style == "jr_square" and code:
+        if prefix and num:
+            s = 19.0 * scale
+            sw = 2.0 * scale
+            canvas.add(
+                layer,
+                f'<g{data_attr}>'
+                f'<rect x="{fmt(cx - s / 2)}" y="{fmt(cy - s / 2)}" width="{fmt(s)}" height="{fmt(s)}" '
+                f'rx="{fmt(3.0 * scale)}" fill="#FFFFFF" stroke="{esc(color)}" stroke-width="{fmt(sw)}"/>'
+                f'<rect x="{fmt(cx - s / 2)}" y="{fmt(cy - s / 2)}" width="{fmt(s)}" height="{fmt(s * 0.44)}" '
+                f'rx="{fmt(2.0 * scale)}" fill="{esc(color)}"/>'
+                f'<text x="{fmt(cx)}" y="{fmt(cy - 2.3 * scale)}" text-anchor="middle" '
+                f'font-size="{fmt(6.2 * scale)}" font-weight="800" fill="{contrast_text_color(color)}">{esc(prefix)}</text>'
+                f'<text x="{fmt(cx)}" y="{fmt(cy + 6.7 * scale)}" text-anchor="middle" '
+                f'font-size="{fmt(7.6 * scale)}" font-weight="800" fill="#111827">{esc(num)}</text>'
+                f"</g>",
+            )
+            return (s / 2 + sw * 0.5, s / 2 + sw * 0.5)
+        else:
+            s = 15.0 * scale
+            tc = contrast_text_color(color)
+            canvas.add(
+                layer,
+                f'<g{data_attr}>'
+                f'<rect x="{fmt(cx - s / 2)}" y="{fmt(cy - s / 2)}" width="{fmt(s)}" height="{fmt(s)}" '
+                f'rx="{fmt(2.4 * scale)}" fill="{esc(color)}" stroke="#FFFFFF" stroke-width="1.2"/>'
+                f'<text x="{fmt(cx)}" y="{fmt(cy + 3.4 * scale)}" text-anchor="middle" '
+                f'font-size="{fmt(9.2 * scale)}" font-weight="800" fill="{tc}">{esc(code)}</text>'
+                f"</g>",
+            )
+            return (s / 2 + 1.0, s / 2 + 1.0)
+
+    if badge_style == "tick":
+        rad = math.radians(tick_angle_deg)
+        nx, ny = -math.sin(rad), math.cos(rad)
+        start = track_width * 0.35
+        end = track_width * 0.5 + 4.4 * scale
+        x1, y1 = cx + nx * start, cy + ny * start
+        x2, y2 = cx + nx * end, cy + ny * end
+        canvas.add(
+            layer,
+            f'<g{data_attr}>'
+            f'<line x1="{fmt(x1)}" y1="{fmt(y1)}" x2="{fmt(x2)}" y2="{fmt(y2)}" '
+            f'stroke="{esc(color)}" stroke-width="{fmt(2.4 * scale)}" stroke-linecap="butt"/>'
+            f"</g>",
+        )
+        return (end, end)
+
+    # Default: crisp white circle dot on track
+    r = max(3.6, track_width * 0.52) * scale
+    canvas.add(
+        layer,
+        f'<g{data_attr}>'
+        f'<circle cx="{fmt(cx)}" cy="{fmt(cy)}" r="{fmt(r)}" fill="#FFFFFF" '
+        f'stroke="{esc(color)}" stroke-width="{fmt(max(1.8, r * 0.45))}"/>'
+        f"</g>",
+    )
+    return (r + 1.5, r + 1.5)
+
+
+def draw_line_symbol_badge(
+    canvas: SvgCanvas,
+    cx: float,
+    cy: float,
+    symbol: str,
+    color: str,
+    badge_style: str = "jr_square",
+    scale: float = 1.0,
+    layer: str = "legend",
+) -> float:
+    """Draw a line-level icon badge ([A], (G), [M], etc.) and return its width."""
+    if not symbol:
+        w = 18.0 * scale
+        canvas.add(
+            layer,
+            f'<line x1="{fmt(cx - w / 2)}" y1="{fmt(cy)}" x2="{fmt(cx + w / 2)}" y2="{fmt(cy)}" '
+            f'stroke="{esc(color)}" stroke-width="{fmt(5.0 * scale)}" stroke-linecap="round"/>',
+        )
+        return w
+    if badge_style == "circle_ring":
+        r = 8.5 * scale
+        canvas.add(
+            layer,
+            f'<circle cx="{fmt(cx)}" cy="{fmt(cy)}" r="{fmt(r)}" fill="#FFFFFF" '
+            f'stroke="{esc(color)}" stroke-width="{fmt(2.6 * scale)}"/>'
+            f'<text x="{fmt(cx)}" y="{fmt(cy + 3.1 * scale)}" text-anchor="middle" '
+            f'font-size="{fmt(8.6 * scale)}" font-weight="800" fill="#111827">{esc(symbol)}</text>',
+        )
+        return r * 2 + 3.0
+    if badge_style == "circle_filled":
+        r = 8.5 * scale
+        tc = contrast_text_color(color)
+        canvas.add(
+            layer,
+            f'<circle cx="{fmt(cx)}" cy="{fmt(cy)}" r="{fmt(r)}" fill="{esc(color)}"/>'
+            f'<text x="{fmt(cx)}" y="{fmt(cy + 3.1 * scale)}" text-anchor="middle" '
+            f'font-size="{fmt(8.8 * scale)}" font-weight="800" fill="{tc}">{esc(symbol)}</text>',
+        )
+        return r * 2 + 2.0
+    # Default: JR square badge
+    s = 16.5 * scale
+    tc = contrast_text_color(color)
+    canvas.add(
+        layer,
+        f'<rect x="{fmt(cx - s / 2)}" y="{fmt(cy - s / 2)}" width="{fmt(s)}" height="{fmt(s)}" '
+        f'rx="{fmt(2.6 * scale)}" fill="{esc(color)}"/>'
+        f'<text x="{fmt(cx)}" y="{fmt(cy + 3.3 * scale)}" text-anchor="middle" '
+        f'font-size="{fmt(9.2 * scale)}" font-weight="800" fill="{tc}">{esc(symbol)}</text>',
+    )
+    return s + 2.0

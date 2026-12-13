@@ -1,0 +1,18 @@
+{
+  "name": "rail-route-map",
+  "displayName": "Rail & Transit Route Map Designer",
+  "version": "0.1.0",
+  "description": "Draws publication-grade train, subway, and transit route maps in SVG, PDF, PNG, and interactive HTML — supporting lines-and-stations schematics, service stopping-pattern diagrams (Nankai, Hankyu, LCD), and frequency (tph) maps across JR, Tokyo Metro, Toei, Osaka Metro, and London styles.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Fung Lam",
+    "url": "https://github.com/seventhmoon"
+  },
+  "homepage": "https://github.com/seventhmoon/rail-route-map",
+  "repository": "https://github.com/seventhmoon/rail-route-map",
+  "suggestedPrompts": [
+    "Draw a Hankyu-style horizontal split-pillar stopping pattern map for the Keihan Main Line",
+    "Create a London-style off-peak frequency (tph) route map for the MTR urban lines in SVG, PNG, and interactive HTML",
+    "Generate a JR West / Osaka Metro style octilinear route map for a regional rail network and export PDF + SVG"
+  ]
+}

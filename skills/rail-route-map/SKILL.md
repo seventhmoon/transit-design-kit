@@ -1,0 +1,102 @@
+---
+name: rail-route-map
+description: >-
+  Designs and renders publication-grade railway, metro, subway, and transit route maps
+  for any line, operator, or region in SVG, PDF, high-DPI PNG, interactive HTML, and
+  editable JSON. Supports lines-and-stations network schematics, service stopping-pattern
+  diagrams (Local, Rapid, Express, Limited Express), frequency-encoded (tph) maps,
+  in-car LCD strips, and geographic rail maps across authentic presets (Nankai, Hankyu,
+  JR East/Central/West/Hokkaido/Kyushu/Shikoku, Tokyo Metro, Toei Subway, Osaka Metro,
+  and London/Beck frequency style). Activate whenever the user asks to draw, design,
+  generate, or export a train, subway, metro, or transit route map or stopping diagram.
+---
+
+# Rail & Transit Route Map Designer (`rail-route-map`)
+
+Produce clean, deterministic, vector-accurate railway and transit route maps tailored to the exact **scope** (single line, corridor + branches, single operator, or multi-operator region), **information layer** (lines & stations only, service stopping patterns, train frequencies in `tph`, fare/IC zones, through-running), and **cartographic style** requested by the user.
+
+Never hand-write raw SVG path coordinates from scratch for multi-station transit maps. Always author a structured `.route-map.json` specification, validate it with [`validate_spec.py`](./scripts/validate_spec.py), compile it deterministically with [`render_route_map.py`](./scripts/render_route_map.py), and perform a visual QA pass on the rendered output.
+
+---
+
+## Workflow
+
+### Step 1: Select Layout Family & Visual Preset
+
+Match the user's goal to one of the **6 layout engines** and **10 operator presets** (see [Style Catalog](./references/style-catalog.md) for visual anatomy and official palettes):
+
+| Information Goal | `layout.type` | Recommended `style.preset` | Key Visual Grammar |
+| :--- | :--- | :--- | :--- |
+| **Corridor stopping patterns** (vertical spine + branches, Local/Express/Ltd. Exp. stop dots) | `vertical_corridor` | `nankai` | Parallel colored vertical service bands, solid `●` & conditional `○` stop dots, circular station-code rings (`NK01`), concentric 90°-curved through-branches, right-hand transfer callouts. |
+| **Horizontal stopping strip** (Japanese over-door / website service-tier comb diagram) | `horizontal_strip` | `hankyu` | Stacked horizontal service bars (`solid`, `pinstripe`, `dotted_center`, `chevron_left`/`right`) with vertical white **split-pillar station boxes** that span stopping services and gap cleanly over skipping services. |
+| **Single-line station & transfer strip** (in-car LCD / over-door line guide) | `in_car_lcd` | `in_car_lcd` | Dark header banner, thick horizontal line ribbon with sequential station-number badges (`G01`), optional inter-station travel minutes, angled bilingual names, and colored transfer chips below. |
+| **Regional or urban network schematic** (lines, stations, numbering, transfers, zones — no service breakdown) | `octilinear_network` | `jr_west`, `jr_east`, `jr_central`, `tokyo_subway`, `osaka_metro` | `0°/45°/90°` octilinear geometry with concentric rounded fillets, auto-bundled parallel shared corridors, Shinkansen sleeper tracks, dark hub boxes or white solid/dashed transfer capsules, water & IC zones. |
+| **Frequency-encoded network map** (stroke width = trains per hour `tph`) | `frequency_network` | `london_frequency` | Beck octilinear schematic where ribbon width (`1 tph` to `24+ tph`) & dashes (`irregular`, `no_off_peak`) encode service level, variable-width corridor packing, `=` termini, one-way arrows, 3-panel `tph` footer. |
+| **True-geography regional / tourist rail map** (`lat`/`lon` + Limited Express route cards) | `geographic_overlay` | `jr_regional` | Equirectangular `cos(lat)` projection over landmass/water polygons with regional station badges (`H75`, `JA01`, `Y01`) and Limited Express travel-time callout cards. |
+
+If the user has not specified whether they want **lines & stations only**, **service stopping patterns (Local/Rapid/Express)**, or **service frequency (`tph`)**, ask briefly before building large datasets.
+
+---
+
+### Step 2: Gather & Verify Transit Data
+
+- **Real-world line, operator, or region**: Follow the [Data Research Playbook](./references/data-research-playbook.md) to verify exact station order, official station codes (`JY17`, `M16`, `G01`, `NK32`, `HK08`, `CA68`), bilingual names (e.g. Kanji + English when requested), official hex line colors (reference palettes in [Style Catalog](./references/style-catalog.md)), through-running boundaries, and accurate service stopping matrices or off-peak `tph` frequencies.
+- **Custom or fictional system**: Design coherent station codes, distinct high-contrast line/service hex colors, and balanced schematic grid coordinates (`x`, `y` integer or half-integer steps where `0°`, `45°`, and `90°` alignments are favored).
+
+---
+
+### Step 3: Author & Validate `<name>.route-map.json`
+
+1. Read [Schema Reference](./references/schema.md) (and inspect the closest template in [`examples/`](./examples/)) to construct `<name>.route-map.json`.
+2. Save `<name>.route-map.json` alongside the target output files so the user retains an editable source specification.
+3. Run the deterministic validator before rendering:
+
+```bash
+python3 <path/to/skill>/scripts/validate_spec.py <name>.route-map.json
+```
+
+Fix all reported errors (unknown station IDs in `stops` or `lines`, invalid hex colors, missing coordinates) and review any coordinate-overlap warnings.
+
+---
+
+### Step 4: Render SVG, Interactive HTML, PDF, and High-DPI PNG
+
+Run [`render_route_map.py`](./scripts/render_route_map.py):
+
+```bash
+# Generate all 4 outputs (.svg, .html, .png, .pdf) in one step:
+python3 <path/to/skill>/scripts/render_route_map.py <name>.route-map.json --all
+
+# Or select specific outputs / override preset or PNG retina scale:
+python3 <path/to/skill>/scripts/render_route_map.py <name>.route-map.json \
+  --svg <name>.svg \
+  --html <name>.html \
+  --png <name>.png \
+  --pdf <name>.pdf \
+  --scale 2.0
+```
+
+All scripts use **100% Python 3 standard library** (zero `pip install` required). [`export_map.py`](./scripts/export_map.py) automatically uses `resvg`, `rsvg-convert`, `inkscape`, headless Chrome/Chromium/Edge/Brave, or macOS `qlmanage` for vector PDF and retina PNG generation.
+
+---
+
+### Step 5: Mandatory Visual Cartographic QA
+
+Always inspect the rendered `.png` (or `.pdf`) visually with `read_file` before presenting results to the user. Check every item below:
+
+1. **Zero text collisions**: No station label overlaps another station label, track line, interchange capsule, or legend border. Fix tight spots by setting explicit `label_pos` (`"N"`, `"NE"`, `"E"`, `"SE"`, `"S"`, `"SW"`, `"W"`, `"NW"`, `"angle_ne"`, `"angle_se"`) or increasing `grid_size` / `station_pitch`.
+2. **Clean octilinear geometry**: Network corridors run strictly at `0°`, `45°`, or `90°` with smooth concentric corner arcs. Add `"waypoints": {"stationA->stationB": [[x, y]]}` wherever an auto-routed knee crosses another line awkwardly.
+3. **Accurate stopping & branch semantics**:
+   - In `vertical_corridor`: verify through-running services curve smoothly onto branches while trunk-only services continue straight, and conditional stops (`○`) have an explanatory `meta.conditional_note`.
+   - In `horizontal_strip`: verify skipping services pass cleanly through open gaps in split station pillars while stopping services are covered by white pillar islands.
+   - In `frequency_network`: verify `tph` stroke widths reflect branch splitting accurately (using per-branch `segments` on lines that divide).
+4. Re-run `render_route_map.py` after any layout adjustment and re-verify the updated PNG.
+
+---
+
+## Bundled References & Examples
+
+- **[Schema Reference](./references/schema.md)** — Complete JSON structure for `meta`, `style`, `layout`, `stations`, `services`, `branches`, `lines`, `context_lines`, `transfer_clusters`, `zones`, `water_bodies`, `annotations`, and `service_cards`.
+- **[Style Catalog & Official Palettes](./references/style-catalog.md)** — Cartographic rules and official hex color / numbering tables for Nankai, Hankyu, JR East, JR Central, JR West, JR Kyushu, JR Hokkaido, JR Shikoku, Tokyo Metro, Toei Subway, Osaka Metro, and London TfL / National Rail.
+- **[Data Research Playbook](./references/data-research-playbook.md)** — Best practices for sourcing accurate station lists, stopping patterns, through-services, and train frequencies.
+- **[Runnable Examples](./examples/)** — Six complete `.route-map.json` reference specs covering every layout engine.

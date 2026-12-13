@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1261" height="326" viewBox="0 0 1261 326" role="img" aria-label="Tokyo Metro Ginza Line  東京メトロ銀座線">
+  <title>Tokyo Metro Ginza Line  東京メトロ銀座線</title>
+  <defs>
+    <style>
+      svg { font-family: 'Inter', 'Helvetica Neue', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Yu Gothic', Arial, sans-serif; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+      .halo { paint-order: stroke fill; stroke: #F8FAFC; stroke-width: 3.6px; stroke-linejoin: round; stroke-linecap: round; }
+      .halo-white { paint-order: stroke fill; stroke: #FFFFFF; stroke-width: 3.4px; stroke-linejoin: round; }
+      .station-node { cursor: pointer; }
+      .route-track, .service-band { transition: opacity 0.18s ease; }
+    </style>
+    <filter id="shadow-soft" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+    <pattern id="hatch-cable" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#FFFFFF" stroke-width="2.2"/></pattern>
+  </defs>
+  <rect id="canvas-bg" x="0" y="0" width="1261" height="326" fill="#F8FAFC"/>
+  <g id="layer-backdrop">
+    <rect x="0" y="0" width="1261" height="64" fill="#0F172A"/>
+    <rect x="0" y="59" width="1261" height="5" fill="#FF9500"/>
+  </g>
+  <g id="layer-tracks">
+    <line class="route-track" data-line-id="ginza" x1="70" y1="198" x2="1186" y2="198" stroke="#FF9500" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  <g id="layer-stations">
+    <g class="station-node" data-station-id="g01"><circle cx="70" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="70" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="70" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">01</text></g>
+    <g class="station-node" data-station-id="g02"><circle cx="132" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="132" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="132" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">02</text></g>
+    <g class="station-node" data-station-id="g03"><circle cx="194" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="194" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="194" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">03</text></g>
+    <g class="station-node" data-station-id="g04"><circle cx="256" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="256" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="256" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">04</text></g>
+    <g class="station-node" data-station-id="g05"><circle cx="318" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="318" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="318" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">05</text></g>
+    <g class="station-node" data-station-id="g06"><circle cx="380" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="380" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="380" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">06</text></g>
+    <g class="station-node" data-station-id="g07"><circle cx="442" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="442" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="442" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">07</text></g>
+    <g class="station-node" data-station-id="g08"><circle cx="504" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="504" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="504" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">08</text></g>
+    <g class="station-node" data-station-id="g09"><circle cx="566" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="566" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="566" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">09</text></g>
+    <g class="station-node" data-station-id="g10"><circle cx="628" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="628" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="628" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">10</text></g>
+    <g class="station-node" data-station-id="g11"><circle cx="690" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="690" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="690" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">11</text></g>
+    <g class="station-node" data-station-id="g12"><circle cx="752" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="752" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="752" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">12</text></g>
+    <g class="station-node" data-station-id="g13"><circle cx="814" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="814" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="814" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">13</text></g>
+    <g class="station-node" data-station-id="g14"><circle cx="876" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="876" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="876" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">14</text></g>
+    <g class="station-node" data-station-id="g15"><circle cx="938" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="938" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="938" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">15</text></g>
+    <g class="station-node" data-station-id="g16"><circle cx="1000" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="1000" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="1000" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">16</text></g>
+    <g class="station-node" data-station-id="g17"><circle cx="1062" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="1062" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="1062" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">17</text></g>
+    <g class="station-node" data-station-id="g18"><circle cx="1124" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="1124" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="1124" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">18</text></g>
+    <g class="station-node" data-station-id="g19"><circle cx="1186" cy="198" r="12.39" fill="#FFFFFF" stroke="#FF9500" stroke-width="2.83"/><text x="1186" y="195.29" text-anchor="middle" font-size="7.32" font-weight="700" fill="#111827">G</text><text x="1186" y="205.08" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">19</text></g>
+  </g>
+  <g id="layer-labels">
+    <text x="101" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">2m</text>
+    <text x="163" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">2m</text>
+    <text x="225" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">2m</text>
+    <text x="287" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">2m</text>
+    <text x="349" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">2m</text>
+    <text x="411" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">2m</text>
+    <text x="473" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">2m</text>
+    <text x="535" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">2m</text>
+    <text x="597" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">2m</text>
+    <text x="659" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">1m</text>
+    <text x="721" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">2m</text>
+    <text x="783" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">1m</text>
+    <text x="845" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">2m</text>
+    <text x="907" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">2m</text>
+    <text x="969" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">1m</text>
+    <text x="1031" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">2m</text>
+    <text x="1093" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">2m</text>
+    <text x="1155" y="201.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111827">2m</text>
+    <g class="station-node" data-station-id="g01" transform="translate(70,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Shibuya</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">渋谷</text></g>
+    <g class="station-node" data-station-id="g02" transform="translate(132,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Omote-sando</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">表参道</text></g>
+    <g class="station-node" data-station-id="g03" transform="translate(194,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Gaienmae</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">外苑前</text></g>
+    <g class="station-node" data-station-id="g04" transform="translate(256,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Aoyama-itchome</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">青山一丁目</text></g>
+    <g class="station-node" data-station-id="g05" transform="translate(318,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Akasaka-mitsuke</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">赤坂見附</text></g>
+    <g class="station-node" data-station-id="g06" transform="translate(380,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Tameike-sanno</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">溜池山王</text></g>
+    <g class="station-node" data-station-id="g07" transform="translate(442,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Toranomon</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">虎ノ門</text></g>
+    <g class="station-node" data-station-id="g08" transform="translate(504,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Shimbashi</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">新橋</text></g>
+    <g class="station-node" data-station-id="g09" transform="translate(566,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Ginza</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">銀座</text></g>
+    <g class="station-node" data-station-id="g10" transform="translate(628,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Kyobashi</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">京橋</text></g>
+    <g class="station-node" data-station-id="g11" transform="translate(690,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Nihombashi</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">日本橋</text></g>
+    <g class="station-node" data-station-id="g12" transform="translate(752,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Mitsukoshimae</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">三越前</text></g>
+    <g class="station-node" data-station-id="g13" transform="translate(814,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Kanda</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">神田</text></g>
+    <g class="station-node" data-station-id="g14" transform="translate(876,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Suehirocho</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">末広町</text></g>
+    <g class="station-node" data-station-id="g15" transform="translate(938,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Ueno-hirokoji</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">上野広小路</text></g>
+    <g class="station-node" data-station-id="g16" transform="translate(1000,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Ueno</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">上野</text></g>
+    <g class="station-node" data-station-id="g17" transform="translate(1062,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Inaricho</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">稲荷町</text></g>
+    <g class="station-node" data-station-id="g18" transform="translate(1124,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Tawaramachi</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">田原町</text></g>
+    <g class="station-node" data-station-id="g19" transform="translate(1186,170) rotate(-52)"><text x="0" y="0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F172A">Asakusa</text><text x="0" y="11.5" text-anchor="start" font-size="8.8" font-weight="600" fill="#475569">浅草</text></g>
+  </g>
+  <g id="layer-callouts">
+    <line x1="70" y1="211" x2="70" y2="265" stroke="#94A3B8" stroke-width="1.3"/>
+    <rect x="43.3" y="216" width="53.41" height="15.5" rx="4" fill="#8F76D6" stroke="#FFFFFF" stroke-width="1"/><text x="70" y="226.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">Z Hanzomon</text>
+    <rect x="41" y="237" width="58" height="15.5" rx="4" fill="#9C5E31" stroke="#FFFFFF" stroke-width="1"/><text x="70" y="247.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">F Fukutoshin</text>
+    <rect x="41.63" y="258" width="56.75" height="15.5" rx="4" fill="#69A81D" stroke="#FFFFFF" stroke-width="1"/><text x="70" y="268.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">JY Yamanote</text>
+    <line x1="132" y1="211" x2="132" y2="244" stroke="#94A3B8" stroke-width="1.3"/>
+    <rect x="108.36" y="216" width="47.29" height="15.5" rx="4" fill="#00BB85" stroke="#FFFFFF" stroke-width="1"/><text x="132" y="226.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">C Chiyoda</text>
+    <rect x="105.3" y="237" width="53.41" height="15.5" rx="4" fill="#8F76D6" stroke="#FFFFFF" stroke-width="1"/><text x="132" y="247.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">Z Hanzomon</text>
+    <line x1="256" y1="211" x2="256" y2="244" stroke="#94A3B8" stroke-width="1.3"/>
+    <rect x="229.3" y="216" width="53.41" height="15.5" rx="4" fill="#8F76D6" stroke="#FFFFFF" stroke-width="1"/><text x="256" y="226.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">Z Hanzomon</text>
+    <rect x="228.02" y="237" width="55.95" height="15.5" rx="4" fill="#CE045B" stroke="#FFFFFF" stroke-width="1"/><text x="256" y="247.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">E Toei Oedo</text>
+    <line x1="318" y1="211" x2="318" y2="265" stroke="#94A3B8" stroke-width="1.3"/>
+    <rect x="289" y="216" width="58" height="15.5" rx="4" fill="#F62E36" stroke="#FFFFFF" stroke-width="1"/><text x="318" y="226.5" text-anchor="middle" font-size="7.31" font-weight="800" fill="#FFFFFF">M Marunouchi</text>
+    <rect x="289.11" y="237" width="57.78" height="15.5" rx="4" fill="#C1A470" stroke="#FFFFFF" stroke-width="1"/><text x="318" y="247.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#111827">Y Yurakucho</text>
+    <rect x="293.48" y="258" width="49.03" height="15.5" rx="4" fill="#00AC9B" stroke="#FFFFFF" stroke-width="1"/><text x="318" y="268.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">N Namboku</text>
+    <line x1="380" y1="211" x2="380" y2="244" stroke="#94A3B8" stroke-width="1.3"/>
+    <rect x="355.48" y="216" width="49.03" height="15.5" rx="4" fill="#00AC9B" stroke="#FFFFFF" stroke-width="1"/><text x="380" y="226.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">N Namboku</text>
+    <rect x="356.36" y="237" width="47.29" height="15.5" rx="4" fill="#00BB85" stroke="#FFFFFF" stroke-width="1"/><text x="380" y="247.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">C Chiyoda</text>
+    <line x1="504" y1="211" x2="504" y2="244" stroke="#94A3B8" stroke-width="1.3"/>
+    <rect x="475" y="216" width="58" height="15.5" rx="4" fill="#EC6E65" stroke="#FFFFFF" stroke-width="1"/><text x="504" y="226.5" text-anchor="middle" font-size="6.58" font-weight="800" fill="#FFFFFF">A Toei Asakusa</text>
+    <rect x="475" y="237" width="58" height="15.5" rx="4" fill="#008940" stroke="#FFFFFF" stroke-width="1"/><text x="504" y="247.5" text-anchor="middle" font-size="7.29" font-weight="800" fill="#FFFFFF">SMB JR Lines</text>
+    <line x1="566" y1="211" x2="566" y2="244" stroke="#94A3B8" stroke-width="1.3"/>
+    <rect x="537" y="216" width="58" height="15.5" rx="4" fill="#F62E36" stroke="#FFFFFF" stroke-width="1"/><text x="566" y="226.5" text-anchor="middle" font-size="7.31" font-weight="800" fill="#FFFFFF">M Marunouchi</text>
+    <rect x="545.42" y="237" width="41.16" height="15.5" rx="4" fill="#8E8E87" stroke="#FFFFFF" stroke-width="1"/><text x="566" y="247.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">H Hibiya</text>
+    <line x1="690" y1="211" x2="690" y2="244" stroke="#94A3B8" stroke-width="1.3"/>
+    <rect x="670.73" y="216" width="38.54" height="15.5" rx="4" fill="#009BBF" stroke="#FFFFFF" stroke-width="1"/><text x="690" y="226.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">T Tozai</text>
+    <rect x="661" y="237" width="58" height="15.5" rx="4" fill="#EC6E65" stroke="#FFFFFF" stroke-width="1"/><text x="690" y="247.5" text-anchor="middle" font-size="6.58" font-weight="800" fill="#FFFFFF">A Toei Asakusa</text>
+    <line x1="752" y1="211" x2="752" y2="244" stroke="#94A3B8" stroke-width="1.3"/>
+    <rect x="725.3" y="216" width="53.41" height="15.5" rx="4" fill="#8F76D6" stroke="#FFFFFF" stroke-width="1"/><text x="752" y="226.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">Z Hanzomon</text>
+    <rect x="723" y="237" width="58" height="15.5" rx="4" fill="#0070B9" stroke="#FFFFFF" stroke-width="1"/><text x="752" y="247.5" text-anchor="middle" font-size="6.9" font-weight="800" fill="#FFFFFF">JO Sobu Rapid</text>
+    <line x1="814" y1="211" x2="814" y2="244" stroke="#94A3B8" stroke-width="1.3"/>
+    <rect x="785" y="216" width="58" height="15.5" rx="4" fill="#F15A22" stroke="#FFFFFF" stroke-width="1"/><text x="814" y="226.5" text-anchor="middle" font-size="7.02" font-weight="800" fill="#FFFFFF">JC Chuo Rapid</text>
+    <rect x="785.63" y="237" width="56.75" height="15.5" rx="4" fill="#69A81D" stroke="#FFFFFF" stroke-width="1"/><text x="814" y="247.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">JY Yamanote</text>
+    <line x1="938" y1="211" x2="938" y2="244" stroke="#94A3B8" stroke-width="1.3"/>
+    <rect x="917.42" y="216" width="41.16" height="15.5" rx="4" fill="#8E8E87" stroke="#FFFFFF" stroke-width="1"/><text x="938" y="226.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">H Hibiya</text>
+    <rect x="910.02" y="237" width="55.95" height="15.5" rx="4" fill="#CE045B" stroke="#FFFFFF" stroke-width="1"/><text x="938" y="247.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">E Toei Oedo</text>
+    <line x1="1000" y1="211" x2="1000" y2="244" stroke="#94A3B8" stroke-width="1.3"/>
+    <rect x="979.42" y="216" width="41.16" height="15.5" rx="4" fill="#8E8E87" stroke="#FFFFFF" stroke-width="1"/><text x="1000" y="226.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">H Hibiya</text>
+    <rect x="971" y="237" width="58" height="15.5" rx="4" fill="#008940" stroke="#FFFFFF" stroke-width="1"/><text x="1000" y="247.5" text-anchor="middle" font-size="6.31" font-weight="800" fill="#FFFFFF">UEN Shinkansen</text>
+    <line x1="1186" y1="211" x2="1186" y2="244" stroke="#94A3B8" stroke-width="1.3"/>
+    <rect x="1157" y="216" width="58" height="15.5" rx="4" fill="#EC6E65" stroke="#FFFFFF" stroke-width="1"/><text x="1186" y="226.5" text-anchor="middle" font-size="6.58" font-weight="800" fill="#FFFFFF">A Toei Asakusa</text>
+    <rect x="1157" y="237" width="58" height="15.5" rx="4" fill="#0F6CC8" stroke="#FFFFFF" stroke-width="1"/><text x="1186" y="247.5" text-anchor="middle" font-size="6.05" font-weight="800" fill="#FFFFFF">TS Tobu Skytree</text>
+  </g>
+  <g id="layer-legend">
+    <circle cx="36" cy="29.44" r="11.48" fill="#FFFFFF" stroke="#FF9500" stroke-width="3.51"/><text x="36" y="33.62" text-anchor="middle" font-size="11.61" font-weight="800" fill="#111827">G</text>
+    <text x="61.95" y="29" font-size="18.5" font-weight="800" fill="#FFFFFF">Tokyo Metro Ginza Line  東京メトロ銀座線</text>
+    <text x="61.95" y="47" font-size="11" font-weight="500" fill="#CBD5E1">G01 Shibuya ⇔ G19 Asakusa · In-Car Route &amp; Transfer Guide (approx. 34 min end-to-end)</text>
+  </g>
+</svg>
