@@ -26,10 +26,16 @@ def _normalize_stops(service: Dict[str, Any]) -> Dict[str, str]:
     out: Dict[str, str] = {}
     if isinstance(raw, dict):
         for sid, val in raw.items():
-            if val in (True, "stop", "solid", "all", 1):
+            if val in (True, "stop", "solid", "all", "origin", "here", 1) or (
+                isinstance(val, (int, float)) and not isinstance(val, bool)
+            ):
                 out[str(sid)] = "stop"
             elif val in ("conditional", "partial", "peak", "hollow", "limited"):
                 out[str(sid)] = "conditional"
+            elif isinstance(val, dict):
+                st = str(val.get("type", "stop")).lower()
+                if st not in ("pass", "skip"):
+                    out[str(sid)] = "conditional" if st in ("conditional", "partial", "peak", "hollow") else "stop"
     elif isinstance(raw, list):
         for item in raw:
             if isinstance(item, str):

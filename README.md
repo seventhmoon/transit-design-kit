@@ -34,10 +34,11 @@ Every map can be emitted in four synchronized formats:
 
 ---
 
-## 6 Layout Engines &amp; 34 Operator Presets
+## 7 Layout Engines &amp; 35 Operator Presets
 
 | Layout Engine (`layout.type`) | Built-in Presets (`style.preset`) | Best For &amp; Signature Cartography |
 | :--- | :--- | :--- |
+| **`platform_guide`** | `jr_east_platform` | JR East platform pillar guide: platform number banner (`1·2`), origin-centric `当駅` highlight + arrow, **cumulative travel-minute stop circles** (`38`, `69`, `84`), **45° split-and-rejoin parallel corridors** (framing a center loop like Yamanote), full-width dark hub bars, thin companion transfer lines, and bottom tail splits. |
 | **`vertical_corridor`** | `nankai`, `odakyu`, `keisei`, `keikyu`, `meitetsu`, `nishitetsu` | Parallel vertical service bands, solid `●` &amp; conditional `○` stop markers, circular station-code rings (`NK01`), concentric 90°-curved merging &amp; diverging branches, cable-car hatching, right-hand transfer hairlines. |
 | **`horizontal_strip`** | `hankyu`, `keihan`, `hanshin`, `keio`, `tobu`, `seibu`, `sotetsu` | Stacked horizontal service bars (`solid`, `pinstripe`, `dotted_center`, `chevron_left`/`right`) with vertical **split-pillar station boxes** that physically span stopping services and gap cleanly over passing services. |
 | **`in_car_lcd`** | `in_car_lcd` | Single-line over-door / in-car LCD strip with dark header banner, sequential station badges (`G01`), inter-station travel minutes, angled bilingual names, and colored transfer chips below. |
@@ -51,7 +52,12 @@ Covers **all 16 Major Japanese Private Railways (`大手私鉄`)**, all **6 JR p
 
 ## Preview Gallery
 
-### 1. Vertical Corridor Stopping-Pattern Matrix (`nankai` preset)
+### 1. Platform Stopping &amp; Travel-Time Guide (`jr_east_platform` preset)
+<p align="center">
+  <img src="assets/previews/jr-east-kumagaya-platform.svg" width="620" alt="JR East Kumagaya Platform Takasaki Line Travel-Time & Stopping Guide Preview">
+</p>
+
+### 2. Vertical Corridor Stopping-Pattern Matrix (`nankai` preset)
 <p align="center">
   <img src="assets/previews/nankai-airport-corridor.svg" width="680" alt="Nankai Vertical Corridor Stopping Map Preview">
 </p>
@@ -174,7 +180,7 @@ rail-route-map/
         │   ├── schema.md                           # Full .route-map.json specification
         │   ├── style-catalog.md                    # Cartographic rules & official hex palettes
         │   └── data-research-playbook.md           # Live open-data & transit accuracy checklist
-        └── examples/                               # 10 runnable showcase specifications
+        └── examples/                               # 11 runnable showcase specifications
 ```
 
 ---

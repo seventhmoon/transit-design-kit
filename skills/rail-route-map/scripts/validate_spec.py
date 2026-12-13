@@ -106,7 +106,34 @@ def validate_spec_dict(spec: Dict[str, Any]) -> Tuple[List[str], List[str]]:
                 if bs not in station_ids:
                     errors.append(f"{bctx}.stations[{bsi}] references unknown station id '{bs}'.")
 
-    # Check services (corridor / strip layouts)
+    # Register corridor tail_branches stations (platform_guide)
+    corridor = spec.get("corridor") or {}
+    for bi, tb in enumerate(corridor.get("tail_branches") or []):
+        tbctx = f"corridor.tail_branches[{bi}]"
+        _check_color(tb.get("color"), f"{tbctx}.color", errors)
+        for bsi, bs in enumerate(tb.get("stations") or []):
+            if isinstance(bs, dict):
+                bsid = bs.get("id")
+                if not bsid:
+                    errors.append(f"{tbctx}.stations[{bsi}] missing `id`.")
+                else:
+                    station_ids.add(bsid)
+            elif isinstance(bs, str):
+                if bs not in station_ids:
+                    errors.append(f"{tbctx}.stations[{bsi}] references unknown station id '{bs}'.")
+
+    # Check corridor station references
+    for sec_name in ("top", "bottom"):
+        for sid in corridor.get(sec_name) or []:
+            if str(sid) not in station_ids:
+                errors.append(f"corridor.{sec_name} references unknown station id '{sid}'.")
+    split_cfg = corridor.get("split") or {}
+    for arm in ("left", "right"):
+        for sid in split_cfg.get(arm) or []:
+            if str(sid) not in station_ids:
+                errors.append(f"corridor.split.{arm} references unknown station id '{sid}'.")
+
+    # Check services (corridor / strip / platform_guide layouts)
     services = spec.get("services") or []
     for si, sv in enumerate(services):
         sctx = f"services[{si}] ({sv.get('id', '')})"

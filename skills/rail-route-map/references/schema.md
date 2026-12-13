@@ -48,7 +48,8 @@ Every map compiled by `render_route_map.py` is driven by a declarative UTF-8 JSO
 ## 1. `style` & `layout`
 
 ### `style.preset`
-Selects operator-authentic defaults across **34 built-in presets** (any token can be overridden in `style` or `layout`):
+Selects operator-authentic defaults across **35 built-in presets** (any token can be overridden in `style` or `layout`):
+- **Platform Travel-Time Guide (`platform_guide`)**: `"jr_east_platform"` (origin-centric cumulative travel-minute circles, 45° split-and-rejoin corridors, center loop, thin companion transfer lines, dark hub bars)
 - **Japanese Major Private Railways (all 16 Ote-Shitetsu + Toei)**:
   - Corridor (`vertical_corridor`): `"nankai"`, `"odakyu"`, `"keisei"`, `"keikyu"`, `"meitetsu"`, `"nishitetsu"`
   - Split-Pillar Strip (`horizontal_strip`): `"hankyu"`, `"keihan"`, `"hanshin"`, `"keio"`, `"tobu"`, `"seibu"`, `"sotetsu"`
@@ -75,7 +76,7 @@ Selects operator-authentic defaults across **34 built-in presets** (any token ca
 ### Common Style & Layout Overrides
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `layout.type` | string | `"vertical_corridor"`, `"horizontal_strip"`, `"in_car_lcd"`, `"octilinear_network"`, `"frequency_network"`, or `"geographic_overlay"`. |
+| `layout.type` | string | `"vertical_corridor"`, `"horizontal_strip"`, `"in_car_lcd"`, `"platform_guide"`, `"octilinear_network"`, `"frequency_network"`, or `"geographic_overlay"`. |
 | `style.badge_style` | string | `"circle_ring"`, `"filled_pill"`, `"jr_square"`, `"dot"`, or `"tick"`. |
 | `style.hub_style` | string | `"dark_capsule"` (JR style dark box with white name inside) or `"white_capsule"` / `"transfer_frame"`. |
 | `style.legend_position` | string | `"left"`, `"top"`, `"bottom"`, or `"bottom_frequency"`. |

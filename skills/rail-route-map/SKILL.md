@@ -5,11 +5,12 @@ description: >-
   for any line, operator, or region in SVG, PDF, high-DPI PNG, interactive HTML, and
   editable JSON. Supports lines-and-stations network schematics, service stopping-pattern
   diagrams (Local, Rapid, Express, Limited Express), frequency-encoded (tph) maps,
-  in-car LCD strips, and geographic rail maps across 34 authentic presets (all 16 Japanese
-  Major Private Railways, all 6 JR companies, Tokyo/Toei/Osaka Subways, London TfL/Beck,
-  NYC Subway, Paris Metro, Berlin U/S-Bahn, Hong Kong MTR, Taipei MRT, Singapore MRT,
-  Seoul Metro, and Swiss SBB). Activate whenever the user asks to draw, design, generate,
-  or export a train, subway, metro, or transit route map or stopping diagram.
+  in-car LCD strips, JR East platform travel-time guides, and geographic rail maps across
+  35 authentic presets (all 16 Japanese Major Private Railways, all 6 JR companies,
+  Tokyo/Toei/Osaka Subways, London TfL/Beck, NYC Subway, Paris Metro, Berlin U/S-Bahn,
+  Hong Kong MTR, Taipei MRT, Singapore MRT, Seoul Metro, and Swiss SBB). Activate whenever
+  the user asks to draw, design, generate, or export a train, subway, metro, or transit
+  route map or stopping diagram.
 ---
 
 # Rail & Transit Route Map Designer (`rail-route-map`)
@@ -24,10 +25,11 @@ Never hand-write raw SVG path coordinates from scratch for multi-station transit
 
 ### Step 1: Select Layout Family & Visual Preset
 
-Match the user's goal to one of the **6 layout engines** and **34 operator presets** (see [Style Catalog](./references/style-catalog.md) for visual anatomy and official palettes):
+Match the user's goal to one of the **7 layout engines** and **35 operator presets** (see [Style Catalog](./references/style-catalog.md) for visual anatomy and official palettes):
 
 | Information Goal | `layout.type` | Recommended `style.preset` | Key Visual Grammar |
 | :--- | :--- | :--- | :--- |
+| **Platform stopping & travel-time guide** (origin-centric cumulative minutes, split-and-rejoin diamond + feeder lines) | `platform_guide` | `jr_east_platform` | JR East platform pillar header (`1·2`), "You Are Here" (`当駅`) highlight bar + arrow, cumulative travel-minute stop circles (`38`, `69`, `84`), 45° split-and-rejoin parallel corridors (e.g. Shonan-Shinjuku / Ueno-Tokyo framing Yamanote loop), dark hub bars, thin companion transfer lines. |
 | **Corridor stopping patterns** (vertical spine + branches, Local/Express/Ltd. Exp. stop dots) | `vertical_corridor` | `nankai`, `odakyu`, `keisei`, `keikyu`, `meitetsu`, `nishitetsu` | Parallel colored vertical service bands, solid `●` & conditional `○` stop dots, circular station-code rings (`NK01`), concentric 90°-curved merging/diverging branches, right-hand transfer callouts. |
 | **Horizontal stopping strip** (Japanese over-door / website service-tier comb diagram) | `horizontal_strip` | `hankyu`, `keihan`, `hanshin`, `keio`, `tobu`, `seibu`, `sotetsu` | Stacked horizontal service bars (`solid`, `pinstripe`, `dotted_center`, `chevron_left`/`right`) with vertical white **split-pillar station boxes** that span stopping services and gap cleanly over skipping services. |
 | **Single-line station & transfer strip** (in-car LCD / over-door line guide) | `in_car_lcd` | `in_car_lcd` | Dark header banner, thick horizontal line ribbon with sequential station-number badges (`G01`), optional inter-station travel minutes, angled bilingual names, and colored transfer chips below. |
@@ -105,4 +107,4 @@ Always inspect the rendered `.png` (or `.pdf`) visually with `read_file` before 
 - **[Schema Reference](./references/schema.md)** — Complete JSON structure for `meta`, `style`, `layout`, `stations`, `services`, `branches`, `lines`, `context_lines`, `transfer_clusters`, `zones`, `water_bodies`, `annotations`, and `service_cards`.
 - **[Style Catalog & Official Palettes](./references/style-catalog.md)** — Cartographic rules and official hex color / numbering tables for all 16 Japanese Major Private Railways, all 6 JR passenger companies, Tokyo Metro, Toei Subway, Osaka Metro, and 10 international transit systems.
 - **[Data Research Playbook](./references/data-research-playbook.md)** — Best practices for sourcing accurate station lists, stopping patterns, through-services, and train frequencies.
-- **[Runnable Examples](./examples/)** — Ten complete `.route-map.json` reference specs covering every layout engine.
+- **[Runnable Examples](./examples/)** — Eleven complete `.route-map.json` reference specs covering every layout engine.

@@ -19,7 +19,7 @@ def build_interactive_html(svg_text: str, spec: Dict[str, Any], style: Dict[str,
     station_map: Dict[str, Dict[str, Any]] = {}
     for s in spec.get("stations") or []:
         station_map[s["id"]] = dict(s)
-    for br in spec.get("branches") or []:
+    for br in (spec.get("branches") or []) + ((spec.get("corridor") or {}).get("tail_branches") or []):
         for bs in br.get("stations") or []:
             if isinstance(bs, dict) and bs["id"] not in station_map:
                 station_map[bs["id"]] = dict(bs)

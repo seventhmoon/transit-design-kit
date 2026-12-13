@@ -1,0 +1,290 @@
+{
+  "meta": {
+    "platform": "1·2",
+    "title": "高崎線 上り",
+    "direction_label": "大宮・東京・新宿・横浜方面",
+    "subtitle": "Takasaki Line Upbound (Shonan-Shinjuku & Ueno-Tokyo Lines)",
+    "operator": "JR East",
+    "origin_badge": "当駅",
+    "origin_station": "kumagaya",
+    "footnote": "※ 円内の数字は熊谷駅からの目安所要時間（分）です。列車・時間帯により異なります。 / Numbers inside circles show approximate travel minutes from Kumagaya."
+  },
+  "style": {
+    "preset": "jr_east_platform"
+  },
+  "layout": {
+    "type": "platform_guide",
+    "station_pitch": 27,
+    "band_pitch": 20,
+    "track_width": 14,
+    "split_gap": 228
+  },
+  "stations": [
+    { "id": "kumagaya", "name": "熊谷", "name_secondary": "Kumagaya", "origin": true, "hub": true },
+    { "id": "gyoda", "name": "行田", "name_secondary": "Gyoda" },
+    { "id": "fukiage", "name": "吹上", "name_secondary": "Fukiage" },
+    { "id": "kita_konosu", "name": "北鴻巣", "name_secondary": "Kita-Konosu" },
+    { "id": "konosu", "name": "鴻巣", "name_secondary": "Konosu" },
+    { "id": "kitamoto", "name": "北本", "name_secondary": "Kitamoto" },
+    { "id": "okegawa", "name": "桶川", "name_secondary": "Okegawa" },
+    { "id": "kita_ageo", "name": "北上尾", "name_secondary": "Kita-Ageo" },
+    { "id": "ageo", "name": "上尾", "name_secondary": "Ageo" },
+    { "id": "miyahara", "name": "宮原", "name_secondary": "Miyahara" },
+    { "id": "omiya", "name": "大宮", "name_secondary": "Omiya", "hub": true },
+    { "id": "saitama_shintoshin", "name": "さいたま新都心", "name_secondary": "Saitama-Shintoshin" },
+    { "id": "urawa", "name": "浦和", "name_secondary": "Urawa", "hub": true },
+    { "id": "akabane", "name": "赤羽", "name_secondary": "Akabane", "hub": true },
+
+    { "id": "ikebukuro", "name": "池袋", "name_secondary": "Ikebukuro", "hub": true },
+    { "id": "shinjuku", "name": "新宿", "name_secondary": "Shinjuku", "hub": true },
+    { "id": "shibuya", "name": "渋谷", "name_secondary": "Shibuya", "hub": true },
+    { "id": "osaki", "name": "大崎", "name_secondary": "Osaki", "hub": true },
+    { "id": "musashi_kosugi", "name": "武蔵小杉", "name_secondary": "Musashi-Kosugi", "hub": true },
+
+    { "id": "oku", "name": "尾久", "name_secondary": "Oku" },
+    { "id": "ueno", "name": "上野", "name_secondary": "Ueno", "hub": true },
+    { "id": "tokyo", "name": "東京", "name_secondary": "Tokyo", "hub": true },
+    { "id": "shimbashi", "name": "新橋", "name_secondary": "Shimbashi", "hub": true },
+    { "id": "shinagawa", "name": "品川", "name_secondary": "Shinagawa", "hub": true },
+    { "id": "kawasaki", "name": "川崎", "name_secondary": "Kawasaki", "hub": true },
+
+    { "id": "yokohama", "name": "横浜", "name_secondary": "Yokohama", "hub": true },
+    { "id": "totsuka", "name": "戸塚", "name_secondary": "Totsuka", "hub": true },
+    { "id": "ofuna", "name": "大船", "name_secondary": "Ofuna", "hub": true },
+    { "id": "fujisawa", "name": "藤沢", "name_secondary": "Fujisawa" },
+    { "id": "chigasaki", "name": "茅ケ崎", "name_secondary": "Chigasaki" },
+    { "id": "hiratsuka", "name": "平塚", "name_secondary": "Hiratsuka" },
+    { "id": "kozu", "name": "国府津", "name_secondary": "Kozu" },
+    { "id": "odawara", "name": "小田原", "name_secondary": "Odawara", "hub": true },
+    { "id": "atami", "name": "熱海", "name_secondary": "Atami", "hub": true }
+  ],
+  "corridor": {
+    "top": [
+      "kumagaya", "gyoda", "fukiage", "kita_konosu", "konosu",
+      "kitamoto", "okegawa", "kita_ageo", "ageo", "miyahara",
+      "omiya", "saitama_shintoshin", "urawa", "akabane"
+    ],
+    "split": {
+      "left": ["ikebukuro", "shinjuku", "shibuya", "osaki", "musashi_kosugi"],
+      "right": ["oku", "ueno", "tokyo", "shimbashi", "shinagawa", "kawasaki"],
+      "center_loop": {
+        "name": "山手線",
+        "name_secondary": "Yamanote",
+        "color": "#80C342",
+        "stations_left": ["巣鴨", "高田馬場", "原宿", "恵比寿"],
+        "stations_right": ["日暮里", "秋葉原", "浜松町", "高輪GW"]
+      }
+    },
+    "bottom": [
+      "yokohama", "totsuka", "ofuna", "fujisawa",
+      "chigasaki", "hiratsuka", "kozu", "odawara", "atami"
+    ],
+    "tail_branches": [
+      {
+        "side": "left",
+        "name": "東海道線 (沼津方面)",
+        "color": "#F68B1E",
+        "services": ["utl_rapid", "utl_local"],
+        "stations": [
+          { "id": "kannami", "name": "函南", "name_secondary": "Kannami" },
+          { "id": "mishima", "name": "三島", "name_secondary": "Mishima" },
+          { "id": "numazu", "name": "沼津", "name_secondary": "Numazu", "hub": true }
+        ]
+      },
+      {
+        "side": "right",
+        "name": "伊東線 (伊東方面)",
+        "color": "#F68B1E",
+        "services": ["utl_local"],
+        "stations": [
+          { "id": "kinomiya", "name": "来宮", "name_secondary": "Kinomiya" },
+          { "id": "ajiro", "name": "網代", "name_secondary": "Ajiro" },
+          { "id": "ito", "name": "伊東", "name_secondary": "Ito", "hub": true }
+        ]
+      }
+    ]
+  },
+  "services": [
+    {
+      "id": "ssl_special_rapid",
+      "name": "特別快速",
+      "short_name": "特快",
+      "sublabel": "Special Rapid",
+      "group": "left",
+      "group_title": "高崎線（湘南新宿ライン）",
+      "group_subtitle": "Shonan-Shinjuku Line",
+      "color": "#B91C1C",
+      "stops": {
+        "kumagaya": "origin",
+        "konosu": 14,
+        "okegawa": 20,
+        "ageo": 25,
+        "omiya": 31,
+        "urawa": 37,
+        "akabane": 46,
+        "ikebukuro": 55,
+        "shinjuku": 60,
+        "shibuya": 66,
+        "osaki": 72,
+        "musashi_kosugi": 82,
+        "yokohama": 93,
+        "totsuka": 103,
+        "ofuna": 108,
+        "fujisawa": 113,
+        "chigasaki": 119,
+        "hiratsuka": 124,
+        "kozu": 132,
+        "odawara": 138
+      }
+    },
+    {
+      "id": "ssl_rapid",
+      "name": "快速(湘南新宿)",
+      "short_name": "快速",
+      "sublabel": "SSL Rapid",
+      "group": "left",
+      "color": "#DC2626",
+      "stops": {
+        "kumagaya": "origin",
+        "gyoda": 5,
+        "fukiage": 9,
+        "kita_konosu": 13,
+        "konosu": 17,
+        "kitamoto": 21,
+        "okegawa": 25,
+        "kita_ageo": 28,
+        "ageo": 31,
+        "miyahara": 35,
+        "omiya": 38,
+        "urawa": 44,
+        "akabane": 53,
+        "ikebukuro": 62,
+        "shinjuku": 68,
+        "shibuya": 74,
+        "osaki": 80,
+        "musashi_kosugi": 90,
+        "yokohama": 101,
+        "totsuka": 111,
+        "ofuna": 117,
+        "fujisawa": 122,
+        "chigasaki": 128,
+        "hiratsuka": 133,
+        "kozu": 142,
+        "odawara": 148
+      }
+    },
+    {
+      "id": "utl_rapid",
+      "name": "快速アーバン",
+      "short_name": "快速",
+      "sublabel": "Rapid Urban",
+      "group": "right",
+      "group_title": "高崎線（上野東京ライン）",
+      "group_subtitle": "Ueno-Tokyo Line",
+      "color": "#EA580C",
+      "stops": {
+        "kumagaya": "origin",
+        "konosu": 15,
+        "okegawa": 22,
+        "ageo": 27,
+        "omiya": 33,
+        "urawa": 39,
+        "akabane": 48,
+        "ueno": 58,
+        "tokyo": 64,
+        "shimbashi": 67,
+        "shinagawa": 73,
+        "kawasaki": 82,
+        "yokohama": 90,
+        "totsuka": 100,
+        "ofuna": 106,
+        "fujisawa": 111,
+        "chigasaki": 117,
+        "hiratsuka": 122,
+        "kozu": 131,
+        "odawara": 137,
+        "atami": 158,
+        "kannami": 166,
+        "mishima": 172,
+        "numazu": 178
+      }
+    },
+    {
+      "id": "utl_local",
+      "name": "普通(上野東京)",
+      "short_name": "普通",
+      "sublabel": "Local",
+      "group": "right",
+      "color": "#F59E0B",
+      "stops": {
+        "kumagaya": "origin",
+        "gyoda": 5,
+        "fukiage": 9,
+        "kita_konosu": 13,
+        "konosu": 17,
+        "kitamoto": 21,
+        "okegawa": 25,
+        "kita_ageo": 28,
+        "ageo": 31,
+        "miyahara": 35,
+        "omiya": 39,
+        "saitama_shintoshin": 41,
+        "urawa": 45,
+        "akabane": 54,
+        "oku": 59,
+        "ueno": 65,
+        "tokyo": 71,
+        "shimbashi": 74,
+        "shinagawa": 80,
+        "kawasaki": 89,
+        "yokohama": 97,
+        "totsuka": 107,
+        "ofuna": 113,
+        "fujisawa": 118,
+        "chigasaki": 124,
+        "hiratsuka": 129,
+        "kozu": 138,
+        "odawara": 144,
+        "atami": 166,
+        "kannami": 174,
+        "mishima": 180,
+        "numazu": 186,
+        "kinomiya": 169,
+        "ajiro": 179,
+        "ito": 189
+      }
+    }
+  ],
+  "companion_lines": [
+    {
+      "id": "saikyo",
+      "name": "埼京線",
+      "name_secondary": "Saikyo Line",
+      "color": "#00AC9A",
+      "side": "left",
+      "from_station": "omiya",
+      "to_station": "osaki",
+      "label_at": "urawa"
+    },
+    {
+      "id": "keihin_tohoku",
+      "name": "京浜東北線",
+      "name_secondary": "Keihin-Tohoku",
+      "color": "#00B2E5",
+      "side": "right",
+      "from_station": "omiya",
+      "to_station": "yokohama",
+      "label_at": "saitama_shintoshin"
+    },
+    {
+      "id": "yokosuka",
+      "name": "横須賀線",
+      "name_secondary": "Yokosuka Line",
+      "color": "#0070B9",
+      "side": "left",
+      "from_station": "musashi_kosugi",
+      "to_station": "ofuna",
+      "label_at": "totsuka"
+    }
+  ]
+}
