@@ -100,6 +100,45 @@ def _canonical_octilinear_knee(p1: Point, p2: Point, mode: str = "hv45") -> List
     return [p1, knee, p2]
 
 
+def _resolve_line_stop_map(
+    ln: Dict[str, Any],
+    seg: Dict[str, Any],
+    station_seq: Sequence[str],
+) -> Tuple[Dict[str, str], bool]:
+    """Resolve per-station stopping behavior ('stop' | 'conditional' | 'pass') along a network line/segment."""
+    raw_stops = seg.get("stops", ln.get("stops"))
+    raw_cond = seg.get("conditional_stops", ln.get("conditional_stops")) or []
+    raw_pass = seg.get("pass_stations", ln.get("pass_stations")) or []
+
+    has_filter = (raw_stops is not None) or bool(raw_cond) or bool(raw_pass)
+    if not has_filter:
+        return ({str(s): "stop" for s in station_seq}, False)
+
+    smap: Dict[str, str] = {}
+    if isinstance(raw_stops, dict):
+        for s in station_seq:
+            val = raw_stops.get(s)
+            if val in (True, "stop", "solid", "all", 1):
+                smap[str(s)] = "stop"
+            elif val in ("conditional", "partial", "peak", "hollow", "limited"):
+                smap[str(s)] = "conditional"
+            else:
+                smap[str(s)] = "pass"
+    elif isinstance(raw_stops, list):
+        stop_set = {str(x) for x in raw_stops}
+        for s in station_seq:
+            smap[str(s)] = "stop" if str(s) in stop_set else "pass"
+    else:
+        for s in station_seq:
+            smap[str(s)] = "stop"
+
+    for p in raw_pass:
+        smap[str(p)] = "pass"
+    for c in raw_cond:
+        smap[str(c)] = "conditional"
+    return (smap, True)
+
+
 def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas:
     layout_type = style.get("layout_type", "octilinear_network")
     is_freq = layout_type == "frequency_network"
@@ -123,7 +162,21 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
 
     # 1. Resolve Layout Margins (Left Sidebar / Top Header / Bottom Legend)
     legend_pos = style.get("legend_position", "bottom_frequency" if is_freq else "bottom")
-    left_sidebar_w = 290.0 if legend_pos == "left" else 0.0
+    if legend_pos == "left":
+        max_ln_w = max(
+            (
+                max(
+                    estimate_text_width(ln.get("name", ""), 10.6, bold=True),
+                    estimate_text_width(ln.get("name_secondary", ""), 8.8, bold=False),
+                )
+                for ln in primary_lines
+            ),
+            default=180.0,
+        )
+        title_w = estimate_text_width(title, 18.0, bold=True)
+        left_sidebar_w = max(295.0, max_ln_w + 84.0, title_w + 68.0)
+    else:
+        left_sidebar_w = 0.0
     top_header_h = 108.0 if legend_pos == "top" else 72.0
     if legend_pos == "bottom_frequency":
         n_ops = max(1, len(primary_lines))
@@ -154,8 +207,17 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
     map_max_y = max(all_ys) + pad_map * 0.85
 
     min_w = 980.0 if legend_pos in ("bottom_frequency", "left") else 820.0
+    left_min_h = 0.0
+    if legend_pos == "left":
+        any_stops_mode = any(
+            ("stops" in ln or "pass_stations" in ln or "conditional_stops" in ln)
+            or any(("stops" in sg or "pass_stations" in sg) for sg in (ln.get("segments") or []))
+            for ln in primary_lines
+        )
+        rows_px = sum(32.0 if ln.get("name_secondary") else 24.0 for ln in primary_lines)
+        left_min_h = 112.0 + rows_px + (136.0 if any_stops_mode else 24.0)
     canvas_w = max(min_w, float(style.get("width") or 0), map_max_x)
-    canvas_h = max(560.0, float(style.get("height") or 0), map_max_y + bottom_legend_h)
+    canvas_h = max(560.0, float(style.get("height") or 0), map_max_y + bottom_legend_h, left_min_h)
 
     canvas = SvgCanvas(canvas_w, canvas_h, style, title=title)
     station_by_id = {s["id"]: s for s in stations}
@@ -227,13 +289,17 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
             else:
                 sw = float(seg.get("width", ln.get("width", default_tw)))
                 sdash = seg.get("dasharray", ln.get("dasharray", ""))
+            s_str_list = [str(x) for x in s_stations]
+            stop_map, has_stop_filter = _resolve_line_stop_map(ln, seg, s_str_list)
             expanded_runs.append(
                 {
                     "line_index": li,
                     "line_id": lid,
                     "line": ln,
                     "run_index": len(expanded_runs),
-                    "stations": [str(x) for x in s_stations],
+                    "stations": s_str_list,
+                    "stop_map": stop_map,
+                    "has_stop_filter": has_stop_filter,
                     "color": seg.get("color", lcolor),
                     "width": sw,
                     "dasharray": sdash,
@@ -245,6 +311,8 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
                     "loop": bool(ln.get("loop", False)) and len(sub_segs) == 1,
                 }
             )
+
+    network_has_stopping_patterns = any(r["has_stop_filter"] for r in expanded_runs)
 
     # Map canonical undirected edge (min_u, max_v) -> list of (run_idx, hop_idx, forward_matches_canonical, width, line_index, explicit_offset)
     edge_users: Dict[Tuple[str, str], List[Tuple[int, int, bool, float, int, Optional[float]]]] = {}
@@ -308,15 +376,31 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
             shifted = offset_polyline(base_pts, off_px)
             hop_geoms.append((off_px, shifted, u, v))
 
-            # Record station visits (start & end tangent angle + shifted coordinates)
+            # Record station visits (start & end tangent angle + shifted coordinates + stop_type)
             if len(shifted) >= 2:
                 ang_u = math.degrees(math.atan2(shifted[1][1] - shifted[0][1], shifted[1][0] - shifted[0][0]))
                 ang_v = math.degrees(math.atan2(shifted[-1][1] - shifted[-2][1], shifted[-1][0] - shifted[-2][0]))
                 station_visits.setdefault(u, []).append(
-                    {"pt": shifted[0], "angle": ang_u, "color": run["color"], "width": run["width"], "line_id": run["line_id"]}
+                    {
+                        "pt": shifted[0],
+                        "angle": ang_u,
+                        "color": run["color"],
+                        "width": run["width"],
+                        "line_id": run["line_id"],
+                        "run_index": r_idx,
+                        "stop_type": run["stop_map"].get(u, "stop"),
+                    }
                 )
                 station_visits.setdefault(v, []).append(
-                    {"pt": shifted[-1], "angle": ang_v, "color": run["color"], "width": run["width"], "line_id": run["line_id"]}
+                    {
+                        "pt": shifted[-1],
+                        "angle": ang_v,
+                        "color": run["color"],
+                        "width": run["width"],
+                        "line_id": run["line_id"],
+                        "run_index": r_idx,
+                        "stop_type": run["stop_map"].get(v, "stop"),
+                    }
                 )
                 for pi in range(len(shifted) - 1):
                     segment_obstacles.append((shifted[pi], shifted[pi + 1], run["width"] * 0.5))
@@ -369,6 +453,20 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
                     layer="stations",
                 )
 
+    # Deduplicate station_visits per (sid, run_index) so interior nodes along a run get one averaged position
+    for sid_k, raw_vlist in list(station_visits.items()):
+        by_run: Dict[int, List[Dict[str, Any]]] = {}
+        for rv in raw_vlist:
+            by_run.setdefault(rv["run_index"], []).append(rv)
+        merged_v: List[Dict[str, Any]] = []
+        for r_i, group in by_run.items():
+            avg_x = sum(g["pt"][0] for g in group) / len(group)
+            avg_y = sum(g["pt"][1] for g in group) / len(group)
+            base_g = dict(group[0])
+            base_g["pt"] = (avg_x, avg_y)
+            merged_v.append(base_g)
+        station_visits[sid_k] = merged_v
+
     # 7. Draw Multi-Station Transfer Clusters (e.g., Umeda / Nishi-Umeda / Higashi-Umeda, Otemachi / Tokyo)
     placed_bboxes: List[Rect] = []
     clustered_sids: set[str] = set()
@@ -408,11 +506,20 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
         if sid not in st_xy:
             continue
         visits = station_visits.get(sid) or []
+        stopping_visits = [v for v in visits if v.get("stop_type", "stop") != "pass"]
+        passing_visits = [v for v in visits if v.get("stop_type", "stop") == "pass"]
         distinct_lines = {v["line_id"] for v in visits}
-        is_hub = bool(st.get("hub")) or bool(st.get("three_letter_code")) or (
-            hub_style == "dark_capsule" and len(distinct_lines) >= 3
+        distinct_stopping_lines = {v["line_id"] for v in stopping_visits}
+
+        is_hub = (
+            bool(st.get("hub"))
+            or (bool(st.get("three_letter_code")) and not passing_visits)
+            or (hub_style == "dark_capsule" and len(distinct_stopping_lines) >= 3 and not passing_visits and not network_has_stopping_patterns)
         )
-        is_interchange = bool(st.get("interchange")) or len(distinct_lines) >= 2
+        if passing_visits and not st.get("force_hub_box"):
+            # Never hide a non-stop passing service under an opaque hub box!
+            is_hub = False
+        is_interchange = bool(st.get("interchange")) or len(distinct_stopping_lines) >= 2
 
         if visits:
             vx = [v["pt"][0] for v in visits]
@@ -420,11 +527,11 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
             cx, cy = 0.5 * (min(vx) + max(vx)), 0.5 * (min(vy) + max(vy))
             span_x = max(vx) - min(vx)
             span_y = max(vy) - min(vy)
-            primary_v = visits[0]
+            primary_v = stopping_visits[0] if stopping_visits else visits[0]
         else:
             cx, cy = st_xy[sid]
             span_x = span_y = 0.0
-            primary_v = {"pt": (cx, cy), "angle": 0.0, "color": style.get("accent_color", "#0072BC"), "width": default_tw}
+            primary_v = {"pt": (cx, cy), "angle": 0.0, "color": style.get("accent_color", "#0072BC"), "width": default_tw, "stop_type": "stop"}
 
         if is_hub and hub_style == "dark_capsule":
             # JR West / JR East / JR Central dark rounded hub pill containing bilingual name + optional 3-letter code
@@ -474,6 +581,35 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
             station_anchor_centers[sid] = (cx, cy, box_w * 0.5, box_h * 0.5)
             if not st.get("external_label"):
                 stations_with_internal_label.add(sid)
+
+        elif network_has_stopping_patterns:
+            # 2D Stopping-Pattern Mode: draw individual ● (stop) and ◎ (conditional/peak) markers ONLY on stopping tracks,
+            # leaving passing/express tracks completely unbroken!
+            for sv_v in stopping_visits:
+                px_v, py_v = sv_v["pt"]
+                r_dot = max(3.0, min(4.2, sv_v["width"] * 0.58))
+                v_lid = sv_v["line_id"]
+                if sv_v.get("stop_type") == "conditional":
+                    canvas.add(
+                        "stations",
+                        f'<g class="station-node" data-station-id="{esc(sid)}" data-line-id="{esc(v_lid)}">'
+                        f'<circle cx="{fmt(px_v)}" cy="{fmt(py_v)}" r="{fmt(r_dot + 0.5)}" '
+                        f'fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"/>'
+                        f'<circle cx="{fmt(px_v)}" cy="{fmt(py_v)}" r="{fmt(max(1.4, r_dot * 0.44))}" '
+                        f'fill="{esc(sv_v["color"])}"/>'
+                        f"</g>",
+                    )
+                else:
+                    canvas.add(
+                        "stations",
+                        f'<circle class="station-node" data-station-id="{esc(sid)}" data-line-id="{esc(v_lid)}" '
+                        f'cx="{fmt(px_v)}" cy="{fmt(py_v)}" r="{fmt(r_dot)}" '
+                        f'fill="#FFFFFF" stroke="#0F172A" stroke-width="1.55"/>',
+                    )
+            hw = 0.5 * span_x + 5.0
+            hh = 0.5 * span_y + 5.0
+            placed_bboxes.append((cx - hw, cy - hh, cx + hw, cy + hh))
+            station_anchor_centers[sid] = (cx, cy, hw, hh)
 
         elif is_interchange:
             # White capsule / transfer frame (London, Tokyo Subway, Osaka Metro, JR Regional)
@@ -592,6 +728,8 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
         is_major = bool(st.get("hub") or st.get("interchange") or st.get("terminus") or len(distinct_lines) >= 2)
 
         primary = st.get("name", sid)
+        if st.get("three_letter_code") and sid not in stations_with_internal_label:
+            primary = f"[{st['three_letter_code']}] {primary}"
         if st.get("terminus") and is_freq and not primary.startswith("="):
             primary = f"= {primary}"
         secondary = st.get("name_secondary") or ""
@@ -671,6 +809,7 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
         left_sidebar_w=left_sidebar_w,
         top_header_h=top_header_h,
         bottom_legend_h=bottom_legend_h,
+        has_stopping_patterns=network_has_stopping_patterns,
     )
 
     return canvas
@@ -1074,6 +1213,7 @@ def _draw_network_header_and_legend(
     left_sidebar_w: float,
     top_header_h: float,
     bottom_legend_h: float,
+    has_stopping_patterns: bool = False,
 ) -> None:
     title = meta.get("title", "Transit Route Map")
     subtitle = meta.get("subtitle", "")
@@ -1110,6 +1250,8 @@ def _draw_network_header_and_legend(
             badge_cy = y_cursor + (4.0 if lsub else 0.0)
             if ln.get("track_style") == "shinkansen":
                 draw_track_path(canvas, f"M 25 {fmt(badge_cy)} L 45 {fmt(badge_cy)}", lcol, 6.0, "shinkansen", layer="legend")
+            elif ln.get("track_style") == "dashed":
+                draw_track_path(canvas, f"M 25 {fmt(badge_cy)} L 45 {fmt(badge_cy)}", lcol, 4.5, "dashed", layer="legend")
             else:
                 draw_line_symbol_badge(canvas, 35.0, badge_cy, lsym, lcol, line_badge_style, scale=1.0, layer="legend")
             canvas.add(
@@ -1124,6 +1266,34 @@ def _draw_network_header_and_legend(
                 + "</g>",
             )
             y_cursor += row_h
+
+        if has_stopping_patterns:
+            ky = max(y_cursor + 10.0, canvas.height - 134.0)
+            hfill = style.get("hub_fill", "#1E293B")
+            canvas.add(
+                "legend",
+                f'<rect x="20" y="{fmt(ky)}" width="{fmt(sw - 16)}" height="114" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>'
+                f'<text x="30" y="{fmt(ky + 16)}" font-size="9.8" font-weight="800" fill="#334155">Stopping Pattern Key · 停車駅凡例</text>'
+                # Major hub symbol
+                f'<rect x="30" y="{fmt(ky + 24)}" width="22" height="12" rx="3" fill="{esc(hfill)}"/>'
+                f'<text x="41" y="{fmt(ky + 32.5)}" text-anchor="middle" font-size="6.5" font-weight="800" fill="#FFFFFF">HUB</text>'
+                f'<text x="58" y="{fmt(ky + 33)}" font-size="8.8" font-weight="600" fill="#1E293B">Major Hub (all visiting services call)</text>'
+                # Regular stop ●
+                f'<line x1="30" y1="{fmt(ky + 49)}" x2="52" y2="{fmt(ky + 49)}" stroke="{esc(accent)}" stroke-width="5" stroke-linecap="round"/>'
+                f'<circle cx="41" cy="{fmt(ky + 49)}" r="3.4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>'
+                f'<text x="58" y="{fmt(ky + 52)}" font-size="8.8" font-weight="600" fill="#1E293B">Service Stops (停車)</text>'
+                # Conditional / Peak stop ◎
+                f'<line x1="30" y1="{fmt(ky + 67)}" x2="52" y2="{fmt(ky + 67)}" stroke="{esc(accent)}" stroke-width="5" stroke-linecap="round"/>'
+                f'<circle cx="41" cy="{fmt(ky + 67)}" r="3.8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"/>'
+                f'<circle cx="41" cy="{fmt(ky + 67)}" r="1.6" fill="{esc(accent)}"/>'
+                f'<text x="58" y="{fmt(ky + 70)}" font-size="8.8" font-weight="600" fill="#1E293B">Peak / Limited Stop (一部・ピーク停車)</text>'
+                # Passes non-stop
+                f'<line x1="30" y1="{fmt(ky + 85)}" x2="52" y2="{fmt(ky + 85)}" stroke="#D9468F" stroke-width="5" stroke-linecap="round"/>'
+                f'<text x="58" y="{fmt(ky + 88)}" font-size="8.8" font-weight="600" fill="#1E293B">Passes Non-Stop (通過)</text>'
+                # Peak-only route
+                f'<line x1="30" y1="{fmt(ky + 101)}" x2="52" y2="{fmt(ky + 101)}" stroke="#7C3AED" stroke-width="4" stroke-dasharray="6,4" stroke-linecap="round"/>'
+                f'<text x="58" y="{fmt(ky + 104)}" font-size="8.8" font-weight="600" fill="#1E293B">Peak-Hours Only Route (ラッシュ時のみ)</text>',
+            )
         return
 
     if legend_pos == "top":

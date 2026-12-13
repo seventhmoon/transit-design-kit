@@ -1,6 +1,38 @@
-# Transit Data Research & Accuracy Playbook
+# Transit Data Research & Live Open-Data Playbook
 
-When a user asks for a route map of a real-world railway line, operator, or metropolitan region without providing raw station/service JSON, follow this checklist to avoid hallucinated stops, wrong station codes, or outdated service tiers.
+When a user asks for a route map of a real-world railway line, operator, or metropolitan region without providing raw station/service JSON, **always verify against official operator websites and open transit data feeds**. Never rely solely on model pretraining weights — railway timetables revise 1–2 times per year (`ダイヤ改正` every March in Japan; May & December National Rail timetable changes in the UK/Europe), new infill stations open (*Cambridge South*, *Brent Cross West*, *Minoh-Kayano*, *Beaulieu Park*), and service tiers get renamed or merged.
+
+---
+
+## 0. Authoritative Source Hierarchy (Check in This Order)
+
+### Tier 1: GTFS Feeds via Bundled `gtfs_extract.py` (Deterministic)
+Whenever the user provides a GTFS `.zip`/folder — or an official open-data GTFS zip can be downloaded cleanly via `curl` (from Mobility Database `mobilitydatabase.org`, `gtfs.de`, `transport.data.gouv.fr`, `opentransportdata.swiss`, `transit.land`, US agency portals, or Japanese GTFS-JP open feeds) — extract exact stop sequences and distinct stopping patterns with zero external packages:
+
+```bash
+# List matching routes & official hex colors in a GTFS feed:
+python3 <skill>/scripts/gtfs_extract.py /path/to/gtfs.zip
+
+# Extract ordered stations + clustered Express/Semi-Fast/Local stopping patterns for a route:
+python3 <skill>/scripts/gtfs_extract.py /path/to/gtfs.zip --route "Thameslink" --max-patterns 10
+```
+
+### Tier 2: Zero-Key Public Open-Data APIs & Machine-Readable Portals
+Query official open APIs directly before scraping HTML:
+- **United Kingdom (London, Elizabeth Line, Overground, DLR, Tram, Thameslink)**:
+  - **TfL Unified Open Data API** (no API key required for low-volume GET):
+    `curl -sL "https://api.tfl.gov.uk/Line/<line-id>/Route/Sequence/all"` (e.g., `thameslink`, `elizabeth`, `victoria`, `piccadilly`, `dlr`, `mildmay`). Returns exact ordered `naptanIds`, station coordinates, and every active route branch!
+  - Cross-check National Rail 3-letter CRS codes (`STP`, `ZFD`, `BFR`, `LBG`, `ECR`, `GTW`, `BTN`) and exact fast/semi-fast skip-stop patterns against official TOC timetable PDFs/tables (e.g., `timetables.thameslinkrailway.com`, `nationalrail.co.uk`) and structured MediaWiki timetable tables (`en.wikipedia.org/w/api.php?action=parse&page=<Line>&prop=wikitext&format=json`) citing current timetable tables.
+- **Japan (JR Group, Private Railways, Metro/Toei/Municipal Subways)**:
+  - Official operator `路線図・停車駅ご案内` (Route & Stopping-Station Guide) PDFs/PNGs on `jreast.co.jp`, `westjr.co.jp`, `jr-central.co.jp`, `jrkyushu.co.jp`, `jrhokkaido.co.jp`, `jr-shikoku.co.jp`, `tokyometro.jp`, `kotsu.metro.tokyo.jp`, `subway.osakametro.co.jp`, `hankyu.co.jp`, `nankai.co.jp`, `keihan.co.jp`, `kintetsu.co.jp`, `odakyu.jp`, `tokyu.co.jp`.
+  - **ODPT (`odpt.org`)** / **GTFS-JP** / **MLIT National Land Numerical Information (`nlftp.mlit.go.jp`)** when open feeds or user API keys are configured.
+- **Hong Kong / Singapore / Taiwan**:
+  - Hong Kong MTR open CSVs on `data.gov.hk` (`mtr_lines_and_stations.csv`).
+- **Europe & Global Fallback**:
+  - National GTFS/NeTEx portals (`transport.data.gouv.fr`, `gtfs.de`, `opentransportdata.swiss`, `ndovloket.nl`).
+  - **OpenStreetMap Overpass API** (`relation["type"="route"]["route"~"train|subway|light_rail"]`) for physical station sequences and coordinates (note: always verify Express vs. Local skip-stop rules against the operator's current timetable, as OSM relations sometimes group only physical infrastructure).
+
+> **Guardrail:** If an operator webpage is behind a CAPTCHA or anti-bot gate (e.g., Imperva/Cloudflare challenge), never attempt to bypass it — immediately pivot to an official open-data API, GTFS feed, or alternate public timetable source.
 
 ---
 

@@ -1,0 +1,1694 @@
+{
+  "meta": {
+    "title": "Thameslink Stopping Route Map",
+    "subtitle": "テムズリンク種別停車駅路線図 · Weekday Off-Peak & Peak Services (Verified Live Data)",
+    "operator": "Govia Thameslink Railway (GTR)"
+  },
+  "style": {
+    "preset": "jr_west",
+    "inline_line_badges": false,
+    "accent_color": "#D9468F",
+    "track_width": 5.0,
+    "track_gap": 1.8
+  },
+  "layout": {
+    "type": "octilinear_network",
+    "grid_size": 44,
+    "corner_radius": 14
+  },
+  "zones": [
+    {
+      "name": "London Fare Zones 1–6 (Oyster & Contactless Area)",
+      "rect": [
+        0.2,
+        6.35,
+        22.8,
+        25.25
+      ],
+      "label_at": [
+        16.9,
+        6.78
+      ]
+    }
+  ],
+  "water_bodies": [
+    {
+      "name": "River Thames",
+      "type": "river",
+      "width": 16,
+      "points": [
+        [
+          0.5,
+          15.65
+        ],
+        [
+          6.5,
+          15.65
+        ],
+        [
+          7.6,
+          14.58
+        ],
+        [
+          14.5,
+          14.58
+        ],
+        [
+          16.2,
+          15.85
+        ],
+        [
+          22.5,
+          15.85
+        ]
+      ],
+      "label_at": [
+        17.8,
+        15.45
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "at": [
+        8.1,
+        20.6
+      ],
+      "text": "Quarry Fast Line:\nTL1 & TL2 bypass\nRedhill non-stop"
+    },
+    {
+      "at": [
+        0.8,
+        11.8
+      ],
+      "text": "Midland Suburban Skip-Stop:\nTL1 calls West Hampstead only\nTL4 runs fast St Albans–St Pancras\nTL5 skips Hendon & Cricklewood\nTL6 calls at all stations"
+    }
+  ],
+  "stations": [
+    {
+      "id": "bedford",
+      "name": "Bedford",
+      "three_letter_code": "BDM",
+      "x": 4.5,
+      "y": 0.0,
+      "hub": true,
+      "transfers": [
+        "EMR · Marston Vale"
+      ]
+    },
+    {
+      "id": "flitwick",
+      "name": "Flitwick",
+      "x": 4.5,
+      "y": 0.72,
+      "label_pos": "W"
+    },
+    {
+      "id": "harlington",
+      "name": "Harlington",
+      "x": 4.5,
+      "y": 1.38,
+      "label_pos": "W"
+    },
+    {
+      "id": "leagrave",
+      "name": "Leagrave",
+      "x": 4.5,
+      "y": 2.04,
+      "label_pos": "W"
+    },
+    {
+      "id": "luton",
+      "name": "Luton",
+      "three_letter_code": "LTN",
+      "x": 4.5,
+      "y": 2.82,
+      "hub": true
+    },
+    {
+      "id": "luton_airport",
+      "name": "Luton Airport Parkway",
+      "name_secondary": "✈ Luton DART",
+      "x": 4.5,
+      "y": 3.65,
+      "label_pos": "W"
+    },
+    {
+      "id": "harpenden",
+      "name": "Harpenden",
+      "x": 4.5,
+      "y": 4.4,
+      "label_pos": "W"
+    },
+    {
+      "id": "st_albans",
+      "name": "St Albans City",
+      "three_letter_code": "SAC",
+      "x": 4.5,
+      "y": 5.22,
+      "hub": true
+    },
+    {
+      "id": "radlett",
+      "name": "Radlett",
+      "x": 4.5,
+      "y": 6.02,
+      "label_pos": "W"
+    },
+    {
+      "id": "elstree",
+      "name": "Elstree & Borehamwood",
+      "x": 4.5,
+      "y": 6.68,
+      "label_pos": "W"
+    },
+    {
+      "id": "mill_hill",
+      "name": "Mill Hill Broadway",
+      "x": 4.5,
+      "y": 7.34,
+      "label_pos": "W"
+    },
+    {
+      "id": "hendon",
+      "name": "Hendon",
+      "x": 4.5,
+      "y": 8.0,
+      "label_pos": "W"
+    },
+    {
+      "id": "brent_cross_west",
+      "name": "Brent Cross West",
+      "x": 4.5,
+      "y": 8.66,
+      "label_pos": "W"
+    },
+    {
+      "id": "cricklewood",
+      "name": "Cricklewood",
+      "x": 4.5,
+      "y": 9.32,
+      "label_pos": "W"
+    },
+    {
+      "id": "west_hampstead",
+      "name": "West Hampstead Thameslink",
+      "name_secondary": "⇄ Jubilee · Overground",
+      "x": 4.5,
+      "y": 10.02,
+      "label_pos": "W"
+    },
+    {
+      "id": "kentish_town",
+      "name": "Kentish Town",
+      "name_secondary": "⇄ Northern",
+      "x": 4.5,
+      "y": 10.8,
+      "label_pos": "W"
+    },
+    {
+      "id": "peterborough",
+      "name": "Peterborough",
+      "three_letter_code": "PBO",
+      "x": 12.2,
+      "y": 0.0,
+      "hub": true,
+      "transfers": [
+        "LNER · CrossCountry"
+      ]
+    },
+    {
+      "id": "huntingdon",
+      "name": "Huntingdon",
+      "x": 12.2,
+      "y": 0.76,
+      "label_pos": "W"
+    },
+    {
+      "id": "st_neots",
+      "name": "St Neots",
+      "x": 12.2,
+      "y": 1.48,
+      "label_pos": "W"
+    },
+    {
+      "id": "sandy",
+      "name": "Sandy",
+      "x": 12.2,
+      "y": 2.2,
+      "label_pos": "W"
+    },
+    {
+      "id": "biggleswade",
+      "name": "Biggleswade",
+      "x": 12.2,
+      "y": 2.92,
+      "label_pos": "W"
+    },
+    {
+      "id": "arlesey",
+      "name": "Arlesey",
+      "x": 12.2,
+      "y": 3.64,
+      "label_pos": "W"
+    },
+    {
+      "id": "cambridge",
+      "name": "Cambridge",
+      "three_letter_code": "CBG",
+      "x": 18.2,
+      "y": 0.0,
+      "hub": true,
+      "transfers": [
+        "Greater Anglia · CrossCountry"
+      ]
+    },
+    {
+      "id": "cambridge_south",
+      "name": "Cambridge South",
+      "name_secondary": "New Biomedical Campus",
+      "x": 18.2,
+      "y": 0.85,
+      "label_pos": "E"
+    },
+    {
+      "id": "royston",
+      "name": "Royston",
+      "x": 18.2,
+      "y": 1.7,
+      "label_pos": "E"
+    },
+    {
+      "id": "ashwell",
+      "name": "Ashwell & Morden",
+      "x": 17.0,
+      "y": 2.45,
+      "label_pos": "SE"
+    },
+    {
+      "id": "baldock",
+      "name": "Baldock",
+      "x": 15.6,
+      "y": 3.15,
+      "label_pos": "SE"
+    },
+    {
+      "id": "letchworth",
+      "name": "Letchworth Garden City",
+      "x": 14.2,
+      "y": 3.85,
+      "label_pos": "SE"
+    },
+    {
+      "id": "hitchin",
+      "name": "Hitchin",
+      "three_letter_code": "HIT",
+      "x": 12.2,
+      "y": 4.55,
+      "hub": true
+    },
+    {
+      "id": "stevenage",
+      "name": "Stevenage",
+      "three_letter_code": "SVG",
+      "x": 12.2,
+      "y": 5.38,
+      "hub": true
+    },
+    {
+      "id": "knebworth",
+      "name": "Knebworth",
+      "x": 12.2,
+      "y": 6.1,
+      "label_pos": "E"
+    },
+    {
+      "id": "welwyn_gc",
+      "name": "Welwyn Garden City",
+      "three_letter_code": "WGC",
+      "x": 12.2,
+      "y": 6.8,
+      "label_pos": "E"
+    },
+    {
+      "id": "hatfield",
+      "name": "Hatfield",
+      "x": 12.2,
+      "y": 7.46,
+      "label_pos": "E"
+    },
+    {
+      "id": "potters_bar",
+      "name": "Potters Bar",
+      "x": 12.2,
+      "y": 8.12,
+      "label_pos": "E"
+    },
+    {
+      "id": "new_barnet",
+      "name": "New Barnet",
+      "x": 12.2,
+      "y": 8.78,
+      "label_pos": "E"
+    },
+    {
+      "id": "oakleigh_park",
+      "name": "Oakleigh Park",
+      "x": 12.2,
+      "y": 9.44,
+      "label_pos": "E"
+    },
+    {
+      "id": "new_southgate",
+      "name": "New Southgate",
+      "x": 12.2,
+      "y": 10.1,
+      "label_pos": "E"
+    },
+    {
+      "id": "finsbury_park",
+      "name": "Finsbury Park",
+      "three_letter_code": "FPK",
+      "name_secondary": "⇄ Victoria · Piccadilly",
+      "x": 12.2,
+      "y": 10.9,
+      "hub": true
+    },
+    {
+      "id": "st_pancras",
+      "name": "London St Pancras Int'l",
+      "name_secondary": "⇄ Eurostar · King's Cross · 6 Tube Lines",
+      "three_letter_code": "STP",
+      "x": 8.4,
+      "y": 12.15,
+      "hub": true
+    },
+    {
+      "id": "farringdon",
+      "name": "Farringdon",
+      "name_secondary": "⇄ Elizabeth Line · Circle/H&C/Met",
+      "three_letter_code": "ZFD",
+      "x": 8.4,
+      "y": 13.15,
+      "hub": true
+    },
+    {
+      "id": "city_thameslink",
+      "name": "City Thameslink",
+      "name_secondary": "Mon–Sat only (closed Sun)",
+      "three_letter_code": "CTK",
+      "x": 8.4,
+      "y": 14.05,
+      "label_pos": "E"
+    },
+    {
+      "id": "blackfriars",
+      "name": "London Blackfriars",
+      "name_secondary": "⇄ Circle · District · River Bus",
+      "three_letter_code": "BFR",
+      "x": 8.4,
+      "y": 15.05,
+      "hub": true
+    },
+    {
+      "id": "elephant_castle",
+      "name": "Elephant & Castle",
+      "name_secondary": "⇄ Bakerloo · Northern",
+      "three_letter_code": "EPH",
+      "x": 5.6,
+      "y": 16.25,
+      "hub": true
+    },
+    {
+      "id": "loughborough_jct",
+      "name": "Loughborough Jct",
+      "x": 3.4,
+      "y": 17.1,
+      "label_pos": "W"
+    },
+    {
+      "id": "herne_hill",
+      "name": "Herne Hill",
+      "x": 2.6,
+      "y": 17.8,
+      "label_pos": "W"
+    },
+    {
+      "id": "tulse_hill",
+      "name": "Tulse Hill",
+      "x": 2.6,
+      "y": 18.5,
+      "label_pos": "W"
+    },
+    {
+      "id": "streatham",
+      "name": "Streatham",
+      "x": 2.6,
+      "y": 19.25,
+      "label_pos": "W"
+    },
+    {
+      "id": "tooting",
+      "name": "Tooting",
+      "x": 1.0,
+      "y": 20.15,
+      "label_pos": "W"
+    },
+    {
+      "id": "haydons_road",
+      "name": "Haydons Road",
+      "x": 1.0,
+      "y": 20.85,
+      "label_pos": "W"
+    },
+    {
+      "id": "wimbledon",
+      "name": "Wimbledon",
+      "name_secondary": "⇄ District · Tram · SWR",
+      "three_letter_code": "WIM",
+      "x": 1.0,
+      "y": 21.65,
+      "hub": true
+    },
+    {
+      "id": "wimbledon_chase",
+      "name": "Wimbledon Chase",
+      "x": 1.0,
+      "y": 22.45,
+      "label_pos": "W"
+    },
+    {
+      "id": "south_merton",
+      "name": "South Merton",
+      "x": 1.0,
+      "y": 23.15,
+      "label_pos": "W"
+    },
+    {
+      "id": "morden_south",
+      "name": "Morden South",
+      "x": 1.0,
+      "y": 23.85,
+      "label_pos": "W"
+    },
+    {
+      "id": "st_helier",
+      "name": "St Helier",
+      "x": 1.0,
+      "y": 24.55,
+      "label_pos": "W"
+    },
+    {
+      "id": "sutton_common",
+      "name": "Sutton Common",
+      "x": 1.0,
+      "y": 25.25,
+      "label_pos": "W"
+    },
+    {
+      "id": "west_sutton",
+      "name": "West Sutton",
+      "x": 1.0,
+      "y": 25.95,
+      "label_pos": "W"
+    },
+    {
+      "id": "mitcham_eastfields",
+      "name": "Mitcham Eastfields",
+      "x": 4.0,
+      "y": 20.8,
+      "label_pos": "W"
+    },
+    {
+      "id": "mitcham_jct",
+      "name": "Mitcham Jct",
+      "name_secondary": "⇄ Tramlink",
+      "x": 4.0,
+      "y": 22.1,
+      "label_pos": "W"
+    },
+    {
+      "id": "hackbridge",
+      "name": "Hackbridge",
+      "x": 4.0,
+      "y": 23.5,
+      "label_pos": "W"
+    },
+    {
+      "id": "carshalton",
+      "name": "Carshalton",
+      "x": 4.0,
+      "y": 24.9,
+      "label_pos": "W"
+    },
+    {
+      "id": "sutton",
+      "name": "Sutton",
+      "three_letter_code": "SUO",
+      "x": 2.5,
+      "y": 26.85,
+      "hub": true
+    },
+    {
+      "id": "denmark_hill",
+      "name": "Denmark Hill",
+      "name_secondary": "⇄ Overground",
+      "x": 7.4,
+      "y": 17.15,
+      "label_pos": "E"
+    },
+    {
+      "id": "peckham_rye",
+      "name": "Peckham Rye",
+      "x": 7.4,
+      "y": 17.85,
+      "label_pos": "E"
+    },
+    {
+      "id": "nunhead",
+      "name": "Nunhead",
+      "x": 7.4,
+      "y": 18.52,
+      "label_pos": "E"
+    },
+    {
+      "id": "crofton_park",
+      "name": "Crofton Park",
+      "x": 7.4,
+      "y": 19.18,
+      "label_pos": "E"
+    },
+    {
+      "id": "catford",
+      "name": "Catford",
+      "x": 7.4,
+      "y": 19.84,
+      "label_pos": "W"
+    },
+    {
+      "id": "bellingham",
+      "name": "Bellingham",
+      "x": 7.4,
+      "y": 20.5,
+      "label_pos": "W"
+    },
+    {
+      "id": "beckenham_hill",
+      "name": "Beckenham Hill",
+      "x": 7.4,
+      "y": 21.16,
+      "label_pos": "W"
+    },
+    {
+      "id": "ravensbourne",
+      "name": "Ravensbourne",
+      "x": 7.4,
+      "y": 21.82,
+      "label_pos": "W"
+    },
+    {
+      "id": "shortlands",
+      "name": "Shortlands",
+      "x": 7.4,
+      "y": 22.48,
+      "label_pos": "W"
+    },
+    {
+      "id": "bromley_south",
+      "name": "Bromley South",
+      "three_letter_code": "BMS",
+      "x": 7.4,
+      "y": 23.25,
+      "hub": true
+    },
+    {
+      "id": "bickley",
+      "name": "Bickley",
+      "x": 7.4,
+      "y": 24.05,
+      "label_pos": "E"
+    },
+    {
+      "id": "petts_wood",
+      "name": "Petts Wood",
+      "x": 5.9,
+      "y": 25.0,
+      "label_pos": "W"
+    },
+    {
+      "id": "orpington",
+      "name": "Orpington",
+      "name_secondary": "Peak only",
+      "three_letter_code": "ORP",
+      "x": 5.9,
+      "y": 25.95,
+      "hub": true
+    },
+    {
+      "id": "st_mary_cray",
+      "name": "St Mary Cray",
+      "x": 7.4,
+      "y": 24.8,
+      "label_pos": "E"
+    },
+    {
+      "id": "swanley",
+      "name": "Swanley",
+      "x": 7.4,
+      "y": 25.5,
+      "label_pos": "E"
+    },
+    {
+      "id": "eynsford",
+      "name": "Eynsford",
+      "x": 7.4,
+      "y": 26.2,
+      "label_pos": "E"
+    },
+    {
+      "id": "shoreham_kent",
+      "name": "Shoreham (Kent)",
+      "x": 7.4,
+      "y": 26.9,
+      "label_pos": "E"
+    },
+    {
+      "id": "otford",
+      "name": "Otford",
+      "x": 7.4,
+      "y": 27.6,
+      "label_pos": "E"
+    },
+    {
+      "id": "bat_and_ball",
+      "name": "Bat & Ball",
+      "x": 7.4,
+      "y": 28.3,
+      "label_pos": "E"
+    },
+    {
+      "id": "sevenoaks",
+      "name": "Sevenoaks",
+      "three_letter_code": "SEV",
+      "x": 7.4,
+      "y": 29.15,
+      "hub": true
+    },
+    {
+      "id": "london_bridge",
+      "name": "London Bridge",
+      "name_secondary": "⇄ Jubilee · Northern",
+      "three_letter_code": "LBG",
+      "x": 12.6,
+      "y": 16.25,
+      "hub": true
+    },
+    {
+      "id": "norwood_jct",
+      "name": "Norwood Junction",
+      "name_secondary": "⇄ Overground",
+      "x": 12.6,
+      "y": 17.35,
+      "label_pos": "W"
+    },
+    {
+      "id": "east_croydon",
+      "name": "East Croydon",
+      "name_secondary": "⇄ Tramlink · Southern",
+      "three_letter_code": "ECR",
+      "x": 12.6,
+      "y": 18.35,
+      "hub": true
+    },
+    {
+      "id": "south_croydon",
+      "name": "South Croydon",
+      "x": 14.0,
+      "y": 19.3,
+      "label_pos": "W"
+    },
+    {
+      "id": "purley",
+      "name": "Purley",
+      "x": 14.0,
+      "y": 20.0,
+      "label_pos": "W"
+    },
+    {
+      "id": "coulsdon_south",
+      "name": "Coulsdon South",
+      "x": 14.0,
+      "y": 20.7,
+      "label_pos": "W"
+    },
+    {
+      "id": "merstham",
+      "name": "Merstham",
+      "x": 14.0,
+      "y": 21.4,
+      "label_pos": "W"
+    },
+    {
+      "id": "redhill",
+      "name": "Redhill",
+      "name_secondary": "⇄ GWR · Tonbridge",
+      "three_letter_code": "RDH",
+      "x": 14.0,
+      "y": 22.18,
+      "hub": true
+    },
+    {
+      "id": "earlswood",
+      "name": "Earlswood",
+      "x": 14.0,
+      "y": 22.95,
+      "label_pos": "W"
+    },
+    {
+      "id": "salfords",
+      "name": "Salfords",
+      "x": 14.0,
+      "y": 23.62,
+      "label_pos": "W"
+    },
+    {
+      "id": "horley",
+      "name": "Horley",
+      "x": 14.0,
+      "y": 24.3,
+      "label_pos": "W"
+    },
+    {
+      "id": "sanderstead",
+      "name": "Sanderstead",
+      "x": 16.6,
+      "y": 20.1,
+      "label_pos": "E"
+    },
+    {
+      "id": "riddlesdown",
+      "name": "Riddlesdown",
+      "x": 16.6,
+      "y": 20.78,
+      "label_pos": "E"
+    },
+    {
+      "id": "upper_warlingham",
+      "name": "Upper Warlingham",
+      "x": 16.6,
+      "y": 21.46,
+      "label_pos": "E"
+    },
+    {
+      "id": "woldingham",
+      "name": "Woldingham",
+      "x": 16.6,
+      "y": 22.14,
+      "label_pos": "E"
+    },
+    {
+      "id": "oxted",
+      "name": "Oxted",
+      "x": 16.6,
+      "y": 22.82,
+      "label_pos": "E"
+    },
+    {
+      "id": "hurst_green",
+      "name": "Hurst Green",
+      "x": 16.6,
+      "y": 23.5,
+      "label_pos": "E"
+    },
+    {
+      "id": "lingfield",
+      "name": "Lingfield",
+      "x": 16.6,
+      "y": 24.18,
+      "label_pos": "E"
+    },
+    {
+      "id": "dormans",
+      "name": "Dormans",
+      "x": 16.6,
+      "y": 24.86,
+      "label_pos": "E"
+    },
+    {
+      "id": "east_grinstead",
+      "name": "East Grinstead",
+      "name_secondary": "Peak only",
+      "three_letter_code": "EGR",
+      "x": 16.6,
+      "y": 25.68,
+      "hub": true
+    },
+    {
+      "id": "gatwick",
+      "name": "Gatwick Airport",
+      "name_secondary": "✈ South Terminal",
+      "three_letter_code": "GTW",
+      "x": 12.6,
+      "y": 25.25,
+      "hub": true
+    },
+    {
+      "id": "three_bridges",
+      "name": "Three Bridges",
+      "three_letter_code": "TBD",
+      "x": 12.6,
+      "y": 26.25,
+      "hub": true
+    },
+    {
+      "id": "crawley",
+      "name": "Crawley",
+      "x": 10.2,
+      "y": 27.15,
+      "label_pos": "W"
+    },
+    {
+      "id": "ifield",
+      "name": "Ifield",
+      "x": 10.2,
+      "y": 27.85,
+      "label_pos": "W"
+    },
+    {
+      "id": "faygate",
+      "name": "Faygate",
+      "name_secondary": "Peak only",
+      "x": 10.2,
+      "y": 28.55,
+      "label_pos": "W"
+    },
+    {
+      "id": "littlehaven",
+      "name": "Littlehaven",
+      "x": 10.2,
+      "y": 29.25,
+      "label_pos": "W"
+    },
+    {
+      "id": "horsham",
+      "name": "Horsham",
+      "three_letter_code": "HRH",
+      "x": 10.2,
+      "y": 30.1,
+      "hub": true
+    },
+    {
+      "id": "balcombe",
+      "name": "Balcombe",
+      "x": 13.4,
+      "y": 27.15,
+      "label_pos": "E"
+    },
+    {
+      "id": "haywards_heath",
+      "name": "Haywards Heath",
+      "three_letter_code": "HHE",
+      "x": 13.4,
+      "y": 27.95,
+      "hub": true
+    },
+    {
+      "id": "wivelsfield",
+      "name": "Wivelsfield",
+      "x": 13.4,
+      "y": 28.75,
+      "label_pos": "E"
+    },
+    {
+      "id": "burgess_hill",
+      "name": "Burgess Hill",
+      "x": 13.4,
+      "y": 29.5,
+      "label_pos": "E"
+    },
+    {
+      "id": "hassocks",
+      "name": "Hassocks",
+      "x": 13.4,
+      "y": 30.25,
+      "label_pos": "E"
+    },
+    {
+      "id": "preston_park",
+      "name": "Preston Park",
+      "x": 13.4,
+      "y": 31.0,
+      "label_pos": "E"
+    },
+    {
+      "id": "brighton",
+      "name": "Brighton",
+      "three_letter_code": "BTN",
+      "x": 13.4,
+      "y": 31.9,
+      "hub": true
+    },
+    {
+      "id": "deptford",
+      "name": "Deptford",
+      "x": 20.2,
+      "y": 17.05,
+      "label_pos": "E"
+    },
+    {
+      "id": "greenwich",
+      "name": "Greenwich",
+      "name_secondary": "⇄ DLR",
+      "x": 20.2,
+      "y": 17.72,
+      "label_pos": "E"
+    },
+    {
+      "id": "maze_hill",
+      "name": "Maze Hill",
+      "x": 20.2,
+      "y": 18.38,
+      "label_pos": "E"
+    },
+    {
+      "id": "westcombe_park",
+      "name": "Westcombe Park",
+      "x": 20.2,
+      "y": 19.04,
+      "label_pos": "E"
+    },
+    {
+      "id": "charlton",
+      "name": "Charlton",
+      "x": 20.2,
+      "y": 19.7,
+      "label_pos": "E"
+    },
+    {
+      "id": "woolwich_arsenal",
+      "name": "Woolwich Arsenal",
+      "name_secondary": "⇄ DLR · Elizabeth",
+      "x": 20.2,
+      "y": 20.38,
+      "label_pos": "E"
+    },
+    {
+      "id": "plumstead",
+      "name": "Plumstead",
+      "x": 20.2,
+      "y": 21.06,
+      "label_pos": "E"
+    },
+    {
+      "id": "abbey_wood",
+      "name": "Abbey Wood",
+      "name_secondary": "⇄ Elizabeth Line",
+      "three_letter_code": "ABW",
+      "x": 20.2,
+      "y": 21.82,
+      "hub": true
+    },
+    {
+      "id": "slade_green",
+      "name": "Slade Green",
+      "x": 20.2,
+      "y": 22.58,
+      "label_pos": "E"
+    },
+    {
+      "id": "dartford",
+      "name": "Dartford",
+      "three_letter_code": "DFD",
+      "x": 20.2,
+      "y": 23.34,
+      "hub": true
+    },
+    {
+      "id": "stone_crossing",
+      "name": "Stone Crossing",
+      "x": 20.2,
+      "y": 24.08,
+      "label_pos": "E"
+    },
+    {
+      "id": "greenhithe",
+      "name": "Greenhithe for Bluewater",
+      "x": 20.2,
+      "y": 24.74,
+      "label_pos": "E"
+    },
+    {
+      "id": "swanscombe",
+      "name": "Swanscombe",
+      "x": 20.2,
+      "y": 25.4,
+      "label_pos": "E"
+    },
+    {
+      "id": "northfleet",
+      "name": "Northfleet",
+      "x": 20.2,
+      "y": 26.06,
+      "label_pos": "E"
+    },
+    {
+      "id": "gravesend",
+      "name": "Gravesend",
+      "three_letter_code": "GRV",
+      "x": 20.2,
+      "y": 26.82,
+      "hub": true
+    },
+    {
+      "id": "higham",
+      "name": "Higham",
+      "x": 20.2,
+      "y": 27.56,
+      "label_pos": "E"
+    },
+    {
+      "id": "strood",
+      "name": "Strood",
+      "x": 20.2,
+      "y": 28.24,
+      "label_pos": "E"
+    },
+    {
+      "id": "rochester",
+      "name": "Rochester",
+      "x": 20.2,
+      "y": 28.92,
+      "label_pos": "E"
+    },
+    {
+      "id": "chatham",
+      "name": "Chatham",
+      "x": 20.2,
+      "y": 29.6,
+      "label_pos": "E"
+    },
+    {
+      "id": "gillingham",
+      "name": "Gillingham (Kent)",
+      "x": 20.2,
+      "y": 30.28,
+      "label_pos": "E"
+    },
+    {
+      "id": "rainham",
+      "name": "Rainham (Kent)",
+      "three_letter_code": "RAI",
+      "x": 20.2,
+      "y": 31.12,
+      "hub": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "tl1_bed_btn",
+      "name": "Bedford ⇄ Brighton (Fast)",
+      "name_secondary": "2 tph · via Quarry Fast Line (all stops S of Three Bridges)",
+      "symbol": "1",
+      "color": "#D9468F",
+      "stations": [
+        "bedford",
+        "flitwick",
+        "harlington",
+        "leagrave",
+        "luton",
+        "luton_airport",
+        "harpenden",
+        "st_albans",
+        "radlett",
+        "elstree",
+        "mill_hill",
+        "hendon",
+        "brent_cross_west",
+        "cricklewood",
+        "west_hampstead",
+        "kentish_town",
+        "st_pancras",
+        "farringdon",
+        "city_thameslink",
+        "blackfriars",
+        "london_bridge",
+        "norwood_jct",
+        "east_croydon",
+        "gatwick",
+        "three_bridges",
+        "balcombe",
+        "haywards_heath",
+        "wivelsfield",
+        "burgess_hill",
+        "hassocks",
+        "preston_park",
+        "brighton"
+      ],
+      "pass_stations": [
+        "radlett",
+        "elstree",
+        "mill_hill",
+        "hendon",
+        "brent_cross_west",
+        "cricklewood",
+        "kentish_town",
+        "norwood_jct"
+      ],
+      "conditional_stops": [
+        "city_thameslink"
+      ],
+      "waypoints": {
+        "kentish_town->st_pancras": [
+          [
+            4.5,
+            11.4
+          ],
+          [
+            5.25,
+            12.15
+          ]
+        ],
+        "east_croydon->gatwick": [
+          [
+            11.1,
+            19.3
+          ],
+          [
+            11.1,
+            24.3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tl2_cbg_btn",
+      "name": "Cambridge ⇄ Brighton (Express)",
+      "name_secondary": "2 tph · Fast ECML & Express S of Three Bridges",
+      "symbol": "2",
+      "color": "#0072BC",
+      "stations": [
+        "cambridge",
+        "cambridge_south",
+        "royston",
+        "ashwell",
+        "baldock",
+        "letchworth",
+        "hitchin",
+        "stevenage",
+        "knebworth",
+        "welwyn_gc",
+        "hatfield",
+        "potters_bar",
+        "new_barnet",
+        "oakleigh_park",
+        "new_southgate",
+        "finsbury_park",
+        "st_pancras",
+        "farringdon",
+        "city_thameslink",
+        "blackfriars",
+        "london_bridge",
+        "norwood_jct",
+        "east_croydon",
+        "gatwick",
+        "three_bridges",
+        "balcombe",
+        "haywards_heath",
+        "wivelsfield",
+        "burgess_hill",
+        "hassocks",
+        "preston_park",
+        "brighton"
+      ],
+      "pass_stations": [
+        "knebworth",
+        "welwyn_gc",
+        "hatfield",
+        "potters_bar",
+        "new_barnet",
+        "oakleigh_park",
+        "new_southgate",
+        "norwood_jct",
+        "balcombe",
+        "wivelsfield",
+        "hassocks",
+        "preston_park"
+      ],
+      "conditional_stops": [
+        "city_thameslink"
+      ],
+      "waypoints": {
+        "finsbury_park->st_pancras": [
+          [
+            12.2,
+            11.4
+          ],
+          [
+            11.45,
+            12.15
+          ]
+        ],
+        "east_croydon->gatwick": [
+          [
+            11.1,
+            19.3
+          ],
+          [
+            11.1,
+            24.3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tl3_pbo_hrh",
+      "name": "Peterborough ⇄ Horsham (Semi-Fast)",
+      "name_secondary": "2 tph · via Redhill, Coulsdon South & Crawley",
+      "symbol": "3",
+      "color": "#009E96",
+      "stations": [
+        "peterborough",
+        "huntingdon",
+        "st_neots",
+        "sandy",
+        "biggleswade",
+        "arlesey",
+        "hitchin",
+        "stevenage",
+        "knebworth",
+        "welwyn_gc",
+        "hatfield",
+        "potters_bar",
+        "new_barnet",
+        "oakleigh_park",
+        "new_southgate",
+        "finsbury_park",
+        "st_pancras",
+        "farringdon",
+        "city_thameslink",
+        "blackfriars",
+        "london_bridge",
+        "norwood_jct",
+        "east_croydon",
+        "south_croydon",
+        "purley",
+        "coulsdon_south",
+        "merstham",
+        "redhill",
+        "earlswood",
+        "salfords",
+        "horley",
+        "gatwick",
+        "three_bridges",
+        "crawley",
+        "ifield",
+        "faygate",
+        "littlehaven",
+        "horsham"
+      ],
+      "pass_stations": [
+        "welwyn_gc",
+        "hatfield",
+        "potters_bar",
+        "new_barnet",
+        "oakleigh_park",
+        "new_southgate",
+        "norwood_jct",
+        "south_croydon",
+        "purley",
+        "earlswood",
+        "salfords"
+      ],
+      "conditional_stops": [
+        "knebworth",
+        "city_thameslink",
+        "faygate"
+      ],
+      "waypoints": {
+        "finsbury_park->st_pancras": [
+          [
+            12.2,
+            11.4
+          ],
+          [
+            11.45,
+            12.15
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tl4_bed_tbd",
+      "name": "Bedford ⇄ Three Bridges (Redhill)",
+      "name_secondary": "2 tph · Calls Norwood Jct, Purley, Earlswood & Salfords",
+      "symbol": "4",
+      "color": "#F39800",
+      "stations": [
+        "bedford",
+        "flitwick",
+        "harlington",
+        "leagrave",
+        "luton",
+        "luton_airport",
+        "harpenden",
+        "st_albans",
+        "radlett",
+        "elstree",
+        "mill_hill",
+        "hendon",
+        "brent_cross_west",
+        "cricklewood",
+        "west_hampstead",
+        "kentish_town",
+        "st_pancras",
+        "farringdon",
+        "city_thameslink",
+        "blackfriars",
+        "london_bridge",
+        "norwood_jct",
+        "east_croydon",
+        "south_croydon",
+        "purley",
+        "coulsdon_south",
+        "merstham",
+        "redhill",
+        "earlswood",
+        "salfords",
+        "horley",
+        "gatwick",
+        "three_bridges"
+      ],
+      "pass_stations": [
+        "radlett",
+        "elstree",
+        "mill_hill",
+        "hendon",
+        "brent_cross_west",
+        "cricklewood",
+        "west_hampstead",
+        "kentish_town",
+        "coulsdon_south",
+        "merstham"
+      ],
+      "conditional_stops": [
+        "city_thameslink"
+      ],
+      "waypoints": {
+        "kentish_town->st_pancras": [
+          [
+            4.5,
+            11.4
+          ],
+          [
+            5.25,
+            12.15
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tl5_ltn_rai",
+      "name": "Luton ⇄ Rainham (Kent)",
+      "name_secondary": "2 tph · via Greenwich, Abbey Wood, Dartford & Medway",
+      "symbol": "5",
+      "color": "#16A34A",
+      "stations": [
+        "luton",
+        "luton_airport",
+        "harpenden",
+        "st_albans",
+        "radlett",
+        "elstree",
+        "mill_hill",
+        "hendon",
+        "brent_cross_west",
+        "cricklewood",
+        "west_hampstead",
+        "kentish_town",
+        "st_pancras",
+        "farringdon",
+        "city_thameslink",
+        "blackfriars",
+        "london_bridge",
+        "deptford",
+        "greenwich",
+        "maze_hill",
+        "westcombe_park",
+        "charlton",
+        "woolwich_arsenal",
+        "plumstead",
+        "abbey_wood",
+        "slade_green",
+        "dartford",
+        "stone_crossing",
+        "greenhithe",
+        "swanscombe",
+        "northfleet",
+        "gravesend",
+        "higham",
+        "strood",
+        "rochester",
+        "chatham",
+        "gillingham",
+        "rainham"
+      ],
+      "pass_stations": [
+        "hendon",
+        "cricklewood"
+      ],
+      "conditional_stops": [
+        "kentish_town",
+        "city_thameslink"
+      ],
+      "waypoints": {
+        "kentish_town->st_pancras": [
+          [
+            4.5,
+            11.4
+          ],
+          [
+            5.25,
+            12.15
+          ]
+        ],
+        "london_bridge->deptford": [
+          [
+            19.4,
+            16.25
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tl6_sac_suo",
+      "name": "St Albans ⇄ Sutton Loop (All Stops)",
+      "name_secondary": "4 tph · 2 tph via Wimbledon + 2 tph via Mitcham Jct",
+      "symbol": "6",
+      "color": "#CA8A04",
+      "segments": [
+        {
+          "stations": [
+            "luton",
+            "luton_airport",
+            "harpenden",
+            "st_albans",
+            "radlett",
+            "elstree",
+            "mill_hill",
+            "hendon",
+            "brent_cross_west",
+            "cricklewood",
+            "west_hampstead",
+            "kentish_town",
+            "st_pancras",
+            "farringdon",
+            "city_thameslink",
+            "blackfriars",
+            "elephant_castle",
+            "loughborough_jct",
+            "herne_hill",
+            "tulse_hill",
+            "streatham",
+            "tooting",
+            "haydons_road",
+            "wimbledon",
+            "wimbledon_chase",
+            "south_merton",
+            "morden_south",
+            "st_helier",
+            "sutton_common",
+            "west_sutton",
+            "sutton"
+          ],
+          "conditional_stops": [
+            "luton",
+            "luton_airport",
+            "harpenden",
+            "city_thameslink"
+          ],
+          "waypoints": {
+            "kentish_town->st_pancras": [
+              [
+                4.5,
+                11.4
+              ],
+              [
+                5.25,
+                12.15
+              ]
+            ],
+            "west_sutton->sutton": [
+              [
+                1.0,
+                26.85
+              ]
+            ]
+          }
+        },
+        {
+          "stations": [
+            "streatham",
+            "mitcham_eastfields",
+            "mitcham_jct",
+            "hackbridge",
+            "carshalton",
+            "sutton"
+          ],
+          "waypoints": {
+            "streatham->mitcham_eastfields": [
+              [
+                4.0,
+                20.15
+              ]
+            ],
+            "carshalton->sutton": [
+              [
+                4.0,
+                26.85
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tl7_bfr_sev",
+      "name": "Blackfriars ⇄ Sevenoaks (Catford)",
+      "name_secondary": "2 tph · All stops via Denmark Hill, Bromley S & Otford",
+      "symbol": "7",
+      "color": "#7C3AED",
+      "stations": [
+        "blackfriars",
+        "elephant_castle",
+        "denmark_hill",
+        "peckham_rye",
+        "nunhead",
+        "crofton_park",
+        "catford",
+        "bellingham",
+        "beckenham_hill",
+        "ravensbourne",
+        "shortlands",
+        "bromley_south",
+        "bickley",
+        "st_mary_cray",
+        "swanley",
+        "eynsford",
+        "shoreham_kent",
+        "otford",
+        "bat_and_ball",
+        "sevenoaks"
+      ]
+    },
+    {
+      "id": "tl8_peak",
+      "name": "Peak Services (Welwyn · Orpington · E Grinstead)",
+      "name_secondary": "Rush-hour extensions & branches (dashed)",
+      "symbol": "P",
+      "color": "#64748B",
+      "track_style": "dashed",
+      "segments": [
+        {
+          "stations": [
+            "welwyn_gc",
+            "hatfield",
+            "potters_bar",
+            "new_barnet",
+            "oakleigh_park",
+            "new_southgate",
+            "finsbury_park",
+            "st_pancras",
+            "farringdon",
+            "city_thameslink",
+            "blackfriars"
+          ],
+          "conditional_stops": [
+            "welwyn_gc",
+            "hatfield",
+            "potters_bar",
+            "new_barnet",
+            "oakleigh_park",
+            "new_southgate",
+            "city_thameslink"
+          ],
+          "waypoints": {
+            "finsbury_park->st_pancras": [
+              [
+                12.2,
+                11.4
+              ],
+              [
+                11.45,
+                12.15
+              ]
+            ]
+          }
+        },
+        {
+          "stations": [
+            "bickley",
+            "petts_wood",
+            "orpington"
+          ],
+          "conditional_stops": [
+            "petts_wood"
+          ]
+        },
+        {
+          "stations": [
+            "east_croydon",
+            "south_croydon",
+            "sanderstead",
+            "riddlesdown",
+            "upper_warlingham",
+            "woldingham",
+            "oxted",
+            "hurst_green",
+            "lingfield",
+            "dormans",
+            "east_grinstead"
+          ],
+          "conditional_stops": [
+            "south_croydon",
+            "sanderstead",
+            "riddlesdown",
+            "upper_warlingham",
+            "woldingham",
+            "oxted",
+            "hurst_green",
+            "lingfield",
+            "dormans"
+          ],
+          "waypoints": {
+            "south_croydon->sanderstead": [
+              [
+                15.8,
+                19.3
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import json
 from typing import Any, Dict, List
 
 from .render_corridor import _normalize_stops
+from .render_network import _resolve_line_stop_map
 
 
 def build_interactive_html(svg_text: str, spec: Dict[str, Any], style: Dict[str, Any]) -> str:
@@ -52,14 +53,26 @@ def build_interactive_html(svg_text: str, spec: Dict[str, Any], style: Dict[str,
                 lname += f" ({ln['tph']} tph)"
             lcol = ln.get("color", "#334155")
             l_sids: List[str] = list(ln.get("stations") or [])
+            merged_stop_map: Dict[str, str] = {}
+            if l_sids:
+                smap, _ = _resolve_line_stop_map(ln, {}, l_sids)
+                merged_stop_map.update(smap)
             for seg in ln.get("segments") or []:
-                for sid in seg.get("stations") or []:
+                seg_st = [str(x) for x in (seg.get("stations") or [])]
+                for sid in seg_st:
                     if sid not in l_sids:
                         l_sids.append(sid)
-            filter_items.append({"id": lid, "label": lname, "color": lcol, "stops": l_sids})
+                smap_seg, _ = _resolve_line_stop_map(ln, seg, seg_st)
+                for sid, stype in smap_seg.items():
+                    if merged_stop_map.get(sid) != "stop":
+                        merged_stop_map[sid] = stype
+
+            active_stops = [sid for sid in l_sids if merged_stop_map.get(sid, "stop") != "pass"]
+            filter_items.append({"id": lid, "label": lname, "color": lcol, "stops": active_stops})
             for sid in l_sids:
+                stype = merged_stop_map.get(str(sid), "stop")
                 station_services.setdefault(str(sid), []).append(
-                    {"name": lname, "color": lcol, "type": "stop"}
+                    {"name": lname, "color": lcol, "type": stype}
                 )
 
     stations_payload = {}
@@ -338,7 +351,10 @@ svg.querySelectorAll('[data-station-id]').forEach(el => {{
     }}
     if (info.served_by && info.served_by.length) {{
       const items = info.served_by.map(sv => {{
-        const mark = sv.type === 'conditional' ? '○' : '●';
+        if (sv.type === 'pass') {{
+          return `<span style="color:#64748b">─ ${{sv.name}} (passes)</span>`;
+        }}
+        const mark = sv.type === 'conditional' ? '◎' : '●';
         return `<span style="color:${{sv.color}};font-weight:700">${{mark}}</span> ${{sv.name}}`;
       }}).join('<br/>');
       htmlStr += `<div class="tt-sec">${{items}}</div>`;

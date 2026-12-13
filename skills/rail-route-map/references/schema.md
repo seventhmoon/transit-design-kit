@@ -197,6 +197,9 @@ Used by `octilinear_network`, `frequency_network`, and `geographic_overlay`.
 }
 ```
 - **`track_style`**: `"solid"`, `"shinkansen"` (authentic outer rails + alternating sleeper ties), `"cased"` (colored outer rails + white center core, great for DLR / Tram / Overground / private rail), `"dashed"`, `"dotted"`, or `"one_way"`.
+- **`stops` / `conditional_stops` / `pass_stations`** (*2D Network Stopping-Pattern Mode* on `octilinear_network`):
+  - List the full corridor path in `"stations"` so parallel express and local lines bundle cleanly side-by-side, then declare `"stops": [...]` (or `"pass_stations": [...]`) and `"conditional_stops": [...]`.
+  - The renderer draws crisp `●` white stop circles on stopping tracks, `◎` bullseye rings on peak/conditional stops, and leaves passing express tracks completely unbroken (never covering a non-stop service with an opaque hub box).
 - **`tph` / `frequency_tier`** (`frequency_network`): numeric `tph` (`1`, `2`, `4`, `8`, `16`, `24`) or named tier (`"irregular"`, `"peak_only"`, `"no_off_peak"`).
 - **`waypoints`**: object mapping `"stationA->stationB"` to an array of intermediate `[x, y]` bend coordinates (or `[lat, lon]` in `geographic_overlay`). Shared undirected corridors automatically bundle parallel lines side-by-side with exact variable-width spacing and concentric corner radii.
 - **`context_lines`** (or `"context": true` on a line): renders muted pale-grey background rail lines for geographic orientation (Osaka Metro style).

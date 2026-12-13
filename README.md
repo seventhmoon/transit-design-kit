@@ -39,7 +39,7 @@ Every map can be emitted in four synchronized formats:
 | **`vertical_corridor`** | `nankai` | Parallel vertical service bands, solid `●` &amp; conditional `○` stop markers, circular station-code rings (`NK01`), concentric 90°-curved through-branches, cable-car hatching, right-hand transfer hairlines. |
 | **`horizontal_strip`** | `hankyu` | Stacked horizontal service bars (`solid`, `pinstripe`, `dotted_center`, `chevron_left`/`right`) with vertical **split-pillar station boxes** that physically span stopping services and gap cleanly over passing services. |
 | **`in_car_lcd`** | `in_car_lcd` | Single-line over-door / in-car LCD strip with dark header banner, sequential station badges (`G01`), inter-station travel minutes, angled bilingual names, and colored transfer chips below. |
-| **`octilinear_network`** | `jr_west`, `jr_east`, `jr_central`, `tokyo_subway`, `osaka_metro` | `0°/45°/90°` octilinear geometry with concentric corner fillets, auto-bundled shared corridors, Shinkansen sleeper tracks, dark JR hub capsules (`TYO`, `SJK`), solid/dashed transfer frames, muted context rail, water &amp; IC zones. |
+| **`octilinear_network`** | `jr_west`, `jr_east`, `jr_central`, `tokyo_subway`, `osaka_metro` | `0°/45°/90°` octilinear geometry with concentric corner fillets, auto-bundled shared corridors, **optional 2D per-service stopping patterns (`●` stop / `◎` peak / unbroken skip)**, Shinkansen sleeper tracks, dark JR hub capsules (`TYO`, `STP`), solid/dashed transfer frames, water &amp; IC/fare zones. |
 | **`frequency_network`** | `london_frequency` | Beck octilinear schematic scaling track width by trains per hour (`1 tph` → `24+ tph`), variable-width parallel ribbon packing, `=` termini, one-way arrows, and 3-panel Key + Frequency Staircase + Operators footer. |
 | **`geographic_overlay`** | `jr_regional` | Equirectangular `cos(lat)` geographic projection over landmass/coastline polygons with regional badges (`JR Hokkaido`, `JR Kyushu`, `JR Shikoku`) and Limited Express travel-time callout cards. |
 
@@ -62,7 +62,10 @@ Every map can be emitted in four synchronized formats:
   <img src="assets/previews/london-central-frequency.svg" width="860" alt="London Frequency Network Map Preview">
 </p>
 
-### 4. Regional Topological Network (`jr_west` preset)
+### 4. Regional Topological &amp; 2D Stopping-Pattern Networks (`jr_west` preset)
+<p align="center">
+  <img src="assets/previews/thameslink-jr-stopping.svg" width="880" alt="Thameslink JR-Style 2D Stopping-Pattern Network Map Preview">
+</p>
 <p align="center">
   <img src="assets/previews/jr-west-kinki-network.svg" width="860" alt="JR West Kinki Urban Network Preview">
 </p>
@@ -120,6 +123,9 @@ ln -s "$(pwd)/rail-route-map" ~/.gemini/config/plugins/rail-route-map
 All tools live under `skills/rail-route-map/scripts/` and require only Python 3.9+ standard library:
 
 ```bash
+# 0. (Optional) Extract routes & clustered Express/Local stopping patterns from an official GTFS .zip feed
+python3 skills/rail-route-map/scripts/gtfs_extract.py /path/to/gtfs.zip --route "Thameslink"
+
 # 1. Validate a .route-map.json specification
 python3 skills/rail-route-map/scripts/validate_spec.py \
   skills/rail-route-map/examples/hankyu-kobe-strip.route-map.json

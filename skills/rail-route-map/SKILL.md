@@ -38,9 +38,14 @@ If the user has not specified whether they want **lines & stations only**, **ser
 
 ---
 
-### Step 2: Gather & Verify Transit Data
+### Step 2: Gather & Verify Live Transit Data (Official Websites + Open Data)
 
-- **Real-world line, operator, or region**: Follow the [Data Research Playbook](./references/data-research-playbook.md) to verify exact station order, official station codes (`JY17`, `M16`, `G01`, `NK32`, `HK08`, `CA68`), bilingual names (e.g. Kanji + English when requested), official hex line colors (reference palettes in [Style Catalog](./references/style-catalog.md)), through-running boundaries, and accurate service stopping matrices or off-peak `tph` frequencies.
+**Never rely on pretraining memory alone** for real-world train services — timetable revisions (`ダイヤ改正`, UK May/Dec timetable changes) and newly opened stations (e.g., *Cambridge South*, *Brent Cross West*, *Minoh-Kayano*) regularly alter stopping patterns and frequencies.
+
+- **Real-world line, operator, or region**: Always verify live data in this priority order (detailed endpoints & recipes in [Data Research Playbook](./references/data-research-playbook.md)):
+  1. **GTFS / NeTEx Open Data Feeds**: If a local or downloadable GTFS `.zip` / directory is available, run [`gtfs_extract.py`](./scripts/gtfs_extract.py) (`python3 <path/to/skill>/scripts/gtfs_extract.py <feed.zip> --route "<name>"`) to cluster exact stopping patterns, trip counts, official hex colors, and coordinates deterministically.
+  2. **Public Transit Open-Data APIs**: Query zero-key / open REST endpoints directly where available (e.g., TfL Unified API `https://api.tfl.gov.uk/Line/<id>/Route/Sequence/all` for London Underground, Overground, Elizabeth Line, DLR, and Thameslink; `DATA.GOV.HK` MTR CSVs; EU National Access Points; OpenStreetMap Overpass `route=train|subway`).
+  3. **Official Operator Websites & Timetable PDFs**: Search and fetch the operator's current route map (`路線図・停車駅ご案内`) and timetable tables (e.g., `thameslinkrailway.com`, `nationalrail.co.uk`, `jreast.co.jp`, `westjr.co.jp`, `jr-central.co.jp`, `tokyometro.jp`, `osakametro.co.jp`, `hankyu.co.jp`, `nankai.co.jp`) to confirm exact Express/Rapid/Local stops, peak-only extensions, conditional stops (`○`), station codes (`JY17`, `M16`, `NK32`, `STP`), and official hex colors ([Style Catalog](./references/style-catalog.md)).
 - **Custom or fictional system**: Design coherent station codes, distinct high-contrast line/service hex colors, and balanced schematic grid coordinates (`x`, `y` integer or half-integer steps where `0°`, `45°`, and `90°` alignments are favored).
 
 ---

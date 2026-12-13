@@ -149,6 +149,18 @@ def validate_spec_dict(spec: Dict[str, Any]) -> Tuple[List[str], List[str]]:
                 if str(sid) not in station_ids:
                     errors.append(f"{lctx} references unknown station id '{sid}'.")
 
+        # Validate optional 2D stopping-pattern arrays/dicts on network lines
+        for field_n in ("stops", "conditional_stops", "pass_stations"):
+            fval = ln.get(field_n)
+            if isinstance(fval, dict):
+                for sid in fval:
+                    if str(sid) not in station_ids:
+                        errors.append(f"{lctx}.{field_n} references unknown station id '{sid}'.")
+            elif isinstance(fval, list):
+                for sid in fval:
+                    if str(sid) not in station_ids:
+                        errors.append(f"{lctx}.{field_n} references unknown station id '{sid}'.")
+
     # Check transfer clusters
     for ci, cl in enumerate(spec.get("transfer_clusters") or []):
         for sid in cl.get("stations") or []:
