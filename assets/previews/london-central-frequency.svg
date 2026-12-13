@@ -28,28 +28,26 @@
     <path d="M 902.4 440.2 L 932.14 440.2 A 13.2 13.2 0 0 0 941.48 436.33 L 973.41 404.41" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="elizabeth" stroke="#6950A1" stroke-width="8"/>
     <path d="M 332 358.2 L 468.4 358.2" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="elizabeth" stroke="#6950A1" stroke-width="8"/>
     <path d="M 84 358.2 L 170.8 358.2 L 332 358.2" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="elizabeth" stroke="#6950A1" stroke-width="5.4"/>
-    <path d="M 133.6 473.3 L 214.2 473.3" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="elizabeth" stroke="#6950A1" stroke-width="5.4"/>
+    <path d="M 133.6 466.3 L 214.2 466.3" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="elizabeth" stroke="#6950A1" stroke-width="5.4"/>
     <path d="M 214.2 469.8 L 323.78 360.22 A 6.89 6.89 0 0 1 328.65 358.2 L 332 358.2" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="elizabeth" stroke="#6950A1" stroke-width="5.4"/>
-    <path d="M 217.7 531.8 L 217.7 469.8" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="elizabeth" stroke="#6950A1" stroke-width="5.4"/>
+    <path d="M 210.7 531.8 L 210.7 469.8" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="elizabeth" stroke="#6950A1" stroke-width="5.4"/>
     <path d="M 530.4 296.2 L 530.4 338.34 A 18 18 0 0 0 535.67 351.07 L 537.53 352.93 A 18 18 0 0 1 542.8 365.66 L 542.8 375.54 A 18 18 0 0 0 548.07 388.27 L 574.73 414.93 A 18 18 0 0 0 587.46 420.2 L 591.14 420.2 A 18 18 0 0 1 603.87 425.47 L 642 463.6 L 680.13 501.73 A 18 18 0 0 0 692.86 507 L 752.34 507 A 18 18 0 0 0 765.07 501.73 L 816.53 450.27 A 18 18 0 0 1 829.26 445 L 884.4 445 A 18 18 0 0 0 902.4 427 L 902.4 309.86 A 18 18 0 0 1 907.67 297.13 L 945.8 259" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="jubilee" stroke="#868F98" stroke-width="14"/>
-    <path d="M 332 429.1 L 386.72 429.1 A 21.08 21.08 0 0 1 401.63 435.28 L 408.87 442.53" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="piccadilly" stroke="#003688" stroke-width="10.8"/>
-    <path d="M 403.93 447.47 L 411.17 454.72 A 21.08 21.08 0 0 0 426.08 460.9 L 468.4 460.9" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="piccadilly" stroke="#003688" stroke-width="10.8"/>
+    <path d="M 332 429.1 L 386.72 429.1 A 21.08 21.08 0 0 1 401.63 435.28 L 408.87 442.53 L 416 449.65 A 14.5 14.5 0 0 0 426.26 453.9 L 468.4 453.9" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="piccadilly" stroke="#003688" stroke-width="10.8"/>
     <path d="M 468.4 457.4 L 535.34 457.4 A 18 18 0 0 0 548.07 452.13 L 574.73 425.47 A 18 18 0 0 0 580 412.74 L 580 353.26 A 18 18 0 0 1 585.27 340.53 L 679.2 246.6 L 735.93 189.87 A 18 18 0 0 0 741.2 177.14 L 741.2 135" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="piccadilly" stroke="#003688" stroke-width="10.8"/>
-    <path d="M 183.2 214.2 L 257.6 214.2" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="piccadilly" stroke="#003688" stroke-width="5.4"/>
+    <path d="M 183.2 204.6 L 257.6 204.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="piccadilly" stroke="#003688" stroke-width="5.4"/>
     <path d="M 257.6 209.4 L 326.73 278.53 A 18 18 0 0 1 332 291.26 L 332 432.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="piccadilly" stroke="#003688" stroke-width="5.4"/>
     <path d="M 276.2 469.8 L 308.13 437.87 A 18 18 0 0 1 320.86 432.6 L 332 432.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="piccadilly" stroke="#003688" stroke-width="8"/>
-    <path d="M 133.6 466.3 L 214.2 466.3" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="piccadilly" stroke="#003688" stroke-width="5.4"/>
+    <path d="M 133.6 473.3 L 214.2 473.3" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="piccadilly" stroke="#003688" stroke-width="5.4"/>
     <path d="M 214.2 469.8 L 276.2 469.8" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="piccadilly" stroke="#003688" stroke-width="5.4"/>
     <path d="M 276.2 469.8 L 214.2 531.8" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="piccadilly" stroke="#003688" stroke-width="5.4"/>
     <path d="M -2.6 -1.95 L 1.3 0 L -2.6 1.95" transform="translate(245.2,500.8) rotate(135)" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-line-id="piccadilly"/>
-    <path d="M 210.7 531.8 L 210.7 469.8" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="piccadilly" stroke="#003688" stroke-width="5.4"/>
-    <path d="M -2.6 -1.95 L 1.3 0 L -2.6 1.95" transform="translate(210.7,500.8) rotate(-90)" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-line-id="piccadilly"/>
+    <path d="M 217.7 531.8 L 217.7 469.8" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="piccadilly" stroke="#003688" stroke-width="5.4"/>
+    <path d="M -2.6 -1.95 L 1.3 0 L -2.6 1.95" transform="translate(217.7,500.8) rotate(-90)" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-line-id="piccadilly"/>
     <path d="M 468.4 457.4 L 541.54 457.4 A 18 18 0 0 1 554.27 462.67 L 574.73 483.13 A 18 18 0 0 0 587.46 488.4 L 609.74 488.4 A 18 18 0 0 0 622.47 483.13 L 642 463.6 L 704.93 400.67 A 18 18 0 0 1 717.66 395.4 L 753.6 395.4 L 795.74 395.4 A 18 18 0 0 0 808.47 390.13 L 865.2 333.4" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="district" stroke="#00782A" stroke-width="10.8"/>
     <path d="M 332 358.2 L 332 432.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="district" stroke="#00782A" stroke-width="5.4"/>
-    <path d="M 332 438.8 L 386.54 438.8 A 11.8 11.8 0 0 1 394.89 442.26 L 402.02 449.38" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="district" stroke="#00782A" stroke-width="5.4"/>
-    <path d="M 410.78 440.62 L 417.91 447.74 A 11.8 11.8 0 0 0 426.26 451.2 L 468.4 451.2" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="district" stroke="#00782A" stroke-width="5.4"/>
+    <path d="M 332 438.8 L 386.54 438.8 A 11.8 11.8 0 0 1 394.89 442.26 L 402.02 449.38 L 409.69 457.06 A 22.33 22.33 0 0 0 425.48 463.6 L 468.4 463.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="district" stroke="#00782A" stroke-width="5.4"/>
     <path d="M 307.2 544.2 L 406.4 445" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="district" stroke="#00782A" stroke-width="5.4"/>
-    <path d="M 183.2 205.9 L 257.6 205.9" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="metropolitan" stroke="#9B0056" stroke-width="8"/>
+    <path d="M 183.2 212.9 L 257.6 212.9" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="metropolitan" stroke="#9B0056" stroke-width="8"/>
     <path d="M 257.6 209.4 L 339.13 290.93 A 18 18 0 0 0 351.86 296.2 L 530.4 296.2 L 622.14 296.2 A 18 18 0 0 0 634.87 290.93 L 666.47 259.33 A 18 18 0 0 1 691.93 259.33 L 704.93 272.33 A 18 18 0 0 1 710.2 285.06 L 710.2 308.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="metropolitan" stroke="#9B0056" stroke-width="8"/>
     <path d="M 710.2 314.8 L 764.74 314.8 A 11.8 11.8 0 0 1 773.09 318.26 L 792.62 337.78" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="metropolitan" stroke="#9B0056" stroke-width="8"/>
     <path d="M 753.6 395.4 L 845.34 395.4 A 18 18 0 0 1 858.07 400.67 L 902.4 445" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="dlr" stroke="#00A4A7" stroke-width="8"/>
@@ -64,17 +62,17 @@
   </g>
   <g id="layer-interchanges">
     <circle class="station-node" data-station-id="reading" cx="84" cy="358.2" r="6.64" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
-    <rect class="station-node" data-station-id="uxbridge" x="-10.79" y="-6.64" width="21.58" height="13.28" rx="6.64" transform="translate(183.2,210.05) rotate(90)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
-    <rect class="station-node" data-station-id="rayners_lane" x="-10.79" y="-6.64" width="21.58" height="13.28" rx="6.64" transform="translate(257.6,210.05) rotate(90)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
-    <rect class="station-node" data-station-id="acton_town" x="-13.11" y="-8.26" width="26.23" height="16.53" rx="8.26" transform="translate(332,433.95) rotate(90)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="uxbridge" x="-10.79" y="-6.64" width="21.58" height="13.28" rx="6.64" transform="translate(183.2,208.75) rotate(90)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="rayners_lane" x="-8.72" y="-6.64" width="17.43" height="13.28" rx="6.64" transform="translate(257.6,209.07) rotate(90)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="acton_town" x="-11.56" y="-8.26" width="23.13" height="16.53" rx="8.26" transform="translate(332,432.4) rotate(90)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
     <circle class="station-node" data-station-id="ealing_broadway" cx="332" cy="358.2" r="10.12" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
     <rect class="station-node" data-station-id="heathrow_t5" x="-8.7" y="-5.2" width="17.4" height="10.4" rx="5.2" transform="translate(133.6,469.8) rotate(90)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
     <rect class="station-node" data-station-id="heathrow_23" x="-8.7" y="-5.2" width="17.4" height="10.4" rx="5.2" transform="translate(214.2,469.8) rotate(0)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
-    <rect class="station-node" data-station-id="heathrow_t4" x="-8.7" y="-5.2" width="17.4" height="10.4" rx="5.2" transform="translate(214.2,531.8) rotate(0)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="heathrow_t4" x="-7.83" y="-5.2" width="15.65" height="10.4" rx="5.2" transform="translate(213.33,531.8) rotate(0)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
     <circle class="station-node" data-station-id="hatton_cross" cx="276.2" cy="469.8" r="6.64" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
     <circle class="station-node" data-station-id="richmond" cx="307.2" cy="544.2" r="5.2" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
-    <rect class="station-node" data-station-id="hammersmith" x="-14.46" y="-8.26" width="28.93" height="16.53" rx="8.26" transform="translate(406.4,445) rotate(-45)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
-    <rect class="station-node" data-station-id="earls_court" x="-13.11" y="-8.26" width="26.23" height="16.53" rx="8.26" transform="translate(468.4,456.05) rotate(90)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="hammersmith" x="-13.11" y="-8.26" width="26.23" height="16.53" rx="8.26" transform="translate(405.45,445.95) rotate(-45)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="earls_court" x="-12.24" y="-8.26" width="24.48" height="16.53" rx="8.26" transform="translate(468.4,459.62) rotate(90)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
     <circle class="station-node" data-station-id="paddington" cx="468.4" cy="358.2" r="8.26" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
     <circle class="station-node" data-station-id="baker_st" cx="530.4" cy="296.2" r="10.12" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
     <circle class="station-node" data-station-id="oxford_circus" cx="580" cy="358.2" r="10.12" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
@@ -88,19 +86,19 @@
     <circle class="station-node" data-station-id="tottenham_ct_rd" cx="635.8" cy="358.2" r="10.12" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
     <circle class="station-node" data-station-id="westminster" cx="642" cy="463.6" r="10.12" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
     <circle class="station-node" data-station-id="waterloo" cx="685.4" cy="507" r="10.12" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
-    <rect class="station-node" data-station-id="farringdon" x="-13.76" y="-8.26" width="27.53" height="16.53" rx="8.26" transform="translate(710.2,309.3) rotate(90)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="farringdon" x="-11.01" y="-8.26" width="22.03" height="16.53" rx="8.26" transform="translate(710.2,308.95) rotate(90)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
     <circle class="station-node" data-station-id="bank" cx="753.6" cy="395.4" r="10.12" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
     <circle class="station-node" data-station-id="london_bridge" cx="759.8" cy="507" r="10.12" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
-    <rect class="station-node" data-station-id="liverpool_st" x="-15.62" y="-10.12" width="31.24" height="20.24" rx="10.12" transform="translate(796.51,333.89) rotate(-45)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="liverpool_st" x="-14.42" y="-10.12" width="28.84" height="20.24" rx="10.12" transform="translate(795.66,334.74) rotate(-45)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
     <circle class="station-node" data-station-id="whitechapel" cx="865.2" cy="333.4" r="8.26" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
     <circle class="station-node" data-station-id="stratford" cx="945.8" cy="259" r="10.12" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
-    <rect class="station-node" data-station-id="canary_wharf" x="-14.92" y="-10.12" width="29.84" height="20.24" rx="10.12" transform="translate(902.4,445) rotate(90)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
-    <rect class="station-node" data-station-id="custom_house" x="-11.44" y="-6.64" width="22.88" height="13.28" rx="6.64" transform="translate(976.8,407.8) rotate(45)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="canary_wharf" x="-12.52" y="-10.12" width="25.04" height="20.24" rx="10.12" transform="translate(902.4,445) rotate(90)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="custom_house" x="-10.24" y="-6.64" width="20.48" height="13.28" rx="6.64" transform="translate(975.95,406.95) rotate(45)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
   </g>
   <g id="layer-stations">
     <line x1="87" y1="349.11" x2="87" y2="367.29" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
     <g class="station-node" data-station-id="slough"><line x1="170.8" y1="360.09" x2="170.8" y2="364.77" stroke="#6950A1" stroke-width="2.11" stroke-linecap="butt"/></g>
-    <line x1="186.2" y1="200.96" x2="186.2" y2="219.14" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="186.2" y1="199.66" x2="186.2" y2="217.84" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
     <line x1="136.6" y1="460.71" x2="136.6" y2="478.89" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
     <line x1="302.89" y1="535.65" x2="315.75" y2="548.51" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
     <line x1="471.4" y1="344.52" x2="471.4" y2="371.88" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
@@ -111,22 +109,22 @@
     <line x1="682.2" y1="230.2" x2="682.2" y2="263" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
     <line x1="699.12" y1="497.52" x2="675.92" y2="520.72" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
     <line x1="762.8" y1="490.6" x2="762.8" y2="523.4" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
-    <line x1="787.03" y1="320.18" x2="810.22" y2="343.37" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="786.18" y1="321.03" x2="809.37" y2="344.22" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
   </g>
   <g id="layer-labels">
     <text class="station-node halo" data-station-id="reading" x="84" y="379.84" text-anchor="middle" font-size="10.8" font-weight="800" fill="#111827">= Reading</text>
     <text class="station-node halo" data-station-id="slough" x="170.8" y="379.77" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Slough</text>
-    <text class="station-node halo" data-station-id="uxbridge" x="169.06" y="213.55" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">= Uxbridge</text>
-    <text class="station-node halo" data-station-id="rayners_lane" x="257.6" y="190.46" text-anchor="middle" font-size="10.8" font-weight="800" fill="#111827">Rayners Lane</text>
+    <text class="station-node halo" data-station-id="uxbridge" x="169.06" y="212.25" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">= Uxbridge</text>
+    <text class="station-node halo" data-station-id="rayners_lane" x="257.6" y="191.56" text-anchor="middle" font-size="10.8" font-weight="800" fill="#111827">Rayners Lane</text>
     <text class="station-node halo" data-station-id="acton_town" x="317.24" y="414.04" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">Acton Town</text>
     <text class="station-node halo" data-station-id="ealing_broadway" x="317.38" y="343.28" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">Ealing Broadway</text>
     <text class="station-node halo" data-station-id="heathrow_t5" x="120.9" y="473.3" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">= Heathrow T5</text>
-    <text class="station-node halo" data-station-id="heathrow_23" x="214.2" y="452.3" text-anchor="middle" font-size="10.8" font-weight="800" fill="#111827">Heathrow T2 &amp; 3</text>
+    <text class="station-node halo" data-station-id="heathrow_23" x="214.2" y="454.05" text-anchor="middle" font-size="10.8" font-weight="800" fill="#111827">Heathrow T2 &amp; 3</text>
     <text class="station-node halo" data-station-id="heathrow_t4" x="198" y="535.3" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">Heathrow T4</text>
     <text class="station-node halo" data-station-id="hatton_cross" x="276.2" y="491.44" text-anchor="middle" font-size="10.8" font-weight="800" fill="#111827">Hatton Cross</text>
     <text class="station-node halo" data-station-id="richmond" x="316.9" y="560.9" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">= Richmond</text>
-    <text class="station-node halo" data-station-id="hammersmith" x="406.4" y="474.65" text-anchor="middle" font-size="10.8" font-weight="800" fill="#111827">Hammersmith</text>
-    <text class="station-node halo" data-station-id="earls_court" x="483.16" y="482.66" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">Earl&#x27;s Court</text>
+    <text class="station-node halo" data-station-id="hammersmith" x="405.45" y="474.65" text-anchor="middle" font-size="10.8" font-weight="800" fill="#111827">Hammersmith</text>
+    <text class="station-node halo" data-station-id="earls_court" x="483.16" y="485.36" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">Earl&#x27;s Court</text>
     <text class="station-node halo" data-station-id="paddington" x="455.64" y="345.14" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">= Paddington</text>
     <text class="station-node halo" data-station-id="baker_st" x="515.78" y="281.28" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">Baker Street</text>
     <text class="station-node halo" data-station-id="oxford_circus" x="565.38" y="343.28" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">Oxford Circus</text>
@@ -141,14 +139,14 @@
     <text class="station-node halo" data-station-id="tottenham_ct_rd" x="650.42" y="379.82" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">Tottenham Ct Rd</text>
     <text class="station-node halo" data-station-id="westminster" x="656.62" y="448.68" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">Westminster</text>
     <text class="station-node halo" data-station-id="waterloo" x="670.78" y="528.62" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">= Waterloo</text>
-    <text class="station-node halo" data-station-id="farringdon" x="710.2" y="286.74" text-anchor="middle" font-size="10.8" font-weight="800" fill="#111827">Farringdon</text>
+    <text class="station-node halo" data-station-id="farringdon" x="710.2" y="289.14" text-anchor="middle" font-size="10.8" font-weight="800" fill="#111827">Farringdon</text>
     <text class="station-node halo" data-station-id="bank" x="738.98" y="417.02" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">Bank / Monument</text>
     <text class="station-node halo" data-station-id="london_bridge" x="774.42" y="528.62" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">= London Bridge</text>
-    <text class="station-node halo" data-station-id="liverpool_st" x="817.01" y="313.09" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">= Liverpool Street</text>
+    <text class="station-node halo" data-station-id="liverpool_st" x="815.32" y="314.78" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">= Liverpool Street</text>
     <text class="station-node halo" data-station-id="whitechapel" x="877.96" y="353.16" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">Whitechapel</text>
     <text class="station-node halo" data-station-id="stratford" x="961.42" y="262.5" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">Stratford</text>
-    <text class="station-node halo" data-station-id="canary_wharf" x="902.4" y="476.92" text-anchor="middle" font-size="10.8" font-weight="800" fill="#111827">Canary Wharf</text>
-    <text class="station-node halo" data-station-id="custom_house" x="994.33" y="411.3" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">Custom House</text>
+    <text class="station-node halo" data-station-id="canary_wharf" x="902.4" y="474.52" text-anchor="middle" font-size="10.8" font-weight="800" fill="#111827">Canary Wharf</text>
+    <text class="station-node halo" data-station-id="custom_house" x="992.64" y="410.45" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">Custom House</text>
   </g>
   <g id="layer-callouts">
     <line x1="214.2" y1="531.8" x2="129.2" y2="563.8" stroke="#64748B" stroke-width="1.0" stroke-dasharray="2.5,2.5"/>

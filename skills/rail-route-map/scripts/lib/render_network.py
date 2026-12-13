@@ -316,8 +316,8 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
 
     network_has_stopping_patterns = any(r["has_stop_filter"] for r in expanded_runs)
 
-    # Map canonical undirected edge (min_u, max_v) -> list of (run_idx, hop_idx, forward_matches_canonical, width, line_index, explicit_offset)
-    edge_users: Dict[Tuple[str, str], List[Tuple[int, int, bool, float, int, Optional[float]]]] = {}
+    # Map canonical undirected edge (min_u, max_v) -> list of (run_idx, hop_idx, u_start, width, line_index, explicit_offset)
+    edge_users: Dict[Tuple[str, str], List[Tuple[int, int, str, float, int, Optional[float]]]] = {}
     for r_idx, run in enumerate(expanded_runs):
         s_list = run["stations"]
         for hi in range(len(s_list) - 1):
@@ -325,15 +325,14 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
             if u not in st_xy or v not in st_xy or u == v:
                 continue
             canon = (u, v) if u < v else (v, u)
-            is_fwd = u < v
             edge_users.setdefault(canon, []).append(
-                (r_idx, hi, is_fwd, run["width"], run["line_index"], run["explicit_offset"])
+                (r_idx, hi, u, run["width"], run["line_index"], run["explicit_offset"])
             )
 
-    # Compute lateral offset (in px relative to canonical edge direction u_min -> v_max) for every (r_idx, hi)
+    # Compute lateral offset (in px relative to the primary route's travel direction ref_u -> ref_v)
+    # so co-directional parallel lines keep a constant lateral lane across every station and bend!
     hop_offset_px: Dict[Tuple[int, int], float] = {}
     for canon, users in edge_users.items():
-        # Deduplicate if same line traverses same edge twice, stable sort by (explicit_offset or line_index)
         users_sorted = sorted(
             users,
             key=lambda item: (
@@ -342,22 +341,22 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
             ),
         )
         if len(users_sorted) == 1 and users_sorted[0][5] is None:
-            r_idx, hi, is_fwd, _, _, _ = users_sorted[0]
+            r_idx, hi, _u0, _, _, _ = users_sorted[0]
             hop_offset_px[(r_idx, hi)] = 0.0
             continue
 
-        # Variable-width ribbon packing centered at 0
-        widths = [u[3] for u in users_sorted]
+        ref_u = users_sorted[0][2]
+        widths = [u_item[3] for u_item in users_sorted]
         total_span = sum(widths) + track_gap * (len(widths) - 1)
         cursor = -0.5 * total_span
-        for idx_u, (r_idx, hi, is_fwd, w_u, _, exp_off) in enumerate(users_sorted):
+        for (r_idx, hi, u_start, w_u, _, exp_off) in users_sorted:
             if exp_off is not None and len(users_sorted) == 1:
-                canon_off = float(exp_off) * (w_u + track_gap)
+                ref_off = float(exp_off) * (w_u + track_gap)
             else:
-                canon_off = cursor + 0.5 * w_u
+                ref_off = cursor + 0.5 * w_u
             cursor += w_u + track_gap
-            # If hop direction is reverse of canonical edge, left-hand normal flips sign!
-            hop_offset_px[(r_idx, hi)] = canon_off if is_fwd else -canon_off
+            # Flip lateral sign only when a route traverses the shared edge opposite to ref_u!
+            hop_offset_px[(r_idx, hi)] = ref_off if (u_start == ref_u) else -ref_off
 
     # Track station visit positions (exact offset coordinates!) for capsules, hubs, and ticks
     station_visits: Dict[str, List[Dict[str, Any]]] = {s["id"]: [] for s in stations}
