@@ -1,0 +1,511 @@
+{
+  "meta": {
+    "title": "Elizabeth line  エリザベス線",
+    "subtitle": "Nankai-Style Vertical Stopping Pattern Map · Weekday Off-Peak Services (16 tph Core)",
+    "operator": "Transport for London (GTS Rail Operations)",
+    "symbol": "EL",
+    "conditional_note": "Hollow circle (○): Peak / early-morning / late-evening services only (off-peak skips or terminates elsewhere)"
+  },
+  "style": {
+    "preset": "nankai",
+    "accent_color": "#6950A1",
+    "badge_style": "circle_ring"
+  },
+  "layout": {
+    "type": "vertical_corridor",
+    "station_pitch": 29,
+    "band_pitch": 16
+  },
+  "stations": [
+    {
+      "id": "reading",
+      "name": "Reading",
+      "name_secondary": "レディング",
+      "code": "EL01",
+      "transfers": [
+        "GWR · CrossCountry · SWR"
+      ]
+    },
+    {
+      "id": "twyford",
+      "name": "Twyford",
+      "name_secondary": "トワイフォード",
+      "code": "EL02",
+      "transfers": [
+        "GWR Henley Branch"
+      ]
+    },
+    {
+      "id": "maidenhead",
+      "name": "Maidenhead",
+      "name_secondary": "メイデンヘッド",
+      "code": "EL03",
+      "transfers": [
+        "GWR Marlow Branch"
+      ]
+    },
+    {
+      "id": "taplow",
+      "name": "Taplow",
+      "name_secondary": "タプロウ",
+      "code": "EL04"
+    },
+    {
+      "id": "burnham",
+      "name": "Burnham",
+      "name_secondary": "バーナム",
+      "code": "EL05"
+    },
+    {
+      "id": "slough",
+      "name": "Slough",
+      "name_secondary": "スラウ",
+      "code": "EL06",
+      "transfers": [
+        "GWR Windsor & Eton Central"
+      ]
+    },
+    {
+      "id": "langley",
+      "name": "Langley",
+      "name_secondary": "ラングレー",
+      "code": "EL07"
+    },
+    {
+      "id": "iver",
+      "name": "Iver",
+      "name_secondary": "アイヴァー",
+      "code": "EL08"
+    },
+    {
+      "id": "west_drayton",
+      "name": "West Drayton",
+      "name_secondary": "ウェスト・ドレイトン",
+      "code": "EL09"
+    },
+    {
+      "id": "hayes_harlington",
+      "name": "Hayes & Harlington",
+      "name_secondary": "ヘイズ＆ハーリントン",
+      "code": "EL10",
+      "transfers": [
+        "Heathrow Airport Branch"
+      ]
+    },
+    {
+      "id": "southall",
+      "name": "Southall",
+      "name_secondary": "サウスオール",
+      "code": "EL11"
+    },
+    {
+      "id": "hanwell",
+      "name": "Hanwell",
+      "name_secondary": "ハンウェル",
+      "code": "EL12"
+    },
+    {
+      "id": "west_ealing",
+      "name": "West Ealing",
+      "name_secondary": "ウェスト・イーリング",
+      "code": "EL13",
+      "transfers": [
+        "GWR Greenford Branch"
+      ]
+    },
+    {
+      "id": "ealing_broadway",
+      "name": "Ealing Broadway",
+      "name_secondary": "イーリング・ブロードウェイ",
+      "code": "EL14",
+      "transfers": [
+        "Central · District · GWR"
+      ]
+    },
+    {
+      "id": "acton_main_line",
+      "name": "Acton Main Line",
+      "name_secondary": "アクトン・メインライン",
+      "code": "EL15"
+    },
+    {
+      "id": "paddington",
+      "name": "Paddington",
+      "name_secondary": "パディントン",
+      "code": "EL16",
+      "transfers": [
+        "Bakerloo · Circle · District · H&C · GWR · Heathrow Exp"
+      ]
+    },
+    {
+      "id": "bond_street",
+      "name": "Bond Street",
+      "name_secondary": "ボンド・ストリート",
+      "code": "EL17",
+      "transfers": [
+        "Central · Jubilee"
+      ]
+    },
+    {
+      "id": "tottenham_ct_rd",
+      "name": "Tottenham Court Road",
+      "name_secondary": "トッテナム・コート・ロード",
+      "code": "EL18",
+      "transfers": [
+        "Central · Northern"
+      ]
+    },
+    {
+      "id": "farringdon",
+      "name": "Farringdon",
+      "name_secondary": "ファリンドン",
+      "code": "EL19",
+      "transfers": [
+        "Thameslink · Circle · H&C · Metropolitan"
+      ]
+    },
+    {
+      "id": "liverpool_street",
+      "name": "Liverpool Street",
+      "name_secondary": "リバプール・ストリート",
+      "code": "EL20",
+      "transfers": [
+        "Central · Circle · H&C · Met · Weaver · Greater Anglia"
+      ]
+    },
+    {
+      "id": "whitechapel",
+      "name": "Whitechapel",
+      "name_secondary": "ホワイトチャペル",
+      "code": "EL21",
+      "transfers": [
+        "Windrush Overground · District · H&C"
+      ]
+    },
+    {
+      "id": "stratford",
+      "name": "Stratford",
+      "name_secondary": "ストラトフォード",
+      "code": "EL22",
+      "transfers": [
+        "Central · Jubilee · DLR · Mildmay Overground · Greater Anglia"
+      ]
+    },
+    {
+      "id": "maryland",
+      "name": "Maryland",
+      "name_secondary": "メリーランド",
+      "code": "EL23"
+    },
+    {
+      "id": "forest_gate",
+      "name": "Forest Gate",
+      "name_secondary": "フォレスト・ゲート",
+      "code": "EL24",
+      "transfers": [
+        "Suffragette Overground (Wanstead Park)"
+      ]
+    },
+    {
+      "id": "manor_park",
+      "name": "Manor Park",
+      "name_secondary": "マナー・パーク",
+      "code": "EL25"
+    },
+    {
+      "id": "ilford",
+      "name": "Ilford",
+      "name_secondary": "イルフォード",
+      "code": "EL26"
+    },
+    {
+      "id": "seven_kings",
+      "name": "Seven Kings",
+      "name_secondary": "セブン・キングス",
+      "code": "EL27"
+    },
+    {
+      "id": "goodmayes",
+      "name": "Goodmayes",
+      "name_secondary": "グッドメイズ",
+      "code": "EL28"
+    },
+    {
+      "id": "chadwell_heath",
+      "name": "Chadwell Heath",
+      "name_secondary": "チャドウェル・ヒース",
+      "code": "EL29"
+    },
+    {
+      "id": "romford",
+      "name": "Romford",
+      "name_secondary": "ロムフォード",
+      "code": "EL30",
+      "transfers": [
+        "Liberty Overground · Greater Anglia"
+      ]
+    },
+    {
+      "id": "gidea_park",
+      "name": "Gidea Park",
+      "name_secondary": "ギデア・パーク",
+      "code": "EL31"
+    },
+    {
+      "id": "harold_wood",
+      "name": "Harold Wood",
+      "name_secondary": "ハロルド・ウッド",
+      "code": "EL32"
+    },
+    {
+      "id": "brentwood",
+      "name": "Brentwood",
+      "name_secondary": "ブレントウッド",
+      "code": "EL33"
+    },
+    {
+      "id": "shenfield",
+      "name": "Shenfield",
+      "name_secondary": "シェンフィールド",
+      "code": "EL34",
+      "transfers": [
+        "Greater Anglia (Essex & East Anglia)"
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "id": "heathrow_branch",
+      "name": "✈ Heathrow Airport Branch / ヒースロー空港支線",
+      "from_station": "hayes_harlington",
+      "side": "left",
+      "flow": "merge",
+      "color": "#0075C2",
+      "stations": [
+        {
+          "id": "heathrow_23",
+          "name": "Heathrow T2 & 3",
+          "name_secondary": "第2・3ターミナル",
+          "code": "H23"
+        },
+        {
+          "id": "heathrow_t4",
+          "name": "Heathrow T4",
+          "name_secondary": "第4ターミナル",
+          "code": "H04"
+        },
+        {
+          "id": "heathrow_t5",
+          "name": "Heathrow T5",
+          "name_secondary": "第5ターミナル",
+          "code": "H05"
+        }
+      ]
+    },
+    {
+      "id": "abbey_wood_branch",
+      "name": "Abbey Wood Branch / アビー・ウッド支線",
+      "from_station": "whitechapel",
+      "side": "left",
+      "flow": "diverge",
+      "color": "#6950A1",
+      "stations": [
+        {
+          "id": "canary_wharf",
+          "name": "Canary Wharf",
+          "name_secondary": "カナリー・ワーフ",
+          "code": "AW1"
+        },
+        {
+          "id": "custom_house",
+          "name": "Custom House",
+          "name_secondary": "カスタム・ハウス",
+          "code": "AW2"
+        },
+        {
+          "id": "woolwich",
+          "name": "Woolwich",
+          "name_secondary": "ウーリッジ",
+          "code": "AW3"
+        },
+        {
+          "id": "abbey_wood",
+          "name": "Abbey Wood",
+          "name_secondary": "アビー・ウッド",
+          "code": "AW4"
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "pad_snf",
+      "name": "Paddington ⇄ Shenfield (6 tph)",
+      "sublabel": "東線各停",
+      "color": "#5A6670",
+      "stops": [
+        "paddington",
+        "bond_street",
+        "tottenham_ct_rd",
+        "farringdon",
+        "liverpool_street",
+        "whitechapel",
+        "stratford",
+        "maryland",
+        "forest_gate",
+        "manor_park",
+        "ilford",
+        "seven_kings",
+        "goodmayes",
+        "chadwell_heath",
+        "romford",
+        "gidea_park",
+        "harold_wood",
+        "brentwood",
+        "shenfield"
+      ]
+    },
+    {
+      "id": "ht4_abw",
+      "name": "Heathrow T4 ⇄ Abbey Wood (4 tph)",
+      "sublabel": "空港各停",
+      "color": "#0075C2",
+      "stops": [
+        "heathrow_t4",
+        "heathrow_23",
+        "hayes_harlington",
+        "southall",
+        "hanwell",
+        "west_ealing",
+        "ealing_broadway",
+        "acton_main_line",
+        "paddington",
+        "bond_street",
+        "tottenham_ct_rd",
+        "farringdon",
+        "liverpool_street",
+        "whitechapel",
+        "canary_wharf",
+        "custom_house",
+        "woolwich",
+        "abbey_wood"
+      ]
+    },
+    {
+      "id": "ht5_snf",
+      "name": "Heathrow T5 ⇄ Shenfield (2 tph)",
+      "sublabel": "空港準急",
+      "color": "#00A95F",
+      "stops": [
+        "heathrow_t5",
+        "heathrow_23",
+        "hayes_harlington",
+        "west_ealing",
+        "ealing_broadway",
+        "paddington",
+        "bond_street",
+        "tottenham_ct_rd",
+        "farringdon",
+        "liverpool_street",
+        "whitechapel",
+        "stratford",
+        "maryland",
+        "forest_gate",
+        "manor_park",
+        "ilford",
+        "seven_kings",
+        "goodmayes",
+        "chadwell_heath",
+        "romford",
+        "gidea_park",
+        "harold_wood",
+        "brentwood",
+        "shenfield"
+      ],
+      "conditional_stops": [
+        "southall"
+      ]
+    },
+    {
+      "id": "mai_abw",
+      "name": "Maidenhead ⇄ Abbey Wood (2 tph)",
+      "sublabel": "西線準急",
+      "color": "#F39800",
+      "stops": [
+        "maidenhead",
+        "burnham",
+        "slough",
+        "langley",
+        "iver",
+        "west_drayton",
+        "hayes_harlington",
+        "southall",
+        "ealing_broadway",
+        "paddington",
+        "bond_street",
+        "tottenham_ct_rd",
+        "farringdon",
+        "liverpool_street",
+        "whitechapel",
+        "canary_wharf",
+        "custom_house",
+        "woolwich",
+        "abbey_wood"
+      ],
+      "conditional_stops": [
+        "taplow"
+      ]
+    },
+    {
+      "id": "rdg_abw",
+      "name": "Reading ⇄ Abbey Wood (2 tph)",
+      "sublabel": "西線急行",
+      "color": "#6950A1",
+      "stops": [
+        "reading",
+        "twyford",
+        "maidenhead",
+        "taplow",
+        "burnham",
+        "slough",
+        "langley",
+        "west_drayton",
+        "hayes_harlington",
+        "southall",
+        "ealing_broadway",
+        "paddington",
+        "bond_street",
+        "tottenham_ct_rd",
+        "farringdon",
+        "liverpool_street",
+        "whitechapel",
+        "canary_wharf",
+        "custom_house",
+        "woolwich",
+        "abbey_wood"
+      ],
+      "conditional_stops": [
+        "iver"
+      ]
+    },
+    {
+      "id": "peak_gid",
+      "name": "Liverpool St (Mainline) ⇄ Gidea Park (Peak)",
+      "sublabel": "ラッシュ増発",
+      "color": "#C8161D",
+      "stops": {
+        "liverpool_street": "conditional",
+        "stratford": "conditional",
+        "maryland": "conditional",
+        "forest_gate": "conditional",
+        "manor_park": "conditional",
+        "ilford": "conditional",
+        "seven_kings": "conditional",
+        "goodmayes": "conditional",
+        "chadwell_heath": "conditional",
+        "romford": "conditional",
+        "gidea_park": "conditional"
+      }
+    }
+  ]
+}

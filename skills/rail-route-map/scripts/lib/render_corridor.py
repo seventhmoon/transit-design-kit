@@ -138,26 +138,79 @@ def render_vertical_corridor(spec: Dict[str, Any], style: Dict[str, Any]) -> Svg
     min_title_w = estimate_text_width(title, 22.0, bold=True) + 90.0
     canvas_w = max(min_title_w, trunk_x_end + max(right_transfer_px, right_branch_px) + 45.0)
 
-    # Assign Y positions for trunk stations, inserting vertical clearance below junctions with branches
+    trunk_index = {sid: idx for idx, sid in enumerate(trunk_ids)}
+
+    # Assign Y positions for trunk stations, inserting vertical clearance above merging branches
+    # and below diverging / stub branches
     trunk_y: Dict[str, float] = {}
     branch_Turn_Info: Dict[str, Dict[str, Any]] = {}
     curr_y = header_h
     for idx, sid in enumerate(trunk_ids):
-        trunk_y[sid] = curr_y
         j_branches = branches_by_from.get(sid, [])
-        extra_gap = 0.0
+        merge_branches: List[Tuple[Dict[str, Any], List[str], List[int], int]] = []
+        diverge_branches: List[Tuple[Dict[str, Any], List[str], List[int], int]] = []
+
         for br in j_branches:
-            b_id = br.get("id", f"branch_{sid}")
             b_sids = [bs["id"] if isinstance(bs, dict) else str(bs) for bs in (br.get("stations") or [])]
             diverging = [
                 si for si, stops in enumerate(svc_stops) if any(bsid in stops for bsid in b_sids)
             ]
             max_b_chars = max(
-                (len(station_by_id.get(bsid, {}).get("name", bsid)) for bsid in b_sids),
+                (
+                    len(station_by_id.get(bsid, {}).get("name", bsid))
+                    + (
+                        len(station_by_id.get(bsid, {}).get("name_secondary", "")) + 3
+                        if station_by_id.get(bsid, {}).get("name_secondary")
+                        else 0
+                    )
+                    for bsid in b_sids
+                ),
                 default=4,
             )
+            flow = br.get("flow", "auto")
+            if flow == "merge":
+                is_merge = bool(diverging)
+            elif flow == "diverge":
+                is_merge = False
+            else:
+                # Auto-detect merge: every branch service starts at or after j_sid and continues down trunk
+                is_merge = bool(diverging) and all(
+                    (min((trunk_index[s] for s in svc_stops[si] if s in trunk_index), default=idx) >= idx)
+                    and (max((trunk_index[s] for s in svc_stops[si] if s in trunk_index), default=idx) > idx)
+                    for si in diverging
+                )
+            if is_merge:
+                merge_branches.append((br, b_sids, diverging, max_b_chars))
+            else:
+                diverge_branches.append((br, b_sids, diverging, max_b_chars))
+
+        # Place merging branches ABOVE this junction station
+        for br, b_sids, diverging, max_b_chars in merge_branches:
+            b_id = br.get("id", f"branch_{sid}")
+            label_block_h = max(92.0, max_b_chars * 8.2 + 44.0)
+            inner_bx = trunk_x0 + diverging[0] * band_pitch
+            outer_bx = trunk_x0 + diverging[-1] * band_pitch
+            r_base = 18.0
+            r_max = r_base + (outer_bx - inner_bx)
+            y_top_lane = curr_y + label_block_h + 14.0
+            y_curve_end = y_top_lane + r_max
+            branch_Turn_Info[b_id] = {
+                "type": "curved_merge",
+                "diverging": diverging,
+                "station_ids": b_sids,
+                "y_first_lane": y_top_lane,
+                "y_curve_end": y_curve_end,
+            }
+            curr_y = y_curve_end + 22.0
+
+        trunk_y[sid] = curr_y
+
+        # Place diverging & stub branches BELOW this junction station
+        extra_gap = 0.0
+        for br, b_sids, diverging, max_b_chars in diverge_branches:
+            b_id = br.get("id", f"branch_{sid}")
             if diverging:
-                label_block_h = max(92.0, max_b_chars * 11.2 + 38.0)
+                label_block_h = max(92.0, max_b_chars * 8.2 + 44.0)
                 curves_h = len(diverging) * band_pitch + 44.0
                 branch_Turn_Info[b_id] = {
                     "type": "curved",
@@ -168,7 +221,7 @@ def render_vertical_corridor(spec: Dict[str, Any], style: Dict[str, Any]) -> Svg
                 }
                 extra_gap += label_block_h + curves_h + 30.0
             else:
-                stub_label_h = max(78.0, max_b_chars * 11.0 + 24.0)
+                stub_label_h = max(78.0, max_b_chars * 8.2 + 34.0)
                 branch_Turn_Info[b_id] = {
                     "type": "stub",
                     "diverging": [],
@@ -219,10 +272,7 @@ def render_vertical_corridor(spec: Dict[str, Any], style: Dict[str, Any]) -> Svg
             f"</g>",
         )
 
-    trunk_index = {sid: idx for idx, sid in enumerate(trunk_ids)}
-
-    # 3. Draw Vertical Trunk Bands & Diverging Curved Branches
-    # First draw curved branches & trunk segments per service
+    # 3. Draw Vertical Trunk Bands & Merging / Diverging Curved Branches
     branch_x_coords: Dict[str, Dict[str, float]] = {}
     for br in branches:
         b_id = br.get("id", f"branch_{br.get('from_station', '')}")
@@ -253,68 +303,95 @@ def render_vertical_corridor(spec: Dict[str, Any], style: Dict[str, Any]) -> Svg
         y_start = trunk_y[trunk_ids[first_ti]] - 8.0
         y_end = trunk_y[trunk_ids[last_ti]] + 8.0
 
-        # Check if this service diverges onto a curved branch and terminates there
-        diverged_only_branch: Optional[Tuple[Dict[str, Any], Dict[str, Any]]] = None
+        # Check if this service merges from or diverges onto a curved branch
         for br in branches:
             b_id = br.get("id", f"branch_{br.get('from_station', '')}")
             tinfo = branch_Turn_Info.get(b_id)
-            if not tinfo or tinfo["type"] != "curved" or si not in tinfo["diverging"]:
+            if not tinfo or tinfo["type"] not in ("curved", "curved_merge") or si not in tinfo["diverging"]:
                 continue
             j_sid = br.get("from_station", "")
             j_ti = trunk_index.get(j_sid, -1)
-            # Draw the curved peel-off from (bx, trunk_y[j_sid]) onto horizontal lane!
             div_list: List[int] = tinfo["diverging"]
             side = br.get("side", "left")
-            if side == "left":
-                rank = div_list.index(si)  # leftmost service is rank 0 (innermost curve)
-                lane_y = tinfo["y_first_lane"] + rank * band_pitch
+            b_coords = branch_x_coords[b_id]
+            stopped_bsids = [bsid for bsid in tinfo["station_ids"] if bsid in stops]
+            if not stopped_bsids:
+                continue
+
+            if tinfo["type"] == "curved_merge":
                 r_base = 18.0
-                inner_bx = trunk_x0 + div_list[0] * band_pitch
-                r_arc = r_base + (bx - inner_bx)
-                y_turn_start = lane_y - r_arc
-                b_coords = branch_x_coords[b_id]
-                stopped_bsids = [bsid for bsid in tinfo["station_ids"] if bsid in stops]
-                end_x = min(b_coords[bsid] for bsid in stopped_bsids) - 10.0
-                arc_end_x = bx - r_arc
-                path_d = (
-                    f"M {fmt(bx)} {fmt(min(trunk_y[j_sid], y_turn_start))} "
-                    f"L {fmt(bx)} {fmt(y_turn_start)} "
-                    f"A {fmt(r_arc)} {fmt(r_arc)} 0 0 1 {fmt(arc_end_x)} {fmt(lane_y)} "
-                    f"L {fmt(end_x)} {fmt(lane_y)}"
-                )
+                y_curve_end = tinfo["y_curve_end"]
+                if side == "left":
+                    inner_bx = trunk_x0 + div_list[0] * band_pitch
+                    r_arc = r_base + (bx - inner_bx)
+                    lane_y = y_curve_end - r_arc
+                    start_x = min(b_coords[bsid] for bsid in stopped_bsids) - 10.0
+                    arc_start_x = bx - r_arc
+                    path_d = (
+                        f"M {fmt(start_x)} {fmt(lane_y)} "
+                        f"L {fmt(arc_start_x)} {fmt(lane_y)} "
+                        f"A {fmt(r_arc)} {fmt(r_arc)} 0 0 1 {fmt(bx)} {fmt(y_curve_end)} "
+                        f"L {fmt(bx)} {fmt(trunk_y[j_sid])}"
+                    )
+                else:
+                    rev_list = list(reversed(div_list))
+                    inner_bx = trunk_x0 + rev_list[0] * band_pitch
+                    r_arc = r_base + (inner_bx - bx)
+                    lane_y = y_curve_end - r_arc
+                    start_x = max(b_coords[bsid] for bsid in stopped_bsids) + 10.0
+                    arc_start_x = bx + r_arc
+                    path_d = (
+                        f"M {fmt(start_x)} {fmt(lane_y)} "
+                        f"L {fmt(arc_start_x)} {fmt(lane_y)} "
+                        f"A {fmt(r_arc)} {fmt(r_arc)} 0 0 0 {fmt(bx)} {fmt(y_curve_end)} "
+                        f"L {fmt(bx)} {fmt(trunk_y[j_sid])}"
+                    )
+                if first_ti >= j_ti:
+                    y_start = trunk_y[j_sid]
             else:
-                rev_list = list(reversed(div_list))
-                rank = rev_list.index(si)
-                lane_y = tinfo["y_first_lane"] + rank * band_pitch
-                r_base = 18.0
-                inner_bx = trunk_x0 + rev_list[0] * band_pitch
-                r_arc = r_base + (inner_bx - bx)
-                y_turn_start = lane_y - r_arc
-                b_coords = branch_x_coords[b_id]
-                stopped_bsids = [bsid for bsid in tinfo["station_ids"] if bsid in stops]
-                end_x = max(b_coords[bsid] for bsid in stopped_bsids) + 10.0
-                arc_end_x = bx + r_arc
-                path_d = (
-                    f"M {fmt(bx)} {fmt(min(trunk_y[j_sid], y_turn_start))} "
-                    f"L {fmt(bx)} {fmt(y_turn_start)} "
-                    f"A {fmt(r_arc)} {fmt(r_arc)} 0 0 0 {fmt(arc_end_x)} {fmt(lane_y)} "
-                    f"L {fmt(end_x)} {fmt(lane_y)}"
-                )
+                if side == "left":
+                    rank = div_list.index(si)
+                    lane_y = tinfo["y_first_lane"] + rank * band_pitch
+                    r_base = 18.0
+                    inner_bx = trunk_x0 + div_list[0] * band_pitch
+                    r_arc = r_base + (bx - inner_bx)
+                    y_turn_start = lane_y - r_arc
+                    end_x = min(b_coords[bsid] for bsid in stopped_bsids) - 10.0
+                    arc_end_x = bx - r_arc
+                    path_d = (
+                        f"M {fmt(bx)} {fmt(min(trunk_y[j_sid], y_turn_start))} "
+                        f"L {fmt(bx)} {fmt(y_turn_start)} "
+                        f"A {fmt(r_arc)} {fmt(r_arc)} 0 0 1 {fmt(arc_end_x)} {fmt(lane_y)} "
+                        f"L {fmt(end_x)} {fmt(lane_y)}"
+                    )
+                else:
+                    rev_list = list(reversed(div_list))
+                    rank = rev_list.index(si)
+                    lane_y = tinfo["y_first_lane"] + rank * band_pitch
+                    r_base = 18.0
+                    inner_bx = trunk_x0 + rev_list[0] * band_pitch
+                    r_arc = r_base + (inner_bx - bx)
+                    y_turn_start = lane_y - r_arc
+                    end_x = max(b_coords[bsid] for bsid in stopped_bsids) + 10.0
+                    arc_end_x = bx + r_arc
+                    path_d = (
+                        f"M {fmt(bx)} {fmt(min(trunk_y[j_sid], y_turn_start))} "
+                        f"L {fmt(bx)} {fmt(y_turn_start)} "
+                        f"A {fmt(r_arc)} {fmt(r_arc)} 0 0 0 {fmt(arc_end_x)} {fmt(lane_y)} "
+                        f"L {fmt(end_x)} {fmt(lane_y)}"
+                    )
+                if last_ti <= j_ti:
+                    y_end = trunk_y[j_sid]
 
             canvas.add(
                 "tracks",
                 f'<path class="service-band" data-service-id="{esc(sv_id)}" d="{path_d}" '
                 f'fill="none" stroke="{esc(scolor)}" stroke-width="{fmt(band_w)}" stroke-linecap="round"/>',
             )
-            # Draw stop dots along the horizontal branch band
             for bsid in tinfo["station_ids"]:
                 stype = stops.get(bsid)
                 if stype:
                     _draw_corridor_stop_dot(canvas, b_coords[bsid], lane_y, stype, scolor, band_w, bsid, sv_id)
-
-            if last_ti <= j_ti:
-                diverged_only_branch = (br, tinfo)
-                y_end = trunk_y[j_sid]
 
         # Draw main vertical trunk band
         canvas.add(
@@ -419,9 +496,13 @@ def render_vertical_corridor(spec: Dict[str, Any], style: Dict[str, Any]) -> Svg
             # and branch line title cleanly below the lowest curved lane!
             badge_y = tinfo["y_first_lane"] - 20.0
             if b_name:
-                last_lane_y = tinfo["y_first_lane"] + max(0, len(tinfo["diverging"]) - 1) * band_pitch
-                bx_title = min(b_coords.values()) - 8.0 if side == "left" else max(b_coords.values()) + 8.0
-                t_anchor = "start" if side == "left" else "end"
+                last_lane_y = (
+                    (tinfo["y_curve_end"] - 18.0)
+                    if tinfo["type"] == "curved_merge"
+                    else (tinfo["y_first_lane"] + max(0, len(tinfo["diverging"]) - 1) * band_pitch)
+                )
+                bx_title = max(b_coords.values()) + 8.0 if side == "left" else min(b_coords.values()) - 8.0
+                t_anchor = "end" if side == "left" else "start"
                 canvas.add(
                     "labels",
                     f'<text x="{fmt(bx_title)}" y="{fmt(last_lane_y + 18.0)}" text-anchor="{t_anchor}" '
