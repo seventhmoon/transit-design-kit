@@ -19,7 +19,7 @@
   <g id="layer-tracks">
     <path d="M 140.23 729.21 L 125.73 759.23 A 4.44 4.44 0 0 1 117.34 756.68 L 124.29 707.35" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="shinkansen" stroke="#03C13C" stroke-width="5.5"/>
     <path d="M 140.23 729.21 L 125.73 759.23 A 4.44 4.44 0 0 1 117.34 756.68 L 124.29 707.35" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="shinkansen" stroke="#FFFFFF" stroke-width="3.08"/>
-    <path d="M 140.23 729.21 L 125.73 759.23 A 4.44 4.44 0 0 1 117.34 756.68 L 124.29 707.35" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="shinkansen" stroke="#03C13C" stroke-width="3.08" stroke-linecap="butt" stroke-dasharray="4.95,4.95"/>
+    <path d="M 140.23 729.21 L 125.73 759.23 A 4.44 4.44 0 0 1 117.34 756.68 L 124.29 707.35" class="route-track" fill="none" stroke-linejoin="round" data-line-id="shinkansen" stroke-linecap="butt" stroke="#03C13C" stroke-width="3.08" stroke-dasharray="4.95,4.95"/>
     <path d="M 140.12 726.52 L 131.44 706.38" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="hakodate_south" stroke="#0072BC" stroke-width="5.5"/>
     <path d="M 128 707.87 L 139.03 626.57 A 16.36 16.36 0 0 1 161.62 613.71 L 173.91 618.91 A 18 18 0 0 0 193.31 615.39 L 229.54 581.05 A 18 18 0 0 0 230.5 555.9 L 206.13 528.99" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="hakodate_south" stroke="#0072BC" stroke-width="5.5"/>
     <path d="M 242.3 568.94 L 242.97 572.17" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="airport_branch" stroke="#00A0E9" stroke-width="5.5"/>
@@ -97,7 +97,7 @@
     <g data-line-id="shinkansen">
     <path d="M 36 866.8 L 56 866.8" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke="#03C13C" stroke-width="5.5"/>
     <path d="M 36 866.8 L 56 866.8" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke="#FFFFFF" stroke-width="3.08"/>
-    <path d="M 36 866.8 L 56 866.8" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke="#03C13C" stroke-width="3.08" stroke-linecap="butt" stroke-dasharray="4.95,4.95"/>
+    <path d="M 36 866.8 L 56 866.8" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="butt" stroke="#03C13C" stroke-width="3.08" stroke-dasharray="4.95,4.95"/>
     <text x="60" y="870.3" font-size="9.8" font-weight="700" fill="#1E293B">Hokkaidō Shinkansen  北海道新幹線</text></g>
     <g data-line-id="hakodate_south">
     <rect x="237.95" y="859.21" width="15.18" height="15.18" rx="2.39" fill="#0072BC"/><text x="245.54" y="869.84" text-anchor="middle" font-size="8.46" font-weight="800" fill="#FFFFFF">H</text>

@@ -84,6 +84,64 @@ Train route maps fall into **three distinct informational paradigms**:
 - **Osaka Metro (9 Lines)**:
   - `M` Midosuji: `#E5171F` · `T` Tanimachi: `#522886` · `Y` Yotsubashi: `#0078BA` · `C` Chuo: `#019A66` · `S` Sennichimae: `#E44D93` · `K` Sakaisuji: `#814721` · `N` Nagahori Tsurumi-ryokuchi: `#8EC31F` · `I` Imazatosuji: `#EE7B1A` · `P` New Tram: `#00A0DE`.
 
-### 6. London TfL & Frequency Schematic (`preset: "london_frequency"`)
+### 6. All Remaining Japanese Major Private Railways (大手私鉄 — All 16 Covered)
+
+Together with **Nankai** (`nankai`), **Hankyu** (`hankyu`), and **Tokyo Metro** (`tokyo_metro` / `tokyo_subway`), the presets below complete all **16 Major Japanese Private Railways (`大手私鉄`)** plus **Toei Subway** (`toei_subway`):
+
+| Operator | Preset | Default Layout | Corporate Accent | Station Prefix & Official Key Line / Service Colors |
+| :--- | :--- | :--- | :--- | :--- |
+| **Tobu Railway** (東武鉄道) | `tobu` | `horizontal_strip` | `#0F6CC3` | `TS` Skytree `#0F6CC3`, `TN` Nikko `#FFA500`, `TD` Urban Park `#3EB3E6`, `TI` Isesaki `#E60012`, `TJ` Tojo `#004098` |
+| **Seibu Railway** (西武鉄道) | `seibu` | `horizontal_strip` | `#0067B8` | `SI` Ikebukuro `#F17022`, `SS` Shinjuku `#00A5DE`, `SK` Kokubunji `#00A650`, `ST` Tamako `#F59E0B` |
+| **Keisei Electric Railway** (京成電鉄) | `keisei` | `vertical_corridor` | `#005AAA` | `KS` Main `#005AAA`, Narita Sky Access `#FF8C00`, Skyliner `#003893`, Rapid Ltd. Exp. `#009944`, Ltd. Exp. `#E60012`, Rapid `#EC6D98` |
+| **Keio Corporation** (京王電鉄) | `keio` | `horizontal_strip` | `#DD0077` | `KO` Keio `#DD0077`, `IN` Inokashira `#003893`; Keio Liner `#003893`, Special Exp. `#DD0077`, Express `#009944`, Rapid `#0072BC` |
+| **Odakyu Electric Railway** (小田急電鉄) | `odakyu` | `vertical_corridor` | `#2282C6` | `OH` Odawara `#2282C6`, `OE` Enoshima `#2282C6`, `OT` Tama `#2282C6`; Romancecar `#E60012`, Rapid Exp. `#F39800`, Exp. `#E60012`, Semi-Exp. `#009944` |
+| **Tokyu Railways** (東急電鉄) | `tokyu` | `octilinear_network` | `#DA0442` | `TY` Toyoko `#DA0442`, `MG` Meguro `#009CD2`, `DT` Den-en-toshi `#20A288`, `OM` Oimachi `#F18C43`, `IK` Ikegami `#EE86A7`, `TM` Tamagawa `#AE0378`, `SH` Shin-Yokohama `#890D84`, `SG` Setagaya `#FCC70D` |
+| **Keikyu Corporation** (京浜急行電鉄) | `keikyu` | `vertical_corridor` | `#E8334A` | `KK` Main / Airport / Kurihama `#00B2E5`; Airport Kaitoku & Kaitoku `#009944`, Ltd. Exp. `#E60012`, Express `#0072BC`, Local `#4B5563` |
+| **Sotetsu** (相模鉄道) | `sotetsu` | `horizontal_strip` | `#00337C` | `SO` Main / Izumino / Shin-Yokohama (Yokohama Navyblue `#00337C`); Ltd. Exp. `#E60012`, Express `#F39800`, Rapid `#0072BC`, Local `#00337C` |
+| **Meitetsu** (名古屋鉄道) | `meitetsu` | `vertical_corridor` | `#D6001C` | `NH` Nagoya Main `#D6001C`, `TA` Airport/Tokoname `#0068B7`, `IY` Inuyama `#009944`, `TB` Tsushima `#E67E22`; μSKY `#0068B7`, Rapid Ltd. Exp. `#D6001C`, Express `#0072BC`, Semi-Exp. `#009944` |
+| **Kintetsu Railway** (近畿日本鉄道) | `kintetsu` | `octilinear_network` | `#A6192E` | `A` Namba/Nara `#E60012`, `B` Kyoto `#F39800`, `C` Keihanna `#7FC342`, `D` Osaka `#0072BC`, `E` Nagoya `#0072BC`, `F` Minami-Osaka `#009944`, `M` Shima/Yamada `#00A0E9` |
+| **Keihan Electric Railway** (京阪電気鉄道) | `keihan` | `horizontal_strip` | `#00704A` | `KH` Main/Oto/Nakanoshima/Katano/Uji `#00704A`, `OT` Otsu `#0099D9`; Rapid Ltd. Exp. `#E6002D`, Ltd. Exp. `#E60012`, Rapid Exp. `#7A1237`, Express `#F39800`, Sub-Exp. `#0072BC`, Local `#18181B` |
+| **Hanshin Electric Railway** (阪神電気鉄道) | `hanshin` | `horizontal_strip` | `#004098` | `HS` Main / Namba / Mukogawa `#004098`; Direct Ltd. Exp. `#E60012`, Rapid Exp. `#0072BC`, Express `#F37021`, Local `#004098` |
+| **Nishitetsu** (西日本鉄道) | `nishitetsu` | `vertical_corridor` | `#0068B7` | `T` Tenjin Omuta `#0068B7`, `D` Dazaifu `#E60012`, `A` Amagi `#009944`, `NK` Kaizuka `#F39800`; Ltd. Exp. `#E60012`, Express `#009944`, Local `#0068B7` |
+
+*(Any of these 16 private railway presets can be combined with `layout.type: "vertical_corridor"`, `"horizontal_strip"`, `"octilinear_network"`, or `"in_car_lcd"`.)*
+
+---
+
+### 7. International Transit Presets
+
+#### London TfL — Frequency (`preset: "london_frequency"`) & Classic Beck Tube (`preset: "tfl_tube"`)
 - **London Underground**: Bakerloo `#B36305` · Central `#E32017` · Circle `#FFD300` · District `#00782A` · Hammersmith & City `#F3A9BB` · Jubilee `#A0A5A9` · Metropolitan `#9B0056` · Northern `#000000` · Piccadilly `#003688` · Victoria `#0098D4` · Waterloo & City `#95CDBA`.
 - **Other TfL & Rail**: Elizabeth Line `#6950A1` · DLR `#00A4A7` (`cased`) · Tramlink `#84B817` · London Overground — Lioness `#FAA61A`, Mildmay `#0077AD`, Windrush `#ED1B00`, Weaver `#823A62`, Suffragette `#5BBD72`, Liberty `#5D6061` (`cased`) · Thameslink `#D9468F` · Great Western `#0A493E` · South Western `#24398C` · Southeastern `#389BFF`.
+
+#### New York City MTA Subway (`preset: "nyc_subway"`)
+- **Visual Grammar**: Bold trunk bands, circular filled route bullets (`1`, `A`, `N`), white/black express vs. local stop dots (ideal with 2D stopping-pattern mode).
+- **Trunk Colors**: IRT Broadway–7th Ave (`1`/`2`/`3`) `#EE352E` · Lexington Ave (`4`/`5`/`6`) `#00933C` · Flushing (`7`) `#B933AD` · IND 8th Ave (`A`/`C`/`E`) `#0039A6` · 6th Ave (`B`/`D`/`F`/`M`) `#FF6319` · Crosstown (`G`) `#6CBE45` · BMT Nassau (`J`/`Z`) `#996633` · Canarsie (`L`) `#A7A9AC` · Broadway (`N`/`Q`/`R`/`W`) `#FCCC0A` · Shuttles (`S`) `#808183`.
+
+#### Paris RATP / Île-de-France Mobilités (`preset: "paris_metro"`)
+- **Visual Grammar**: Crisp white canvas, Seine river blue `#BFE6FF`, circular filled line badges (`M1`..`M14`, `A`..`E`), white-pill interchange capsules.
+- **Selected Official Colors**: M1 `#FFCD00` · M2 `#003CA6` · M3 `#837902` · M4 `#CF009E` · M5 `#FF7E2E` · M6 `#6ECA97` · M7 `#FA9ABA` · M8 `#E19BDF` · M9 `#B6BD00` · M10 `#C9910D` · M11 `#704B1C` · M12 `#007852` · M13 `#6EC4E8` · M14 `#62259D` · RER A `#E3051C` · RER B `#5291CE` · RER C `#FFCE00` · RER D `#00814F` · RER E `#C04191`.
+
+#### Berlin BVG / VBB U-Bahn & S-Bahn (`preset: "berlin_sbahn"`)
+- **Visual Grammar**: Clean off-white canvas, bold square `U`/`S` badges, S-Bahn Ringbahn loop framing, Zone A/B/C rings.
+- **Official Colors**: U1 `#7DAD4C` · U2 `#DA421E` · U3 `#16683D` · U4 `#F0D722` · U5 `#7E5330` · U6 `#8C6DAB` · U7 `#528DBA` · U8 `#224F86` · U9 `#F3791D` · S-Bahn Ring S41/S42 `#AD5937` / `#CB6418` · S1 `#DA6BA2` · S2 `#007734` · S3 `#0066AD` · S5 `#EB7405` · S7 `#816DA6` · S9 `#992746`.
+
+#### Hong Kong MTR (`preset: "hk_mtr"`)
+- **Visual Grammar**: Thick rounded tracks (`9 px`), Victoria Harbour blue `#BAE6FD`, bold white-pill interchange frames (`transfer_frame`), bilingual English + Traditional Chinese labels.
+- **Official Colors**: Kwun Tong `#00AB4E` · Tsuen Wan `#ED1D24` · Island `#007DC5` · South Island `#CBD300` · Tseung Kwan O `#7D499D` · Tung Chung `#F7943E` · Disneyland Resort `#F173AC` · East Rail `#53B7E8` · Tuen Ma `#923011` · Airport Express `#00888A`.
+
+#### Taipei Metro (`preset: "taipei_mrt"`)
+- **Visual Grammar**: Crisp white canvas, square station-code badges (`R10`, `BL12`, `G14`, `O07`, `BR10`, `Y11`), bilingual English + Traditional Chinese.
+- **Official Colors**: `BR` Wenhu `#C48C31` · `R` Tamsui–Xinyi `#E3002C` · `G` Songshan–Xindian `#008659` · `O` Zhonghe–Xinlu `#F8B61C` · `BL` Bannan `#0070BD` · `Y` Circular `#FFDB00` · `A` Taoyuan Airport MRT `#8246AF`.
+
+#### Singapore LTA MRT & LRT (`preset: "singapore_mrt"`)
+- **Visual Grammar**: Inline colored pill station codes (`NS1`, `EW24`, `NE6`, `CC15`, `DT14`, `TE9`), bold interchange transfer frames.
+- **Official Colors**: `NS` North–South `#D42E12` · `EW` East–West `#009645` · `NE` North East `#9900AA` · `CC` Circle `#FA9E0D` · `DT` Downtown `#005EC4` · `TE` Thomson–East Coast `#9D5B25` · `JR` Jurong Region `#0099AA` · `CR` Cross Island `#97C616` · `BP`/`SK`/`PG` LRT `#748477`.
+
+#### Seoul Metropolitan Subway (`preset: "seoul_metro"`)
+- **Visual Grammar**: Circular colored station-number rings (`201`, `133`, `328`), Han River blue `#BAE6FD`, thick tracks with white interchange rings.
+- **Official Colors**: Line 1 `#0052A4` · Line 2 `#00A84D` · Line 3 `#EF7C1C` · Line 4 `#00A5DE` · Line 5 `#996CAC` · Line 6 `#CD7C2F` · Line 7 `#747F00` · Line 8 `#E6186C` · Line 9 `#BDB092` · AREX `#0090D2` · Shinbundang `#D4003B` · Suin–Bundang `#F5A200` · Gyeongui–Jungang `#77C4A3`.
+
+#### Swiss SBB CFF FFS / European InterCity (`preset: "sbb_swiss"`)
+- **Visual Grammar**: Swiss modernist clean grid, SBB Red `#EB0000` accent, dark high-contrast hub capsules (`Zürich HB`, `Bern`, `Basel SBB`, `Genève`), crisp `IC`/`IR`/`S` badges.
+- **Official Colors**: SBB Red `#EB0000` · IC/EC Trunk `#D6001C` · IR Regional `#00529B` · S-Bahn Accent `#008B47` · Alpine Private Rail (RhB/MGB) `#C8102E` / `#1D4ED8`.

@@ -34,16 +34,18 @@ Every map can be emitted in four synchronized formats:
 
 ---
 
-## 6 Layout Engines &amp; 10 Operator Presets
+## 6 Layout Engines &amp; 34 Operator Presets
 
 | Layout Engine (`layout.type`) | Built-in Presets (`style.preset`) | Best For &amp; Signature Cartography |
 | :--- | :--- | :--- |
-| **`vertical_corridor`** | `nankai` | Parallel vertical service bands, solid `●` &amp; conditional `○` stop markers, circular station-code rings (`NK01`), concentric 90°-curved through-branches, cable-car hatching, right-hand transfer hairlines. |
-| **`horizontal_strip`** | `hankyu` | Stacked horizontal service bars (`solid`, `pinstripe`, `dotted_center`, `chevron_left`/`right`) with vertical **split-pillar station boxes** that physically span stopping services and gap cleanly over passing services. |
+| **`vertical_corridor`** | `nankai`, `odakyu`, `keisei`, `keikyu`, `meitetsu`, `nishitetsu` | Parallel vertical service bands, solid `●` &amp; conditional `○` stop markers, circular station-code rings (`NK01`), concentric 90°-curved merging &amp; diverging branches, cable-car hatching, right-hand transfer hairlines. |
+| **`horizontal_strip`** | `hankyu`, `keihan`, `hanshin`, `keio`, `tobu`, `seibu`, `sotetsu` | Stacked horizontal service bars (`solid`, `pinstripe`, `dotted_center`, `chevron_left`/`right`) with vertical **split-pillar station boxes** that physically span stopping services and gap cleanly over passing services. |
 | **`in_car_lcd`** | `in_car_lcd` | Single-line over-door / in-car LCD strip with dark header banner, sequential station badges (`G01`), inter-station travel minutes, angled bilingual names, and colored transfer chips below. |
-| **`octilinear_network`** | `jr_west`, `jr_east`, `jr_central`, `tokyo_subway`, `osaka_metro` | `0°/45°/90°` octilinear geometry with concentric corner fillets, auto-bundled shared corridors, **optional 2D per-service stopping patterns (`●` stop / `◎` peak / unbroken skip)**, Shinkansen sleeper tracks, dark JR hub capsules (`TYO`, `STP`), solid/dashed transfer frames, water &amp; IC/fare zones. |
+| **`octilinear_network`** | **JR &amp; Japan**: `jr_west`, `jr_east`, `jr_central`, `tokyo_subway`, `tokyo_metro`, `toei_subway`, `osaka_metro`, `tokyu`, `kintetsu`<br>**International**: `tfl_tube`, `nyc_subway`, `paris_metro`, `berlin_sbahn`, `hk_mtr`, `taipei_mrt`, `singapore_mrt`, `seoul_metro`, `sbb_swiss` | `0°/45°/90°` octilinear geometry with concentric corner fillets, auto-bundled shared corridors, **optional 2D per-service stopping patterns (`●` stop / `◎` peak / unbroken skip)**, Shinkansen sleeper tracks, dark hub capsules (`TYO`, `STP`), solid/dashed transfer frames, water &amp; IC/fare zones. |
 | **`frequency_network`** | `london_frequency` | Beck octilinear schematic scaling track width by trains per hour (`1 tph` → `24+ tph`), variable-width parallel ribbon packing, `=` termini, one-way arrows, and 3-panel Key + Frequency Staircase + Operators footer. |
 | **`geographic_overlay`** | `jr_regional` | Equirectangular `cos(lat)` geographic projection over landmass/coastline polygons with regional badges (`JR Hokkaido`, `JR Kyushu`, `JR Shikoku`) and Limited Express travel-time callout cards. |
+
+Covers **all 16 Major Japanese Private Railways (`大手私鉄`)**, all **6 JR passenger companies**, **Tokyo / Toei / Osaka Subways**, and **10 iconic international transit systems** (London TfL Frequency &amp; Beck Tube, NYC MTA, Paris RATP, Berlin U/S-Bahn, Hong Kong MTR, Taipei MRT, Singapore MRT, Seoul Metro, and Swiss SBB).
 
 ---
 
@@ -52,6 +54,9 @@ Every map can be emitted in four synchronized formats:
 ### 1. Vertical Corridor Stopping-Pattern Matrix (`nankai` preset)
 <p align="center">
   <img src="assets/previews/nankai-airport-corridor.svg" width="680" alt="Nankai Vertical Corridor Stopping Map Preview">
+</p>
+<p align="center">
+  <img src="assets/previews/elizabeth-line-nankai.svg" width="680" alt="Elizabeth Line Stopping Patterns in Nankai Style Preview">
 </p>
 
 ### 2. Horizontal Split-Pillar Stopping Strip (`hankyu` preset)
@@ -169,7 +174,7 @@ rail-route-map/
         │   ├── schema.md                           # Full .route-map.json specification
         │   ├── style-catalog.md                    # Cartographic rules & official hex palettes
         │   └── data-research-playbook.md           # Live open-data & transit accuracy checklist
-        └── examples/                               # 9 runnable showcase specifications
+        └── examples/                               # 10 runnable showcase specifications
 ```
 
 ---

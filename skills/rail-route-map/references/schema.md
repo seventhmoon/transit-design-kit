@@ -48,17 +48,29 @@ Every map compiled by `render_route_map.py` is driven by a declarative UTF-8 JSO
 ## 1. `style` & `layout`
 
 ### `style.preset`
-Selects operator-authentic defaults (any token can be overridden in `style` or `layout`):
-- `"nankai"` — default layout: `vertical_corridor`
-- `"hankyu"` — default layout: `horizontal_strip`
-- `"in_car_lcd"` — default layout: `in_car_lcd`
-- `"jr_west"` — default layout: `octilinear_network` (`legend_position: "left"`, `hub_style: "dark_capsule"`)
-- `"jr_east"` — default layout: `octilinear_network` (`badge_style: "jr_square"`, 3-letter dark hub capsules)
-- `"jr_central"` — default layout: `octilinear_network` (`badge_style: "filled_pill"`, thick colored track bands)
-- `"jr_regional"` — default layout: `geographic_overlay` (for JR Hokkaido, JR Kyushu, JR Shikoku, regional tourist maps)
-- `"tokyo_subway"` — default layout: `octilinear_network` (`badge_style: "circle_ring"`, white rounded transfer capsules)
-- `"osaka_metro"` — default layout: `octilinear_network` (`badge_style: "filled_pill"`, `legend_position: "top"`, solid/dashed transfer frames, muted background context rail)
-- `"london_frequency"` — default layout: `frequency_network` (`badge_style: "tick"`, variable `tph` stroke widths, 3-panel frequency footer)
+Selects operator-authentic defaults across **34 built-in presets** (any token can be overridden in `style` or `layout`):
+- **Japanese Major Private Railways (all 16 Ote-Shitetsu + Toei)**:
+  - Corridor (`vertical_corridor`): `"nankai"`, `"odakyu"`, `"keisei"`, `"keikyu"`, `"meitetsu"`, `"nishitetsu"`
+  - Split-Pillar Strip (`horizontal_strip`): `"hankyu"`, `"keihan"`, `"hanshin"`, `"keio"`, `"tobu"`, `"seibu"`, `"sotetsu"`
+  - Network (`octilinear_network`): `"tokyu"`, `"kintetsu"`, `"tokyo_metro"`, `"toei_subway"`, `"tokyo_subway"`
+- **JR Group & Urban Subways**:
+  - `"jr_west"` (`octilinear_network`, `legend_position: "left"`, `hub_style: "dark_capsule"`)
+  - `"jr_east"` (`octilinear_network`, `badge_style: "jr_square"`, 3-letter dark hub capsules)
+  - `"jr_central"` (`octilinear_network`, `badge_style: "filled_pill"`, thick colored track bands)
+  - `"jr_regional"` (`geographic_overlay`, for JR Hokkaido, JR Kyushu, JR Shikoku)
+  - `"osaka_metro"` (`octilinear_network`, `badge_style: "filled_pill"`, `legend_position: "top"`, solid/dashed transfer frames)
+  - `"in_car_lcd"` (`in_car_lcd`, over-door single-line strip)
+- **International Transit Systems**:
+  - `"london_frequency"` (`frequency_network`, variable `tph` stroke widths, 3-panel frequency footer)
+  - `"tfl_tube"` (`octilinear_network`, London Beck classic tick marks & white interchange circles)
+  - `"nyc_subway"` (`octilinear_network`, MTA bold trunk bands & circular route bullets)
+  - `"paris_metro"` (`octilinear_network`, RATP / IDFM circular line badges & Seine backdrop)
+  - `"berlin_sbahn"` (`octilinear_network`, BVG / VBB square U/S badges & Ringbahn-ready grid)
+  - `"hk_mtr"` (`octilinear_network`, Hong Kong MTR thick rounded tracks & bold transfer capsules)
+  - `"taipei_mrt"` (`octilinear_network`, Taipei Metro square station codes `R10`/`BL12`)
+  - `"singapore_mrt"` (`octilinear_network`, LTA inline colored pill station codes `NS1`/`EW24`)
+  - `"seoul_metro"` (`octilinear_network`, Seoul Metro circular station-number rings `201`/`133`)
+  - `"sbb_swiss"` (`octilinear_network`, Swiss SBB CFF FFS modernist grid & high-contrast dark hub capsules)
 
 ### Common Style & Layout Overrides
 | Field | Type | Description |

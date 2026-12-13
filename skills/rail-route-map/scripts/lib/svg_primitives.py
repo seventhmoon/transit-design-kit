@@ -349,12 +349,15 @@ def draw_track_path(
         outer_w = max(4.5, width)
         inner_w = max(2.2, outer_w * 0.56)
         tie_len = max(4.0, outer_w * 0.9)
+        tie_attrs = [a for a in attrs if not a.startswith("stroke-linecap=")]
+        tie_attrs.append('stroke-linecap="butt"')
+        tie_attr = " ".join(tie_attrs)
         canvas.add(layer, f'<path d="{path_d}" {base_attr} stroke="{esc(color)}" stroke-width="{fmt(outer_w)}"/>')
         canvas.add(layer, f'<path d="{path_d}" {base_attr} stroke="#FFFFFF" stroke-width="{fmt(inner_w)}"/>')
         canvas.add(
             layer,
-            f'<path d="{path_d}" {base_attr} stroke="{esc(color)}" stroke-width="{fmt(inner_w)}" '
-            f'stroke-linecap="butt" stroke-dasharray="{fmt(tie_len)},{fmt(tie_len)}"/>',
+            f'<path d="{path_d}" {tie_attr} stroke="{esc(color)}" stroke-width="{fmt(inner_w)}" '
+            f'stroke-dasharray="{fmt(tie_len)},{fmt(tie_len)}"/>',
         )
     elif track_style in ("cased", "double_track"):
         outer_w = max(4.0, width)

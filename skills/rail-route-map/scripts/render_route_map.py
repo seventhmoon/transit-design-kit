@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
 """Deterministic zero-dependency transit route map SVG + Interactive HTML compiler.
 
-Supports 6 layout families and 10 authentic operator visual presets:
+Supports 6 layout families and 34 authentic operator visual presets:
   Layouts:
-    - vertical_corridor   (Nankai / Odakyu / Kintetsu parallel service-dot matrix + curved branches)
-    - horizontal_strip    (Hankyu / Keihan / Hanshin split-pillar horizontal stopping strip)
+    - vertical_corridor   (Nankai / Odakyu / Keisei / Keikyu / Meitetsu / Nishitetsu parallel service-dot matrix)
+    - horizontal_strip    (Hankyu / Keihan / Hanshin / Keio / Tobu / Seibu / Sotetsu split-pillar stopping strip)
     - in_car_lcd          (Tokyo Metro / JR East / Toei single-line over-door & LCD route strip)
-    - octilinear_network  (JR West, JR East, JR Central, Tokyo Subway, Osaka Metro schematic networks)
+    - octilinear_network  (JR Group, Tokyo/Osaka Subway, Tokyu, Kintetsu, & 9 international metro/rail presets)
     - frequency_network   (London Frequency Map tph-scaled bundled schematic)
     - geographic_overlay  (Lat/Lon equirectangular regional & tourist rail maps, e.g. JR Hokkaido)
 
-  Presets:
-    nankai, hankyu, in_car_lcd, jr_west, jr_east, jr_central, jr_regional,
-    tokyo_subway, osaka_metro, london_frequency
+  Presets (34):
+    Japanese Major Private Railways (all 16 Ote-Shitetsu + Toei):
+      tobu, seibu, keisei, keio, odakyu, tokyu, keikyu, tokyo_metro, tokyo_subway,
+      toei_subway, sotetsu, meitetsu, kintetsu, nankai, keihan, hankyu, hanshin, nishitetsu
+    JR Group & Urban Subways:
+      jr_west, jr_east, jr_central, jr_regional, osaka_metro, in_car_lcd
+    International Transit Systems:
+      london_frequency, tfl_tube, nyc_subway, paris_metro, berlin_sbahn,
+      hk_mtr, taipei_mrt, singapore_mrt, seoul_metro, sbb_swiss
 """
 
 from __future__ import annotations

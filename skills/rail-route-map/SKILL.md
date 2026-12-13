@@ -5,10 +5,11 @@ description: >-
   for any line, operator, or region in SVG, PDF, high-DPI PNG, interactive HTML, and
   editable JSON. Supports lines-and-stations network schematics, service stopping-pattern
   diagrams (Local, Rapid, Express, Limited Express), frequency-encoded (tph) maps,
-  in-car LCD strips, and geographic rail maps across authentic presets (Nankai, Hankyu,
-  JR East/Central/West/Hokkaido/Kyushu/Shikoku, Tokyo Metro, Toei Subway, Osaka Metro,
-  and London/Beck frequency style). Activate whenever the user asks to draw, design,
-  generate, or export a train, subway, metro, or transit route map or stopping diagram.
+  in-car LCD strips, and geographic rail maps across 34 authentic presets (all 16 Japanese
+  Major Private Railways, all 6 JR companies, Tokyo/Toei/Osaka Subways, London TfL/Beck,
+  NYC Subway, Paris Metro, Berlin U/S-Bahn, Hong Kong MTR, Taipei MRT, Singapore MRT,
+  Seoul Metro, and Swiss SBB). Activate whenever the user asks to draw, design, generate,
+  or export a train, subway, metro, or transit route map or stopping diagram.
 ---
 
 # Rail & Transit Route Map Designer (`rail-route-map`)
@@ -23,14 +24,14 @@ Never hand-write raw SVG path coordinates from scratch for multi-station transit
 
 ### Step 1: Select Layout Family & Visual Preset
 
-Match the user's goal to one of the **6 layout engines** and **10 operator presets** (see [Style Catalog](./references/style-catalog.md) for visual anatomy and official palettes):
+Match the user's goal to one of the **6 layout engines** and **34 operator presets** (see [Style Catalog](./references/style-catalog.md) for visual anatomy and official palettes):
 
 | Information Goal | `layout.type` | Recommended `style.preset` | Key Visual Grammar |
 | :--- | :--- | :--- | :--- |
-| **Corridor stopping patterns** (vertical spine + branches, Local/Express/Ltd. Exp. stop dots) | `vertical_corridor` | `nankai` | Parallel colored vertical service bands, solid `●` & conditional `○` stop dots, circular station-code rings (`NK01`), concentric 90°-curved through-branches, right-hand transfer callouts. |
-| **Horizontal stopping strip** (Japanese over-door / website service-tier comb diagram) | `horizontal_strip` | `hankyu` | Stacked horizontal service bars (`solid`, `pinstripe`, `dotted_center`, `chevron_left`/`right`) with vertical white **split-pillar station boxes** that span stopping services and gap cleanly over skipping services. |
+| **Corridor stopping patterns** (vertical spine + branches, Local/Express/Ltd. Exp. stop dots) | `vertical_corridor` | `nankai`, `odakyu`, `keisei`, `keikyu`, `meitetsu`, `nishitetsu` | Parallel colored vertical service bands, solid `●` & conditional `○` stop dots, circular station-code rings (`NK01`), concentric 90°-curved merging/diverging branches, right-hand transfer callouts. |
+| **Horizontal stopping strip** (Japanese over-door / website service-tier comb diagram) | `horizontal_strip` | `hankyu`, `keihan`, `hanshin`, `keio`, `tobu`, `seibu`, `sotetsu` | Stacked horizontal service bars (`solid`, `pinstripe`, `dotted_center`, `chevron_left`/`right`) with vertical white **split-pillar station boxes** that span stopping services and gap cleanly over skipping services. |
 | **Single-line station & transfer strip** (in-car LCD / over-door line guide) | `in_car_lcd` | `in_car_lcd` | Dark header banner, thick horizontal line ribbon with sequential station-number badges (`G01`), optional inter-station travel minutes, angled bilingual names, and colored transfer chips below. |
-| **Regional or urban network schematic** (lines, stations, numbering, transfers, zones — no service breakdown) | `octilinear_network` | `jr_west`, `jr_east`, `jr_central`, `tokyo_subway`, `osaka_metro` | `0°/45°/90°` octilinear geometry with concentric rounded fillets, auto-bundled parallel shared corridors, Shinkansen sleeper tracks, dark hub boxes or white solid/dashed transfer capsules, water & IC zones. |
+| **Regional or urban network schematic** (lines, stations, numbering, transfers, zones — or 2D express/local stopping patterns) | `octilinear_network` | `jr_west`, `jr_east`, `jr_central`, `tokyo_subway`, `tokyo_metro`, `toei_subway`, `osaka_metro`, `tokyu`, `kintetsu`, `tfl_tube`, `nyc_subway`, `paris_metro`, `berlin_sbahn`, `hk_mtr`, `taipei_mrt`, `singapore_mrt`, `seoul_metro`, `sbb_swiss` | `0°/45°/90°` octilinear geometry with concentric rounded fillets, auto-bundled parallel shared corridors, optional 2D stopping dots (`●`/`◎`/skip), Shinkansen sleeper tracks, dark hub boxes or white solid/dashed transfer capsules, water & IC zones. |
 | **Frequency-encoded network map** (stroke width = trains per hour `tph`) | `frequency_network` | `london_frequency` | Beck octilinear schematic where ribbon width (`1 tph` to `24+ tph`) & dashes (`irregular`, `no_off_peak`) encode service level, variable-width corridor packing, `=` termini, one-way arrows, 3-panel `tph` footer. |
 | **True-geography regional / tourist rail map** (`lat`/`lon` + Limited Express route cards) | `geographic_overlay` | `jr_regional` | Equirectangular `cos(lat)` projection over landmass/water polygons with regional station badges (`H75`, `JA01`, `Y01`) and Limited Express travel-time callout cards. |
 
@@ -102,6 +103,6 @@ Always inspect the rendered `.png` (or `.pdf`) visually with `read_file` before 
 ## Bundled References & Examples
 
 - **[Schema Reference](./references/schema.md)** — Complete JSON structure for `meta`, `style`, `layout`, `stations`, `services`, `branches`, `lines`, `context_lines`, `transfer_clusters`, `zones`, `water_bodies`, `annotations`, and `service_cards`.
-- **[Style Catalog & Official Palettes](./references/style-catalog.md)** — Cartographic rules and official hex color / numbering tables for Nankai, Hankyu, JR East, JR Central, JR West, JR Kyushu, JR Hokkaido, JR Shikoku, Tokyo Metro, Toei Subway, Osaka Metro, and London TfL / National Rail.
+- **[Style Catalog & Official Palettes](./references/style-catalog.md)** — Cartographic rules and official hex color / numbering tables for all 16 Japanese Major Private Railways, all 6 JR passenger companies, Tokyo Metro, Toei Subway, Osaka Metro, and 10 international transit systems.
 - **[Data Research Playbook](./references/data-research-playbook.md)** — Best practices for sourcing accurate station lists, stopping patterns, through-services, and train frequencies.
-- **[Runnable Examples](./examples/)** — Six complete `.route-map.json` reference specs covering every layout engine.
+- **[Runnable Examples](./examples/)** — Ten complete `.route-map.json` reference specs covering every layout engine.
