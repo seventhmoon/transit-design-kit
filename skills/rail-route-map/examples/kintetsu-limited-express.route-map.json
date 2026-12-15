@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "title": "Kintetsu Limited Express Network",
+    "subtitle": "近鉄特急ネットワーク · HINOTORI, Shimakaze, Osaka–Nagoya, Kyoto, Nara & Ise-Shima Stopping Map",
+    "operator": "Kintetsu Railway"
+  },
+  "style": {
+    "preset": "kintetsu",
+    "badge_style": "dot",
+    "hub_style": "dark_capsule",
+    "legend_position": "bottom",
+    "accent_color": "#A6192E"
+  },
+  "layout": {
+    "type": "octilinear_network",
+    "grid_size": 66,
+    "track_width": 6.5,
+    "track_spacing": 8.5,
+    "corner_radius": 18
+  },
+  "stations": [
+    { "id": "osaka_namba", "name": "Osaka-Namba", "name_secondary": "大阪難波", "code": "A01", "x": 0.4, "y": 3.0, "hub": true, "label_pos": "N" },
+    { "id": "osaka_uehommachi", "name": "Osaka-Uehommachi", "name_secondary": "大阪上本町", "code": "A03", "x": 2.3, "y": 3.0, "hub": true, "label_pos": "S" },
+    { "id": "tsuruhashi", "name": "Tsuruhashi", "name_secondary": "鶴橋", "code": "A04", "x": 4.1, "y": 3.0, "hub": true, "label_pos": "N" },
+    { "id": "ikoma", "name": "Ikoma", "name_secondary": "生駒", "code": "A17", "x": 5.6, "y": 3.0, "label_pos": "N" },
+    { "id": "gakuemmae", "name": "Gakuemmae", "name_secondary": "学園前", "code": "A20", "x": 6.9, "y": 3.0, "label_pos": "N" },
+    { "id": "yamato_saidaiji", "name": "Yamato-Saidaiji", "name_secondary": "大和西大寺", "code": "A26", "x": 8.4, "y": 3.0, "hub": true, "label_pos": "NW" },
+    { "id": "kintetsu_nara", "name": "Kintetsu-Nara", "name_secondary": "近鉄奈良", "code": "A28", "x": 10.4, "y": 3.0, "hub": true, "label_pos": "E" },
+
+    { "id": "kyoto", "name": "Kyoto", "name_secondary": "京都", "code": "B01", "x": 8.4, "y": 0.4, "hub": true, "label_pos": "N" },
+    { "id": "tambabashi", "name": "Kintetsu-Tambabashi", "name_secondary": "近鉄丹波橋", "code": "B07", "x": 8.4, "y": 1.6, "label_pos": "E" },
+
+    { "id": "yamato_yagi", "name": "Yamato-Yagi", "name_secondary": "大和八木", "code": "D39", "x": 8.4, "y": 5.8, "hub": true, "label_pos": "NW" },
+    { "id": "nabari", "name": "Nabari", "name_secondary": "名張", "code": "D49", "x": 10.2, "y": 5.8, "label_pos": "N" },
+    { "id": "iga_kambe", "name": "Iga-Kambe", "name_secondary": "伊賀神戸", "code": "D52", "x": 11.8, "y": 5.8, "label_pos": "S" },
+    { "id": "ise_nakagawa", "name": "Ise-Nakagawa", "name_secondary": "伊勢中川", "code": "D61", "x": 13.6, "y": 5.8, "hub": true, "label_pos": "E" },
+
+    { "id": "tsu", "name": "Tsu", "name_secondary": "津", "code": "E39", "x": 15.0, "y": 4.4, "hub": true, "label_pos": "SE" },
+    { "id": "shiroko", "name": "Shiroko", "name_secondary": "白子", "code": "E31", "x": 16.2, "y": 3.2, "label_pos": "SE" },
+    { "id": "yokkaichi", "name": "Kintetsu-Yokkaichi", "name_secondary": "近鉄四日市", "code": "E21", "x": 17.4, "y": 2.0, "label_pos": "NW" },
+    { "id": "kuwana", "name": "Kuwana", "name_secondary": "桑名", "code": "E13", "x": 18.2, "y": 1.2, "label_pos": "W" },
+    { "id": "kintetsu_nagoya", "name": "Kintetsu-Nagoya", "name_secondary": "近鉄名古屋", "code": "E01", "x": 19.2, "y": 0.2, "hub": true, "label_pos": "N" },
+
+    { "id": "matsusaka", "name": "Matsusaka", "name_secondary": "松阪", "code": "M64", "x": 14.8, "y": 7.0, "label_pos": "NE" },
+    { "id": "iseshi", "name": "Iseshi", "name_secondary": "伊勢市", "code": "M73", "x": 15.9, "y": 8.1, "label_pos": "NE" },
+    { "id": "ujiyamada", "name": "Ujiyamada", "name_secondary": "宇治山田", "code": "M74", "x": 16.9, "y": 9.1, "hub": true, "label_pos": "NE" },
+    { "id": "toba", "name": "Toba", "name_secondary": "鳥羽", "code": "M78", "x": 17.9, "y": 10.1, "hub": true, "label_pos": "NE" },
+    { "id": "ugata", "name": "Ugata", "name_secondary": "賢島方面・鵜方", "code": "M91", "x": 18.9, "y": 11.1, "label_pos": "NE" },
+    { "id": "kashikojima", "name": "Kashikojima", "name_secondary": "賢島", "code": "M93", "x": 19.6, "y": 11.8, "hub": true, "label_pos": "S" },
+
+    { "id": "osaka_abenobashi", "name": "Osaka-Abenobashi", "name_secondary": "大阪阿部野橋", "code": "F01", "x": 1.0, "y": 6.4, "hub": true, "label_pos": "W" },
+    { "id": "shakudo", "name": "Shakudo", "name_secondary": "尺土", "code": "F23", "x": 4.8, "y": 8.2, "label_pos": "S" },
+    { "id": "kashiharajingu_mae", "name": "Kashiharajingu-mae", "name_secondary": "橿原神宮前", "code": "F42", "x": 8.4, "y": 8.2, "hub": true, "label_pos": "NE" },
+    { "id": "yoshino", "name": "Yoshino", "name_secondary": "吉野", "code": "F57", "x": 11.4, "y": 10.4, "hub": true, "label_pos": "E" }
+  ],
+  "lines": [
+    {
+      "id": "hinotori_nagoya",
+      "name": "HINOTORI (Osaka-Namba ⇄ Kintetsu-Nagoya)",
+      "symbol": "HN",
+      "color": "#B91C1C",
+      "stations": [
+        "osaka_namba", "osaka_uehommachi", "tsuruhashi", "yamato_yagi",
+        "nabari", "iga_kambe", "ise_nakagawa", "tsu", "shiroko", "yokkaichi", "kuwana", "kintetsu_nagoya"
+      ],
+      "stops": ["osaka_namba", "osaka_uehommachi", "tsuruhashi", "tsu", "kintetsu_nagoya"],
+      "conditional_stops": ["yamato_yagi"],
+      "waypoints": { "tsuruhashi->yamato_yagi": [[5.4, 5.8]] }
+    },
+    {
+      "id": "meihan_ltd",
+      "name": "Osaka-Namba ⇄ Tsu / Kintetsu-Nagoya (Urban Liner)",
+      "symbol": "UL",
+      "color": "#9333EA",
+      "stations": [
+        "osaka_namba", "osaka_uehommachi", "tsuruhashi", "yamato_yagi",
+        "nabari", "iga_kambe", "ise_nakagawa", "tsu", "shiroko", "yokkaichi", "kuwana", "kintetsu_nagoya"
+      ],
+      "stops": ["osaka_namba", "osaka_uehommachi", "tsuruhashi", "yamato_yagi", "nabari", "tsu", "shiroko", "yokkaichi", "kuwana", "kintetsu_nagoya"],
+      "conditional_stops": ["iga_kambe", "ise_nakagawa"],
+      "waypoints": { "tsuruhashi->yamato_yagi": [[5.4, 5.8]] }
+    },
+    {
+      "id": "shimakaze_osaka",
+      "name": "Shimakaze (Osaka-Namba ⇄ Kashikojima)",
+      "symbol": "SM",
+      "color": "#4F46E5",
+      "stations": [
+        "osaka_namba", "osaka_uehommachi", "tsuruhashi", "yamato_yagi",
+        "nabari", "iga_kambe", "ise_nakagawa", "matsusaka", "iseshi", "ujiyamada", "toba", "ugata", "kashikojima"
+      ],
+      "stops": ["osaka_namba", "osaka_uehommachi", "tsuruhashi", "yamato_yagi", "iseshi", "ujiyamada", "toba", "ugata", "kashikojima"],
+      "waypoints": { "tsuruhashi->yamato_yagi": [[5.4, 5.8]] }
+    },
+    {
+      "id": "nagoya_ise",
+      "name": "Kintetsu-Nagoya ⇄ Ise-Shima / Kashikojima",
+      "symbol": "NI",
+      "color": "#0284C7",
+      "stations": [
+        "kintetsu_nagoya", "kuwana", "yokkaichi", "shiroko", "tsu",
+        "ise_nakagawa", "matsusaka", "iseshi", "ujiyamada", "toba", "ugata", "kashikojima"
+      ],
+      "stops": ["kintetsu_nagoya", "kuwana", "yokkaichi", "shiroko", "tsu", "ise_nakagawa", "matsusaka", "iseshi", "ujiyamada", "toba", "ugata", "kashikojima"]
+    },
+    {
+      "id": "kyoto_ise",
+      "name": "Kyoto ⇄ Kashikojima (Shimakaze / Ise-Shima)",
+      "symbol": "KI",
+      "color": "#0EA5E9",
+      "stations": [
+        "kyoto", "tambabashi", "yamato_saidaiji", "yamato_yagi",
+        "nabari", "iga_kambe", "ise_nakagawa", "matsusaka", "iseshi", "ujiyamada", "toba", "ugata", "kashikojima"
+      ],
+      "stops": ["kyoto", "tambabashi", "yamato_saidaiji", "yamato_yagi", "iseshi", "ujiyamada", "toba", "ugata", "kashikojima"],
+      "conditional_stops": ["nabari", "ise_nakagawa", "matsusaka"]
+    },
+    {
+      "id": "osaka_nara",
+      "name": "Osaka-Namba ⇄ Kintetsu-Nara",
+      "symbol": "ON",
+      "color": "#DC2626",
+      "stations": ["osaka_namba", "osaka_uehommachi", "tsuruhashi", "ikoma", "gakuemmae", "yamato_saidaiji", "kintetsu_nara"],
+      "stops": ["osaka_namba", "osaka_uehommachi", "tsuruhashi", "ikoma", "gakuemmae", "yamato_saidaiji", "kintetsu_nara"]
+    },
+    {
+      "id": "kyoto_nara",
+      "name": "Kyoto ⇄ Kintetsu-Nara",
+      "symbol": "KN",
+      "color": "#EA580C",
+      "stations": ["kyoto", "tambabashi", "yamato_saidaiji", "kintetsu_nara"],
+      "stops": ["kyoto", "tambabashi", "yamato_saidaiji", "kintetsu_nara"]
+    },
+    {
+      "id": "kyoto_kashihara",
+      "name": "Kyoto ⇄ Kashiharajingu-mae",
+      "symbol": "KK",
+      "color": "#65A30D",
+      "stations": ["kyoto", "tambabashi", "yamato_saidaiji", "yamato_yagi", "kashiharajingu_mae"],
+      "stops": ["kyoto", "tambabashi", "yamato_saidaiji", "yamato_yagi", "kashiharajingu_mae"]
+    },
+    {
+      "id": "yoshino_ltd",
+      "name": "Osaka-Abenobashi ⇄ Yoshino (Blue Symphony)",
+      "symbol": "YS",
+      "color": "#B45309",
+      "stations": ["osaka_abenobashi", "shakudo", "kashiharajingu_mae", "yoshino"],
+      "stops": ["osaka_abenobashi", "shakudo", "kashiharajingu_mae", "yoshino"],
+      "waypoints": {
+        "osaka_abenobashi->shakudo": [[2.8, 8.2]],
+        "kashiharajingu_mae->yoshino": [[8.2, 10.4]]
+      }
+    }
+  ]
+}

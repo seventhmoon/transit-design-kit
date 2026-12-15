@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "title": "JR Central Railway Network (Nagoya & Tokaido Area)",
+    "subtitle": "JR東海 路線図（名古屋・東海エリア）· Station Numbering & TOICA IC Area",
+    "operator": "Central Japan Railway Company (JR Central)"
+  },
+  "style": {
+    "preset": "jr_central"
+  },
+  "layout": {
+    "type": "octilinear_network",
+    "grid_size": 70,
+    "track_width": 11,
+    "track_spacing": 14,
+    "corner_radius": 18
+  },
+  "water_bodies": [
+    {
+      "name": "Ise Bay / 伊勢湾",
+      "closed": true,
+      "points": [[4.2, 6.2], [7.8, 6.2], [8.8, 8.6], [4.2, 8.6]]
+    }
+  ],
+  "zones": [
+    {
+      "name": "TOICA IC Area",
+      "rect": [1.8, 2.2, 13.8, 7.6]
+    }
+  ],
+  "stations": [
+    { "id": "maibara", "name": "Maibara", "name_secondary": "米原", "code": "CA83", "x": 0.6, "y": 4.4, "hub": true, "label_pos": "W" },
+    { "id": "ogaki", "name": "Ogaki", "name_secondary": "大垣", "code": "CA77", "x": 2.4, "y": 4.4, "hub": true, "label_pos": "N" },
+    { "id": "gifu", "name": "Gifu", "name_secondary": "岐阜", "code": "CA74", "x": 4.2, "y": 4.4, "hub": true, "label_pos": "NW" },
+    { "id": "gifu_hashima", "name": "Gifu-Hashima", "name_secondary": "岐阜羽島", "x": 3.0, "y": 5.6, "label_pos": "S" },
+    { "id": "owari_ichinomiya", "name": "Owari-Ichinomiya", "name_secondary": "尾張一宮", "code": "CA72", "x": 5.8, "y": 4.4, "label_pos": "N" },
+    { "id": "nagoya", "name": "Nagoya", "name_secondary": "名古屋", "code": "CA68", "x": 7.6, "y": 4.4, "hub": true, "label_pos": "NW" },
+    { "id": "kanayama", "name": "Kanayama", "name_secondary": "金山", "code": "CA66", "x": 9.2, "y": 4.4, "hub": true, "label_pos": "S" },
+    { "id": "obu", "name": "Obu", "name_secondary": "大府", "code": "CA60", "x": 10.6, "y": 5.4, "label_pos": "NE" },
+    { "id": "kariya", "name": "Kariya", "name_secondary": "刈谷", "code": "CA58", "x": 11.8, "y": 5.4, "label_pos": "N" },
+    { "id": "okazaki", "name": "Okazaki", "name_secondary": "岡崎", "code": "CA52", "x": 13.0, "y": 5.4, "label_pos": "N" },
+    { "id": "mikawa_anjo", "name": "Mikawa-Anjo", "name_secondary": "三河安城", "code": "CA55", "x": 11.4, "y": 6.6, "label_pos": "S" },
+    { "id": "toyohashi", "name": "Toyohashi", "name_secondary": "豊橋", "code": "CA42", "x": 14.6, "y": 5.4, "hub": true, "label_pos": "S" },
+    { "id": "hamamatsu", "name": "Hamamatsu", "name_secondary": "浜松", "code": "CA34", "x": 16.4, "y": 5.4, "hub": true, "label_pos": "S" },
+    { "id": "shizuoka", "name": "Shizuoka", "name_secondary": "静岡", "code": "CA17", "x": 18.2, "y": 5.4, "hub": true, "label_pos": "S" },
+
+    { "id": "chikusa", "name": "Chikusa", "name_secondary": "千種", "code": "CF03", "x": 10.4, "y": 3.2, "label_pos": "SE" },
+    { "id": "kozoji", "name": "Kozoji", "name_secondary": "高蔵寺", "code": "CF09", "x": 11.6, "y": 2.0, "label_pos": "SE" },
+    { "id": "tajimi", "name": "Tajimi", "name_secondary": "多治見", "code": "CF12", "x": 12.8, "y": 1.2, "hub": true, "label_pos": "E" },
+    { "id": "nakatsugawa", "name": "Nakatsugawa", "name_secondary": "中津川", "code": "CF19", "x": 14.8, "y": 1.2, "hub": true, "label_pos": "N" },
+    { "id": "shiojiri", "name": "Shiojiri", "name_secondary": "塩尻", "x": 17.0, "y": 1.2, "hub": true, "label_pos": "E" },
+
+    { "id": "minoota", "name": "Mino-Ota", "name_secondary": "美濃太田", "code": "CG07", "x": 6.2, "y": 2.4, "hub": true, "label_pos": "NW" },
+    { "id": "gero", "name": "Gero", "name_secondary": "下呂", "code": "CG16", "x": 7.6, "y": 1.0, "label_pos": "W" },
+    { "id": "takayama", "name": "Takayama", "name_secondary": "高山", "code": "CG25", "x": 9.4, "y": 0.4, "hub": true, "label_pos": "E" },
+
+    { "id": "kuwana", "name": "Kuwana", "name_secondary": "桑名", "code": "CJ07", "x": 5.8, "y": 6.2, "label_pos": "NW" },
+    { "id": "yokkaichi", "name": "Yokkaichi", "name_secondary": "四日市", "code": "CJ11", "x": 4.4, "y": 7.2, "label_pos": "W" },
+    { "id": "kameyama", "name": "Kameyama", "name_secondary": "亀山", "code": "CJ17", "x": 2.6, "y": 7.8, "hub": true, "label_pos": "W" },
+
+    { "id": "taketoyo", "name": "Taketoyo", "name_secondary": "武豊", "code": "CE09", "x": 10.6, "y": 7.6, "label_pos": "S" },
+    { "id": "toyokawa", "name": "Toyokawa", "name_secondary": "豊川", "code": "CD05", "x": 15.6, "y": 3.4, "label_pos": "E" }
+  ],
+  "lines": [
+    {
+      "id": "tokaido_shinkansen",
+      "name": "Tokaido Shinkansen (東海道新幹線)",
+      "symbol": "SH",
+      "color": "#005BAC",
+      "track_style": "shinkansen",
+      "stations": ["maibara", "gifu_hashima", "nagoya", "mikawa_anjo", "toyohashi", "hamamatsu", "shizuoka"],
+      "waypoints": {
+        "maibara->gifu_hashima": [[1.8, 5.6]],
+        "gifu_hashima->nagoya": [[6.4, 5.6]],
+        "nagoya->mikawa_anjo": [[9.4, 6.6]],
+        "mikawa_anjo->toyohashi": [[13.4, 6.6]]
+      }
+    },
+    {
+      "id": "tokaido_main",
+      "name": "Tokaido Main Line (東海道本線)",
+      "symbol": "CA",
+      "color": "#F58220",
+      "stations": [
+        "maibara", "ogaki", "gifu", "owari_ichinomiya", "nagoya",
+        "kanayama", "obu", "kariya", "okazaki", "toyohashi", "hamamatsu", "shizuoka"
+      ]
+    },
+    {
+      "id": "chuo_main",
+      "name": "Chuo Main Line (中央本線)",
+      "symbol": "CF",
+      "color": "#2E6DA4",
+      "stations": ["nagoya", "kanayama", "chikusa", "kozoji", "tajimi", "nakatsugawa", "shiojiri"]
+    },
+    {
+      "id": "takayama_main",
+      "name": "Takayama Main Line (高山本線)",
+      "symbol": "CG",
+      "color": "#9E2A2B",
+      "stations": ["gifu", "minoota", "gero", "takayama"]
+    },
+    {
+      "id": "taita",
+      "name": "Taita Line (太多線)",
+      "symbol": "CI",
+      "color": "#B59F3B",
+      "stations": ["minoota", "tajimi"],
+      "waypoints": { "minoota->tajimi": [[9.8, 2.4]] }
+    },
+    {
+      "id": "kansai_main",
+      "name": "Kansai Main Line (関西本線)",
+      "symbol": "CJ",
+      "color": "#00897B",
+      "stations": ["nagoya", "kuwana", "yokkaichi", "kameyama"]
+    },
+    {
+      "id": "taketoyo",
+      "name": "Taketoyo Line (武豊線)",
+      "symbol": "CE",
+      "color": "#8D5B4C",
+      "stations": ["obu", "taketoyo"]
+    },
+    {
+      "id": "iida",
+      "name": "Iida Line (飯田線)",
+      "symbol": "CD",
+      "color": "#5C9BD1",
+      "stations": ["toyohashi", "toyokawa"]
+    }
+  ]
+}

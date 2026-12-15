@@ -1,0 +1,207 @@
+{
+  "meta": {
+    "title": "阪神本線・神戸高速線 停車駅ご案内",
+    "subtitle": "Hanshin Main Line & Kobe Kosoku Line · Stopping Pattern Diagram (Nishidai ⇄ Osaka-Umeda)",
+    "operator": "Hanshin Electric Railway",
+    "conditional_note": "Some trains stop (Yellow Direct Ltd. Exp. / peak) / 一部列車停車",
+    "dir_right_note": "Osaka-Umeda bound only / 大阪梅田方面のみ停車"
+  },
+  "style": {
+    "preset": "hanshin",
+    "marker_style": "dot_matrix",
+    "badge_style": "circle_ring",
+    "accent_color": "#003B82"
+  },
+  "layout": {
+    "type": "horizontal_strip",
+    "station_pitch": 36,
+    "bar_height": 12,
+    "bar_pitch": 18
+  },
+  "stations": [
+    { "id": "nishidai", "name": "西代", "name_secondary": "Nishidai", "code": "HS39", "badge_color": "#E60012" },
+    { "id": "kosoku_nagata", "name": "高速長田", "name_secondary": "Kosoku-Nagata", "code": "HS38", "badge_color": "#E60012" },
+    { "id": "daikai", "name": "大開", "name_secondary": "Daikai", "code": "HS37", "badge_color": "#E60012" },
+    { "id": "shinkaichi", "name": "新開地", "name_secondary": "Shinkaichi", "code": "HS36", "badge_color": "#E60012", "transfers": [{ "name": "Shintetsu / Hankyu" }] },
+    { "id": "kosoku_kobe", "name": "高速神戸", "name_secondary": "Kosoku-Kobe", "code": "HS35", "badge_color": "#E60012", "transfers": [{ "name": "JR Kobe" }] },
+    { "id": "nishi_motomachi", "name": "西元町", "name_secondary": "Nishi-Motomachi", "code": "HS34", "badge_color": "#E60012" },
+    { "id": "motomachi", "name": "元町", "name_secondary": "Motomachi", "code": "HS33", "badge_color": "#003B82", "transfers": [{ "name": "JR Kobe" }] },
+    { "id": "kobe_sannomiya", "name": "神戸三宮", "name_secondary": "Kobe-Sannomiya", "code": "HS32", "badge_color": "#003B82", "transfers": [{ "name": "JR / Hankyu / Subway" }] },
+    { "id": "kasuganomichi", "name": "春日野道", "name_secondary": "Kasuganomichi", "code": "HS31" },
+    { "id": "iwaya", "name": "岩屋", "name_secondary": "Iwaya", "code": "HS30" },
+    { "id": "nishinada", "name": "西灘", "name_secondary": "Nishinada", "code": "HS29" },
+    { "id": "oishi", "name": "大石", "name_secondary": "Oishi", "code": "HS28" },
+    { "id": "shinzaike", "name": "新在家", "name_secondary": "Shinzaike", "code": "HS27" },
+    { "id": "ishiyagawa", "name": "石屋川", "name_secondary": "Ishiyagawa", "code": "HS26" },
+    { "id": "mikage", "name": "御影", "name_secondary": "Mikage", "code": "HS25" },
+    { "id": "sumiyoshi", "name": "住吉", "name_secondary": "Sumiyoshi", "code": "HS24" },
+    { "id": "uozaki", "name": "魚崎", "name_secondary": "Uozaki", "code": "HS23", "transfers": [{ "name": "Rokko Liner" }] },
+    { "id": "ogi", "name": "青木", "name_secondary": "Ogi", "code": "HS22" },
+    { "id": "fukae", "name": "深江", "name_secondary": "Fukae", "code": "HS21" },
+    { "id": "ashiya", "name": "芦屋", "name_secondary": "Ashiya", "code": "HS20" },
+    { "id": "uchide", "name": "打出", "name_secondary": "Uchide", "code": "HS19" },
+    { "id": "koroen", "name": "香櫨園", "name_secondary": "Koroen", "code": "HS18" },
+    { "id": "nishinomiya", "name": "西宮", "name_secondary": "Nishinomiya", "code": "HS17" },
+    { "id": "imazu", "name": "今津", "name_secondary": "Imazu", "code": "HS16", "transfers": [{ "name": "Hankyu Imazu" }] },
+    { "id": "kusugawa", "name": "久寿川", "name_secondary": "Kusugawa", "code": "HS15" },
+    { "id": "koshien", "name": "甲子園", "name_secondary": "Koshien", "code": "HS14" },
+    { "id": "naruo", "name": "鳴尾・武庫川女子大前", "name_secondary": "Naruo", "code": "HS13" },
+    { "id": "mukogawa", "name": "武庫川", "name_secondary": "Mukogawa", "code": "HS12", "transfers": [{ "name": "Mukogawa Line" }] },
+    { "id": "amagasaki_cp", "name": "尼崎センタープール前", "name_secondary": "Amagasaki-CP", "code": "HS11" },
+    { "id": "deyashiki", "name": "出屋敷", "name_secondary": "Deyashiki", "code": "HS10" },
+    { "id": "amagasaki", "name": "尼崎", "name_secondary": "Amagasaki", "code": "HS09", "transfers": [{ "name": "Hanshin Namba" }] },
+    { "id": "daimotsu", "name": "大物", "name_secondary": "Daimotsu", "code": "HS08" },
+    { "id": "kuise", "name": "杭瀬", "name_secondary": "Kuise", "code": "HS07" },
+    { "id": "chibune", "name": "千船", "name_secondary": "Chibune", "code": "HS06" },
+    { "id": "himejima", "name": "姫島", "name_secondary": "Himejima", "code": "HS05" },
+    { "id": "yodogawa", "name": "淀川", "name_secondary": "Yodogawa", "code": "HS04" },
+    { "id": "noda", "name": "野田", "name_secondary": "Noda", "code": "HS03", "transfers": [{ "name": "JR Tozai / Subway" }] },
+    { "id": "fukushima", "name": "福島", "name_secondary": "Fukushima", "code": "HS02" },
+    { "id": "osaka_umeda", "name": "大阪梅田", "name_secondary": "Osaka-Umeda", "code": "HS01", "transfers": [{ "name": "JR / Hankyu / Metro" }] }
+  ],
+  "services": [
+    {
+      "id": "direct_ltd_exp",
+      "name": "Direct Ltd. Exp.",
+      "sublabel": "直通特急",
+      "color": "#E60012",
+      "stops": {
+        "nishidai": "conditional",
+        "kosoku_nagata": "stop",
+        "daikai": "conditional",
+        "shinkaichi": "stop",
+        "kosoku_kobe": "stop",
+        "nishi_motomachi": "conditional",
+        "motomachi": "stop",
+        "kobe_sannomiya": "stop",
+        "mikage": "stop",
+        "uozaki": "stop",
+        "ashiya": "stop",
+        "nishinomiya": "stop",
+        "koshien": "stop",
+        "amagasaki": "stop",
+        "osaka_umeda": "stop"
+      }
+    },
+    {
+      "id": "hanshin_ltd_exp",
+      "name": "Hanshin Ltd. Exp.",
+      "sublabel": "阪神特急",
+      "color": "#E4007F",
+      "stops": {
+        "nishidai": "stop",
+        "kosoku_nagata": "stop",
+        "daikai": "stop",
+        "shinkaichi": "stop",
+        "kosoku_kobe": "stop",
+        "nishi_motomachi": "stop",
+        "motomachi": "stop",
+        "kobe_sannomiya": "stop",
+        "mikage": "stop",
+        "uozaki": "stop",
+        "ashiya": "stop",
+        "nishinomiya": "stop",
+        "koshien": "stop",
+        "amagasaki": "stop",
+        "osaka_umeda": "stop"
+      }
+    },
+    {
+      "id": "sub_ltd_exp",
+      "name": "Sub-Ltd. Exp.",
+      "sublabel": "区間特急",
+      "color": "#7E318E",
+      "stops": {
+        "mikage": "dir_right",
+        "uozaki": "dir_right",
+        "ogi": "dir_right",
+        "fukae": "dir_right",
+        "ashiya": "dir_right",
+        "uchide": "dir_right",
+        "koroen": "dir_right",
+        "imazu": "dir_right",
+        "koshien": "dir_right",
+        "noda": "dir_right",
+        "osaka_umeda": "dir_right"
+      }
+    },
+    {
+      "id": "sanyo_s_ltd",
+      "name": "Sanyo S-Ltd. Exp.",
+      "sublabel": "山陽S特急",
+      "color": "#00997B",
+      "stops": {
+        "nishidai": "stop",
+        "kosoku_nagata": "stop",
+        "daikai": "stop",
+        "shinkaichi": "stop",
+        "kosoku_kobe": "stop",
+        "nishi_motomachi": "stop",
+        "motomachi": "stop",
+        "kobe_sannomiya": "stop"
+      }
+    },
+    {
+      "id": "express",
+      "name": "Express",
+      "sublabel": "急行",
+      "color": "#F37021",
+      "stops": {
+        "nishinomiya": "stop",
+        "imazu": "stop",
+        "koshien": "stop",
+        "mukogawa": "stop",
+        "amagasaki": "stop",
+        "noda": "stop",
+        "osaka_umeda": "stop"
+      }
+    },
+    {
+      "id": "sub_express",
+      "name": "Sub-Express",
+      "sublabel": "区間急行",
+      "color": "#F5B800",
+      "stops": {
+        "koshien": "dir_right",
+        "naruo": "dir_right",
+        "mukogawa": "dir_right",
+        "amagasaki": "dir_right",
+        "chibune": "dir_right",
+        "noda": "dir_right",
+        "fukushima": "dir_right",
+        "osaka_umeda": "dir_right"
+      }
+    },
+    {
+      "id": "rapid_exp",
+      "name": "Rapid Express",
+      "sublabel": "快速急行",
+      "color": "#0099D9",
+      "stops": {
+        "kobe_sannomiya": "stop",
+        "uozaki": "stop",
+        "ashiya": "conditional",
+        "nishinomiya": "stop",
+        "imazu": "conditional",
+        "koshien": "stop",
+        "mukogawa": "conditional",
+        "amagasaki": "stop"
+      }
+    },
+    {
+      "id": "local",
+      "name": "Local",
+      "sublabel": "普通",
+      "color": "#003B82",
+      "stops": [
+        "nishidai", "kosoku_nagata", "daikai", "shinkaichi", "kosoku_kobe",
+        "nishi_motomachi", "motomachi", "kobe_sannomiya", "kasuganomichi",
+        "iwaya", "nishinada", "oishi", "shinzaike", "ishiyagawa", "mikage",
+        "sumiyoshi", "uozaki", "ogi", "fukae", "ashiya", "uchide", "koroen",
+        "nishinomiya", "imazu", "kusugawa", "koshien", "naruo", "mukogawa",
+        "amagasaki_cp", "deyashiki", "amagasaki", "daimotsu", "kuise",
+        "chibune", "himejima", "yodogawa", "noda", "fukushima", "osaka_umeda"
+      ]
+    }
+  ]
+}

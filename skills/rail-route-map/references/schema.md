@@ -152,7 +152,8 @@ Used by `vertical_corridor`, `horizontal_strip`, and optionally `in_car_lcd`.
   }
 }
 ```
-- **`stops`**: Either an object mapping `station_id -> "stop" | "conditional"`, or an array of stopping `station_id` strings `["namba", "tengachaya", ...]` (plus optional `"conditional_stops": ["sakai"]`).
+- **`stops`**: Either an object mapping `station_id -> "stop" | "conditional" | "dir_right" | "dir_left"` (or cumulative travel minutes integer for `platform_guide`), or an array of stopping `station_id` strings `["namba", "tengachaya", ...]` (plus optional `"conditional_stops": ["sakai"]`).
+- **`marker_style`** (`horizontal_strip`, set in `style`): `"split_pillar"` (Hankyu white split-pillar station boxes, default) or `"dot_matrix"` (Hanshin horizontal colored dot-matrix bars with `●`, `○`, and `▶`/`◀` directional one-way stop markers + circular station-code badges).
 - **`pattern`** (used by `horizontal_strip`): `"solid"`, `"pinstripe"` (Commuter Ltd. Exp. vertical white stripes), `"dotted_center"` (Semi-Ltd. Exp. center white dots), `"chevron_left"`, or `"chevron_right"` (peak one-way directional arrows).
 
 ### `branches`

@@ -32,10 +32,21 @@ def _normalize_stops(service: Dict[str, Any]) -> Dict[str, str]:
                 out[str(sid)] = "stop"
             elif val in ("conditional", "partial", "peak", "hollow", "limited"):
                 out[str(sid)] = "conditional"
+            elif val in ("dir_right", "right", "eastbound", "upbound_only"):
+                out[str(sid)] = "dir_right"
+            elif val in ("dir_left", "left", "westbound", "downbound_only"):
+                out[str(sid)] = "dir_left"
             elif isinstance(val, dict):
                 st = str(val.get("type", "stop")).lower()
                 if st not in ("pass", "skip"):
-                    out[str(sid)] = "conditional" if st in ("conditional", "partial", "peak", "hollow") else "stop"
+                    if st in ("dir_right", "right", "eastbound"):
+                        out[str(sid)] = "dir_right"
+                    elif st in ("dir_left", "left", "westbound"):
+                        out[str(sid)] = "dir_left"
+                    elif st in ("conditional", "partial", "peak", "hollow"):
+                        out[str(sid)] = "conditional"
+                    else:
+                        out[str(sid)] = "stop"
     elif isinstance(raw, list):
         for item in raw:
             if isinstance(item, str):
@@ -707,6 +718,23 @@ def render_horizontal_strip(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgC
     bar_pitch = float(style.get("bar_pitch", 15.5))
     st_pitch = float(style.get("station_pitch", 46.0))
     pillar_w = float(style.get("pillar_width", 31.0))
+    marker_style = str(style.get("marker_style", "split_pillar")).lower()
+
+    if marker_style == "dot_matrix":
+        return _render_horizontal_dot_matrix(
+            spec=spec,
+            style=style,
+            title=title,
+            subtitle=subtitle,
+            trunk_ids=trunk_ids,
+            station_by_id=station_by_id,
+            services=services,
+            svc_stops=svc_stops,
+            branches=branches,
+            bar_h=bar_h,
+            bar_pitch=bar_pitch,
+            st_pitch=st_pitch,
+        )
 
     top_branches = [b for b in branches if b.get("side", "top") == "top"]
     bot_branches = [b for b in branches if b.get("side", "top") == "bottom"]
@@ -814,6 +842,250 @@ def render_horizontal_strip(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgC
             pillar_w=pillar_w * 0.90,
             style=style,
         )
+
+    return canvas
+
+
+def _render_horizontal_dot_matrix(
+    spec: Dict[str, Any],
+    style: Dict[str, Any],
+    title: str,
+    subtitle: str,
+    trunk_ids: List[str],
+    station_by_id: Dict[str, Dict[str, Any]],
+    services: List[Dict[str, Any]],
+    svc_stops: List[Dict[str, str]],
+    branches: List[Dict[str, Any]],
+    bar_h: float,
+    bar_pitch: float,
+    st_pitch: float,
+) -> SvgCanvas:
+    """Hanshin-style horizontal dot-matrix stopping strip with ● / ○ / ▶ / ◀ stop markers."""
+    meta = spec.get("meta") or {}
+    num_svc = len(services)
+    accent_color = style.get("accent_color", "#003B82")
+    text_primary = style.get("text_primary", "#111827")
+    text_secondary = style.get("text_secondary", "#4B5563")
+    badge_style = style.get("badge_style", "circle_ring")
+
+    # Compute top station-header height based on longest station name
+    max_name_h = 84.0
+    for sid in trunk_ids:
+        st = station_by_id.get(sid, {})
+        nm = st.get("name", sid)
+        sub = st.get("name_secondary", "")
+        if is_cjk_only(nm):
+            h_cjk = len(nm) * 12.2 + 12.0
+            h_sub = estimate_text_width(sub, 8.2) + 8.0 if sub else 0.0
+            max_name_h = max(max_name_h, h_cjk, h_sub)
+        else:
+            max_name_h = max(max_name_h, estimate_text_width(nm, 9.6, bold=True) * 0.78 + 18.0)
+
+    max_svc_label_w = max(
+        (
+            estimate_text_width(
+                f"{sv.get('sublabel', '')} {sv.get('name', '')}".strip(), 10.6, bold=True
+            )
+            for sv in services
+        ),
+        default=110.0,
+    )
+    left_margin = max(155.0, max_svc_label_w + 38.0)
+    right_margin = 44.0
+
+    header_top = 64.0
+    badge_y = header_top + max_name_h + 18.0
+    bars_y0 = badge_y + 24.0
+    bars_h = max(1, num_svc - 1) * bar_pitch + bar_h
+    has_transfers = any(station_by_id.get(sid, {}).get("transfers") for sid in trunk_ids)
+    transfer_h = 54.0 if has_transfers else 16.0
+    footer_h = 46.0
+
+    canvas_w = left_margin + max(1, len(trunk_ids)) * st_pitch + right_margin
+    canvas_h = bars_y0 + bars_h + transfer_h + footer_h
+
+    canvas = SvgCanvas(canvas_w, canvas_h, style, title=title)
+
+    # Top title banner
+    canvas.add(
+        "legend",
+        f'<rect x="20" y="16" width="6" height="36" rx="2" fill="{esc(accent_color)}"/>'
+        f'<text x="34" y="34" font-size="18.5" font-weight="800" fill="{esc(text_primary)}">{esc(title)}</text>',
+    )
+    if subtitle:
+        canvas.add(
+            "legend",
+            f'<text x="34" y="51" font-size="10.8" font-weight="600" fill="{esc(text_secondary)}">{esc(subtitle)}</text>',
+        )
+
+    trunk_x: Dict[str, float] = {
+        sid: left_margin + idx * st_pitch + st_pitch * 0.5 for idx, sid in enumerate(trunk_ids)
+    }
+    trunk_index = {sid: idx for idx, sid in enumerate(trunk_ids)}
+
+    # 1. Subtle vertical station guide stems from badge down to last stopping bar
+    for sid in trunk_ids:
+        cx = trunk_x[sid]
+        stopping_rows = [si for si in range(num_svc) if sid in svc_stops[si]]
+        if not stopping_rows:
+            continue
+        y_end = bars_y0 + max(stopping_rows) * bar_pitch + bar_h * 0.5
+        canvas.add(
+            "context",
+            f'<line x1="{fmt(cx)}" y1="{fmt(badge_y + 10)}" x2="{fmt(cx)}" y2="{fmt(y_end)}" '
+            f'stroke="#CBD5E1" stroke-width="1.2"/>',
+        )
+
+    # 2. Horizontal colored service bars
+    used_types: Set[str] = set()
+    for si, sv in enumerate(services):
+        sv_id = sv.get("id", f"svc_{si}")
+        scolor = sv.get("color", "#003B82")
+        pattern = sv.get("pattern", "solid")
+        stops = svc_stops[si]
+        stopped_idxs = [trunk_index[sid] for sid in stops if sid in trunk_index]
+        if not stopped_idxs:
+            continue
+        x_first = trunk_x[trunk_ids[min(stopped_idxs)]] - 14.0
+        x_last = trunk_x[trunk_ids[max(stopped_idxs)]] + 14.0
+        by = bars_y0 + si * bar_pitch
+        _draw_service_bar(canvas, x_first, by, x_last - x_first, bar_h, scolor, pattern, sv_id)
+
+        # Left service label
+        sname = sv.get("name", "")
+        ssub = sv.get("sublabel", "")
+        full_lbl = f"{ssub} {sname}".strip() if ssub else sname
+        canvas.add(
+            "labels",
+            f'<text data-service-id="{esc(sv_id)}" x="{fmt(left_margin - 14.0)}" y="{fmt(by + bar_h * 0.80)}" '
+            f'text-anchor="end" font-size="10.6" font-weight="800" fill="{esc(scolor)}">{esc(full_lbl)}</text>',
+        )
+
+        # Stop markers on this bar
+        cy = by + bar_h * 0.5
+        dot_r = max(3.6, bar_h * 0.40)
+        for sid in trunk_ids:
+            stype = stops.get(sid)
+            if not stype:
+                continue
+            used_types.add(stype)
+            cx = trunk_x[sid]
+            attrs = f'class="stop-dot" data-service-id="{esc(sv_id)}" data-station-id="{esc(sid)}"'
+            if stype == "conditional":
+                canvas.add(
+                    "stations",
+                    f'<circle {attrs} cx="{fmt(cx)}" cy="{fmt(cy)}" r="{fmt(dot_r + 0.4)}" '
+                    f'fill="{esc(scolor)}" stroke="#FFFFFF" stroke-width="1.8"/>',
+                )
+            elif stype in ("dir_right", "dir_left"):
+                r_dir = dot_r + 1.0
+                s_dir = 1.0 if stype == "dir_right" else -1.0
+                canvas.add(
+                    "stations",
+                    f'<g {attrs}>'
+                    f'<circle cx="{fmt(cx)}" cy="{fmt(cy)}" r="{fmt(r_dir)}" fill="#FFFFFF" '
+                    f'stroke="{esc(scolor)}" stroke-width="1.4"/>'
+                    f'<polygon points="{fmt(cx - s_dir * 2.0)},{fmt(cy - 2.6)} '
+                    f'{fmt(cx + s_dir * 2.8)},{fmt(cy)} '
+                    f'{fmt(cx - s_dir * 2.0)},{fmt(cy + 2.6)}" fill="{esc(scolor)}"/>'
+                    f"</g>",
+                )
+            else:
+                canvas.add(
+                    "stations",
+                    f'<circle {attrs} cx="{fmt(cx)}" cy="{fmt(cy)}" r="{fmt(dot_r)}" fill="#FFFFFF"/>',
+                )
+
+    # 3. Station badges & vertical names above bars + optional transfer notes below
+    last_transfer_x = -999.0
+    transfer_row_toggle = 0
+    for sid in trunk_ids:
+        st_obj = station_by_id.get(sid, {"id": sid, "name": sid})
+        cx = trunk_x[sid]
+        code = st_obj.get("code", "")
+        bcolor = st_obj.get("badge_color", accent_color)
+        if code:
+            draw_station_badge(
+                canvas,
+                cx,
+                badge_y,
+                code,
+                bcolor,
+                badge_style=badge_style,
+                scale=0.88,
+                layer="stations",
+                station_id=sid,
+            )
+        _draw_vertical_branch_station_name(
+            canvas,
+            cx,
+            badge_y - 16.0,
+            st_obj,
+            style,
+            grow_down=False,
+        )
+        transfers = st_obj.get("transfers") or []
+        if transfers:
+            if cx - last_transfer_x < 105.0:
+                transfer_row_toggle = (transfer_row_toggle + 1) % 2
+            else:
+                transfer_row_toggle = 0
+            last_transfer_x = cx
+            ty = bars_y0 + bars_h + 12.0 + transfer_row_toggle * 15.0
+            t_names = [t.get("name", "") if isinstance(t, dict) else str(t) for t in transfers[:2]]
+            canvas.add(
+                "labels",
+                f'<line x1="{fmt(cx)}" y1="{fmt(bars_y0 + bars_h + 2)}" x2="{fmt(cx)}" y2="{fmt(ty - 3)}" '
+                f'stroke="#94A3B8" stroke-width="1.0"/>',
+            )
+            for ti, tn in enumerate(t_names):
+                canvas.add(
+                    "labels",
+                    f'<text x="{fmt(cx)}" y="{fmt(ty + 8 + ti * 11)}" text-anchor="middle" '
+                    f'font-size="7.4" font-weight="600" fill="{esc(text_secondary)}">{esc(tn)}</text>',
+                )
+
+    # 4. Compact bottom legend for marker types
+    ly = canvas_h - 20.0
+    canvas.add(
+        "legend",
+        f'<line x1="20" y1="{fmt(ly - 14)}" x2="{fmt(canvas_w - 20)}" y2="{fmt(ly - 14)}" stroke="#E2E8F0" stroke-width="1"/>',
+    )
+    lx = 28.0
+    legend_entries = [
+        ("stop", "All trains stop / 全列車停車"),
+        ("conditional", meta.get("conditional_note") or "Some trains stop / 一部列車停車"),
+        ("dir_right", meta.get("dir_right_note") or "Eastbound only / 上り(梅田方面)のみ停車"),
+        ("dir_left", meta.get("dir_left_note") or "Westbound only / 下り(姫路方面)のみ停車"),
+    ]
+    for mtype, mlbl in legend_entries:
+        if mtype != "stop" and mtype not in used_types:
+            continue
+        if mtype == "stop":
+            canvas.add(
+                "legend",
+                f'<circle cx="{fmt(lx + 6)}" cy="{fmt(ly - 2)}" r="4.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>',
+            )
+        elif mtype == "conditional":
+            canvas.add(
+                "legend",
+                f'<circle cx="{fmt(lx + 6)}" cy="{fmt(ly - 2)}" r="4.8" fill="#E60012" stroke="#FFFFFF" stroke-width="1.6"/>'
+                f'<circle cx="{fmt(lx + 6)}" cy="{fmt(ly - 2)}" r="5.6" fill="none" stroke="#E60012" stroke-width="1.0"/>',
+            )
+        else:
+            s_dir = 1.0 if mtype == "dir_right" else -1.0
+            canvas.add(
+                "legend",
+                f'<circle cx="{fmt(lx + 6)}" cy="{fmt(ly - 2)}" r="5.4" fill="#FFFFFF" stroke="#003B82" stroke-width="1.4"/>'
+                f'<polygon points="{fmt(lx + 6 - s_dir * 2.0)},{fmt(ly - 4.6)} '
+                f'{fmt(lx + 6 + s_dir * 2.8)},{fmt(ly - 2)} '
+                f'{fmt(lx + 6 - s_dir * 2.0)},{fmt(ly + 0.6)}" fill="#003B82"/>',
+            )
+        canvas.add(
+            "legend",
+            f'<text x="{fmt(lx + 16)}" y="{fmt(ly + 1.5)}" font-size="8.6" font-weight="600" fill="{esc(text_secondary)}">{esc(mlbl)}</text>',
+        )
+        lx += estimate_text_width(mlbl, 8.6, bold=True) + 36.0
 
     return canvas
 

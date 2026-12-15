@@ -65,9 +65,12 @@ Covers **all 16 Major Japanese Private Railways (`大手私鉄`)**, all **6 JR p
   <img src="assets/previews/elizabeth-line-nankai.svg" width="680" alt="Elizabeth Line Stopping Patterns in Nankai Style Preview">
 </p>
 
-### 2. Horizontal Split-Pillar Stopping Strip (`hankyu` preset)
+### 2. Horizontal Split-Pillar &amp; Dot-Matrix Stopping Strips (`hankyu` &amp; `hanshin` presets)
 <p align="center">
   <img src="assets/previews/hankyu-kobe-strip.svg" width="860" alt="Hankyu Horizontal Split-Pillar Stopping Strip Preview">
+</p>
+<p align="center">
+  <img src="assets/previews/hanshin-main-strip.svg" width="880" alt="Hanshin Main Line Horizontal Dot-Matrix Stopping Strip Preview">
 </p>
 
 ### 3. Frequency-Encoded Octilinear Network (`london_frequency` preset)
@@ -84,6 +87,12 @@ Covers **all 16 Major Japanese Private Railways (`大手私鉄`)**, all **6 JR p
 </p>
 <p align="center">
   <img src="assets/previews/jr-west-kinki-network.svg" width="860" alt="JR West Kinki Urban Network Preview">
+</p>
+<p align="center">
+  <img src="assets/previews/jr-central-nagoya-network.svg" width="880" alt="JR Central Nagoya &amp; Tokaido Network Preview">
+</p>
+<p align="center">
+  <img src="assets/previews/kintetsu-limited-express.svg" width="880" alt="Kintetsu Limited Express 2D Stopping-Pattern Network Preview">
 </p>
 
 ### 5. Orthogonal Urban Subway Grid (`osaka_metro` preset)
@@ -180,7 +189,7 @@ rail-route-map/
         │   ├── schema.md                           # Full .route-map.json specification
         │   ├── style-catalog.md                    # Cartographic rules & official hex palettes
         │   └── data-research-playbook.md           # Live open-data & transit accuracy checklist
-        └── examples/                               # 11 runnable showcase specifications
+        └── examples/                               # 14 runnable showcase specifications
 ```
 
 ---

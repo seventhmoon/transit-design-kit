@@ -107,4 +107,4 @@ Always inspect the rendered `.png` (or `.pdf`) visually with `read_file` before 
 - **[Schema Reference](./references/schema.md)** — Complete JSON structure for `meta`, `style`, `layout`, `stations`, `services`, `branches`, `lines`, `context_lines`, `transfer_clusters`, `zones`, `water_bodies`, `annotations`, and `service_cards`.
 - **[Style Catalog & Official Palettes](./references/style-catalog.md)** — Cartographic rules and official hex color / numbering tables for all 16 Japanese Major Private Railways, all 6 JR passenger companies, Tokyo Metro, Toei Subway, Osaka Metro, and 10 international transit systems.
 - **[Data Research Playbook](./references/data-research-playbook.md)** — Best practices for sourcing accurate station lists, stopping patterns, through-services, and train frequencies.
-- **[Runnable Examples](./examples/)** — Eleven complete `.route-map.json` reference specs covering every layout engine.
+- **[Runnable Examples](./examples/)** — Fourteen complete `.route-map.json` reference specs covering every layout engine.
