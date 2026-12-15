@@ -217,6 +217,8 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
         rows_px = sum(32.0 if ln.get("name_secondary") else 24.0 for ln in primary_lines)
         left_min_h = 112.0 + rows_px + (136.0 if any_stops_mode else 24.0)
     canvas_w = max(min_w, float(style.get("width") or 0), map_max_x)
+    if legend_pos == "bottom_frequency" and canvas_w < 1080.0:
+        bottom_legend_h += 58.0
     canvas_h = max(560.0, float(style.get("height") or 0), map_max_y + bottom_legend_h, left_min_h)
 
     canvas = SvgCanvas(canvas_w, canvas_h, style, title=title)
