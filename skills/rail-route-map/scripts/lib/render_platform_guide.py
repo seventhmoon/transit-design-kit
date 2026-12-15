@@ -22,6 +22,7 @@ from .svg_primitives import (
     estimate_text_width,
     fillet_polyline_path,
     fmt,
+    has_cjk,
 )
 
 
@@ -387,7 +388,7 @@ def render_platform_guide(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCan
                 }
             )
 
-    footer_h = 62.0 if footnote else 36.0
+    footer_h = (80.0 if len(ordered_services) > 4 else 62.0) if footnote else (54.0 if len(ordered_services) > 4 else 36.0)
     canvas_h = max_tail_y + 38.0 + footer_h
 
     canvas = SvgCanvas(canvas_w, canvas_h, style)
@@ -464,22 +465,32 @@ def render_platform_guide(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCan
                     f'font-size="8.6" font-weight="600" fill="{esc(text_secondary)}">{esc(r_sub)}</text>',
                 )
 
-    # Individual service-tier vertical chips directly above each band
+    # Individual service-tier chips directly above each band (vertical for CJK, upright for Latin codes)
     chip_y = header_h + 30.0
     for sv in ordered_services:
         bx = trunk_x[sv["id"]]
         scol = sv.get("color", accent_color)
         sname = sv.get("short_name", sv.get("name", sv["id"]))
         cw = max(16.0, band_pitch - 3.0)
-        canvas.add(
-            "legend",
-            f'<g data-service-id="{esc(sv["id"])}">'
-            f'<rect x="{fmt(bx - cw / 2)}" y="{fmt(chip_y)}" width="{fmt(cw)}" height="28" rx="3" fill="{esc(scol)}"/>'
-            f'<text x="{fmt(bx)}" y="{fmt(chip_y + 14)}" text-anchor="middle" '
-            f'font-size="7.4" font-weight="800" fill="{contrast_text_color(scol)}" '
-            f'writing-mode="tb" glyph-orientation-vertical="0">{esc(sname[:4])}</text>'
-            f"</g>",
-        )
+        if has_cjk(sname):
+            canvas.add(
+                "legend",
+                f'<g data-service-id="{esc(sv["id"])}">'
+                f'<rect x="{fmt(bx - cw / 2)}" y="{fmt(chip_y)}" width="{fmt(cw)}" height="28" rx="3" fill="{esc(scol)}"/>'
+                f'<text x="{fmt(bx)}" y="{fmt(chip_y + 14)}" text-anchor="middle" '
+                f'font-size="7.4" font-weight="800" fill="{contrast_text_color(scol)}" '
+                f'writing-mode="tb" glyph-orientation-vertical="0">{esc(sname[:4])}</text>'
+                f"</g>",
+            )
+        else:
+            canvas.add(
+                "legend",
+                f'<g data-service-id="{esc(sv["id"])}">'
+                f'<rect x="{fmt(bx - cw / 2)}" y="{fmt(chip_y + 4)}" width="{fmt(cw)}" height="22" rx="3.5" fill="{esc(scol)}"/>'
+                f'<text x="{fmt(bx)}" y="{fmt(chip_y + 18.2)}" text-anchor="middle" '
+                f'font-size="8.4" font-weight="800" fill="{contrast_text_color(scol)}">{esc(sname[:3])}</text>'
+                f"</g>",
+            )
 
     # ------------------------------------------------------------------
     # 2. THIN COMPANION / FEEDER TRANSFER LINES (Background Context)
@@ -495,22 +506,24 @@ def render_platform_guide(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCan
         side = str(cl.get("side", "left")).lower()
         from_sid = str(cl.get("from_station", ""))
         to_sid = str(cl.get("to_station", ""))
-        if from_sid not in station_y or to_sid not in station_y:
+        if to_sid not in station_y:
+            continue
+        if from_sid and from_sid not in station_y:
             continue
         col = cl.get("color", "#64748B")
-        y1 = station_y[from_sid]
         y2 = station_y[to_sid]
+        y1 = station_y[from_sid] if from_sid else max(header_h + 20.0, y2 - float(cl.get("span_y", 145.0)))
         if side == "left":
             comp_lane_left += 1
             outer_x = (
                 (split_x[left_svcs[0]["id"]] if (has_split and left_svcs) else trunk_x[ordered_services[0]["id"]])
                 - track_w * 0.5
-                - 20.0
-                - (comp_lane_left - 1) * 14.0
+                - 22.0
+                - (comp_lane_left - 1) * 16.0
             )
             x1_anchor = (
                 split_x[left_svcs[0]["id"]]
-                if station_zone[from_sid] == "left" and left_svcs
+                if (from_sid and station_zone.get(from_sid) == "left" and left_svcs)
                 else trunk_x[ordered_services[0]["id"]]
             )
             x2_anchor = (
@@ -523,12 +536,12 @@ def render_platform_guide(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCan
             base_right = (
                 (split_x[right_svcs[-1]["id"]] if (has_split and right_svcs) else trunk_x[ordered_services[-1]["id"]])
                 + track_w * 0.5
-                + 20.0
+                + 22.0
             )
-            outer_x = max(base_right, trunk_label_right_clear) + (comp_lane_right - 1) * 14.0
+            outer_x = max(base_right, trunk_label_right_clear) + (comp_lane_right - 1) * 16.0
             x1_anchor = (
                 split_x[right_svcs[-1]["id"]]
-                if station_zone[from_sid] == "right" and right_svcs
+                if (from_sid and station_zone.get(from_sid) == "right" and right_svcs)
                 else trunk_x[ordered_services[-1]["id"]]
             )
             x2_anchor = (
@@ -537,35 +550,58 @@ def render_platform_guide(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCan
                 else trunk_x[ordered_services[-1]["id"]]
             )
 
-        pts = [
-            (x1_anchor, y1),
-            (outer_x, y1 + 10.0),
-            (outer_x, y2 - 10.0),
-            (x2_anchor, y2),
-        ]
+        if from_sid:
+            pts = [
+                (x1_anchor, y1),
+                (outer_x, y1 + 10.0),
+                (outer_x, y2 - 10.0),
+                (x2_anchor, y2),
+            ]
+        else:
+            # Open-ended upstream merging branch (e.g. Edgware / High Barnet branches feeding into trunk)
+            pts = [
+                (outer_x, y1),
+                (outer_x, y2 - 12.0),
+                (x2_anchor, y2),
+            ]
         path_d = fillet_polyline_path(pts, base_radius=8.0)
         canvas.add(
             "context",
             f'<path d="{path_d}" fill="none" stroke="{esc(col)}" stroke-width="3.6" '
             f'stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>',
         )
+        # Optional intermediate feeder station ticks along open-ended companion branch
+        feeder_sts = cl.get("stations") or []
+        if feeder_sts:
+            span_avail = max(30.0, (y2 - 16.0) - y1)
+            for fi, fst in enumerate(feeder_sts):
+                fy = y1 + (fi / max(1, len(feeder_sts) - 1)) * span_avail if len(feeder_sts) > 1 else y1
+                fname = fst.get("name", fst) if isinstance(fst, dict) else str(fst)
+                tx_f = (outer_x - 7.0) if side == "left" else (outer_x + 7.0)
+                anc_f = "end" if side == "left" else "start"
+                canvas.add(
+                    "context",
+                    f'<circle cx="{fmt(outer_x)}" cy="{fmt(fy)}" r="2.6" fill="#FFFFFF" stroke="{esc(col)}" stroke-width="1.5"/>'
+                    f'<text x="{fmt(tx_f)}" y="{fmt(fy + 2.8)}" text-anchor="{anc_f}" '
+                    f'font-size="7.6" font-weight="600" fill="{esc(text_secondary)}">{esc(fname)}</text>',
+                )
         # Companion line name badge
         lbl_sid = str(cl.get("label_at", ""))
-        ly = station_y.get(lbl_sid, (y1 + y2) * 0.5)
+        ly = (y1 - 14.0) if feeder_sts else station_y.get(lbl_sid, (y1 + y2) * 0.5)
         cname = cl.get("name", cl.get("id", ""))
         csub = cl.get("name_secondary", "")
         pill_w = max(48.0, estimate_text_width(cname, 8.2, bold=True) + 12.0)
-        if side == "left":
-            px = outer_x - pill_w - 6.0
+        if feeder_sts:
+            px = (outer_x - pill_w + 4.0) if side == "left" else (outer_x - 4.0)
         else:
-            px = outer_x + 6.0
+            px = (outer_x - pill_w - 6.0) if side == "left" else (outer_x + 6.0)
         canvas.add(
             "context",
             f'<rect x="{fmt(px)}" y="{fmt(ly - 8.5)}" width="{fmt(pill_w)}" height="16.5" rx="3" fill="{esc(col)}"/>'
             f'<text x="{fmt(px + pill_w / 2)}" y="{fmt(ly + 2.8)}" text-anchor="middle" '
             f'font-size="8.0" font-weight="700" fill="{contrast_text_color(col)}">{esc(cname)}</text>',
         )
-        if csub:
+        if csub and not feeder_sts:
             canvas.add(
                 "context",
                 f'<text x="{fmt(px + pill_w / 2)}" y="{fmt(ly + 16.5)}" text-anchor="middle" '
@@ -627,10 +663,39 @@ def render_platform_guide(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCan
                 f'font-size="7.2" font-weight="600" fill="#374151">{esc(sname)}</text>',
             )
 
+    # Optional cross-diamond interchange links (e.g. Euston connecting Charing Cross & Bank arms)
+    for xlink in (split_cfg.get("cross_links") or []) if has_split else []:
+        lsid = str(xlink.get("left", ""))
+        rsid = str(xlink.get("right", ""))
+        if lsid in station_y and rsid in station_y and left_svcs and right_svcs:
+            ly_c = station_y[lsid]
+            ry_c = station_y[rsid]
+            lx_c = split_x[left_svcs[-1]["id"]] + track_w * 0.5 + 3.0
+            rx_c = split_x[right_svcs[0]["id"]] - track_w * 0.5 - 3.0
+            canvas.add(
+                "context",
+                f'<line x1="{fmt(lx_c)}" y1="{fmt(ly_c)}" x2="{fmt(rx_c)}" y2="{fmt(ry_c)}" '
+                f'stroke="#64748B" stroke-width="2.2" stroke-dasharray="4,3"/>',
+            )
+            xlbl = xlink.get("label", "")
+            if xlbl:
+                mx_c = (lx_c + rx_c) * 0.5
+                my_c = (ly_c + ry_c) * 0.5
+                ang_c = math.degrees(math.atan2(ry_c - ly_c, rx_c - lx_c))
+                canvas.add(
+                    "context",
+                    f'<text x="{fmt(mx_c)}" y="{fmt(my_c - 6)}" text-anchor="middle" '
+                    f'transform="rotate({fmt(ang_c)} {fmt(mx_c)} {fmt(my_c - 6)})" '
+                    f'font-size="7.8" font-weight="700" fill="#475569">{esc(xlbl)}</text>',
+                )
+
     # ------------------------------------------------------------------
     # 4. PRIMARY SERVICE BANDS (Top -> Split Diamond -> Bottom -> Tail)
     # ------------------------------------------------------------------
     top_band_start_y = (station_y[top_ids[0]] if top_ids else y_split_start) - 10.0
+
+    # Track each service's maximum Y extent on trunk/split so early-terminating bands don't stretch lower hub bars
+    svc_max_y: Dict[str, float] = {}
 
     for sv in ordered_services:
         sv_id = sv["id"]
@@ -639,18 +704,18 @@ def render_platform_guide(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCan
         tx = trunk_x[sv_id]
         sx = split_x[sv_id]
 
-        # Determine last station this service reaches in bottom/top/split
+        # Determine which sections this service reaches
+        has_split_stop = any(sid in smap for sid in (left_ids + right_ids))
         has_bottom = any(sid in smap for sid in bottom_ids)
         has_tail = any(sv in tbg["svcs"] for tbg in tail_branch_geo)
         last_bottom_y = y_bottom_end
         if has_bottom and not has_tail:
-            # Trim to last bottom stop if service terminates early (e.g. Ofuna)
             stopping_bottom = [sid for sid in bottom_ids if sid in smap]
             if stopping_bottom:
                 last_bottom_y = station_y[stopping_bottom[-1]]
 
         pts: List[Tuple[float, float]] = [(tx, top_band_start_y)]
-        if has_split:
+        if has_split and (has_split_stop or has_bottom or has_tail):
             # Top vertical -> 45 deg diagonal into split -> vertical through arm -> 45 deg rejoin
             pts.append((tx, y_top_end + 8.0))
             pts.append((sx, y_split_start - 10.0))
@@ -658,9 +723,20 @@ def render_platform_guide(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCan
             if bottom_ids and (has_bottom or has_tail):
                 pts.append((tx, station_y[bottom_ids[0]] - 8.0))
                 pts.append((tx, last_bottom_y))
+                svc_max_y[sv_id] = max_tail_y if has_tail else last_bottom_y
+            else:
+                svc_max_y[sv_id] = y_split_end
         else:
-            end_y = last_bottom_y if bottom_ids else y_top_end
+            # Early-terminating shuttle/depot service on top trunk (or non-split layout)
+            stopping_top = [sid for sid in top_ids if sid in smap]
+            if stopping_top and not bottom_ids:
+                end_y = station_y[stopping_top[-1]]
+            elif stopping_top and not (has_split_stop or has_bottom or has_tail):
+                end_y = station_y[stopping_top[-1]]
+            else:
+                end_y = last_bottom_y if bottom_ids else y_top_end
             pts.append((tx, end_y))
+            svc_max_y[sv_id] = max_tail_y if has_tail else end_y
 
         path_d = fillet_polyline_path(pts, base_radius=corner_r)
         canvas.add(
@@ -677,14 +753,18 @@ def render_platform_guide(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCan
         bx_map = tbg["bx_map"]
         for sv in b_svcs:
             sv_id = sv["id"]
-            scol = tb.get("color", sv.get("color", accent_color))
+            scol = sv.get("color", tb.get("color", accent_color))
             tx = trunk_x[sv_id]
             bx = bx_map[sv_id]
+            # Trim tail branch to this service's last stop on the tail branch
+            smap = svc_stops[sv_id]
+            stopping_tail = [sid for sid in tbg["sids"] if sid in smap]
+            sv_end_y = station_y[stopping_tail[-1]] if stopping_tail else tbg["end_y"]
             pts = [
                 (tx, tbg["start_y"]),
                 (tx, tbg["start_y"] + 8.0),
                 (bx, tbg["first_y"] - 8.0),
-                (bx, tbg["end_y"]),
+                (bx, sv_end_y),
             ]
             path_d = fillet_polyline_path(pts, base_radius=corner_r * 0.85)
             canvas.add(
@@ -722,13 +802,17 @@ def render_platform_guide(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCan
         is_origin = bool(st.get("origin") or sid == meta.get("origin_station"))
         is_hub = bool(st.get("hub"))
 
-        xs = [x_lookup[sv["id"]] for sv in row_svcs]
+        active_svcs = [sv for sv in row_svcs if svc_max_y.get(sv["id"], sy) >= sy - 0.5]
+        if not active_svcs:
+            active_svcs = row_svcs
+        xs = [x_lookup[sv["id"]] for sv in active_svcs]
         x_min = min(xs) - track_w * 0.5
         x_max = max(xs) + track_w * 0.5
 
         lbl_w = estimate_text_width(name, 11.2, bold=(is_hub or is_origin))
         sub_w = estimate_text_width(sub, 8.6) if sub else 0.0
-        total_lbl_w = lbl_w + (sub_w + 6.0 if sub else 0.0)
+        sub_gap = 9.5
+        total_lbl_w = lbl_w + (sub_w + sub_gap if sub else 0.0)
 
         # Origin station ("You Are Here" highlight bar + red arrow)
         if is_origin:
@@ -778,7 +862,7 @@ def render_platform_guide(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCan
                     f'<text x="{fmt(tx_name)}" y="{fmt(sy + 3.8)}" text-anchor="end" '
                     f'font-size="11.2" font-weight="800" fill="{esc(hub_text)}">{esc(name)}</text>'
                     + (
-                        f'<text x="{fmt(tx_name - lbl_w - 5)}" y="{fmt(sy + 3.2)}" text-anchor="end" '
+                        f'<text x="{fmt(tx_name - lbl_w - sub_gap)}" y="{fmt(sy + 3.2)}" text-anchor="end" '
                         f'font-size="8.2" font-weight="600" fill="#CBD5E1">{esc(sub)}</text>'
                         if sub
                         else ""
@@ -797,7 +881,7 @@ def render_platform_guide(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCan
                     f'<text x="{fmt(tx_name)}" y="{fmt(sy + 3.8)}" text-anchor="start" '
                     f'font-size="11.2" font-weight="800" fill="{esc(hub_text)}">{esc(name)}</text>'
                     + (
-                        f'<text x="{fmt(tx_name + lbl_w + 5)}" y="{fmt(sy + 3.2)}" text-anchor="start" '
+                        f'<text x="{fmt(tx_name + lbl_w + sub_gap)}" y="{fmt(sy + 3.2)}" text-anchor="start" '
                         f'font-size="8.2" font-weight="600" fill="#CBD5E1">{esc(sub)}</text>'
                         if sub
                         else ""
@@ -814,7 +898,7 @@ def render_platform_guide(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCan
                     f'<text x="{fmt(tx_name)}" y="{fmt(sy + 3.6)}" text-anchor="end" '
                     f'font-size="10.4" font-weight="600" fill="{esc(text_primary)}">{esc(name)}</text>'
                     + (
-                        f'<text x="{fmt(tx_name - lbl_w - 5)}" y="{fmt(sy + 3.2)}" text-anchor="end" '
+                        f'<text x="{fmt(tx_name - lbl_w - sub_gap)}" y="{fmt(sy + 3.2)}" text-anchor="end" '
                         f'font-size="8.2" fill="{esc(text_secondary)}">{esc(sub)}</text>'
                         if sub
                         else ""
@@ -829,7 +913,7 @@ def render_platform_guide(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCan
                     f'<text x="{fmt(tx_name)}" y="{fmt(sy + 3.6)}" text-anchor="start" '
                     f'font-size="10.4" font-weight="600" fill="{esc(text_primary)}">{esc(name)}</text>'
                     + (
-                        f'<text x="{fmt(tx_name + lbl_w + 5)}" y="{fmt(sy + 3.2)}" text-anchor="start" '
+                        f'<text x="{fmt(tx_name + lbl_w + sub_gap)}" y="{fmt(sy + 3.2)}" text-anchor="start" '
                         f'font-size="8.2" fill="{esc(text_secondary)}">{esc(sub)}</text>'
                         if sub
                         else ""
@@ -889,25 +973,33 @@ def render_platform_guide(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCan
         f'<text x="{fmt(kx + 8)}" y="{fmt(fy + 10.8)}" text-anchor="middle" font-size="7.2" font-weight="800" fill="#111827">38</text>'
         f'<text x="{fmt(kx + 21)}" y="{fmt(fy + 11)}" font-size="9.0" font-weight="700" fill="{esc(text_primary)}">Approx. minutes from origin / 所要時間(分)</text>',
     )
-    # Service color chips on the right of key row
-    sx_cur = kx + 220.0
+    # Service color chips on the right of key row (wrapping onto row 2 if > 4 services)
+    sx_cur = kx + 215.0
+    sy_cur = fy
+    wrapped = False
     for sv in ordered_services:
         scol = sv.get("color", accent_color)
         sname = sv.get("name", sv["id"])
         sw = estimate_text_width(sname, 8.6, bold=True) + 22.0
         if sx_cur + sw > canvas_w - 20.0:
-            break
+            if not wrapped:
+                wrapped = True
+                sx_cur = kx
+                sy_cur = fy + 20.0
+            else:
+                break
         canvas.add(
             "legend",
-            f'<rect x="{fmt(sx_cur)}" y="{fmt(fy + 2)}" width="12" height="12" rx="2.5" fill="{esc(scol)}"/>'
-            f'<text x="{fmt(sx_cur + 16)}" y="{fmt(fy + 11)}" font-size="8.6" font-weight="700" fill="{esc(text_primary)}">{esc(sname)}</text>',
+            f'<rect x="{fmt(sx_cur)}" y="{fmt(sy_cur + 2)}" width="12" height="12" rx="2.5" fill="{esc(scol)}"/>'
+            f'<text x="{fmt(sx_cur + 16)}" y="{fmt(sy_cur + 11)}" font-size="8.6" font-weight="700" fill="{esc(text_primary)}">{esc(sname)}</text>',
         )
-        sx_cur += sw + 8.0
+        sx_cur += sw + 10.0
 
     if footnote:
+        fn_y = (fy + 49.0) if wrapped else (fy + 32.0)
         canvas.add(
             "legend",
-            f'<text x="24" y="{fmt(fy + 32)}" font-size="8.4" fill="{esc(text_secondary)}">{esc(footnote)}</text>',
+            f'<text x="24" y="{fmt(fn_y)}" font-size="8.4" fill="{esc(text_secondary)}">{esc(footnote)}</text>',
         )
 
     return canvas

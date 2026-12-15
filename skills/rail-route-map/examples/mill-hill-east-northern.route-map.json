@@ -1,0 +1,308 @@
+{
+  "meta": {
+    "platform": "1",
+    "title": "Trains from Mill Hill East",
+    "direction_label": "Northern line · to Central London, Battersea & Morden",
+    "subtitle": "Hourly :13mb, :28bx, :43mb, :58bx + peak kx/mx/ef & shuttle",
+    "operator": "Transport for London · London Underground",
+    "origin_badge": "HERE",
+    "origin_station": "mill_hill_east",
+    "footnote": "Numbers in circles = average journey minutes from Mill Hill East. Dashed circle (18) at Mornington Crescent & Nine Elms/Battersea: check front of train (some peak Bank/CX services vary)."
+  },
+  "style": {
+    "preset": "jr_east_platform",
+    "accent_color": "#0019A8",
+    "origin_color": "#0019A8",
+    "hub_fill": "#111827"
+  },
+  "layout": {
+    "type": "platform_guide",
+    "station_pitch": 27,
+    "band_pitch": 21,
+    "track_width": 14,
+    "split_gap": 185
+  },
+  "stations": [
+    { "id": "mill_hill_east", "name": "Mill Hill East", "name_secondary": "Zone 4", "origin": true, "hub": true },
+    { "id": "finchley_central", "name": "Finchley Central", "name_secondary": "Change from shuttle", "hub": true },
+    { "id": "east_finchley", "name": "East Finchley", "name_secondary": "ef terminus" },
+    { "id": "highgate", "name": "Highgate" },
+    { "id": "archway", "name": "Archway", "name_secondary": "⇄ Suffragette" },
+    { "id": "tufnell_park", "name": "Tufnell Park" },
+    { "id": "kentish_town", "name": "Kentish Town", "name_secondary": "⇄ Thameslink" },
+    { "id": "camden_town", "name": "Camden Town", "name_secondary": "Branches split", "hub": true },
+
+    { "id": "mornington_crescent", "name": "Mornington Crescent", "name_secondary": "Check train" },
+    { "id": "euston_cx", "name": "Euston", "name_secondary": "⇄ Victoria / NR", "hub": true },
+    { "id": "warren_street", "name": "Warren Street", "name_secondary": "⇄ Victoria" },
+    { "id": "goodge_street", "name": "Goodge Street" },
+    { "id": "tottenham_court_road", "name": "Tottenham Court Road", "name_secondary": "⇄ Central / Eliz.", "hub": true },
+    { "id": "leicester_square", "name": "Leicester Square", "name_secondary": "⇄ Piccadilly", "hub": true },
+    { "id": "charing_cross", "name": "Charing Cross", "name_secondary": "⇄ Bakerloo / NR", "hub": true },
+    { "id": "embankment", "name": "Embankment", "name_secondary": "⇄ Circle / Dist." },
+    { "id": "waterloo", "name": "Waterloo", "name_secondary": "⇄ Jubilee / NR", "hub": true },
+
+    { "id": "euston_bank", "name": "Euston", "name_secondary": "⇄ Victoria / Lioness", "hub": true },
+    { "id": "kings_cross", "name": "King's Cross St. Pancras", "name_secondary": "⇄ 5 Tube lines / NR", "hub": true },
+    { "id": "angel", "name": "Angel" },
+    { "id": "old_street", "name": "Old Street", "name_secondary": "⇄ National Rail" },
+    { "id": "moorgate", "name": "Moorgate", "name_secondary": "⇄ Elizabeth / Circle", "hub": true },
+    { "id": "bank", "name": "Bank", "name_secondary": "⇄ Central / DLR / W&C", "hub": true },
+    { "id": "london_bridge", "name": "London Bridge", "name_secondary": "⇄ Jubilee / NR", "hub": true },
+    { "id": "borough", "name": "Borough" },
+    { "id": "elephant_castle", "name": "Elephant & Castle", "name_secondary": "⇄ Bakerloo / TL", "hub": true },
+
+    { "id": "kennington", "name": "Kennington", "name_secondary": "Change between CX & Bank", "hub": true }
+  ],
+  "corridor": {
+    "top": [
+      "mill_hill_east", "finchley_central", "east_finchley", "highgate",
+      "archway", "tufnell_park", "kentish_town", "camden_town"
+    ],
+    "split": {
+      "left": [
+        "mornington_crescent", "euston_cx", "warren_street", "goodge_street",
+        "tottenham_court_road", "leicester_square", "charing_cross", "embankment", "waterloo"
+      ],
+      "right": [
+        "euston_bank", "kings_cross", "angel", "old_street",
+        "moorgate", "bank", "london_bridge", "borough", "elephant_castle"
+      ],
+      "cross_links": [
+        {
+          "left": "euston_cx",
+          "right": "euston_bank",
+          "label": "Same station · 20 mins"
+        }
+      ]
+    },
+    "bottom": ["kennington"],
+    "tail_branches": [
+      {
+        "side": "left",
+        "name": "Battersea Extension (bx)",
+        "color": "#DC2626",
+        "services": ["bx"],
+        "stations": [
+          { "id": "nine_elms", "name": "Nine Elms" },
+          { "id": "battersea_power_station", "name": "Battersea Power Station", "hub": true }
+        ]
+      },
+      {
+        "side": "right",
+        "name": "Morden Branch (mx via CX / mb via Bank)",
+        "color": "#0284C7",
+        "services": ["mx", "mb"],
+        "stations": [
+          { "id": "oval", "name": "Oval" },
+          { "id": "stockwell", "name": "Stockwell", "name_secondary": "⇄ Victoria", "hub": true },
+          { "id": "clapham_north", "name": "Clapham North" },
+          { "id": "clapham_common", "name": "Clapham Common" },
+          { "id": "clapham_south", "name": "Clapham South" },
+          { "id": "balham", "name": "Balham", "name_secondary": "⇄ National Rail", "hub": true },
+          { "id": "tooting_bec", "name": "Tooting Bec" },
+          { "id": "tooting_broadway", "name": "Tooting Broadway" },
+          { "id": "colliers_wood", "name": "Colliers Wood" },
+          { "id": "south_wimbledon", "name": "South Wimbledon" },
+          { "id": "morden", "name": "Morden", "name_secondary": "Zone 4 Terminus", "hub": true }
+        ]
+      }
+    ]
+  },
+  "services": [
+    {
+      "id": "shuttle",
+      "name": "Shuttle (Finchley Ctrl)",
+      "short_name": "SH",
+      "group": "left",
+      "group_title": "Via Charing Cross (West End) & Shuttles",
+      "group_subtitle": "bx (:28/:58) · kx (peak) · mx (early/late) · SH",
+      "color": "#475569",
+      "stops": {
+        "mill_hill_east": "origin",
+        "finchley_central": 3
+      }
+    },
+    {
+      "id": "bx",
+      "name": "bx · Battersea via Charing X",
+      "short_name": "bx",
+      "group": "left",
+      "color": "#DC2626",
+      "stops": {
+        "mill_hill_east": "origin",
+        "finchley_central": 3,
+        "east_finchley": 6,
+        "highgate": 9,
+        "archway": 11,
+        "tufnell_park": 13,
+        "kentish_town": 15,
+        "camden_town": 17,
+        "mornington_crescent": { "minutes": 18, "type": "conditional" },
+        "euston_cx": 20,
+        "warren_street": 22,
+        "goodge_street": 23,
+        "tottenham_court_road": 24,
+        "leicester_square": 26,
+        "charing_cross": 27,
+        "embankment": 28,
+        "waterloo": 29,
+        "kennington": 32,
+        "nine_elms": 34,
+        "battersea_power_station": 37
+      }
+    },
+    {
+      "id": "kx",
+      "name": "kx · Kennington via Charing X",
+      "short_name": "kx",
+      "group": "left",
+      "color": "#EA580C",
+      "stops": {
+        "mill_hill_east": "origin",
+        "finchley_central": 3,
+        "east_finchley": 6,
+        "highgate": 9,
+        "archway": 11,
+        "tufnell_park": 13,
+        "kentish_town": 15,
+        "camden_town": 17,
+        "mornington_crescent": { "minutes": 18, "type": "conditional" },
+        "euston_cx": 20,
+        "warren_street": 22,
+        "goodge_street": 23,
+        "tottenham_court_road": 24,
+        "leicester_square": 26,
+        "charing_cross": 27,
+        "embankment": 28,
+        "waterloo": 29,
+        "kennington": 32
+      }
+    },
+    {
+      "id": "mx",
+      "name": "mx · Morden via Charing X",
+      "short_name": "mx",
+      "group": "left",
+      "color": "#BE123C",
+      "stops": {
+        "mill_hill_east": "origin",
+        "finchley_central": 3,
+        "east_finchley": 6,
+        "highgate": 9,
+        "archway": 11,
+        "tufnell_park": 13,
+        "kentish_town": 15,
+        "camden_town": 17,
+        "mornington_crescent": 18,
+        "euston_cx": 20,
+        "warren_street": 22,
+        "goodge_street": 23,
+        "tottenham_court_road": 24,
+        "leicester_square": 26,
+        "charing_cross": 27,
+        "embankment": 28,
+        "waterloo": 29,
+        "kennington": 32,
+        "oval": 34,
+        "stockwell": 36,
+        "clapham_north": 38,
+        "clapham_common": 40,
+        "clapham_south": 42,
+        "balham": 44,
+        "tooting_bec": 46,
+        "tooting_broadway": 48,
+        "colliers_wood": 50,
+        "south_wimbledon": 52,
+        "morden": 55
+      }
+    },
+    {
+      "id": "mb",
+      "name": "mb · Morden via Bank",
+      "short_name": "mb",
+      "group": "right",
+      "group_title": "Via Bank (City) & Depot",
+      "group_subtitle": "mb (:13/:43 hourly) · ef (late)",
+      "color": "#0284C7",
+      "stops": {
+        "mill_hill_east": "origin",
+        "finchley_central": 3,
+        "east_finchley": 6,
+        "highgate": 9,
+        "archway": 11,
+        "tufnell_park": 13,
+        "kentish_town": 15,
+        "camden_town": 17,
+        "euston_bank": 20,
+        "kings_cross": 22,
+        "angel": 24,
+        "old_street": 26,
+        "moorgate": 28,
+        "bank": 30,
+        "london_bridge": 32,
+        "borough": 33,
+        "elephant_castle": 35,
+        "kennington": 37,
+        "oval": 39,
+        "stockwell": 41,
+        "clapham_north": 43,
+        "clapham_common": 45,
+        "clapham_south": 47,
+        "balham": 49,
+        "tooting_bec": 51,
+        "tooting_broadway": 53,
+        "colliers_wood": 55,
+        "south_wimbledon": 57,
+        "morden": 60
+      }
+    },
+    {
+      "id": "ef",
+      "name": "ef · East Finchley only",
+      "short_name": "ef",
+      "group": "right",
+      "color": "#64748B",
+      "stops": {
+        "mill_hill_east": "origin",
+        "finchley_central": 3,
+        "east_finchley": 6
+      }
+    }
+  ],
+  "companion_lines": [
+    {
+      "id": "edgware_branch",
+      "name": "Edgware Branch",
+      "color": "#111827",
+      "side": "left",
+      "to_station": "camden_town",
+      "span_y": 175,
+      "stations": [
+        "Edgware",
+        "Burnt Oak",
+        "Colindale",
+        "Hendon Central",
+        "Brent Cross",
+        "Golders Green",
+        "Hampstead",
+        "Belsize Park",
+        "Chalk Farm"
+      ]
+    },
+    {
+      "id": "high_barnet_branch",
+      "name": "High Barnet Branch",
+      "color": "#111827",
+      "side": "right",
+      "to_station": "finchley_central",
+      "span_y": 78,
+      "stations": [
+        "High Barnet",
+        "Totteridge & Whetstone",
+        "Woodside Park",
+        "West Finchley"
+      ]
+    }
+  ]
+}
