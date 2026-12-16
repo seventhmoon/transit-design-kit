@@ -1,8 +1,8 @@
 {
   "name": "rail-route-map",
   "displayName": "Rail & Transit Route Map Designer",
-  "version": "0.3.0",
-  "description": "Draws publication-grade train, subway, and transit route maps in SVG, PDF, PNG, and interactive HTML — supporting lines-and-stations schematics, service stopping-pattern diagrams, JR East platform travel-time guides, and frequency (tph) maps across 35 presets (all 16 Japanese Major Private Railways, all 6 JR companies, Tokyo/Osaka Subways, and 10 international metro/rail styles).",
+  "version": "0.4.0",
+  "description": "Draws publication-grade train, subway, and transit route maps in SVG, PDF, PNG, and interactive HTML — supporting lines-and-stations schematics, service stopping-pattern diagrams, Taoyuan Airport MRT dual-spine posters, JR East platform travel-time guides, and frequency (tph) maps across 36 presets.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Fung Lam",

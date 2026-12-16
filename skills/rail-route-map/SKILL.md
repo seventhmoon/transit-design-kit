@@ -5,12 +5,12 @@ description: >-
   for any line, operator, or region in SVG, PDF, high-DPI PNG, interactive HTML, and
   editable JSON. Supports lines-and-stations network schematics, service stopping-pattern
   diagrams (Local, Rapid, Express, Limited Express), frequency-encoded (tph) maps,
-  in-car LCD strips, JR East platform travel-time guides, and geographic rail maps across
-  35 authentic presets (all 16 Japanese Major Private Railways, all 6 JR companies,
-  Tokyo/Toei/Osaka Subways, London TfL/Beck, NYC Subway, Paris Metro, Berlin U/S-Bahn,
-  Hong Kong MTR, Taipei MRT, Singapore MRT, Seoul Metro, and Swiss SBB). Activate whenever
-  the user asks to draw, design, generate, or export a train, subway, metro, or transit
-  route map or stopping diagram.
+  in-car LCD strips, JR East platform travel-time guides, Taoyuan Airport MRT badge-centered
+  dual-spine posters, and geographic rail maps across 36 authentic presets (all 16 Japanese
+  Major Private Railways, all 6 JR companies, Tokyo/Toei/Osaka Subways, Taoyuan & Taipei MRT,
+  London TfL/Beck, NYC Subway, Paris Metro, Berlin U/S-Bahn, Hong Kong MTR, Singapore MRT,
+  Seoul Metro, and Swiss SBB). Activate whenever the user asks to draw, design, generate,
+  or export a train, subway, metro, or transit route map or stopping diagram.
 ---
 
 # Rail & Transit Route Map Designer (`rail-route-map`)
@@ -25,10 +25,11 @@ Never hand-write raw SVG path coordinates from scratch for multi-station transit
 
 ### Step 1: Select Layout Family & Visual Preset
 
-Match the user's goal to one of the **7 layout engines** and **35 operator presets** (see [Style Catalog](./references/style-catalog.md) for visual anatomy and official palettes):
+Match the user's goal to one of the **8 layout engines** and **36 operator presets** (see [Style Catalog](./references/style-catalog.md) for visual anatomy and official palettes):
 
 | Information Goal | `layout.type` | Recommended `style.preset` | Key Visual Grammar |
 | :--- | :--- | :--- | :--- |
+| **Badge-centered Express/Local dual spine** (airport rail & 2-tier rapid lines, facility icons, future stations) | `dual_spine` | `taoyuan_airport_mrt` | Parallel vertical tracks where **wide stadium pills (`[ A1 ]`)** span across Express + Commuter tracks, **compact pills (`(A2)`)** sit only on the Commuter track while Express bypasses cleanly beside them, ghosted `under_construction` stations, split multilingual names, facility chips (`Check-in`, `TAX`, `Nursing`), and external dotted-leader transfer/terminal badges (`✈ T1`, `HSR`, `R`, `BL`). |
 | **Platform stopping & travel-time guide** (origin-centric cumulative minutes, split-and-rejoin diamond + feeder lines) | `platform_guide` | `jr_east_platform` | JR East platform pillar header (`1·2`), "You Are Here" (`当駅`) highlight bar + arrow, cumulative travel-minute stop circles (`38`, `69`, `84`), 45° split-and-rejoin parallel corridors (e.g. Shonan-Shinjuku / Ueno-Tokyo framing Yamanote loop), dark hub bars, thin companion transfer lines. |
 | **Corridor stopping patterns** (vertical spine + branches, Local/Express/Ltd. Exp. stop dots) | `vertical_corridor` | `nankai`, `odakyu`, `keisei`, `keikyu`, `meitetsu`, `nishitetsu` | Parallel colored vertical service bands, solid `●` & conditional `○` stop dots, circular station-code rings (`NK01`), concentric 90°-curved merging/diverging branches, right-hand transfer callouts. |
 | **Horizontal stopping strip** (Japanese over-door / website service-tier comb diagram) | `horizontal_strip` | `hankyu`, `keihan`, `hanshin`, `keio`, `tobu`, `seibu`, `sotetsu` | Stacked horizontal service bars (`solid`, `pinstripe`, `dotted_center`, `chevron_left`/`right`) with vertical white **split-pillar station boxes** that span stopping services and gap cleanly over skipping services. |
@@ -107,4 +108,4 @@ Always inspect the rendered `.png` (or `.pdf`) visually with `read_file` before 
 - **[Schema Reference](./references/schema.md)** — Complete JSON structure for `meta`, `style`, `layout`, `stations`, `services`, `branches`, `lines`, `context_lines`, `transfer_clusters`, `zones`, `water_bodies`, `annotations`, and `service_cards`.
 - **[Style Catalog & Official Palettes](./references/style-catalog.md)** — Cartographic rules and official hex color / numbering tables for all 16 Japanese Major Private Railways, all 6 JR passenger companies, Tokyo Metro, Toei Subway, Osaka Metro, and 10 international transit systems.
 - **[Data Research Playbook](./references/data-research-playbook.md)** — Best practices for sourcing accurate station lists, stopping patterns, through-services, and train frequencies.
-- **[Runnable Examples](./examples/)** — Fourteen complete `.route-map.json` reference specs covering every layout engine.
+- **[Runnable Examples](./examples/)** — Sixteen complete `.route-map.json` reference specs covering every layout engine.

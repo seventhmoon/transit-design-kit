@@ -41,6 +41,7 @@ from lib.render_corridor import (  # noqa: E402
     render_in_car_lcd,
     render_vertical_corridor,
 )
+from lib.render_dual_spine import render_dual_spine  # noqa: E402
 from lib.render_network import render_network_map  # noqa: E402
 from lib.render_platform_guide import render_platform_guide  # noqa: E402
 from validate_spec import validate_spec_dict  # noqa: E402
@@ -59,6 +60,8 @@ def compile_route_map(spec: Dict[str, Any]) -> tuple[str, Dict[str, Any]]:
         canvas = render_in_car_lcd(spec, style)
     elif layout_type == "platform_guide":
         canvas = render_platform_guide(spec, style)
+    elif layout_type == "dual_spine":
+        canvas = render_dual_spine(spec, style)
     elif layout_type in ("octilinear_network", "frequency_network", "geographic_overlay"):
         canvas = render_network_map(spec, style)
     else:

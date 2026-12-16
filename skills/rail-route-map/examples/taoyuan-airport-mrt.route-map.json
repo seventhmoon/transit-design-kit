@@ -1,0 +1,248 @@
+{
+  "meta": {
+    "title": "桃園機場捷運系統路線圖",
+    "subtitle": "Taoyuan Airport MRT Route Map",
+    "operator": "桃園大眾捷運股份有限公司 · TAOYUAN METRO CORPORATION",
+    "footnote": "*各服務班次詳見時刻表 For further details, please refer to the timetable."
+  },
+  "style": {
+    "preset": "taoyuan_airport_mrt"
+  },
+  "layout": {
+    "type": "dual_spine",
+    "station_pitch": 37,
+    "band_pitch": 18,
+    "track_width": 10.5
+  },
+  "stations": [
+    {
+      "id": "a1",
+      "code": "A1",
+      "name": "台北車站",
+      "name_en": "Taipei Main Station",
+      "name_multilingual": "台北駅 · 타이베이 역",
+      "facilities": ["checkin", "tax_refund", "nursing"],
+      "transfers": [
+        { "symbol": "TRA", "name": "台鐵", "sublabel": "Taiwan Rail", "color": "#334155" },
+        { "symbol": "HSR", "name": "高鐵", "sublabel": "High Speed Rail", "color": "#D97706" },
+        { "symbol": "R", "name": "淡水信義線", "sublabel": "Tamsui-Xinyi", "color": "#E3002C" },
+        { "symbol": "BL", "name": "板南線", "sublabel": "Bannan", "color": "#0070BD" },
+        { "symbol": "G", "name": "松山新店線(北門)", "sublabel": "Beimen", "color": "#008659" }
+      ]
+    },
+    {
+      "id": "a2",
+      "code": "A2",
+      "name": "三重",
+      "name_en": "Sanchong",
+      "name_multilingual": "三重 · 싼충",
+      "facilities": ["nursing"],
+      "transfers": [
+        { "symbol": "O", "name": "中和新蘆線", "sublabel": "Zhonghe-Xinlu Line", "color": "#F8B61C" }
+      ]
+    },
+    {
+      "id": "a3",
+      "code": "A3",
+      "name": "新北產業園區",
+      "name_en": "New Taipei Industrial Park",
+      "name_multilingual": "新北産業園区 · 뉴 타이베이 산업 단지",
+      "facilities": ["checkin", "nursing"],
+      "transfers": [
+        { "symbol": "Y", "name": "環狀線", "sublabel": "Circular Line", "color": "#EAB308" }
+      ]
+    },
+    {
+      "id": "a4",
+      "code": "A4",
+      "name": "新莊副都心",
+      "name_en": "Xinzhuang Fuduxin",
+      "name_multilingual": "新荘副都心 · 신좡 부도심"
+    },
+    {
+      "id": "a5",
+      "code": "A5",
+      "name": "泰山",
+      "name_en": "Taishan",
+      "name_multilingual": "泰山 · 타이산"
+    },
+    {
+      "id": "a6",
+      "code": "A6",
+      "name": "泰山貴和",
+      "name_en": "Taishan Guihe",
+      "name_multilingual": "泰山貴和 · 타이산 구이허"
+    },
+    {
+      "id": "a7",
+      "code": "A7",
+      "name": "體育大學",
+      "name_en": "National Taiwan Sport University",
+      "name_multilingual": "体育大学 · 국립 체육대학교"
+    },
+    {
+      "id": "a8",
+      "code": "A8",
+      "name": "長庚醫院",
+      "name_en": "Chang Gung Memorial Hospital",
+      "name_multilingual": "長庚病院 · 창겅병원"
+    },
+    {
+      "id": "a9",
+      "code": "A9",
+      "name": "林口",
+      "name_en": "Linkou",
+      "name_multilingual": "林口 · 린커우"
+    },
+    {
+      "id": "a10",
+      "code": "A10",
+      "name": "山鼻",
+      "name_en": "Shanbi",
+      "name_multilingual": "山鼻 · 산비"
+    },
+    {
+      "id": "a11",
+      "code": "A11",
+      "name": "坑口",
+      "name_en": "Kengkou",
+      "name_multilingual": "坑口 · 컹커우",
+      "facilities": ["lost_found"]
+    },
+    {
+      "id": "a12",
+      "code": "A12",
+      "name": "機場第一航廈",
+      "name_en": "Airport Terminal 1",
+      "name_multilingual": "空港第1ターミナル · 공항 터미널 1",
+      "transfers": [
+        { "mode": "airport", "symbol": "✈ T1", "name": "桃園國際機場第一航廈", "sublabel": "Taoyuan Int'l Airport Terminal 1" }
+      ]
+    },
+    {
+      "id": "a13",
+      "code": "A13",
+      "name": "機場第二航廈",
+      "name_en": "Airport Terminal 2",
+      "name_multilingual": "空港第2ターミナル · 공항 터미널 2",
+      "transfers": [
+        { "mode": "airport", "symbol": "✈ T2", "name": "桃園國際機場第二航廈", "sublabel": "Taoyuan Int'l Airport Terminal 2" }
+      ]
+    },
+    {
+      "id": "a14",
+      "code": "A14",
+      "name": "機場第三航廈",
+      "name_en": "Airport Terminal 3",
+      "name_multilingual": "空港第3ターミナル · 공항 터미널 3",
+      "under_construction": true
+    },
+    {
+      "id": "a14a",
+      "code": "A14a",
+      "name": "機場旅館",
+      "name_en": "Airport Hotel",
+      "name_multilingual": "空港ホテル · 공항호텔"
+    },
+    {
+      "id": "a15",
+      "code": "A15",
+      "name": "大園",
+      "name_en": "Dayuan",
+      "name_multilingual": "大園 · 다위안"
+    },
+    {
+      "id": "a16",
+      "code": "A16",
+      "name": "橫山",
+      "name_en": "Hengshan",
+      "name_multilingual": "横山 · 헝산"
+    },
+    {
+      "id": "a17",
+      "code": "A17",
+      "name": "領航",
+      "name_en": "Linghang",
+      "name_multilingual": "領航 · 링항"
+    },
+    {
+      "id": "a18",
+      "code": "A18",
+      "name": "高鐵桃園站",
+      "name_en": "Taoyuan HSR Station",
+      "name_multilingual": "高鉄桃園駅 · 타오위안 고속철도 역",
+      "facilities": ["nursing"],
+      "transfers": [
+        { "symbol": "HSR", "name": "台灣高鐵", "sublabel": "Taiwan High Speed Rail", "color": "#D97706" }
+      ]
+    },
+    {
+      "id": "a19",
+      "code": "A19",
+      "name": "桃園體育園區",
+      "name_en": "Taoyuan Sports Park",
+      "name_multilingual": "桃園体育園区 · 타오위안 체육 공원"
+    },
+    {
+      "id": "a20",
+      "code": "A20",
+      "name": "興南",
+      "name_en": "Xingnan",
+      "name_multilingual": "興南 · 싱난"
+    },
+    {
+      "id": "a21",
+      "code": "A21",
+      "name": "環北",
+      "name_en": "Huanbei",
+      "name_multilingual": "環北 · 환베이"
+    },
+    {
+      "id": "a22",
+      "code": "A22",
+      "name": "老街溪",
+      "name_en": "Laojie River",
+      "name_multilingual": "老街渓 · 라오제시"
+    },
+    {
+      "id": "a23",
+      "code": "A23",
+      "name": "中壢車站",
+      "name_en": "Zhongli Railway Station",
+      "name_multilingual": "中壢駅 · 중리 역",
+      "under_construction": true
+    }
+  ],
+  "services": [
+    {
+      "id": "commuter",
+      "sublabel": "普通車",
+      "name": "Commuter",
+      "rule": "A1 ↔ A22 每站停靠 Stops at all stations",
+      "color": "#0072CE",
+      "stops": [
+        "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11",
+        "a12", "a13", "a14a", "a15", "a16", "a17", "a18", "a19", "a20", "a21", "a22"
+      ]
+    },
+    {
+      "id": "airport_commuter",
+      "sublabel": "區間車",
+      "name": "Airport Commuter",
+      "rule": "A1 → A13 ; A22 → A12 往機場每站停靠",
+      "color": "#475569",
+      "virtual": true,
+      "stops": [
+        "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "a12", "a13"
+      ]
+    },
+    {
+      "id": "express",
+      "sublabel": "直達車",
+      "name": "Express",
+      "rule": "停靠 Stops at A1 · A3 · A8 · A12 · A13",
+      "color": "#8246AF",
+      "stops": ["a1", "a3", "a8", "a12", "a13"]
+    }
+  ]
+}

@@ -130,9 +130,10 @@ Together with **Nankai** (`nankai`), **Hankyu** (`hankyu`), and **Tokyo Metro** 
 - **Visual Grammar**: Thick rounded tracks (`9 px`), Victoria Harbour blue `#BAE6FD`, bold white-pill interchange frames (`transfer_frame`), bilingual English + Traditional Chinese labels.
 - **Official Colors**: Kwun Tong `#00AB4E` · Tsuen Wan `#ED1D24` · Island `#007DC5` · South Island `#CBD300` · Tseung Kwan O `#7D499D` · Tung Chung `#F7943E` · Disneyland Resort `#F173AC` · East Rail `#53B7E8` · Tuen Ma `#923011` · Airport Express `#00888A`.
 
-#### Taipei Metro (`preset: "taipei_mrt"`)
-- **Visual Grammar**: Crisp white canvas, square station-code badges (`R10`, `BL12`, `G14`, `O07`, `BR10`, `Y11`), bilingual English + Traditional Chinese.
-- **Official Colors**: `BR` Wenhu `#C48C31` · `R` Tamsui–Xinyi `#E3002C` · `G` Songshan–Xindian `#008659` · `O` Zhonghe–Xinlu `#F8B61C` · `BL` Bannan `#0070BD` · `Y` Circular `#FFDB00` · `A` Taoyuan Airport MRT `#8246AF`.
+#### Taipei Metro (`preset: "taipei_mrt"`) & Taoyuan Airport MRT (`preset: "taoyuan_airport_mrt"`)
+- **Taipei Metro Visual Grammar**: Crisp white canvas, square station-code badges (`R10`, `BL12`, `G14`, `O07`, `BR10`, `Y11`), bilingual English + Traditional Chinese.
+- **Taoyuan Airport MRT Visual Grammar (`dual_spine`)**: Dark header `#4B4F54`, cool-grey poster frame `#ECEFF1` with white rounded corridor card, Commuter Blue `#0072CE` + Express Purple `#8246AF` parallel spine, wide lavender-filled purple-bordered stadium pills (`#D8C4EB`) spanning both tracks at Express stops (`A1`, `A3`, `A8`, `A12`, `A13`) vs. narrow white blue-bordered pills on the Commuter track alone, ghosted `#CBD5E1` `under_construction` stations (`A14`, `A23`), facility chips (`checkin`, `tax_refund`, `nursing`, `lost_found`), and dotted-leader airport/rail transfer badges (`✈ T1`, `✈ T2`, `TRA`, `HSR`).
+- **Official Colors**: `BR` Wenhu `#C48C31` · `R` Tamsui–Xinyi `#E3002C` · `G` Songshan–Xindian `#008659` · `O` Zhonghe–Xinlu `#F8B61C` · `BL` Bannan `#0070BD` · `Y` Circular `#FFDB00` · `A` Taoyuan Airport MRT Express `#8246AF` / Commuter `#0072CE`.
 
 #### Singapore LTA MRT & LRT (`preset: "singapore_mrt"`)
 - **Visual Grammar**: Inline colored pill station codes (`NS1`, `EW24`, `NE6`, `CC15`, `DT14`, `TE9`), bold interchange transfer frames.
