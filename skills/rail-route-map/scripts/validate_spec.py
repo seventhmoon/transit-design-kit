@@ -84,9 +84,9 @@ def validate_spec_dict(spec: Dict[str, Any]) -> Tuple[List[str], List[str]]:
                         "(use `transfer_clusters` or distinct offsets if unintended)."
                     )
                 coord_seen[key] = sid
-        elif eff_layout == "geographic_overlay":
+        elif eff_layout in ("geographic_overlay", "urban_corridor"):
             if not (("lat" in st and "lon" in st) or ("x" in st and "y" in st)):
-                errors.append(f"Station '{sid}' requires `lat`/`lon` (or `x`/`y`) for 'geographic_overlay'.")
+                errors.append(f"Station '{sid}' requires `lat`/`lon` (or `x`/`y`) for '{eff_layout}'.")
 
     # Register branch stations
     for bi, br in enumerate(spec.get("branches") or []):

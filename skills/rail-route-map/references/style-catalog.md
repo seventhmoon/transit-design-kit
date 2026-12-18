@@ -72,8 +72,9 @@ Train route maps fall into **three distinct informational paradigms**:
 - **JR Kyushu** (`#E50012`): Northern Kyushu `J*` badges — `JA`/`JB` Kagoshima Main (`#E50012`), `JC` Fukuhoku-Yutaka (`#F59E0B`), `JD` Kashii (`#0099D9`), `JE` Wakamatsu (`#0072BC`), `JF` Nippo Main (`#0089D0`), `JK` Chikuhi (`#7C3AED`), Kyushu Shinkansen (`#E50012`).
 - **JR Shikoku** (`#009AC8`): Island-wide 1-letter badges — `Y`/`U` Yosan & Uchiko (`#F39800`), `D` Dosan (`#009944` North / `#E50012` South), `K` Kotoku (`#7DBE31`), `T` Tokushima (`#005BAC`), `N` Naruto (`#C2185B`), `M` Mugi (`#00A096`), `S` Yodo (`#6D4C41`), `B` Seto-Ohashi (`#0072BC`).
 
-### 4. Tokyo Metro & Toei Subway (`preset: "tokyo_subway"`)
-- **Numbering**: Circular white badge with thick colored ring (`G 01`, `M 17`, `E 28`).
+### 4. Tokyo Metro & Toei Subway (`preset: "tokyo_subway"`, `"tokyo_metro"`, `"toei_subway"`, `"tokyo_metro_corridor"`)
+- **Numbering**: Circular white badge with thick colored ring (`G 01`, `M 17`, `E 28`, or `6.5 / 01` on urban corridor proposals).
+- **Urban Planning Corridor Sheet (`preset: "tokyo_metro_corridor"`, `layout.type: "urban_corridor"`)**: Dual-tile Tokyo Metro masthead (`#00A7DB` + `#004098`), top-right double-ring circular route medallion (`M / 6.5`), smooth Catmull-Rom double-cased hero ribbon (`track_width: 9.6` + white center divider) over warm off-white city land (`#F4F5F2`), sage parks (`#DCEAD6`), pale rivers/bay (`#CBE5F6`), fine arterial roads (`#DFE3E8`), and alternating slate/white existing railway lines (`#94A3B8`).
 - **Tokyo Metro (9 Lines)**:
   - `G` Ginza: `#FF9500` · `M`/`Mb` Marunouchi: `#F62E36` · `H` Hibiya: `#B5B5AC` · `T` Tozai: `#009BBF` · `C` Chiyoda: `#00BB85` · `Y` Yurakucho: `#C1A470` · `Z` Hanzomon: `#8F76D6` · `N` Namboku: `#00AC9B` · `F` Fukutoshin: `#9C5E31`.
 - **Toei Subway (4 Lines)**:

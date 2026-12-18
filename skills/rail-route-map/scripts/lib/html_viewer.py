@@ -84,7 +84,10 @@ def build_interactive_html(svg_text: str, spec: Dict[str, Any], style: Dict[str,
             codes.append(c["code"] if isinstance(c, dict) else str(c))
         if s.get("three_letter_code"):
             codes.append(str(s["three_letter_code"]))
-        transfers = [t["name"] if isinstance(t, dict) else str(t) for t in (s.get("transfers") or [])]
+        transfers = [
+            (t.get("name") or t.get("sublabel") or t.get("symbol", "")) if isinstance(t, dict) else str(t)
+            for t in (s.get("transfers") or [])
+        ]
         stations_payload[sid] = {
             "id": sid,
             "name": s.get("name", sid),

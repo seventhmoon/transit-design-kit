@@ -1,0 +1,447 @@
+{
+  "meta": {
+    "title": "東京メトロ6.5号線 路線図",
+    "title_en": "METRO 6.5 LINE ROUTE MAP",
+    "corridor_title": "メトロ6.5号線  環状6.5号線（都道420号鮫洲大山線）沿線地下鉄",
+    "corridor_en": "METRO 6.5 LINE (CIRCULAR 6.5)",
+    "alignment_note": "東京都市計画道路 補助第26号線（環状6.5号線・鮫洲大山線）直下・南北環状連絡線",
+    "symbol": "M",
+    "line_number": "6.5",
+    "brand_logo": "M",
+    "operator_short": "東京メトロ",
+    "operator_en": "Tokyo Metro",
+    "legend_track_note": "(optional, showing local stopping at all stations)"
+  },
+  "style": {
+    "preset": "tokyo_metro_corridor",
+    "line_color": "#E1467C",
+    "medallion_ring_color": "#00A7DB",
+    "width": 880,
+    "map_height": 1000
+  },
+  "layout": {
+    "type": "urban_corridor",
+    "bounds": [139.592, 35.580, 139.818, 35.768]
+  },
+  "parks": [
+    {
+      "name": "Imperial Palace",
+      "points": [[35.689, 139.748], [35.691, 139.757], [35.682, 139.760], [35.678, 139.751], [35.683, 139.745]]
+    },
+    {
+      "name": "Yoyogi Park & Meiji Jingu",
+      "points": [[35.679, 139.695], [35.678, 139.704], [35.668, 139.701], [35.669, 139.691]]
+    },
+    {
+      "name": "Shinjuku Gyoen",
+      "points": [[35.688, 139.707], [35.688, 139.716], [35.681, 139.716], [35.682, 139.707]]
+    },
+    {
+      "name": "Ueno Park",
+      "points": [[35.719, 139.770], [35.719, 139.778], [35.711, 139.777], [35.711, 139.771]]
+    },
+    {
+      "name": "Institute for Nature Study / Rinshi-no-Mori",
+      "points": [[35.627, 139.701], [35.627, 139.708], [35.622, 139.708], [35.622, 139.701]]
+    }
+  ],
+  "water_bodies": [
+    {
+      "name": "Tokyo Bay",
+      "closed": true,
+      "points": [
+        [35.655, 139.765], [35.662, 139.788], [35.655, 139.825],
+        [35.588, 139.825], [35.588, 139.745], [35.605, 139.747],
+        [35.624, 139.750], [35.642, 139.758]
+      ]
+    },
+    {
+      "name": "Arakawa River",
+      "type": "river",
+      "width": 16,
+      "points": [
+        [35.780, 139.665], [35.774, 139.698], [35.770, 139.732],
+        [35.762, 139.765], [35.748, 139.798], [35.720, 139.828]
+      ]
+    },
+    {
+      "name": "Sumida River",
+      "type": "river",
+      "width": 10,
+      "points": [
+        [35.770, 139.732], [35.755, 139.748], [35.748, 139.768],
+        [35.735, 139.795], [35.712, 139.802], [35.688, 139.790],
+        [35.668, 139.776], [35.655, 139.768]
+      ]
+    },
+    {
+      "name": "Meguro River & Keihin Canal",
+      "type": "river",
+      "width": 5,
+      "points": [
+        [35.648, 139.688], [35.635, 139.708], [35.621, 139.726],
+        [35.616, 139.747]
+      ]
+    }
+  ],
+  "arterial_roads": [
+    {
+      "name": "環七通り",
+      "label_point": [35.740, 139.635],
+      "width": 3.0,
+      "points": [
+        [35.762, 139.740], [35.756, 139.692], [35.736, 139.656],
+        [35.706, 139.653], [35.672, 139.659], [35.642, 139.669],
+        [35.605, 139.696], [35.588, 139.735]
+      ]
+    },
+    {
+      "name": "山手通り",
+      "vertical": true,
+      "width": 3.0,
+      "points": [
+        [35.748, 139.711], [35.728, 139.696], [35.702, 139.686],
+        [35.682, 139.685], [35.658, 139.688], [35.632, 139.708],
+        [35.615, 139.738]
+      ]
+    },
+    {
+      "width": 2.2,
+      "points": [[35.698, 139.585], [35.696, 139.655], [35.692, 139.700], [35.688, 139.745]]
+    },
+    {
+      "width": 2.2,
+      "points": [[35.674, 139.585], [35.676, 139.668], [35.685, 139.702], [35.682, 139.766]]
+    },
+    {
+      "width": 2.2,
+      "points": [[35.632, 139.585], [35.648, 139.672], [35.658, 139.702], [35.672, 139.752]]
+    },
+    {
+      "width": 2.2,
+      "points": [[35.602, 139.652], [35.618, 139.698], [35.633, 139.718], [35.652, 139.745]]
+    },
+    {
+      "width": 2.6,
+      "points": [[35.742, 139.728], [35.712, 139.755], [35.681, 139.767], [35.628, 139.740], [35.588, 139.735]]
+    }
+  ],
+  "existing_railways": [
+    {
+      "name": "JR Yamanote Line",
+      "loop": true,
+      "points": [
+        [35.729, 139.711], [35.733, 139.739], [35.728, 139.771],
+        [35.714, 139.777], [35.698, 139.773], [35.681, 139.767],
+        [35.656, 139.757], [35.628, 139.739], [35.619, 139.728],
+        [35.634, 139.716], [35.658, 139.701], [35.690, 139.700],
+        [35.713, 139.704]
+      ]
+    },
+    {
+      "name": "JR Chuo Line",
+      "points": [
+        [35.705, 139.585], [35.706, 139.650], [35.706, 139.666],
+        [35.701, 139.685], [35.690, 139.700], [35.685, 139.730],
+        [35.700, 139.762], [35.681, 139.767]
+      ]
+    },
+    {
+      "name": "Tobu Tojo Line",
+      "points": [[35.772, 139.635], [35.756, 139.680], [35.748, 139.702], [35.729, 139.711]]
+    },
+    {
+      "name": "Seibu Ikebukuro Line",
+      "points": [[35.738, 139.585], [35.732, 139.655], [35.726, 139.683], [35.729, 139.711]]
+    },
+    {
+      "name": "Seibu Shinjuku Line",
+      "points": [[35.722, 139.585], [35.716, 139.645], [35.714, 139.673], [35.712, 139.703], [35.694, 139.700]]
+    },
+    {
+      "name": "Keio Line",
+      "points": [[35.668, 139.585], [35.669, 139.645], [35.674, 139.667], [35.690, 139.700]]
+    },
+    {
+      "name": "Odakyu Odawara Line",
+      "points": [[35.642, 139.585], [35.661, 139.667], [35.665, 139.674], [35.690, 139.700]]
+    },
+    {
+      "name": "Keio Inokashira Line",
+      "points": [[35.682, 139.585], [35.661, 139.667], [35.661, 139.673], [35.658, 139.701]]
+    },
+    {
+      "name": "Tokyu Den-en-toshi Line",
+      "points": [[35.622, 139.585], [35.637, 139.668], [35.646, 139.682], [35.658, 139.701]]
+    },
+    {
+      "name": "Tokyu Toyoko Line",
+      "points": [[35.588, 139.665], [35.608, 139.669], [35.629, 139.685], [35.658, 139.701]]
+    },
+    {
+      "name": "Tokyu Meguro Line",
+      "points": [[35.588, 139.672], [35.606, 139.686], [35.620, 139.703], [35.634, 139.716]]
+    },
+    {
+      "name": "Tokyu Oimachi Line",
+      "points": [[35.612, 139.635], [35.606, 139.686], [35.610, 139.715], [35.609, 139.726], [35.607, 139.735]]
+    },
+    {
+      "name": "JR Tokaido / Keihin-Tohoku / Keikyu",
+      "points": [[35.681, 139.767], [35.628, 139.739], [35.607, 139.735], [35.588, 139.728]]
+    }
+  ],
+  "stations": [
+    {
+      "id": "itabashi",
+      "name": "板橋",
+      "name_secondary": "Itabashi",
+      "lat": 35.7555,
+      "lon": 139.7175,
+      "extension": true,
+      "label_side": "right"
+    },
+    {
+      "id": "nakajuku",
+      "code": "6.5/01",
+      "name": "仲宿 / 板橋区役所前",
+      "name_secondary": "Nakajuku / Itabashi-kuyakusho-mae",
+      "lat": 35.7512,
+      "lon": 139.7092,
+      "label_side": "left",
+      "transfers": [
+        { "symbol": "I", "shape": "circle", "color": "#0067B0" }
+      ]
+    },
+    {
+      "id": "oyama",
+      "code": "6.5/02",
+      "name": "大山",
+      "name_secondary": "Oyama",
+      "lat": 35.7432,
+      "lon": 139.7028,
+      "label_side": "left",
+      "transfers": [
+        { "symbol": "TJ", "color": "#004098" }
+      ]
+    },
+    {
+      "id": "kanamecho",
+      "code": "6.5/03",
+      "name": "要町 / 千早",
+      "name_secondary": "Kanamecho / Chihaya",
+      "lat": 35.7335,
+      "lon": 139.6955,
+      "label_side": "left",
+      "transfers": [
+        { "symbol": "Y", "shape": "circle", "color": "#C1A470", "sublabel": "有楽町" },
+        { "symbol": "F", "shape": "circle", "color": "#9C5E31", "sublabel": "副都心" }
+      ]
+    },
+    {
+      "id": "minami_nagasaki",
+      "code": "6.5/04",
+      "name": "南長崎",
+      "name_secondary": "Minami-Nagasaki",
+      "lat": 35.7248,
+      "lon": 139.6838,
+      "label_side": "left",
+      "transfers": [
+        { "symbol": "E", "shape": "circle", "color": "#CE045B" }
+      ]
+    },
+    {
+      "id": "araiyakushi",
+      "code": "6.5/05",
+      "name": "新井薬師前",
+      "name_secondary": "Araiyakushi-mae",
+      "lat": 35.7155,
+      "lon": 139.6732,
+      "label_side": "left",
+      "transfers": [
+        { "symbol": "SS", "color": "#00A5DE" }
+      ]
+    },
+    {
+      "id": "nakano",
+      "code": "6.5/06",
+      "name": "中野",
+      "name_secondary": "Nakano",
+      "lat": 35.7058,
+      "lon": 139.6658,
+      "label_side": "left",
+      "transfers": [
+        { "symbol": "JR", "color": "#008940", "sublabel": "中央・総武" },
+        { "symbol": "T", "shape": "circle", "color": "#009BBF", "sublabel": "東西" }
+      ]
+    },
+    {
+      "id": "shin_nakano",
+      "code": "6.5/07",
+      "name": "新中野 / 杉山公園",
+      "name_secondary": "Shin-Nakano / Sugiyama-koen",
+      "lat": 35.6962,
+      "lon": 139.6652,
+      "label_side": "left",
+      "transfers": [
+        { "symbol": "M", "shape": "circle", "color": "#F62E36" }
+      ]
+    },
+    {
+      "id": "minamidai",
+      "code": "6.5/08",
+      "name": "南台 / 中野富士見町",
+      "name_secondary": "Minamidai / Nakano-fujimicho",
+      "lat": 35.6858,
+      "lon": 139.6658,
+      "label_side": "left"
+    },
+    {
+      "id": "sasazuka",
+      "code": "6.5/09",
+      "name": "笹塚",
+      "name_secondary": "Sasazuka",
+      "lat": 35.6745,
+      "lon": 139.6688,
+      "label_side": "left",
+      "transfers": [
+        { "symbol": "KO", "color": "#DD0077" }
+      ]
+    },
+    {
+      "id": "higashi_kitazawa",
+      "code": "6.5/10",
+      "name": "東北沢",
+      "name_secondary": "Higashi-Kitazawa",
+      "lat": 35.6648,
+      "lon": 139.6730,
+      "label_side": "left",
+      "transfers": [
+        { "symbol": "OH", "color": "#2282C6" }
+      ]
+    },
+    {
+      "id": "ikenoue",
+      "code": "6.5/11",
+      "name": "池ノ上 / 代沢",
+      "name_secondary": "Ikenoue / Daizawa",
+      "lat": 35.6548,
+      "lon": 139.6752,
+      "label_side": "left",
+      "transfers": [
+        { "symbol": "IN", "color": "#890D84" }
+      ]
+    },
+    {
+      "id": "mishuku",
+      "code": "6.5/12",
+      "name": "三宿 / 池尻大橋",
+      "name_secondary": "Mishuku / Ikejiri-Ohashi",
+      "lat": 35.6442,
+      "lon": 139.6798,
+      "label_side": "left",
+      "transfers": [
+        { "symbol": "DT", "color": "#20A288" }
+      ]
+    },
+    {
+      "id": "gakugei_daigaku",
+      "code": "6.5/13",
+      "name": "学芸大学 / 目黒中央町",
+      "name_secondary": "Gakugei-daigaku / Meguro-chuomachi",
+      "lat": 35.6318,
+      "lon": 139.6902,
+      "label_side": "left",
+      "transfers": [
+        { "symbol": "TY", "color": "#DA0442" }
+      ]
+    },
+    {
+      "id": "musashi_koyama",
+      "code": "6.5/14",
+      "name": "武蔵小山 / 目黒本町",
+      "name_secondary": "Musashi-Koyama",
+      "lat": 35.6212,
+      "lon": 139.7035,
+      "label_side": "left",
+      "transfers": [
+        { "symbol": "MG", "color": "#009CD2" }
+      ]
+    },
+    {
+      "id": "togoshi",
+      "code": "6.5/15",
+      "name": "戸越 / 荏原",
+      "name_secondary": "Togoshi / Ebara",
+      "lat": 35.6138,
+      "lon": 139.7155,
+      "label_side": "left",
+      "label_dy": 4,
+      "transfers": [
+        { "symbol": "A", "shape": "circle", "color": "#EC6E65", "sublabel": "浅草" },
+        { "symbol": "IK", "color": "#EE86A7", "sublabel": "池上" }
+      ]
+    },
+    {
+      "id": "shimo_shinmei",
+      "code": "6.5/16",
+      "name": "下神明 / 二葉",
+      "name_secondary": "Shimo-Shinmei",
+      "lat": 35.6095,
+      "lon": 139.7262,
+      "label_side": "left",
+      "label_dy": 15,
+      "transfers": [
+        { "symbol": "OM", "color": "#F18C43" }
+      ]
+    },
+    {
+      "id": "oimachi",
+      "code": "6.5/17",
+      "name": "大井町",
+      "name_secondary": "Oimachi",
+      "lat": 35.6068,
+      "lon": 139.7355,
+      "label_side": "right",
+      "transfers": [
+        { "symbol": "JK", "color": "#00B2E5" },
+        { "symbol": "OM", "color": "#F18C43" },
+        { "symbol": "R", "color": "#004098", "sublabel": "りんかい" }
+      ]
+    },
+    {
+      "id": "aomono_yokocho",
+      "code": "6.5/18",
+      "name": "青物横丁 / 鮫洲",
+      "name_secondary": "Aomono-yokocho / Samezu",
+      "lat": 35.5998,
+      "lon": 139.7408,
+      "label_side": "right",
+      "transfers": [
+        { "symbol": "KK", "color": "#E8334A" }
+      ]
+    },
+    {
+      "id": "yashio_bashi",
+      "code": "6.5/19",
+      "name": "八潮橋 / 東品川",
+      "name_secondary": "Yashio-bashi / Higashi-Shinagawa",
+      "lat": 35.5925,
+      "lon": 139.7448,
+      "label_side": "right",
+      "transfers": [
+        { "symbol": "MO", "color": "#0068B7", "sublabel": "モノレール" },
+        { "symbol": "R", "color": "#004098", "sublabel": "りんかい" }
+      ]
+    },
+    {
+      "id": "shinagawa_yashio",
+      "name": "品川・八潮",
+      "name_secondary": "Shinagawa / Yashio",
+      "lat": 35.5865,
+      "lon": 139.7478,
+      "extension": true,
+      "label_side": "left"
+    }
+  ]
+}

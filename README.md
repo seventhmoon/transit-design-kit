@@ -34,10 +34,11 @@ Every map can be emitted in four synchronized formats:
 
 ---
 
-## 8 Layout Engines &amp; 36 Operator Presets
+## 9 Layout Engines &amp; 37 Operator Presets
 
 | Layout Engine (`layout.type`) | Built-in Presets (`style.preset`) | Best For &amp; Signature Cartography |
 | :--- | :--- | :--- |
+| **`urban_corridor`** | `tokyo_metro_corridor` | Urban planning &amp; single-line geographic corridor sheet: editorial masthead + top-right **double-ring route medallion (`M / 6.5`)**, **smooth Catmull-Rom cubic Bézier double-cased hero spline** over desaturated city parks, rivers/bays, arterial roads (`環七通り`, `山手通り`), and alternating-tick existing railways, with circular station-code rings, flanking bilingual labels, inline transfer chips, and a floating bottom-left legend card. |
 | **`dual_spine`** | `taoyuan_airport_mrt` | Badge-centered Express/Commuter dual-track poster: **wide stadium pills (`A1`, `A3`, `A8`, `A12`, `A13`)** span across both tracks while **compact pills (`A2`, `A4`…)** sit only on the Commuter track so Express bypasses cleanly; ghosted `under_construction` stations (`A14`, `A23`); split quadrilingual names; facility chips (`Check-in`, `TAX`, `Nursing`); dotted-leader airport/rail transfer badges (`✈ T1`, `HSR`, `R`, `BL`). |
 | **`platform_guide`** | `jr_east_platform` | JR East platform pillar guide: platform number banner (`1·2`), origin-centric `当駅` highlight + arrow, **cumulative travel-minute stop circles** (`38`, `69`, `84`), **45° split-and-rejoin parallel corridors** (framing a center loop like Yamanote), full-width dark hub bars, thin companion transfer lines, and bottom tail splits. |
 | **`vertical_corridor`** | `nankai`, `odakyu`, `keisei`, `keikyu`, `meitetsu`, `nishitetsu` | Parallel vertical service bands, solid `●` &amp; conditional `○` stop markers, circular station-code rings (`NK01`), concentric 90°-curved merging &amp; diverging branches, cable-car hatching, right-hand transfer hairlines. |
@@ -107,7 +108,10 @@ Covers **all 16 Major Japanese Private Railways (`大手私鉄`)**, all **6 JR p
   <img src="assets/previews/osaka-metro-grid.svg" width="860" alt="Osaka Metro Grid Route Map Preview">
 </p>
 
-### 6. In-Car LCD Single-Line Route Strip (`in_car_lcd` preset) &amp; Geographic Overlay (`jr_regional` preset)
+### 6. Urban Planning Geographic Corridor (`tokyo_metro_corridor`), In-Car LCD (`in_car_lcd`) &amp; Regional Overlay (`jr_regional`)
+<p align="center">
+  <img src="assets/previews/tokyo-metro-65-corridor.svg" width="680" alt="Tokyo Metro 6.5 Line Urban Planning Geographic Corridor Preview">
+</p>
 <p align="center">
   <img src="assets/previews/tokyo-ginza-lcd.svg" width="860" alt="Tokyo Metro Ginza Line In-Car LCD Strip Preview">
 </p>
@@ -196,7 +200,7 @@ rail-route-map/
         │   ├── schema.md                           # Full .route-map.json specification
         │   ├── style-catalog.md                    # Cartographic rules & official hex palettes
         │   └── data-research-playbook.md           # Live open-data & transit accuracy checklist
-        └── examples/                               # 16 runnable showcase specifications
+        └── examples/                               # 17 runnable showcase specifications
 ```
 
 ---
