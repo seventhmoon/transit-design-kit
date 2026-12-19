@@ -1072,7 +1072,7 @@
             "clapham_jct->imperial_wharf": [
               [
                 3.8,
-                16.6
+                16.9
               ]
             ]
           }
@@ -1123,7 +1123,7 @@
           "waypoints": {
             "surrey_quays->queens_rd_peckham": [
               [
-                14.4,
+                14.45,
                 17.6
               ]
             ]
@@ -1137,7 +1137,7 @@
           "waypoints": {
             "surrey_quays->new_cross": [
               [
-                16.5,
+                16.6,
                 17.25
               ]
             ]
@@ -1271,7 +1271,7 @@
           "waypoints": {
             "hackney_downs->clapton": [
               [
-                17.95,
+                17.9,
                 8.35
               ]
             ]

@@ -39,6 +39,22 @@
     {
       "stations": ["nishi_umeda", "umeda", "higashi_umeda"],
       "out_of_gate": true
+    },
+    {
+      "stations": ["hommachi_y", "hommachi"],
+      "out_of_gate": false
+    },
+    {
+      "stations": ["yotsubashi", "shinsaibashi"],
+      "out_of_gate": false
+    },
+    {
+      "stations": ["namba_y", "namba"],
+      "out_of_gate": false
+    },
+    {
+      "stations": ["daikokucho_y", "daikokucho"],
+      "out_of_gate": false
     }
   ],
   "stations": [
@@ -46,11 +62,11 @@
     { "id": "nakatsu", "name": "Nakatsu", "name_secondary": "中津", "code": "M15", "x": 6, "y": 1.7 },
     { "id": "nishi_umeda", "name": "Nishi-Umeda", "name_secondary": "西梅田", "code": "Y11", "x": 4.6, "y": 2.7, "label_pos": "W" },
     { "id": "umeda", "name": "Umeda", "name_secondary": "梅田", "code": "M16", "x": 6, "y": 2.7, "label_pos": "S", "transfers": ["JR Osaka · Hankyu"] },
-    { "id": "higashi_umeda", "name": "Higashi-Umeda", "name_secondary": "東梅田", "code": "T20", "x": 7.4, "y": 2.7, "label_pos": "NE" },
+    { "id": "higashi_umeda", "name": "Higashi-Umeda", "name_secondary": "東梅田", "code": "T20", "x": 7.6, "y": 2.7, "label_pos": "NE" },
     {
       "id": "tenjimbashi6", "name": "Tenjimbashisuji 6-chome", "name_secondary": "天神橋筋六丁目",
       "codes": [{ "code": "K11", "color": "#814721" }, { "code": "T18", "color": "#522886" }],
-      "x": 8.2, "y": 1.8, "interchange": true, "transfers": ["Hankyu Senri (Through)"]
+      "x": 7.6, "y": 1.8, "interchange": true, "transfers": ["Hankyu Senri (Through)"]
     },
     { "id": "miyakojima", "name": "Miyakojima", "name_secondary": "都島", "code": "T17", "x": 10.2, "y": 1.8 },
 
@@ -67,9 +83,13 @@
       "x": 3.6, "y": 5.3, "interchange": true
     },
     {
+      "id": "hommachi_y", "name": "Hommachi (Yotsubashi)", "hide_label": true,
+      "code": "Y13", "badge_color": "#0078BA", "x": 4.6, "y": 5.3
+    },
+    {
       "id": "hommachi", "name": "Hommachi", "name_secondary": "本町",
-      "codes": [{ "code": "M18", "color": "#E5171F" }, { "code": "C16", "color": "#019A66" }, { "code": "Y13", "color": "#0078BA" }],
-      "x": 5.3, "y": 5.3, "interchange": true
+      "codes": [{ "code": "M18", "color": "#E5171F" }, { "code": "C16", "color": "#019A66" }],
+      "x": 6.0, "y": 5.3, "interchange": true
     },
     {
       "id": "sakaisuji_hommachi", "name": "Sakaisuji-Hommachi", "name_secondary": "堺筋本町",
@@ -108,9 +128,13 @@
     { "id": "kyobashi", "name": "Kyobashi", "name_secondary": "京橋", "code": "N22", "x": 10.6, "y": 3.5 },
 
     {
+      "id": "namba_y", "name": "Namba (Yotsubashi)", "hide_label": true,
+      "code": "Y15", "badge_color": "#0078BA", "x": 4.6, "y": 7.8
+    },
+    {
       "id": "namba", "name": "Namba", "name_secondary": "なんば",
-      "codes": [{ "code": "M20", "color": "#E5171F" }, { "code": "Y15", "color": "#0078BA" }, { "code": "S16", "color": "#E44D93" }],
-      "x": 5.3, "y": 7.8, "interchange": true, "transfers": ["Nankai · Kintetsu · Hanshin"]
+      "codes": [{ "code": "M20", "color": "#E5171F" }, { "code": "S16", "color": "#E44D93" }],
+      "x": 6.0, "y": 7.8, "interchange": true, "transfers": ["Nankai · Kintetsu · Hanshin"]
     },
     {
       "id": "nippombashi", "name": "Nippombashi", "name_secondary": "日本橋",
@@ -125,16 +149,20 @@
     { "id": "tsuruhashi", "name": "Tsuruhashi", "name_secondary": "鶴橋", "code": "S19", "x": 10.6, "y": 7.8, "transfers": ["JR Loop · Kintetsu"] },
 
     {
+      "id": "daikokucho_y", "name": "Daikokucho (Yotsubashi)", "hide_label": true,
+      "code": "Y16", "badge_color": "#0078BA", "x": 4.6, "y": 9.0
+    },
+    {
       "id": "daikokucho", "name": "Daikokucho", "name_secondary": "大国町",
-      "codes": [{ "code": "M21", "color": "#E5171F" }, { "code": "Y16", "color": "#0078BA" }],
-      "x": 5.3, "y": 9.0, "interchange": true
+      "code": "M21", "badge_color": "#E5171F",
+      "x": 6.0, "y": 9.0, "interchange": true
     },
     {
       "id": "dobutsuen_mae", "name": "Dobutsuen-mae", "name_secondary": "動物園前",
       "codes": [{ "code": "M22", "color": "#E5171F" }, { "code": "K19", "color": "#814721" }],
-      "x": 7.0, "y": 9.5, "interchange": true, "transfers": ["JR Shin-Imamiya"]
+      "x": 7.6, "y": 9.5, "interchange": true, "transfers": ["JR Shin-Imamiya"]
     },
-    { "id": "tengachaya", "name": "Tengachaya", "name_secondary": "天下茶屋", "code": "K20", "x": 7.0, "y": 10.5, "transfers": ["Nankai Main/Airport"] },
+    { "id": "tengachaya", "name": "Tengachaya", "name_secondary": "天下茶屋", "code": "K20", "x": 7.6, "y": 10.5, "transfers": ["Nankai Main/Airport"] },
     {
       "id": "tennoji", "name": "Tennoji", "name_secondary": "天王寺",
       "codes": [{ "code": "M23", "color": "#E5171F" }, { "code": "T27", "color": "#522886" }],
@@ -146,24 +174,28 @@
   "lines": [
     {
       "id": "midosuji", "name": "Midosuji Line", "symbol": "M", "color": "#E5171F",
-      "stations": ["shin_osaka", "nakatsu", "umeda", "yodoyabashi", "hommachi", "shinsaibashi", "namba", "daikokucho", "dobutsuen_mae", "tennoji", "nakamozu"]
+      "stations": ["shin_osaka", "nakatsu", "umeda", "yodoyabashi", "hommachi", "shinsaibashi", "namba", "daikokucho", "dobutsuen_mae", "tennoji", "nakamozu"],
+      "waypoints": { "daikokucho->dobutsuen_mae": [[6.0, 9.5]] }
     },
     {
       "id": "tanimachi", "name": "Tanimachi Line", "symbol": "T", "color": "#522886",
-      "stations": ["miyakojima", "tenjimbashi6", "higashi_umeda", "temmabashi", "tanimachi4", "tanimachi6", "tanimachi9", "tennoji"]
+      "stations": ["miyakojima", "tenjimbashi6", "higashi_umeda", "temmabashi", "tanimachi4", "tanimachi6", "tanimachi9", "tennoji"],
+      "waypoints": {
+        "higashi_umeda->temmabashi": [[9.0, 2.7]]
+      }
     },
     {
       "id": "yotsubashi", "name": "Yotsubashi Line", "symbol": "Y", "color": "#0078BA",
-      "stations": ["nishi_umeda", "higobashi", "hommachi", "yotsubashi", "namba", "daikokucho", "suminoekoen"]
+      "stations": ["nishi_umeda", "higobashi", "hommachi_y", "yotsubashi", "namba_y", "daikokucho_y", "suminoekoen"]
     },
     {
       "id": "chuo", "name": "Chuo Line", "symbol": "C", "color": "#019A66",
-      "stations": ["osakako", "bentencho", "awaza", "hommachi", "sakaisuji_hommachi", "tanimachi4", "morinomiya", "nagata"]
+      "stations": ["osakako", "bentencho", "awaza", "hommachi_y", "hommachi", "sakaisuji_hommachi", "tanimachi4", "morinomiya", "nagata"]
     },
     {
       "id": "sennichimae", "name": "Sennichimae Line", "symbol": "S", "color": "#E44D93",
-      "stations": ["awaza", "namba", "nippombashi", "tanimachi9", "tsuruhashi"],
-      "waypoints": { "awaza->namba": [[3.6, 7.8]] }
+      "stations": ["awaza", "namba_y", "namba", "nippombashi", "tanimachi9", "tsuruhashi"],
+      "waypoints": { "awaza->namba_y": [[3.6, 7.8]] }
     },
     {
       "id": "sakaisuji", "name": "Sakaisuji Line", "symbol": "K", "color": "#814721",

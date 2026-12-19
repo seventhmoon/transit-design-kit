@@ -22,6 +22,7 @@ from .svg_primitives import (
     fillet_polyline_path,
     fmt,
     offset_polyline,
+    offset_variable_polyline,
 )
 
 Rect = Tuple[float, float, float, float]  # (x1, y1, x2, y2)
@@ -365,28 +366,61 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
     segment_obstacles: List[Tuple[Point, Point, float]] = []
     placed_bboxes: List[Rect] = []
 
-    # 6. Render Tracks (stitching consecutive hops of equal offset for smooth continuous fillets!)
+    # 6. Render Tracks (assembling the full continuous unshifted polyline per run FIRST so corner miter
+    #    intersections keep every straight segment 100% axis-true across turns and bundle lane changes!)
     for r_idx, run in enumerate(expanded_runs):
         s_list = run["stations"]
-        hop_geoms: List[Tuple[float, List[Point], str, str]] = []
+        full_base_pts: List[Point] = []
+        full_seg_offs: List[float] = []
+        hop_meta: List[Tuple[float, int, int, str, str]] = []  # (off_px, start_v_idx, end_v_idx, u, v)
+
         for hi in range(len(s_list) - 1):
             u, v = s_list[hi], s_list[hi + 1]
             if u not in st_xy or v not in st_xy:
                 continue
             off_px = hop_offset_px.get((r_idx, hi), 0.0)
-            base_pts = _build_canonical_hop_points(
-                u, v, st_xy[u], st_xy[v], run["waypoints"], proj_fn, is_geo, run["bend"]
+            base_pts = dedupe_consecutive(
+                _build_canonical_hop_points(
+                    u, v, st_xy[u], st_xy[v], run["waypoints"], proj_fn, is_geo, run["bend"]
+                )
             )
-            shifted = offset_polyline(base_pts, off_px)
-            hop_geoms.append((off_px, shifted, u, v))
+            if len(base_pts) < 2:
+                continue
+            if not full_base_pts:
+                v_start = 0
+                full_base_pts.extend(base_pts)
+                full_seg_offs.extend([off_px] * (len(base_pts) - 1))
+                v_end = len(full_base_pts) - 1
+            else:
+                v_start = len(full_base_pts) - 1
+                # Skip duplicate junction vertex if contiguous; otherwise start new chain
+                for bp in base_pts[1:]:
+                    if math.hypot(bp[0] - full_base_pts[-1][0], bp[1] - full_base_pts[-1][1]) > 0.25:
+                        full_base_pts.append(bp)
+                        full_seg_offs.append(off_px)
+                v_end = len(full_base_pts) - 1
+            if v_end > v_start:
+                hop_meta.append((off_px, v_start, v_end, u, v))
 
-            # Record station visits (start & end tangent angle + shifted coordinates + stop_type)
-            if len(shifted) >= 2:
-                ang_u = math.degrees(math.atan2(shifted[1][1] - shifted[0][1], shifted[1][0] - shifted[0][0]))
-                ang_v = math.degrees(math.atan2(shifted[-1][1] - shifted[-2][1], shifted[-1][0] - shifted[-2][0]))
+        if len(full_base_pts) < 2:
+            continue
+
+        shifted_path_pts, vertex_anchors, path_v_offs = offset_variable_polyline(full_base_pts, full_seg_offs)
+
+        hop_geoms: List[Tuple[float, List[Point], str, str]] = []
+        for off_px, v_start, v_end, u, v in hop_meta:
+            shifted_hop = vertex_anchors[v_start : v_end + 1]
+            hop_geoms.append((off_px, shifted_hop, u, v))
+            if len(shifted_hop) >= 2:
+                ang_u = math.degrees(
+                    math.atan2(shifted_hop[1][1] - shifted_hop[0][1], shifted_hop[1][0] - shifted_hop[0][0])
+                )
+                ang_v = math.degrees(
+                    math.atan2(shifted_hop[-1][1] - shifted_hop[-2][1], shifted_hop[-1][0] - shifted_hop[-2][0])
+                )
                 station_visits.setdefault(u, []).append(
                     {
-                        "pt": shifted[0],
+                        "pt": shifted_hop[0],
                         "angle": ang_u,
                         "color": run["color"],
                         "width": run["width"],
@@ -397,7 +431,7 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
                 )
                 station_visits.setdefault(v, []).append(
                     {
-                        "pt": shifted[-1],
+                        "pt": shifted_hop[-1],
                         "angle": ang_v,
                         "color": run["color"],
                         "width": run["width"],
@@ -406,39 +440,32 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
                         "stop_type": run["stop_map"].get(v, "stop"),
                     }
                 )
-                for pi in range(len(shifted) - 1):
-                    segment_obstacles.append((shifted[pi], shifted[pi + 1], run["width"] * 0.5))
+                for pi in range(len(shifted_hop) - 1):
+                    segment_obstacles.append((shifted_hop[pi], shifted_hop[pi + 1], run["width"] * 0.5))
 
-        # Group consecutive hops with nearly equal offset so intermediate bends fillet smoothly
-        chains: List[Tuple[float, List[Point]]] = []
-        for off_px, pts, _u, _v in hop_geoms:
-            if chains and abs(chains[-1][0] - off_px) < 0.6:
-                chains[-1][1].extend(pts[1:])
-            else:
-                chains.append((off_px, list(pts)))
-
-        is_closed_single = run["loop"] and len(chains) == 1
-        for off_px, chain_pts in chains:
-            c_pts = dedupe_consecutive(chain_pts)
-            if is_closed_single and len(c_pts) >= 4 and math.hypot(c_pts[0][0] - c_pts[-1][0], c_pts[0][1] - c_pts[-1][1]) < 2.0:
-                c_pts = c_pts[:-1]
-            path_d = fillet_polyline_path(
-                c_pts,
-                base_radius=corner_r,
-                concentric_offset=off_px,
-                closed=is_closed_single,
-            )
-            draw_track_path(
-                canvas=canvas,
-                path_d=path_d,
-                color=run["color"],
-                width=run["width"],
-                track_style=run["track_style"],
-                dasharray=run["dasharray"],
-                line_id=run["line_id"],
-                layer="tracks",
-                points_for_markers=c_pts if run["one_way"] else None,
-            )
+        is_closed_single = bool(run["loop"])
+        c_pts = list(shifted_path_pts)
+        c_offs = list(path_v_offs)
+        if is_closed_single and len(c_pts) >= 4 and math.hypot(c_pts[0][0] - c_pts[-1][0], c_pts[0][1] - c_pts[-1][1]) < 2.0:
+            c_pts = c_pts[:-1]
+            c_offs = c_offs[:-1]
+        path_d = fillet_polyline_path(
+            c_pts,
+            base_radius=corner_r,
+            closed=is_closed_single,
+            concentric_offsets=c_offs,
+        )
+        draw_track_path(
+            canvas=canvas,
+            path_d=path_d,
+            color=run["color"],
+            width=run["width"],
+            track_style=run["track_style"],
+            dasharray=run["dasharray"],
+            line_id=run["line_id"],
+            layer="tracks",
+            points_for_markers=c_pts if run["one_way"] else None,
+        )
 
         # Optional inline line-symbol badges placed along tracks (JR West / JR Central style)
         if style.get("inline_line_badges", style.get("preset") in ("jr_west",)) and run["line"].get("symbol") and hop_geoms:

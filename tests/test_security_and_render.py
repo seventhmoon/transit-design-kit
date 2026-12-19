@@ -21,9 +21,30 @@ from export_map import _sanitize_svg_for_browser, _validate_scale  # noqa: E402
 from gtfs_extract import inspect_gtfs  # noqa: E402
 from lib.html_viewer import build_interactive_html  # noqa: E402
 from lib.presets import PRESETS  # noqa: E402
-from lib.svg_primitives import SvgCanvas, fmt, sanitize_color, sanitize_font_family  # noqa: E402
+from lib.svg_primitives import SvgCanvas, fmt, offset_variable_polyline, sanitize_color, sanitize_font_family  # noqa: E402
 from render_route_map import compile_route_map  # noqa: E402
 from validate_spec import validate_spec_dict  # noqa: E402
+
+
+class GeometryStraightnessTests(unittest.TestCase):
+    def test_offset_variable_polyline_keeps_segments_strictly_parallel_after_bends(self) -> None:
+        # Horizontal -> 45-deg -> Vertical -> 45-deg with large +18 px offset
+        base = [(0.0, 0.0), (100.0, 0.0), (180.0, 80.0), (180.0, 200.0)]
+        shifted, anchors, _ = offset_variable_polyline(base, [18.0, 18.0, 18.0])
+        self.assertEqual(len(shifted), 4)
+        self.assertEqual(len(anchors), 4)
+        for i in range(len(base) - 1):
+            base_ang = math.degrees(math.atan2(base[i + 1][1] - base[i][1], base[i + 1][0] - base[i][0]))
+            sh_ang = math.degrees(math.atan2(shifted[i + 1][1] - shifted[i][1], shifted[i + 1][0] - shifted[i][0]))
+            self.assertAlmostEqual(base_ang, sh_ang, places=5)
+
+    def test_offset_variable_polyline_collinear_lane_shift_keeps_hops_axis_true(self) -> None:
+        # Straight vertical trunk where offset shifts from 0 to +14 at junction y=100
+        base = [(50.0, 0.0), (50.0, 100.0), (50.0, 220.0)]
+        shifted, _, _ = offset_variable_polyline(base, [0.0, 14.0])
+        # First segment before local jog is strictly vertical at x=50; last segment after jog is strictly vertical at x=36
+        self.assertAlmostEqual(shifted[0][0], shifted[1][0], places=5)
+        self.assertAlmostEqual(shifted[-2][0], shifted[-1][0], places=5)
 
 
 class SecurityHardeningTests(unittest.TestCase):

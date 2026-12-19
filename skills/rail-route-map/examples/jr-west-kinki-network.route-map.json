@@ -15,62 +15,341 @@
   "zones": [
     {
       "name": "ICOCA Card Area",
-      "rect": [0.4, 0.4, 13.6, 10.6]
+      "rect": [
+        0.4,
+        0.4,
+        13.6,
+        10.6
+      ]
     }
   ],
   "water_bodies": [
     {
       "name": "Lake Biwa",
       "closed": true,
-      "points": [[11.3, 0.2], [13.5, 0.2], [13.5, 3.0], [11.6, 3.0], [11.3, 1.8]],
-      "label_at": [12.4, 1.5]
+      "points": [
+        [
+          11.3,
+          0.2
+        ],
+        [
+          13.5,
+          0.2
+        ],
+        [
+          13.5,
+          3.0
+        ],
+        [
+          11.6,
+          3.0
+        ],
+        [
+          11.3,
+          1.8
+        ]
+      ],
+      "label_at": [
+        12.4,
+        1.5
+      ]
     },
     {
       "name": "Osaka Bay",
       "closed": true,
-      "points": [[0.2, 6.6], [4.3, 6.6], [5.1, 8.2], [4.2, 10.8], [0.2, 10.8]],
-      "label_at": [2.2, 8.6]
+      "points": [
+        [
+          0.2,
+          6.6
+        ],
+        [
+          4.3,
+          6.6
+        ],
+        [
+          5.1,
+          8.2
+        ],
+        [
+          4.2,
+          10.8
+        ],
+        [
+          0.2,
+          10.8
+        ]
+      ],
+      "label_at": [
+        2.2,
+        8.6
+      ]
     }
   ],
   "stations": [
-    { "id": "himeji", "name": "Himeji", "name_secondary": "姫路", "x": 0.8, "y": 5.2, "hub": true },
-    { "id": "kakogawa", "name": "Kakogawa", "name_secondary": "加古川", "x": 2.0, "y": 5.2 },
-    { "id": "akashi", "name": "Akashi", "name_secondary": "明石", "x": 3.1, "y": 5.2 },
-    { "id": "shin_kobe", "name": "Shin-Kōbe", "name_secondary": "新神戸", "x": 4.3, "y": 3.8, "hub": true },
-    { "id": "sannomiya", "name": "Sannomiya", "name_secondary": "三ノ宮", "x": 4.3, "y": 5.2, "hub": true },
-    { "id": "amagasaki", "name": "Amagasaki", "name_secondary": "尼崎", "x": 5.8, "y": 5.2, "hub": true },
-    { "id": "takarazuka", "name": "Takarazuka", "name_secondary": "宝塚", "x": 4.8, "y": 2.2, "hub": true },
-    { "id": "sanda", "name": "Sanda", "name_secondary": "三田", "x": 4.8, "y": 0.9 },
-
-    { "id": "shin_osaka", "name": "Shin-Ōsaka", "name_secondary": "新大阪", "x": 7.4, "y": 3.8, "hub": true },
-    { "id": "osaka", "name": "Ōsaka", "name_secondary": "大阪", "x": 7.2, "y": 5.2, "hub": true },
-    { "id": "kitashinchi", "name": "Kitashinchi", "name_secondary": "北新地", "x": 7.4, "y": 5.8, "label_pos": "SE" },
-    { "id": "nishikujo", "name": "Nishikujō", "name_secondary": "西九条", "x": 5.8, "y": 6.4, "interchange": true, "label_pos": "W" },
-    { "id": "universal", "name": "Universal City / Sakurajima", "name_secondary": "桜島", "x": 4.6, "y": 6.4, "label_pos": "N" },
-    { "id": "shin_imamiya", "name": "Shin-Imamiya", "name_secondary": "新今宮", "x": 6.4, "y": 7.8, "interchange": true, "label_pos": "W" },
-    { "id": "jr_namba", "name": "JR-Namba", "name_secondary": "JR難波", "x": 6.4, "y": 7.0, "label_pos": "E" },
-    { "id": "tennoji", "name": "Tennōji", "name_secondary": "天王寺", "x": 7.6, "y": 7.8, "hub": true },
-    { "id": "kyobashi", "name": "Kyōbashi", "name_secondary": "京橋", "x": 8.8, "y": 5.8, "hub": true },
-    { "id": "shijonawate", "name": "Shijōnawate", "name_secondary": "四条畷", "x": 10.1, "y": 5.8 },
-
-    { "id": "takatsuki", "name": "Takatsuki", "name_secondary": "高槻", "x": 8.8, "y": 3.8 },
-    { "id": "kyoto", "name": "Kyōto", "name_secondary": "京都", "x": 10.4, "y": 3.2, "hub": true },
-    { "id": "kameoka", "name": "Kameoka", "name_secondary": "亀岡", "x": 8.6, "y": 1.8 },
-    { "id": "sonobe", "name": "Sonobe", "name_secondary": "園部", "x": 7.4, "y": 1.2 },
-    { "id": "otsukyo", "name": "Ōtsukyō", "name_secondary": "大津京", "x": 11.1, "y": 2.2, "label_pos": "W" },
-    { "id": "omi_imazu", "name": "Ōmi-Imazu", "name_secondary": "近江今津", "x": 11.1, "y": 0.9, "label_pos": "W" },
-    { "id": "kusatsu", "name": "Kusatsu", "name_secondary": "草津", "x": 12.1, "y": 3.2, "interchange": true },
-    { "id": "maibara", "name": "Maibara", "name_secondary": "米原", "x": 13.2, "y": 2.1, "hub": true },
-
-    { "id": "uji", "name": "Uji", "name_secondary": "宇治", "x": 11.2, "y": 4.6 },
-    { "id": "kizu", "name": "Kizu", "name_secondary": "木津", "x": 11.2, "y": 6.6, "interchange": true },
-    { "id": "nara", "name": "Nara", "name_secondary": "奈良", "x": 11.2, "y": 7.8, "hub": true },
-    { "id": "oji", "name": "Ōji", "name_secondary": "王寺", "x": 9.6, "y": 7.8 },
-
-    { "id": "sakaishi", "name": "Sakaishi", "name_secondary": "堺市", "x": 7.2, "y": 8.9 },
-    { "id": "hineno", "name": "Hineno", "name_secondary": "日根野", "x": 6.4, "y": 9.7, "interchange": true },
-    { "id": "kix", "name": "Kansai-Airport", "name_secondary": "関西空港", "x": 4.9, "y": 9.7, "hub": true },
-    { "id": "wakayama", "name": "Wakayama", "name_secondary": "和歌山", "x": 6.4, "y": 10.6, "hub": true }
+    {
+      "id": "himeji",
+      "name": "Himeji",
+      "name_secondary": "姫路",
+      "x": 0.8,
+      "y": 5.2,
+      "hub": true
+    },
+    {
+      "id": "kakogawa",
+      "name": "Kakogawa",
+      "name_secondary": "加古川",
+      "x": 2.0,
+      "y": 5.2
+    },
+    {
+      "id": "akashi",
+      "name": "Akashi",
+      "name_secondary": "明石",
+      "x": 3.1,
+      "y": 5.2
+    },
+    {
+      "id": "shin_kobe",
+      "name": "Shin-Kōbe",
+      "name_secondary": "新神戸",
+      "x": 4.3,
+      "y": 3.8,
+      "hub": true
+    },
+    {
+      "id": "sannomiya",
+      "name": "Sannomiya",
+      "name_secondary": "三ノ宮",
+      "x": 4.3,
+      "y": 5.2,
+      "hub": true
+    },
+    {
+      "id": "amagasaki",
+      "name": "Amagasaki",
+      "name_secondary": "尼崎",
+      "x": 5.8,
+      "y": 5.2,
+      "hub": true
+    },
+    {
+      "id": "takarazuka",
+      "name": "Takarazuka",
+      "name_secondary": "宝塚",
+      "x": 4.8,
+      "y": 2.2,
+      "hub": true
+    },
+    {
+      "id": "sanda",
+      "name": "Sanda",
+      "name_secondary": "三田",
+      "x": 4.8,
+      "y": 0.9
+    },
+    {
+      "id": "shin_osaka",
+      "name": "Shin-Ōsaka",
+      "name_secondary": "新大阪",
+      "x": 7.4,
+      "y": 3.8,
+      "hub": true
+    },
+    {
+      "id": "osaka",
+      "name": "Ōsaka",
+      "name_secondary": "大阪",
+      "x": 7.2,
+      "y": 5.2,
+      "hub": true
+    },
+    {
+      "id": "kitashinchi",
+      "name": "Kitashinchi",
+      "name_secondary": "北新地",
+      "x": 7.4,
+      "y": 5.8,
+      "label_pos": "SE"
+    },
+    {
+      "id": "nishikujo",
+      "name": "Nishikujō",
+      "name_secondary": "西九条",
+      "x": 5.8,
+      "y": 6.4,
+      "interchange": true,
+      "label_pos": "W"
+    },
+    {
+      "id": "universal",
+      "name": "Universal City / Sakurajima",
+      "name_secondary": "桜島",
+      "x": 4.6,
+      "y": 6.4,
+      "label_pos": "N"
+    },
+    {
+      "id": "shin_imamiya",
+      "name": "Shin-Imamiya",
+      "name_secondary": "新今宮",
+      "x": 6.4,
+      "y": 7.8,
+      "interchange": true,
+      "label_pos": "W"
+    },
+    {
+      "id": "jr_namba",
+      "name": "JR-Namba",
+      "name_secondary": "JR難波",
+      "x": 6.4,
+      "y": 7.0,
+      "label_pos": "E"
+    },
+    {
+      "id": "tennoji",
+      "name": "Tennōji",
+      "name_secondary": "天王寺",
+      "x": 7.6,
+      "y": 7.8,
+      "hub": true
+    },
+    {
+      "id": "kyobashi",
+      "name": "Kyōbashi",
+      "name_secondary": "京橋",
+      "x": 8.8,
+      "y": 5.8,
+      "hub": true
+    },
+    {
+      "id": "shijonawate",
+      "name": "Shijōnawate",
+      "name_secondary": "四条畷",
+      "x": 10.1,
+      "y": 5.8
+    },
+    {
+      "id": "takatsuki",
+      "name": "Takatsuki",
+      "name_secondary": "高槻",
+      "x": 8.8,
+      "y": 3.8
+    },
+    {
+      "id": "kyoto",
+      "name": "Kyōto",
+      "name_secondary": "京都",
+      "x": 10.4,
+      "y": 3.2,
+      "hub": true
+    },
+    {
+      "id": "kameoka",
+      "name": "Kameoka",
+      "name_secondary": "亀岡",
+      "x": 8.6,
+      "y": 1.8
+    },
+    {
+      "id": "sonobe",
+      "name": "Sonobe",
+      "name_secondary": "園部",
+      "x": 7.4,
+      "y": 1.2
+    },
+    {
+      "id": "otsukyo",
+      "name": "Ōtsukyō",
+      "name_secondary": "大津京",
+      "x": 11.1,
+      "y": 2.2,
+      "label_pos": "W"
+    },
+    {
+      "id": "omi_imazu",
+      "name": "Ōmi-Imazu",
+      "name_secondary": "近江今津",
+      "x": 11.1,
+      "y": 0.9,
+      "label_pos": "W"
+    },
+    {
+      "id": "kusatsu",
+      "name": "Kusatsu",
+      "name_secondary": "草津",
+      "x": 12.1,
+      "y": 3.2,
+      "interchange": true
+    },
+    {
+      "id": "maibara",
+      "name": "Maibara",
+      "name_secondary": "米原",
+      "x": 13.2,
+      "y": 2.1,
+      "hub": true
+    },
+    {
+      "id": "uji",
+      "name": "Uji",
+      "name_secondary": "宇治",
+      "x": 11.2,
+      "y": 4.6
+    },
+    {
+      "id": "kizu",
+      "name": "Kizu",
+      "name_secondary": "木津",
+      "x": 11.2,
+      "y": 6.6,
+      "interchange": true
+    },
+    {
+      "id": "nara",
+      "name": "Nara",
+      "name_secondary": "奈良",
+      "x": 11.2,
+      "y": 7.8,
+      "hub": true
+    },
+    {
+      "id": "oji",
+      "name": "Ōji",
+      "name_secondary": "王寺",
+      "x": 9.6,
+      "y": 7.8
+    },
+    {
+      "id": "sakaishi",
+      "name": "Sakaishi",
+      "name_secondary": "堺市",
+      "x": 7.2,
+      "y": 8.9
+    },
+    {
+      "id": "hineno",
+      "name": "Hineno",
+      "name_secondary": "日根野",
+      "x": 6.4,
+      "y": 9.7,
+      "interchange": true
+    },
+    {
+      "id": "kix",
+      "name": "Kansai-Airport",
+      "name_secondary": "関西空港",
+      "x": 4.9,
+      "y": 9.7,
+      "hub": true
+    },
+    {
+      "id": "wakayama",
+      "name": "Wakayama",
+      "name_secondary": "和歌山",
+      "x": 6.4,
+      "y": 10.6,
+      "hub": true
+    }
   ],
   "lines": [
     {
@@ -79,10 +358,26 @@
       "name_secondary": "新幹線",
       "color": "#1E40AF",
       "track_style": "shinkansen",
-      "stations": ["himeji", "shin_kobe", "shin_osaka", "kyoto", "maibara"],
+      "stations": [
+        "himeji",
+        "shin_kobe",
+        "shin_osaka",
+        "kyoto",
+        "maibara"
+      ],
       "waypoints": {
-        "himeji->shin_kobe": [[2.0, 3.8]],
-        "shin_osaka->kyoto": [[9.6, 3.8]]
+        "himeji->shin_kobe": [
+          [
+            2.2,
+            3.8
+          ]
+        ],
+        "shin_osaka->kyoto": [
+          [
+            9.8,
+            3.8
+          ]
+        ]
       }
     },
     {
@@ -91,7 +386,19 @@
       "name_secondary": "琵琶湖・京都・神戸線",
       "symbol": "A",
       "color": "#0072BC",
-      "stations": ["himeji", "kakogawa", "akashi", "sannomiya", "amagasaki", "osaka", "shin_osaka", "takatsuki", "kyoto", "kusatsu", "maibara"]
+      "stations": [
+        "himeji",
+        "kakogawa",
+        "akashi",
+        "sannomiya",
+        "amagasaki",
+        "osaka",
+        "shin_osaka",
+        "takatsuki",
+        "kyoto",
+        "kusatsu",
+        "maibara"
+      ]
     },
     {
       "id": "kosei",
@@ -99,7 +406,11 @@
       "name_secondary": "湖西線",
       "symbol": "B",
       "color": "#00A8E5",
-      "stations": ["kyoto", "otsukyo", "omi_imazu"]
+      "stations": [
+        "kyoto",
+        "otsukyo",
+        "omi_imazu"
+      ]
     },
     {
       "id": "nara",
@@ -107,7 +418,12 @@
       "name_secondary": "奈良線",
       "symbol": "D",
       "color": "#A55B2A",
-      "stations": ["kyoto", "uji", "kizu", "nara"]
+      "stations": [
+        "kyoto",
+        "uji",
+        "kizu",
+        "nara"
+      ]
     },
     {
       "id": "sagano",
@@ -115,7 +431,11 @@
       "name_secondary": "嵯峨野線",
       "symbol": "E",
       "color": "#7E6B9F",
-      "stations": ["kyoto", "kameoka", "sonobe"]
+      "stations": [
+        "kyoto",
+        "kameoka",
+        "sonobe"
+      ]
     },
     {
       "id": "takarazuka",
@@ -123,8 +443,20 @@
       "name_secondary": "JR宝塚線",
       "symbol": "G",
       "color": "#F6B400",
-      "stations": ["osaka", "amagasaki", "takarazuka", "sanda"],
-      "waypoints": { "amagasaki->takarazuka": [[4.8, 4.2]] }
+      "stations": [
+        "osaka",
+        "amagasaki",
+        "takarazuka",
+        "sanda"
+      ],
+      "waypoints": {
+        "amagasaki->takarazuka": [
+          [
+            4.8,
+            4.2
+          ]
+        ]
+      }
     },
     {
       "id": "jr_tozai",
@@ -132,8 +464,21 @@
       "name_secondary": "JR東西・学研都市線",
       "symbol": "H",
       "color": "#E5177B",
-      "stations": ["amagasaki", "kitashinchi", "kyobashi", "shijonawate", "kizu"],
-      "waypoints": { "shijonawate->kizu": [[10.8, 5.8]] }
+      "stations": [
+        "amagasaki",
+        "kitashinchi",
+        "kyobashi",
+        "shijonawate",
+        "kizu"
+      ],
+      "waypoints": {
+        "shijonawate->kizu": [
+          [
+            10.4,
+            5.8
+          ]
+        ]
+      }
     },
     {
       "id": "osaka_loop",
@@ -142,12 +487,42 @@
       "symbol": "O",
       "color": "#E60012",
       "loop": true,
-      "stations": ["osaka", "kyobashi", "tennoji", "shin_imamiya", "nishikujo"],
+      "stations": [
+        "osaka",
+        "kyobashi",
+        "tennoji",
+        "shin_imamiya",
+        "nishikujo"
+      ],
       "waypoints": {
-        "osaka->kyobashi": [[8.8, 5.2]],
-        "kyobashi->tennoji": [[8.8, 7.8]],
-        "shin_imamiya->nishikujo": [[5.8, 7.8]],
-        "nishikujo->osaka": [[5.8, 5.6]]
+        "osaka->kyobashi": [
+          [
+            8.8,
+            5.2
+          ]
+        ],
+        "kyobashi->tennoji": [
+          [
+            8.8,
+            7.8
+          ]
+        ],
+        "shin_imamiya->nishikujo": [
+          [
+            5.8,
+            7.8
+          ]
+        ],
+        "nishikujo->osaka": [
+          [
+            5.8,
+            5.6
+          ],
+          [
+            6.8,
+            5.6
+          ]
+        ]
       }
     },
     {
@@ -156,7 +531,10 @@
       "name_secondary": "JRゆめ咲線",
       "symbol": "P",
       "color": "#1E3A8A",
-      "stations": ["nishikujo", "universal"]
+      "stations": [
+        "nishikujo",
+        "universal"
+      ]
     },
     {
       "id": "yamatoji",
@@ -164,7 +542,13 @@
       "name_secondary": "大和路線",
       "symbol": "Q",
       "color": "#009944",
-      "stations": ["jr_namba", "shin_imamiya", "tennoji", "oji", "nara"]
+      "stations": [
+        "jr_namba",
+        "shin_imamiya",
+        "tennoji",
+        "oji",
+        "nara"
+      ]
     },
     {
       "id": "hanwa",
@@ -172,7 +556,12 @@
       "name_secondary": "阪和線",
       "symbol": "R",
       "color": "#F39800",
-      "stations": ["tennoji", "sakaishi", "hineno", "wakayama"]
+      "stations": [
+        "tennoji",
+        "sakaishi",
+        "hineno",
+        "wakayama"
+      ]
     },
     {
       "id": "airport",
@@ -180,7 +569,10 @@
       "name_secondary": "関西空港線",
       "symbol": "S",
       "color": "#0284C7",
-      "stations": ["hineno", "kix"]
+      "stations": [
+        "hineno",
+        "kix"
+      ]
     }
   ]
 }

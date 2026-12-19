@@ -71,7 +71,7 @@
       "waypoints": {
         "maibara->gifu_hashima": [[1.8, 5.6]],
         "gifu_hashima->nagoya": [[6.4, 5.6]],
-        "nagoya->mikawa_anjo": [[9.4, 6.6]],
+        "nagoya->mikawa_anjo": [[9.8, 6.6]],
         "mikawa_anjo->toyohashi": [[13.4, 6.6]]
       }
     },
@@ -105,7 +105,7 @@
       "symbol": "CI",
       "color": "#B59F3B",
       "stations": ["minoota", "tajimi"],
-      "waypoints": { "minoota->tajimi": [[9.8, 2.4]] }
+      "waypoints": { "minoota->tajimi": [[11.6, 2.4]] }
     },
     {
       "id": "kansai_main",

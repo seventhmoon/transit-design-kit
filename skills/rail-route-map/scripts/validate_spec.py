@@ -131,6 +131,7 @@ def validate_spec_dict(spec: Dict[str, Any]) -> Tuple[List[str], List[str]]:
         return (errors, warnings)
 
     station_ids: Set[str] = set()
+    station_xy_map: Dict[str, Tuple[float, float]] = {}
     coord_seen: Dict[Tuple[float, float], str] = {}
 
     for idx, st in enumerate(stations):
@@ -163,6 +164,8 @@ def validate_spec_dict(spec: Dict[str, Any]) -> Tuple[List[str], List[str]]:
             xy_ok = _check_finite_number(st["x"], f"station '{sid}'.x", errors) and _check_finite_number(
                 st["y"], f"station '{sid}'.y", errors
             )
+            if xy_ok:
+                station_xy_map[sid] = (float(st["x"]), float(st["y"]))
         else:
             xy_ok = False
         if has_ll:
@@ -271,6 +274,34 @@ def validate_spec_dict(spec: Dict[str, Any]) -> Tuple[List[str], List[str]]:
             for sid in l_st:
                 if str(sid) not in station_ids:
                     errors.append(f"{lctx} references unknown station id '{sid}'.")
+
+        # Check explicit waypoints on octilinear/frequency networks for non-0/45/90-degree slants
+        if eff_layout in ("octilinear_network", "frequency_network"):
+            wp_sources = [ln.get("waypoints") or {}] + [(sg.get("waypoints") or {}) for sg in (segs or [])]
+            for wp_dict in wp_sources:
+                if not isinstance(wp_dict, dict):
+                    continue
+                for wp_key, mids in wp_dict.items():
+                    if "->" not in str(wp_key) or not isinstance(mids, list):
+                        continue
+                    u_k, v_k = str(wp_key).split("->", 1)
+                    if u_k in station_xy_map and v_k in station_xy_map:
+                        pts_chk = [station_xy_map[u_k]]
+                        for mp in mids:
+                            if isinstance(mp, (list, tuple)) and len(mp) >= 2:
+                                pts_chk.append((float(mp[0]), float(mp[1])))
+                        pts_chk.append(station_xy_map[v_k])
+                        for pi in range(len(pts_chk) - 1):
+                            dx = pts_chk[pi + 1][0] - pts_chk[pi][0]
+                            dy = pts_chk[pi + 1][1] - pts_chk[pi][1]
+                            if math.hypot(dx, dy) < 1e-3:
+                                continue
+                            rem = abs(math.degrees(math.atan2(dy, dx))) % 45.0
+                            dev = min(rem, 45.0 - rem)
+                            if dev > 1.5:
+                                warnings.append(
+                                    f"{lctx} waypoint '{wp_key}' sub-segment {pi} deviates by {dev:.1f} deg from 0/45/90 octilinear axes."
+                                )
 
         # Validate optional 2D stopping-pattern arrays/dicts on network lines
         for field_n in ("stops", "conditional_stops", "pass_stations"):

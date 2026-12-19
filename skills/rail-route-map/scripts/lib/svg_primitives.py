@@ -170,14 +170,137 @@ def offset_polyline(points: Sequence[Point], offset: float) -> List[Point]:
     return result
 
 
+def offset_variable_polyline(
+    points: Sequence[Point],
+    seg_offsets: Sequence[float],
+) -> Tuple[List[Point], List[Point], List[float]]:
+    """Offset a multi-segment polyline where each segment `i` has its own lateral offset `seg_offsets[i]`.
+
+    Uses exact 2x2 shifted-line intersection at turns so every straight segment remains 100% parallel
+    to its true 0/45/90-degree axis (never skewing hops after a corner!), and inserts a localized
+    45-degree lane transition when offset changes across a collinear straight-through junction.
+
+    Returns `(shifted_path_points, vertex_anchor_points, path_vertex_offsets)` where:
+      - `shifted_path_points`: polyline vertices ready for `fillet_polyline_path`
+      - `vertex_anchor_points[i]`: exact shifted position corresponding to input vertex `points[i]`
+      - `path_vertex_offsets[k]`: local lateral offset at `shifted_path_points[k]` for concentric arc radii
+    """
+    n_pts = len(points)
+    if n_pts == 0:
+        return ([], [], [])
+    if n_pts == 1:
+        p0 = (float(points[0][0]), float(points[0][1]))
+        return ([p0], [p0], [0.0])
+
+    n_segs = n_pts - 1
+    offs = [float(seg_offsets[i]) if i < len(seg_offsets) else 0.0 for i in range(n_segs)]
+
+    dirs: List[Point] = []
+    normals: List[Point] = []
+    lengths: List[float] = []
+    for i in range(n_segs):
+        dx = float(points[i + 1][0]) - float(points[i][0])
+        dy = float(points[i + 1][1]) - float(points[i][1])
+        L = math.hypot(dx, dy)
+        if L < 1e-6:
+            tx, ty = (dirs[-1] if dirs else (1.0, 0.0))
+            L = 0.0
+        else:
+            tx, ty = dx / L, dy / L
+        dirs.append((tx, ty))
+        normals.append((-ty, tx))
+        lengths.append(L)
+
+    path_pts: List[Point] = []
+    path_offs: List[float] = []
+    anchors: List[Point] = []
+
+    # Start vertex
+    s0 = (points[0][0] + offs[0] * normals[0][0], points[0][1] + offs[0] * normals[0][1])
+    path_pts.append(s0)
+    path_offs.append(offs[0])
+    anchors.append(s0)
+
+    # Interior vertices
+    for i in range(1, n_pts - 1):
+        px, py = float(points[i][0]), float(points[i][1])
+        n1, n2 = normals[i - 1], normals[i]
+        t1, t2 = dirs[i - 1], dirs[i]
+        d1, d2 = offs[i - 1], offs[i]
+        L1, L2 = lengths[i - 1], lengths[i]
+
+        cross = n1[0] * n2[1] - n1[1] * n2[0]
+        dot_t = t1[0] * t2[0] + t1[1] * t2[1]
+
+        if abs(cross) > 0.12:
+            # Non-collinear bend: exact 2x2 intersection of shifted lines (X - P)·n1 = d1 and (X - P)·n2 = d2
+            vx = (d1 * n2[1] - d2 * n1[1]) / cross
+            vy = (n1[0] * d2 - n2[0] * d1) / cross
+            mag = math.hypot(vx, vy)
+            max_mag = max(abs(d1), abs(d2), 1.0) * 3.2
+            if mag > max_mag and mag > 0:
+                vx *= max_mag / mag
+                vy *= max_mag / mag
+            pt = (px + vx, py + vy)
+            path_pts.append(pt)
+            path_offs.append(0.5 * (d1 + d2))
+            anchors.append(pt)
+        elif dot_t > 0:
+            # Collinear straight-through
+            if abs(d1 - d2) < 0.25:
+                pt = (px + d2 * n2[0], py + d2 * n2[1])
+                path_pts.append(pt)
+                path_offs.append(d2)
+                anchors.append(pt)
+            else:
+                # Localized 45-degree lane shift right around the junction so both straight hops stay 100% axis-true
+                half_jog = min(0.5 * abs(d2 - d1), 0.28 * min(L1, L2))
+                p_pre = (px - half_jog * t1[0] + d1 * n1[0], py - half_jog * t1[1] + d1 * n1[1])
+                p_mid = (px + 0.5 * (d1 + d2) * n1[0], py + 0.5 * (d1 + d2) * n1[1])
+                p_post = (px + half_jog * t2[0] + d2 * n2[0], py + half_jog * t2[1] + d2 * n2[1])
+                path_pts.append(p_pre)
+                path_offs.append(0.0)
+                path_pts.append(p_post)
+                path_offs.append(0.0)
+                anchors.append(p_mid)
+        else:
+            # 180-degree reversal fallback
+            pt = (px + d2 * n2[0], py + d2 * n2[1])
+            path_pts.append(pt)
+            path_offs.append(d2)
+            anchors.append(pt)
+
+    # End vertex
+    sl = (
+        float(points[-1][0]) + offs[-1] * normals[-1][0],
+        float(points[-1][1]) + offs[-1] * normals[-1][1],
+    )
+    path_pts.append(sl)
+    path_offs.append(offs[-1])
+    anchors.append(sl)
+    return (path_pts, anchors, path_offs)
+
+
 def fillet_polyline_path(
     points: Sequence[Point],
     base_radius: float = 16.0,
     concentric_offset: float = 0.0,
     closed: bool = False,
+    concentric_offsets: Optional[Sequence[float]] = None,
 ) -> str:
     """Convert a polyline (already shifted if needed) into an SVG path with concentric circular-arc fillets."""
-    pts = dedupe_consecutive(points)
+    raw_pts = list(points)
+    if concentric_offsets is not None and len(concentric_offsets) == len(raw_pts):
+        pts: List[Point] = []
+        offs_clean: List[float] = []
+        for p, co in zip(raw_pts, concentric_offsets):
+            if not pts or math.hypot(p[0] - pts[-1][0], p[1] - pts[-1][1]) > 0.25:
+                pts.append((float(p[0]), float(p[1])))
+                offs_clean.append(float(co))
+    else:
+        pts = dedupe_consecutive(raw_pts)
+        offs_clean = [concentric_offset] * len(pts)
+
     if not pts:
         return ""
     if len(pts) == 1:
@@ -189,22 +312,21 @@ def fillet_polyline_path(
     cmds: List[str] = []
 
     if closed and n >= 3:
-        # Start at midpoint of first segment so every corner including vertex 0 is filleted
         mx = 0.5 * (pts[0][0] + pts[1][0])
         my = 0.5 * (pts[0][1] + pts[1][1])
         cmds.append(f"M {fmt(mx)} {fmt(my)}")
         indices = [i % n for i in range(1, n + 1)]
-        for idx_pos, curr_i in enumerate(indices):
+        for curr_i in indices:
             prev_pt = pts[(curr_i - 1) % n]
             curr_pt = pts[curr_i]
             next_pt = pts[(curr_i + 1) % n]
-            _append_fillet_corner(cmds, prev_pt, curr_pt, next_pt, base_radius, concentric_offset)
+            _append_fillet_corner(cmds, prev_pt, curr_pt, next_pt, base_radius, offs_clean[curr_i])
         cmds.append("Z")
         return " ".join(cmds)
 
     cmds.append(f"M {fmt(pts[0][0])} {fmt(pts[0][1])}")
     for i in range(1, n - 1):
-        _append_fillet_corner(cmds, pts[i - 1], pts[i], pts[i + 1], base_radius, concentric_offset)
+        _append_fillet_corner(cmds, pts[i - 1], pts[i], pts[i + 1], base_radius, offs_clean[i])
     cmds.append(f"L {fmt(pts[-1][0])} {fmt(pts[-1][1])}")
     return " ".join(cmds)
 

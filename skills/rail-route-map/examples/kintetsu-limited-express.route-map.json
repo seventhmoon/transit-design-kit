@@ -65,7 +65,7 @@
       ],
       "stops": ["osaka_namba", "osaka_uehommachi", "tsuruhashi", "tsu", "kintetsu_nagoya"],
       "conditional_stops": ["yamato_yagi"],
-      "waypoints": { "tsuruhashi->yamato_yagi": [[5.4, 5.8]] }
+      "waypoints": { "tsuruhashi->yamato_yagi": [[6.9, 5.8]] }
     },
     {
       "id": "meihan_ltd",
@@ -78,7 +78,7 @@
       ],
       "stops": ["osaka_namba", "osaka_uehommachi", "tsuruhashi", "yamato_yagi", "nabari", "tsu", "shiroko", "yokkaichi", "kuwana", "kintetsu_nagoya"],
       "conditional_stops": ["iga_kambe", "ise_nakagawa"],
-      "waypoints": { "tsuruhashi->yamato_yagi": [[5.4, 5.8]] }
+      "waypoints": { "tsuruhashi->yamato_yagi": [[6.9, 5.8]] }
     },
     {
       "id": "shimakaze_osaka",
@@ -90,7 +90,7 @@
         "nabari", "iga_kambe", "ise_nakagawa", "matsusaka", "iseshi", "ujiyamada", "toba", "ugata", "kashikojima"
       ],
       "stops": ["osaka_namba", "osaka_uehommachi", "tsuruhashi", "yamato_yagi", "iseshi", "ujiyamada", "toba", "ugata", "kashikojima"],
-      "waypoints": { "tsuruhashi->yamato_yagi": [[5.4, 5.8]] }
+      "waypoints": { "tsuruhashi->yamato_yagi": [[6.9, 5.8]] }
     },
     {
       "id": "nagoya_ise",
@@ -148,7 +148,7 @@
       "stops": ["osaka_abenobashi", "shakudo", "kashiharajingu_mae", "yoshino"],
       "waypoints": {
         "osaka_abenobashi->shakudo": [[2.8, 8.2]],
-        "kashiharajingu_mae->yoshino": [[8.2, 10.4]]
+        "kashiharajingu_mae->yoshino": [[8.4, 10.4]]
       }
     }
   ]
