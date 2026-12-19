@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "title": "Mill Hill East Pocket Timetable",
+    "operator": "Transport for London",
+    "revision_date": "May 2026"
+  },
+  "station": {
+    "name": "Mill Hill East",
+    "line_name": "Northern Line",
+    "line_color": "#000000",
+    "direction": "Southbound towards Finchley Central & Central London"
+  },
+  "style": {
+    "preset": "tfl_pocket"
+  },
+  "layout": {
+    "type": "clockface_spine"
+  },
+  "schedules": [
+    {
+      "title": "Mondays to Fridays",
+      "subtitle": "Direct to Central London at peaks · Shuttle off-peak",
+      "color": "#0019A8",
+      "early_rows": [
+        { "label": "First trains", "times": ["05:31", "05:46", "06:01", "06:16", "06:30"] },
+        { "label": "AM Peak (06:45–09:30)", "times": ["Every 11–13 mins (Direct via Charing Cross / Bank)"] }
+      ],
+      "clockface": [
+        {
+          "span": "Daytime (09:45 – 16:00)",
+          "summary": "Every 15 minutes · Shuttle to Finchley Central",
+          "minutes": ["01", "16", "31", "46"]
+        },
+        {
+          "span": "Evening (19:30 – 23:45)",
+          "summary": "Every 15 minutes · Shuttle to Finchley Central",
+          "minutes": ["04", "19", "34", "49"]
+        }
+      ],
+      "late_rows": [
+        { "label": "Last trains", "times": ["00:04", "00:19", "00:34 (Last to Finchley Central)"] }
+      ]
+    },
+    {
+      "title": "Saturdays",
+      "subtitle": "Shuttle service connecting at Finchley Central",
+      "color": "#1E293B",
+      "early_rows": [
+        { "label": "First trains", "times": ["05:44", "05:59", "06:14", "06:29"] }
+      ],
+      "clockface": [
+        {
+          "span": "All Day (06:45 – 23:45)",
+          "summary": "Every 15 minutes · Same-platform interchange at Finchley Central",
+          "minutes": ["14", "29", "44", "59"]
+        }
+      ],
+      "late_rows": [
+        { "label": "Last trains", "times": ["00:14", "00:29 (Last to Finchley Central)"] }
+      ]
+    },
+    {
+      "title": "Sundays & Public Holidays",
+      "subtitle": "Shuttle service connecting at Finchley Central",
+      "color": "#DC2626",
+      "early_rows": [
+        { "label": "First trains", "times": ["07:03", "07:18", "07:33", "07:48"] }
+      ],
+      "clockface": [
+        {
+          "span": "All Day (08:00 – 22:45)",
+          "summary": "Every 15 minutes · Shuttle to Finchley Central",
+          "minutes": ["03", "18", "33", "48"]
+        }
+      ],
+      "late_rows": [
+        { "label": "Last trains", "times": ["23:03", "23:18", "23:33 (Last)"] }
+      ]
+    }
+  ],
+  "spine": {
+    "title": "Average Journey Times",
+    "unit": "mins",
+    "color": "#000000",
+    "trunk": [
+      { "name": "Mill Hill East", "minutes": 0, "note": "Zone 4 · Step-free" },
+      { "name": "Finchley Central", "minutes": 3, "note": "Change off-peak" },
+      { "name": "East Finchley", "minutes": 7 },
+      { "name": "Archway", "minutes": 12 },
+      { "name": "Camden Town", "minutes": 18, "note": "Branches split" }
+    ],
+    "branches": [
+      {
+        "name": "Charing Cross",
+        "color": "#0019A8",
+        "stops": [
+          { "name": "Euston", "minutes": 21 },
+          { "name": "Tottenham Ct Rd", "minutes": 25 },
+          { "name": "Waterloo", "minutes": 30 },
+          { "name": "Battersea Power", "minutes": 39 }
+        ]
+      },
+      {
+        "name": "Bank Branch",
+        "color": "#DC2626",
+        "stops": [
+          { "name": "King's Cross", "minutes": 22 },
+          { "name": "Bank", "minutes": 29 },
+          { "name": "London Bridge", "minutes": 31 },
+          { "name": "Morden", "minutes": 56 }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Off-peak journeys require a cross-platform change at Finchley Central (typical wait 3–4 mins, included in times above).",
+    "Night Tube operates on the Northern line (High Barnet branch) on Friday & Saturday nights; Mill Hill East shuttle does not run overnight."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "title": "新宿駅 最終電車接続案内図",
+    "subtitle": "Latest departures from Shinjuku Station to reach major suburban stations",
+    "operator": "JR東日本 / JR East",
+    "day_type": "平日 / Weekdays",
+    "revision_date": "2026.03.14"
+  },
+  "station": {
+    "name": "新宿駅",
+    "name_en": "Shinjuku Station",
+    "code": "SJK"
+  },
+  "style": {
+    "preset": "jr_last_train"
+  },
+  "layout": {
+    "type": "last_train_tree",
+    "columns": 3
+  },
+  "branches": [
+    {
+      "line_code": "JC",
+      "line_name": "中央線（下り・高尾方面）",
+      "line_name_en": "Chuo Line Westbound",
+      "color": "#F15A22",
+      "stops": [
+        { "name": "吉祥寺", "name_en": "Kichijoji", "last_dep": "0:37", "arr": "0:53", "train_type": "各停 武蔵小金井行" },
+        { "name": "立川", "name_en": "Tachikawa", "last_dep": "0:25", "arr": "1:04", "train_type": "各停 高尾行" },
+        { "name": "八王子", "name_en": "Hachioji", "last_dep": "0:25", "arr": "1:15", "train_type": "各停 高尾行" },
+        { "name": "高尾", "name_en": "Takao", "last_dep": "0:25", "arr": "1:22", "train_type": "各停 高尾行" },
+        { "name": "大月", "name_en": "Otsuki", "last_dep": "23:45", "arr": "0:58", "transfer": "高尾", "train_type": "快速＋普通" }
+      ]
+    },
+    {
+      "line_code": "JA",
+      "line_name": "埼京・湘南新宿（北行）",
+      "line_name_en": "Saikyo / Shonan-Shinjuku North",
+      "color": "#00AC9A",
+      "stops": [
+        { "name": "赤羽", "name_en": "Akabane", "last_dep": "0:34", "arr": "0:48", "train_type": "各停 赤羽行" },
+        { "name": "武蔵浦和", "name_en": "Musashi-Urawa", "last_dep": "0:19", "arr": "0:45", "train_type": "各停 大宮行" },
+        { "name": "大宮", "name_en": "Omiya", "last_dep": "0:19", "arr": "0:57", "train_type": "各停 大宮行" },
+        { "name": "川越", "name_en": "Kawagoe", "last_dep": "23:48", "arr": "0:48", "transfer": "大宮", "train_type": "埼京・川越線" },
+        { "name": "高崎", "name_en": "Takasaki", "last_dep": "23:02", "arr": "0:49", "transfer": "大宮", "train_type": "高崎線最終" }
+      ]
+    },
+    {
+      "line_code": "JS",
+      "line_name": "湘南新宿・横須賀（南行）",
+      "line_name_en": "Shonan-Shinjuku Southbound",
+      "color": "#E21F26",
+      "stops": [
+        { "name": "渋谷・恵比寿", "name_en": "Shibuya / Ebisu", "last_dep": "0:41", "arr": "0:47", "train_type": "山手線 内回り" },
+        { "name": "横浜", "name_en": "Yokohama", "last_dep": "0:03", "arr": "0:39", "train_type": "普通 小田原行" },
+        { "name": "大船", "name_en": "Ofuna", "last_dep": "0:03", "arr": "0:56", "train_type": "普通 小田原行" },
+        { "name": "逗子", "name_en": "Zushi", "last_dep": "23:39", "arr": "0:38", "transfer": "大船", "train_type": "横須賀線乗換" },
+        { "name": "小田原", "name_en": "Odawara", "last_dep": "23:31", "arr": "0:45", "train_type": "普通 小田原行" }
+      ]
+    }
+  ],
+  "notes": [
+    "表示時刻はすべて新宿駅の発車時刻です。乗換が必要な駅は標準乗換時間を含みます。",
+    "ダイヤ乱れ時は最終接続を行わない場合があります / Connections are not guaranteed during service disruptions."
+  ]
+}

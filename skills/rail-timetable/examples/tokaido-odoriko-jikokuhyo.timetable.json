@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "title": "東海道本線・伊東線・伊豆急行線 下り列車時刻表",
+    "subtitle": "Tokaido, Ito & Izukyu Lines Downbound (Tokyo → Odawara → Atami → Izukyu-Shimoda)",
+    "day_type": "平日午前抜粋 / Morning Excerpt",
+    "effective_date": "2026年3月改正",
+    "footnotes": [
+      "※ 特急「踊り子」「サフィール踊り子」は全車指定席です。 / Odoriko & Saphir Odoriko are all-reserved-seat Limited Express trains."
+    ]
+  },
+  "style": {
+    "preset": "jtb_jikokuhyo"
+  },
+  "layout": {
+    "type": "line_jikokuhyo",
+    "train_col_width": 72,
+    "station_row_height": 26
+  },
+  "train_types": {
+    "local": { "name": "普通 / Local", "short": "普通", "color": "#1C1917" },
+    "rapid": { "name": "特別快速 / Spec. Rapid", "short": "特快", "color": "#2563EB" },
+    "odoriko": { "name": "特急 踊り子", "short": "特急", "color": "#DC2626" },
+    "saphir": { "name": "サフィール踊り子", "short": "特急G", "color": "#0F766E" }
+  },
+  "stations": [
+    { "id": "tokyo", "name": "東京", "name_secondary": "Tokyo", "km": 0.0, "hub": true },
+    { "id": "shimbashi", "name": "新橋", "name_secondary": "Shimbashi", "km": 1.9 },
+    { "id": "shinagawa", "name": "品川", "name_secondary": "Shinagawa", "km": 6.8, "hub": true },
+    { "id": "kawasaki", "name": "川崎", "name_secondary": "Kawasaki", "km": 18.2 },
+    { "id": "yokohama", "name": "横浜", "name_secondary": "Yokohama", "km": 28.8, "hub": true },
+    { "id": "totsuka", "name": "戸塚", "name_secondary": "Totsuka", "km": 40.9 },
+    { "id": "ofuna", "name": "大船", "name_secondary": "Ofuna", "km": 46.5, "hub": true },
+    { "id": "fujisawa", "name": "藤沢", "name_secondary": "Fujisawa", "km": 51.1 },
+    { "id": "hiratsuka", "name": "平塚", "name_secondary": "Hiratsuka", "km": 63.8 },
+    { "id": "kozu", "name": "国府津", "name_secondary": "Kozu", "km": 77.7 },
+    { "id": "odawara", "name": "小田原", "name_secondary": "Odawara", "km": 83.9, "hub": true, "show_arrival": true },
+    { "id": "yugawara", "name": "湯河原", "name_secondary": "Yugawara", "km": 99.1 },
+    { "id": "atami", "name": "熱海", "name_secondary": "Atami", "km": 104.6, "hub": true, "show_arrival": true },
+    { "id": "ito", "name": "伊東", "name_secondary": "Ito", "km": 121.5, "hub": true },
+    { "id": "izukogen", "name": "伊豆高原", "name_secondary": "Izu-Kogen", "km": 137.4 },
+    { "id": "izukyu_shimoda", "name": "伊豆急下田", "name_secondary": "Izukyu-Shimoda", "km": 167.2, "hub": true }
+  ],
+  "trains": [
+    {
+      "id": "1849E",
+      "number": "1849E",
+      "type": "local",
+      "cars": "15両 G",
+      "times": {
+        "tokyo": "8:47", "shimbashi": "8:50", "shinagawa": "8:55", "kawasaki": "9:04",
+        "yokohama": "9:13", "totsuka": "9:23", "ofuna": "9:29", "fujisawa": "9:34",
+        "hiratsuka": "9:46", "kozu": "9:59",
+        "odawara": { "arr": "10:06", "dep": "10:08" },
+        "yugawara": "10:23",
+        "atami": { "arr": "10:29" }
+      }
+    },
+    {
+      "id": "3023M",
+      "number": "3023M",
+      "type": "odoriko",
+      "name": "踊り子3号",
+      "name_secondary": "Odoriko 3",
+      "cars": "全車指定",
+      "times": {
+        "tokyo": "9:00", "shinagawa": "9:08", "kawasaki": "9:16", "yokohama": "9:24",
+        "ofuna": "9:38",
+        "odawara": { "arr": "10:01", "dep": "10:02" },
+        "yugawara": "10:14",
+        "atami": { "arr": "10:21", "dep": "10:23" },
+        "ito": "10:45", "izukogen": "11:02", "izukyu_shimoda": "11:41"
+      }
+    },
+    {
+      "id": "1555E",
+      "number": "1555E",
+      "type": "local",
+      "cars": "15両 G",
+      "times": {
+        "tokyo": "9:07", "shimbashi": "9:10", "shinagawa": "9:15", "kawasaki": "9:24",
+        "yokohama": "9:33", "totsuka": "9:43", "ofuna": "9:49", "fujisawa": "9:54",
+        "hiratsuka": "10:06", "kozu": "10:19",
+        "odawara": { "arr": "10:25" }
+      }
+    },
+    {
+      "id": "4823Y",
+      "number": "4823Y",
+      "type": "rapid",
+      "name": "湘南新宿特快",
+      "name_secondary": "SSL Spec. Rapid",
+      "cars": "15両 G",
+      "times": {
+        "yokohama": "9:50", "totsuka": "10:00", "ofuna": "10:06", "fujisawa": "10:11",
+        "hiratsuka": "10:22", "kozu": "10:34",
+        "odawara": { "arr": "10:40" }
+      }
+    },
+    {
+      "id": "3027M",
+      "number": "3027M",
+      "type": "odoriko",
+      "name": "踊り子7号",
+      "name_secondary": "Odoriko 7",
+      "cars": "全車指定",
+      "times": {
+        "tokyo": "10:00", "shinagawa": "10:08", "kawasaki": "10:16", "yokohama": "10:24",
+        "odawara": { "arr": "10:59", "dep": "11:00" },
+        "yugawara": "11:12",
+        "atami": { "arr": "11:18", "dep": "11:20" },
+        "ito": "11:42", "izukogen": "12:00", "izukyu_shimoda": "12:41"
+      }
+    },
+    {
+      "id": "1857E",
+      "number": "1857E",
+      "type": "local",
+      "cars": "15両 G",
+      "times": {
+        "tokyo": "10:05", "shimbashi": "10:08", "shinagawa": "10:14", "kawasaki": "10:23",
+        "yokohama": "10:32", "totsuka": "10:42", "ofuna": "10:48", "fujisawa": "10:53",
+        "hiratsuka": "11:05", "kozu": "11:18",
+        "odawara": { "arr": "11:24", "dep": "11:26" },
+        "yugawara": "11:41",
+        "atami": { "arr": "11:47" }
+      }
+    },
+    {
+      "id": "3001M",
+      "number": "3001M",
+      "type": "saphir",
+      "name": "サフィール1号",
+      "name_secondary": "Saphir Odoriko 1",
+      "cars": "全車G個室",
+      "times": {
+        "tokyo": "11:00", "shinagawa": "11:08", "yokohama": "11:24",
+        "atami": { "arr": "12:12", "dep": "12:14" },
+        "ito": "12:36", "izukogen": "12:55", "izukyu_shimoda": "13:29"
+      }
+    },
+    {
+      "id": "1865E",
+      "number": "1865E",
+      "type": "local",
+      "cars": "15両 G",
+      "times": {
+        "tokyo": "11:07", "shimbashi": "11:10", "shinagawa": "11:16", "kawasaki": "11:25",
+        "yokohama": "11:34", "totsuka": "11:44", "ofuna": "11:50", "fujisawa": "11:55",
+        "hiratsuka": "12:07", "kozu": "12:20",
+        "odawara": { "arr": "12:26", "dep": "12:28" },
+        "yugawara": "12:43",
+        "atami": { "arr": "12:49" }
+      }
+    }
+  ]
+}

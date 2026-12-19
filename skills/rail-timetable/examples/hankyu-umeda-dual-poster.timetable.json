@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "station": "大阪梅田",
+    "station_secondary": "Osaka-Umeda",
+    "station_code": "HK01",
+    "badge_color": "#7A1237",
+    "platform": "1〜3号線",
+    "line": "阪急京都本線 (Hankyu Kyoto Main Line)",
+    "direction": "京都河原町・北千里・嵐山方面 (For Kyoto-Kawaramachi, Kita-Senri & Arashiyama)",
+    "operator": "Hankyu Railway (阪急電鉄)",
+    "effective_date": "標準発車時刻表 · Standard Departure Poster",
+    "default_destination": "京都河原町 (Kyoto-Kawaramachi)",
+    "footnotes": [
+      "※ 無印の列車はすべて京都河原町行きです。 / Unmarked departures are bound for Kyoto-Kawaramachi.",
+      "※ 通勤特急・快速特急（京とれいん雅洛）は女性専用車両または観光特別車両を連結しています。"
+    ]
+  },
+  "style": {
+    "preset": "hankyu",
+    "shared_center_hours": true
+  },
+  "layout": {
+    "type": "station_matrix",
+    "cell_width": 38,
+    "row_height": 44
+  },
+  "train_types": {
+    "garaku": { "name": "快速特急 京とれいん雅洛 (Rapid Ltd. Exp.)", "color": "#6A2C91", "box_style": "filled" },
+    "ltd_exp": { "name": "特急 (Limited Express)", "color": "#DC2626", "box_style": "filled" },
+    "comm_ltd": { "name": "通勤特急 (Commuter Ltd. Exp.)", "color": "#B91C1C", "box_style": "outlined" },
+    "semi_ltd": { "name": "準特急 (Semi-Ltd. Exp.)", "color": "#EA580C", "box_style": "filled" },
+    "semi_exp": { "name": "準急 (Semi-Express)", "color": "#15803D", "box_style": "outlined" },
+    "local": { "name": "普通 (Local)", "color": "#111827", "box_style": "none" }
+  },
+  "destinations": {
+    "無印": "京都河原町 (Kyoto-Kawaramachi)",
+    "高": "高槻市 (Takatsuki-shi)",
+    "茨": "茨木市 (Ibaraki-shi)",
+    "北": "北千里 (Kita-Senri)",
+    "正": "正雀 (Shojaku)",
+    "相": "相川 (Aikawa)",
+    "桂": "桂 (Katsura)"
+  },
+  "symbols": {
+    "P": "PRiVACE（座席指定サービス）連結列車 (PRiVACE reserved-seat car attached)"
+  },
+  "panels": [
+    {
+      "id": "weekday",
+      "day_type": "平 日 / Weekdays",
+      "is_holiday": false,
+      "hours": [
+        { "hour": 5, "departures": [{ "minute": 0, "dest": "高" }, 22, { "minute": 43, "type": "semi_exp" }, { "minute": 55, "dest": "北" }] },
+        { "hour": 6, "departures": [{ "minute": 5, "type": "semi_ltd", "mark": "P" }, { "minute": 12, "dest": "高" }, { "minute": 24, "type": "semi_exp" }, { "minute": 32, "dest": "北" }, { "minute": 40, "type": "semi_ltd", "mark": "P" }, { "minute": 48, "dest": "高" }, { "minute": 56, "type": "comm_ltd", "mark": "P" }] },
+        { "hour": 7, "departures": [{ "minute": 3, "dest": "北" }, { "minute": 10, "type": "semi_exp" }, { "minute": 17, "type": "comm_ltd", "mark": "P" }, { "minute": 23, "dest": "高" }, { "minute": 31, "type": "semi_exp" }, { "minute": 38, "type": "comm_ltd", "mark": "P" }, { "minute": 44, "dest": "北" }, { "minute": 52, "type": "semi_exp" }, { "minute": 58, "type": "comm_ltd", "mark": "P" }] },
+        { "hour": 8, "departures": [{ "minute": 4, "dest": "高" }, { "minute": 12, "type": "semi_exp" }, { "minute": 19, "type": "comm_ltd", "mark": "P" }, { "minute": 25, "dest": "北" }, { "minute": 33, "type": "semi_exp" }, { "minute": 40, "type": "comm_ltd", "mark": "P" }, { "minute": 47, "dest": "高" }, { "minute": 54, "type": "semi_exp" }] },
+        { "hour": 9, "departures": [{ "minute": 0, "type": "ltd_exp", "mark": "P" }, { "minute": 3, "dest": "北" }, { "minute": 12, "type": "semi_exp" }, { "minute": 20, "type": "ltd_exp", "mark": "P" }, { "minute": 23, "dest": "高" }, { "minute": 32, "type": "semi_exp" }, { "minute": 40, "type": "ltd_exp", "mark": "P" }, { "minute": 43, "dest": "北" }, { "minute": 52, "type": "semi_exp" }] },
+        { "hour": 10, "departures": [{ "minute": 0, "type": "ltd_exp", "mark": "P" }, { "minute": 3, "dest": "高" }, { "minute": 12, "type": "semi_exp" }, { "minute": 20, "type": "ltd_exp" }, { "minute": 23, "dest": "北" }, { "minute": 32, "type": "semi_exp" }, { "minute": 40, "type": "ltd_exp", "mark": "P" }, { "minute": 43, "dest": "高" }, { "minute": 52, "type": "semi_exp" }] },
+        { "hour": 11, "departures": [{ "minute": 0, "type": "ltd_exp", "mark": "P" }, { "minute": 3, "dest": "北" }, { "minute": 12, "type": "semi_exp" }, { "minute": 20, "type": "ltd_exp" }, { "minute": 23, "dest": "高" }, { "minute": 32, "type": "semi_exp" }, { "minute": 40, "type": "ltd_exp", "mark": "P" }, { "minute": 43, "dest": "北" }, { "minute": 52, "type": "semi_exp" }] },
+        { "hour": 12, "departures": [{ "minute": 0, "type": "ltd_exp", "mark": "P" }, { "minute": 3, "dest": "高" }, { "minute": 12, "type": "semi_exp" }, { "minute": 20, "type": "ltd_exp" }, { "minute": 23, "dest": "北" }, { "minute": 32, "type": "semi_exp" }, { "minute": 40, "type": "ltd_exp", "mark": "P" }, { "minute": 43, "dest": "高" }, { "minute": 52, "type": "semi_exp" }] },
+        { "hour": 17, "departures": [{ "minute": 0, "type": "semi_ltd", "mark": "P" }, { "minute": 3, "dest": "北" }, { "minute": 11, "type": "semi_exp" }, { "minute": 20, "type": "comm_ltd", "mark": "P" }, { "minute": 23, "dest": "高" }, { "minute": 31, "type": "semi_exp" }, { "minute": 40, "type": "comm_ltd", "mark": "P" }, { "minute": 43, "dest": "北" }, { "minute": 51, "type": "semi_exp" }] },
+        { "hour": 18, "departures": [{ "minute": 0, "type": "comm_ltd", "mark": "P" }, { "minute": 3, "dest": "高" }, { "minute": 11, "type": "semi_exp" }, { "minute": 20, "type": "comm_ltd", "mark": "P" }, { "minute": 23, "dest": "北" }, { "minute": 31, "type": "semi_exp" }, { "minute": 40, "type": "comm_ltd", "mark": "P" }, { "minute": 43, "dest": "高" }, { "minute": 51, "type": "semi_exp" }] },
+        { "hour": 19, "departures": [{ "minute": 0, "type": "comm_ltd", "mark": "P" }, { "minute": 3, "dest": "北" }, { "minute": 11, "type": "semi_exp" }, { "minute": 20, "type": "comm_ltd", "mark": "P" }, { "minute": 23, "dest": "高" }, { "minute": 31, "type": "semi_exp" }, { "minute": 40, "type": "semi_ltd", "mark": "P" }, { "minute": 43, "dest": "北" }, { "minute": 51, "type": "semi_exp" }] },
+        { "hour": 22, "departures": [{ "minute": 0, "type": "semi_ltd", "mark": "P" }, { "minute": 5, "dest": "高" }, { "minute": 15, "type": "semi_exp" }, { "minute": 25, "type": "semi_ltd" }, { "minute": 30, "dest": "北" }, { "minute": 42, "type": "semi_exp" }, { "minute": 50, "type": "semi_ltd", "mark": "P" }, { "minute": 55, "dest": "正" }] },
+        { "hour": 23, "departures": [{ "minute": 10, "type": "semi_exp" }, { "minute": 15, "dest": "高" }, { "minute": 25, "type": "semi_exp", "dest": "桂" }, { "minute": 35, "dest": "北" }, { "minute": 45, "dest": "正" }, { "minute": 59, "dest": "相" }] }
+      ]
+    },
+    {
+      "id": "holiday",
+      "day_type": "土・休日 / Saturdays & Holidays",
+      "is_holiday": true,
+      "hours": [
+        { "hour": 5, "departures": [{ "minute": 0, "dest": "高" }, 25, { "minute": 45, "type": "semi_exp" }] },
+        { "hour": 6, "departures": [{ "minute": 8, "type": "semi_ltd" }, { "minute": 15, "dest": "北" }, { "minute": 28, "type": "semi_exp" }, { "minute": 40, "type": "semi_ltd", "mark": "P" }, { "minute": 46, "dest": "高" }, { "minute": 55, "type": "semi_exp" }] },
+        { "hour": 7, "departures": [{ "minute": 0, "type": "ltd_exp", "mark": "P" }, { "minute": 5, "dest": "北" }, { "minute": 15, "type": "semi_exp" }, { "minute": 25, "dest": "高" }, { "minute": 35, "type": "semi_ltd", "mark": "P" }, { "minute": 45, "dest": "北" }, { "minute": 52, "type": "semi_exp" }] },
+        { "hour": 8, "departures": [{ "minute": 0, "type": "ltd_exp", "mark": "P" }, { "minute": 3, "dest": "高" }, { "minute": 12, "type": "semi_exp" }, { "minute": 20, "type": "ltd_exp" }, { "minute": 23, "dest": "北" }, { "minute": 32, "type": "semi_exp" }, { "minute": 40, "type": "ltd_exp", "mark": "P" }, { "minute": 43, "dest": "高" }, { "minute": 52, "type": "semi_exp" }] },
+        { "hour": 9, "departures": [{ "minute": 0, "type": "ltd_exp", "mark": "P" }, { "minute": 3, "dest": "北" }, { "minute": 12, "type": "semi_exp" }, { "minute": 20, "type": "ltd_exp" }, { "minute": 23, "dest": "高" }, { "minute": 32, "type": "garaku" }, { "minute": 40, "type": "ltd_exp", "mark": "P" }, { "minute": 43, "dest": "北" }, { "minute": 52, "type": "semi_exp" }] },
+        { "hour": 10, "departures": [{ "minute": 0, "type": "ltd_exp", "mark": "P" }, { "minute": 3, "dest": "高" }, { "minute": 12, "type": "semi_exp" }, { "minute": 20, "type": "ltd_exp" }, { "minute": 23, "dest": "北" }, { "minute": 32, "type": "semi_exp" }, { "minute": 40, "type": "ltd_exp", "mark": "P" }, { "minute": 43, "dest": "高" }, { "minute": 52, "type": "semi_exp" }] },
+        { "hour": 11, "departures": [{ "minute": 0, "type": "ltd_exp", "mark": "P" }, { "minute": 3, "dest": "北" }, { "minute": 12, "type": "semi_exp" }, { "minute": 20, "type": "ltd_exp" }, { "minute": 23, "dest": "高" }, { "minute": 32, "type": "garaku" }, { "minute": 40, "type": "ltd_exp", "mark": "P" }, { "minute": 43, "dest": "北" }, { "minute": 52, "type": "semi_exp" }] },
+        { "hour": 12, "departures": [{ "minute": 0, "type": "ltd_exp", "mark": "P" }, { "minute": 3, "dest": "高" }, { "minute": 12, "type": "semi_exp" }, { "minute": 20, "type": "ltd_exp" }, { "minute": 23, "dest": "北" }, { "minute": 32, "type": "semi_exp" }, { "minute": 40, "type": "ltd_exp", "mark": "P" }, { "minute": 43, "dest": "高" }, { "minute": 52, "type": "semi_exp" }] },
+        { "hour": 17, "departures": [{ "minute": 0, "type": "ltd_exp", "mark": "P" }, { "minute": 3, "dest": "北" }, { "minute": 12, "type": "semi_exp" }, { "minute": 20, "type": "ltd_exp" }, { "minute": 23, "dest": "高" }, { "minute": 32, "type": "semi_exp" }, { "minute": 40, "type": "ltd_exp", "mark": "P" }, { "minute": 43, "dest": "北" }, { "minute": 52, "type": "semi_exp" }] },
+        { "hour": 18, "departures": [{ "minute": 0, "type": "semi_ltd", "mark": "P" }, { "minute": 3, "dest": "高" }, { "minute": 12, "type": "semi_exp" }, { "minute": 20, "type": "semi_ltd" }, { "minute": 23, "dest": "北" }, { "minute": 32, "type": "semi_exp" }, { "minute": 40, "type": "semi_ltd", "mark": "P" }, { "minute": 43, "dest": "高" }, { "minute": 52, "type": "semi_exp" }] },
+        { "hour": 19, "departures": [{ "minute": 0, "type": "semi_ltd", "mark": "P" }, { "minute": 3, "dest": "北" }, { "minute": 12, "type": "semi_exp" }, { "minute": 20, "type": "semi_ltd" }, { "minute": 23, "dest": "高" }, { "minute": 32, "type": "semi_exp" }, { "minute": 40, "type": "semi_ltd", "mark": "P" }, { "minute": 43, "dest": "北" }, { "minute": 52, "type": "semi_exp" }] },
+        { "hour": 22, "departures": [{ "minute": 0, "type": "semi_ltd", "mark": "P" }, { "minute": 6, "dest": "高" }, { "minute": 18, "type": "semi_exp" }, { "minute": 30, "type": "semi_ltd" }, { "minute": 36, "dest": "北" }, { "minute": 48, "type": "semi_exp" }, { "minute": 55, "dest": "正" }] },
+        { "hour": 23, "departures": [{ "minute": 10, "type": "semi_exp" }, { "minute": 20, "dest": "高" }, { "minute": 30, "type": "semi_exp", "dest": "桂" }, { "minute": 45, "dest": "正" }, { "minute": 59, "dest": "相" }] }
+      ]
+    }
+  ]
+}

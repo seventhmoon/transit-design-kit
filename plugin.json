@@ -1,18 +1,18 @@
 {
-  "name": "rail-route-map",
-  "displayName": "Rail & Transit Route Map Designer",
-  "version": "0.7.0",
-  "description": "Draws publication-grade train, subway, and transit route maps in SVG, PDF, PNG, and interactive HTML — supporting lines-and-stations schematics, service stopping-pattern diagrams, urban-planning geographic corridor sheets, Taoyuan Airport MRT dual-spine posters, JR East platform travel-time guides, and frequency (tph) maps across 37 presets.",
+  "name": "transit-design-kit",
+  "displayName": "Transit Design Kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency vector publishing suite for railway, metro, subway, and transit graphics — combining rail-route-map (9 layout engines, 37 operator presets) and rail-timetable (9 timetable engines, 39 operator presets) with bidirectional spec bridging, photo digitization, and unified Station Pillar Poster composition.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Fung Lam",
     "url": "https://github.com/seventhmoon"
   },
-  "homepage": "https://github.com/seventhmoon/rail-route-map",
-  "repository": "https://github.com/seventhmoon/rail-route-map",
+  "homepage": "https://github.com/seventhmoon/transit-design-kit",
+  "repository": "https://github.com/seventhmoon/transit-design-kit",
   "suggestedPrompts": [
     "Draw a Hankyu-style horizontal split-pillar stopping pattern map for the Keihan Main Line",
-    "Create a London-style off-peak frequency (tph) route map for the MTR urban lines in SVG, PNG, and interactive HTML",
-    "Generate a JR West / Osaka Metro style octilinear route map for a regional rail network and export PDF + SVG"
+    "Create a JR East or Tokyu station departure wall timetable (駅時刻表) with Weekday and Holiday panels",
+    "Generate a combined Station Pillar Poster pairing a departure timetable and platform route map in SVG, PNG, and interactive HTML"
   ]
 }

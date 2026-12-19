@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1253.3 623.5" width="1253.3" height="623.5">
+  <title>小田急小田原線 朝ラッシュ運行図表（ダイヤグラム）</title>
+  <defs>
+    <style>
+      svg { font-family: 'Inter', 'DIN Alternate', 'Bahnschrift', 'Helvetica Neue', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Yu Gothic', Arial, sans-serif; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+      .tt-min { font-family: 'DIN Condensed', 'DIN Alternate', 'Bahnschrift', 'Roboto Condensed', 'Arial Narrow', 'Inter', 'Helvetica Neue', 'Hiragino Sans', sans-serif; font-variant-numeric: tabular-nums; }
+      .tt-cell { cursor: pointer; transition: opacity 0.14s ease; }
+      .tt-train-col, .tt-dia-line { cursor: pointer; transition: opacity 0.14s ease; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1253.3" height="623.5" fill="#FFFFFF"/>
+  <g id="layer-backdrop">
+    <rect x="230.3" y="122" width="945" height="399.5" fill="#FFFFFF"/>
+  </g>
+  <g id="layer-grid">
+    <line x1="230.3" y1="122" x2="230.3" y2="521.5" stroke="#86EFAC" stroke-width="0.85"/>
+    <line x1="251.3" y1="122" x2="251.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="272.3" y1="122" x2="272.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="293.3" y1="122" x2="293.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="314.3" y1="122" x2="314.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="335.3" y1="122" x2="335.3" y2="521.5" stroke="#86EFAC" stroke-width="1.1"/>
+    <line x1="356.3" y1="122" x2="356.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="377.3" y1="122" x2="377.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="398.3" y1="122" x2="398.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="419.3" y1="122" x2="419.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="440.3" y1="122" x2="440.3" y2="521.5" stroke="#86EFAC" stroke-width="0.85"/>
+    <line x1="461.3" y1="122" x2="461.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="482.3" y1="122" x2="482.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="503.3" y1="122" x2="503.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="524.3" y1="122" x2="524.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="545.3" y1="122" x2="545.3" y2="521.5" stroke="#86EFAC" stroke-width="0.85"/>
+    <line x1="566.3" y1="122" x2="566.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="587.3" y1="122" x2="587.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="608.3" y1="122" x2="608.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="629.3" y1="122" x2="629.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="650.3" y1="122" x2="650.3" y2="521.5" stroke="#16A34A" stroke-width="1.6"/>
+    <line x1="671.3" y1="122" x2="671.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="692.3" y1="122" x2="692.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="713.3" y1="122" x2="713.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="734.3" y1="122" x2="734.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="755.3" y1="122" x2="755.3" y2="521.5" stroke="#86EFAC" stroke-width="0.85"/>
+    <line x1="776.3" y1="122" x2="776.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="797.3" y1="122" x2="797.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="818.3" y1="122" x2="818.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="839.3" y1="122" x2="839.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="860.3" y1="122" x2="860.3" y2="521.5" stroke="#86EFAC" stroke-width="0.85"/>
+    <line x1="881.3" y1="122" x2="881.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="902.3" y1="122" x2="902.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="923.3" y1="122" x2="923.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="944.3" y1="122" x2="944.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="965.3" y1="122" x2="965.3" y2="521.5" stroke="#86EFAC" stroke-width="1.1"/>
+    <line x1="986.3" y1="122" x2="986.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="1007.3" y1="122" x2="1007.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="1028.3" y1="122" x2="1028.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="1049.3" y1="122" x2="1049.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="1070.3" y1="122" x2="1070.3" y2="521.5" stroke="#86EFAC" stroke-width="0.85"/>
+    <line x1="1091.3" y1="122" x2="1091.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="1112.3" y1="122" x2="1112.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="1133.3" y1="122" x2="1133.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="1154.3" y1="122" x2="1154.3" y2="521.5" stroke="#DCFCE7" stroke-width="0.6"/>
+    <line x1="1175.3" y1="122" x2="1175.3" y2="521.5" stroke="#86EFAC" stroke-width="0.85"/>
+    <line x1="230.3" y1="122" x2="1175.3" y2="122" stroke="#16A34A" stroke-width="1.3"/>
+    <line x1="230.3" y1="181.5" x2="1175.3" y2="181.5" stroke="#16A34A" stroke-width="1.3"/>
+    <line x1="230.3" y1="215.5" x2="1175.3" y2="215.5" stroke="#16A34A" stroke-width="1.3"/>
+    <line x1="230.3" y1="268.2" x2="1175.3" y2="268.2" stroke="#16A34A" stroke-width="1.3"/>
+    <line x1="230.3" y1="329.4" x2="1175.3" y2="329.4" stroke="#16A34A" stroke-width="1.3"/>
+    <line x1="230.3" y1="390.6" x2="1175.3" y2="390.6" stroke="#16A34A" stroke-width="1.3"/>
+    <line x1="230.3" y1="424.6" x2="1175.3" y2="424.6" stroke="#86EFAC" stroke-width="0.8"/>
+    <line x1="230.3" y1="521.5" x2="1175.3" y2="521.5" stroke="#16A34A" stroke-width="1.3"/>
+    <rect x="230.3" y="122" width="945" height="399.5" fill="none" stroke="#334155" stroke-width="1.5"/>
+  </g>
+  <g id="layer-header">
+    <rect x="22" y="22" width="1209.3" height="64" rx="6" fill="#0F172A"/><rect x="22" y="22" width="1209.3" height="5.5" rx="2.5" fill="#15803D"/><text x="40" y="52" font-size="19" font-weight="800" fill="#FFFFFF">小田急小田原線 朝ラッシュ運行図表（ダイヤグラム）</text>
+    <text x="40" y="72" font-size="11" font-weight="600" fill="#FFFFFF" fill-opacity="0.86">Odakyu Odawara Line Morning Peak Train Operation Diagram (Shin-Yurigaoka ⇄ Shinjuku · Express Overtakes)  ·  07:30 – 08:40 Excerpt</text>
+  </g>
+  <g id="layer-lines">
+    <g class="tt-dia-line" data-train-id="6510" data-type="local"><path d="M 356.3 521.5 L 419.3 424.6 L 440.3 390.6 L 492.8 329.4 L 534.8 329.4 L 597.8 268.2 L 629.3 268.2 L 692.3 215.5 L 723.8 181.5 L 797.3 122" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="356.3" cy="521.5" r="1.8" fill="#2563EB"/><circle cx="419.3" cy="424.6" r="1.8" fill="#2563EB"/><circle cx="440.3" cy="390.6" r="1.8" fill="#2563EB"/><circle cx="492.8" cy="329.4" r="1.8" fill="#2563EB"/><circle cx="534.8" cy="329.4" r="1.8" fill="#2563EB"/><circle cx="597.8" cy="268.2" r="1.8" fill="#2563EB"/><circle cx="629.3" cy="268.2" r="1.8" fill="#2563EB"/><circle cx="692.3" cy="215.5" r="1.8" fill="#2563EB"/><circle cx="723.8" cy="181.5" r="1.8" fill="#2563EB"/><circle cx="797.3" cy="122" r="1.8" fill="#2563EB"/></g>
+    <g class="tt-dia-line" data-train-id="3504" data-type="rapid_exp"><path d="M 408.8 521.5 L 471.8 390.6 L 576.8 215.5 L 608.3 181.5 L 671.3 122" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="408.8" cy="521.5" r="2.3" fill="#EA580C"/><circle cx="471.8" cy="390.6" r="2.3" fill="#EA580C"/><circle cx="576.8" cy="215.5" r="2.3" fill="#EA580C"/><circle cx="608.3" cy="181.5" r="2.3" fill="#EA580C"/><circle cx="671.3" cy="122" r="2.3" fill="#EA580C"/></g>
+    <g class="tt-dia-line" data-train-id="0412" data-type="romancecar"><path d="M 461.3 521.5 L 713.3 122" fill="none" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="461.3" cy="521.5" r="2.3" fill="#DC2626"/><circle cx="713.3" cy="122" r="2.3" fill="#DC2626"/></g>
+    <g class="tt-dia-line" data-train-id="6514" data-type="local"><path d="M 482.3 521.5 L 545.3 424.6 L 566.3 390.6 L 618.8 329.4 L 660.8 329.4 L 723.8 268.2 L 755.3 268.2 L 818.3 215.5 L 849.8 181.5 L 923.3 122" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="482.3" cy="521.5" r="1.8" fill="#2563EB"/><circle cx="545.3" cy="424.6" r="1.8" fill="#2563EB"/><circle cx="566.3" cy="390.6" r="1.8" fill="#2563EB"/><circle cx="618.8" cy="329.4" r="1.8" fill="#2563EB"/><circle cx="660.8" cy="329.4" r="1.8" fill="#2563EB"/><circle cx="723.8" cy="268.2" r="1.8" fill="#2563EB"/><circle cx="755.3" cy="268.2" r="1.8" fill="#2563EB"/><circle cx="818.3" cy="215.5" r="1.8" fill="#2563EB"/><circle cx="849.8" cy="181.5" r="1.8" fill="#2563EB"/><circle cx="923.3" cy="122" r="1.8" fill="#2563EB"/></g>
+    <g class="tt-dia-line" data-train-id="3806" data-type="comm_exp"><path d="M 524.3 521.5 L 587.3 424.6 L 639.8 329.4 L 723.8 215.5 L 755.3 181.5 L 828.8 122" fill="none" stroke="#7A1237" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="524.3" cy="521.5" r="2.3" fill="#7A1237"/><circle cx="587.3" cy="424.6" r="2.3" fill="#7A1237"/><circle cx="639.8" cy="329.4" r="2.3" fill="#7A1237"/><circle cx="723.8" cy="215.5" r="2.3" fill="#7A1237"/><circle cx="755.3" cy="181.5" r="2.3" fill="#7A1237"/><circle cx="828.8" cy="122" r="2.3" fill="#7A1237"/></g>
+    <g class="tt-dia-line" data-train-id="4208" data-type="comm_semi"><path d="M 566.3 521.5 L 629.3 424.6 L 650.3 390.6 L 702.8 329.4 L 755.3 268.2 L 807.8 215.5 L 839.3 181.5" fill="none" stroke="#15803D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,2.5"/><circle cx="566.3" cy="521.5" r="2.3" fill="#15803D"/><circle cx="629.3" cy="424.6" r="2.3" fill="#15803D"/><circle cx="650.3" cy="390.6" r="2.3" fill="#15803D"/><circle cx="702.8" cy="329.4" r="2.3" fill="#15803D"/><circle cx="755.3" cy="268.2" r="2.3" fill="#15803D"/><circle cx="807.8" cy="215.5" r="2.3" fill="#15803D"/><circle cx="839.3" cy="181.5" r="2.3" fill="#15803D"/></g>
+    <g class="tt-dia-line" data-train-id="3508" data-type="rapid_exp"><path d="M 618.8 521.5 L 681.8 390.6 L 786.8 215.5 L 818.3 181.5 L 881.3 122" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="618.8" cy="521.5" r="2.3" fill="#EA580C"/><circle cx="681.8" cy="390.6" r="2.3" fill="#EA580C"/><circle cx="786.8" cy="215.5" r="2.3" fill="#EA580C"/><circle cx="818.3" cy="181.5" r="2.3" fill="#EA580C"/><circle cx="881.3" cy="122" r="2.3" fill="#EA580C"/></g>
+    <g class="tt-dia-line" data-train-id="6518" data-type="local"><path d="M 639.8 521.5 L 702.8 424.6 L 723.8 390.6 L 776.3 329.4 L 818.3 329.4 L 881.3 268.2 L 912.8 268.2 L 975.8 215.5 L 1007.3 181.5 L 1070.3 122" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="639.8" cy="521.5" r="1.8" fill="#2563EB"/><circle cx="702.8" cy="424.6" r="1.8" fill="#2563EB"/><circle cx="723.8" cy="390.6" r="1.8" fill="#2563EB"/><circle cx="776.3" cy="329.4" r="1.8" fill="#2563EB"/><circle cx="818.3" cy="329.4" r="1.8" fill="#2563EB"/><circle cx="881.3" cy="268.2" r="1.8" fill="#2563EB"/><circle cx="912.8" cy="268.2" r="1.8" fill="#2563EB"/><circle cx="975.8" cy="215.5" r="1.8" fill="#2563EB"/><circle cx="1007.3" cy="181.5" r="1.8" fill="#2563EB"/><circle cx="1070.3" cy="122" r="1.8" fill="#2563EB"/></g>
+    <g class="tt-dia-line" data-train-id="0416" data-type="romancecar"><path d="M 692.3 521.5 L 944.3 122" fill="none" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="692.3" cy="521.5" r="2.3" fill="#DC2626"/><circle cx="944.3" cy="122" r="2.3" fill="#DC2626"/></g>
+    <g class="tt-dia-line" data-train-id="3810" data-type="comm_exp"><path d="M 734.3 521.5 L 797.3 424.6 L 849.8 329.4 L 933.8 215.5 L 965.3 181.5 L 1038.8 122" fill="none" stroke="#7A1237" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="734.3" cy="521.5" r="2.3" fill="#7A1237"/><circle cx="797.3" cy="424.6" r="2.3" fill="#7A1237"/><circle cx="849.8" cy="329.4" r="2.3" fill="#7A1237"/><circle cx="933.8" cy="215.5" r="2.3" fill="#7A1237"/><circle cx="965.3" cy="181.5" r="2.3" fill="#7A1237"/><circle cx="1038.8" cy="122" r="2.3" fill="#7A1237"/></g>
+    <g class="tt-dia-line" data-train-id="3503" data-type="rapid_exp"><path d="M 387.8 122 L 440.3 181.5 L 471.8 215.5 L 566.3 390.6 L 629.3 521.5" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="387.8" cy="122" r="2.3" fill="#EA580C"/><circle cx="440.3" cy="181.5" r="2.3" fill="#EA580C"/><circle cx="471.8" cy="215.5" r="2.3" fill="#EA580C"/><circle cx="566.3" cy="390.6" r="2.3" fill="#EA580C"/><circle cx="629.3" cy="521.5" r="2.3" fill="#EA580C"/></g>
+    <g class="tt-dia-line" data-train-id="0105" data-type="romancecar"><path d="M 650.3 122 L 881.3 521.5" fill="none" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="650.3" cy="122" r="2.3" fill="#DC2626"/><circle cx="881.3" cy="521.5" r="2.3" fill="#DC2626"/></g>
+    <g class="tt-dia-line" data-train-id="6509" data-type="local"><path d="M 461.3 122 L 524.3 181.5 L 555.8 215.5 L 618.8 268.2 L 681.8 329.4 L 734.3 390.6 L 755.3 424.6 L 818.3 521.5" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="461.3" cy="122" r="1.8" fill="#2563EB"/><circle cx="524.3" cy="181.5" r="1.8" fill="#2563EB"/><circle cx="555.8" cy="215.5" r="1.8" fill="#2563EB"/><circle cx="618.8" cy="268.2" r="1.8" fill="#2563EB"/><circle cx="681.8" cy="329.4" r="1.8" fill="#2563EB"/><circle cx="734.3" cy="390.6" r="1.8" fill="#2563EB"/><circle cx="755.3" cy="424.6" r="1.8" fill="#2563EB"/><circle cx="818.3" cy="521.5" r="1.8" fill="#2563EB"/></g>
+  </g>
+  <g id="layer-labels">
+    <text class="tt-min" x="230.3" y="114" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:20</text><text class="tt-min" x="230.3" y="536.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:20</text>
+    <text class="tt-min" x="335.3" y="114" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:30</text><text class="tt-min" x="335.3" y="536.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:30</text>
+    <text class="tt-min" x="440.3" y="114" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:40</text><text class="tt-min" x="440.3" y="536.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:40</text>
+    <text class="tt-min" x="545.3" y="114" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:50</text><text class="tt-min" x="545.3" y="536.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:50</text>
+    <text class="tt-min" x="650.3" y="114" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0F172A">8:00</text><text class="tt-min" x="650.3" y="537.5" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0F172A">8:00</text>
+    <text class="tt-min" x="755.3" y="114" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:10</text><text class="tt-min" x="755.3" y="536.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:10</text>
+    <text class="tt-min" x="860.3" y="114" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:20</text><text class="tt-min" x="860.3" y="536.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:20</text>
+    <text class="tt-min" x="965.3" y="114" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:30</text><text class="tt-min" x="965.3" y="536.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:30</text>
+    <text class="tt-min" x="1070.3" y="114" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:40</text><text class="tt-min" x="1070.3" y="536.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:40</text>
+    <text class="tt-min" x="1175.3" y="114" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:50</text><text class="tt-min" x="1175.3" y="536.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">:50</text>
+    <text class="tt-min" x="54" y="125.6" text-anchor="end" font-size="8.6" font-weight="600" fill="#475569">0.0</text>
+    <text x="222.3" y="125.8" text-anchor="end" font-size="10.8" font-weight="800" fill="#0F172A">新宿 Shinjuku</text>
+    <text x="1181.3" y="125.5" text-anchor="start" font-size="8.6" font-weight="800" fill="#475569">新宿</text>
+    <text class="tt-min" x="54" y="185.1" text-anchor="end" font-size="8.6" font-weight="600" fill="#475569">3.5</text>
+    <text x="222.3" y="185.3" text-anchor="end" font-size="10.8" font-weight="800" fill="#0F172A">代々木上原 Yoyogi-Uehara</text>
+    <text x="1181.3" y="185" text-anchor="start" font-size="8.6" font-weight="800" fill="#475569">代々木上原</text>
+    <text class="tt-min" x="54" y="219.1" text-anchor="end" font-size="8.6" font-weight="600" fill="#475569">4.9</text>
+    <text x="222.3" y="219.3" text-anchor="end" font-size="10.8" font-weight="800" fill="#0F172A">下北沢 Shimo-Kitazawa</text>
+    <text x="1181.3" y="219" text-anchor="start" font-size="8.6" font-weight="800" fill="#475569">下北沢</text>
+    <text class="tt-min" x="54" y="271.8" text-anchor="end" font-size="8.6" font-weight="600" fill="#475569">8.0</text>
+    <text x="222.3" y="272" text-anchor="end" font-size="10.8" font-weight="800" fill="#0F172A">経堂 Kyodo</text>
+    <text x="1181.3" y="271.7" text-anchor="start" font-size="8.6" font-weight="800" fill="#475569">経堂</text>
+    <text class="tt-min" x="54" y="333" text-anchor="end" font-size="8.6" font-weight="600" fill="#475569">11.6</text>
+    <text x="222.3" y="333.2" text-anchor="end" font-size="10.8" font-weight="800" fill="#0F172A">成城学園前 Seijogakuen-mae</text>
+    <text x="1181.3" y="332.9" text-anchor="start" font-size="8.6" font-weight="800" fill="#475569">成城学園前</text>
+    <text class="tt-min" x="54" y="394.2" text-anchor="end" font-size="8.6" font-weight="600" fill="#475569">15.2</text>
+    <text x="222.3" y="394.4" text-anchor="end" font-size="10.8" font-weight="800" fill="#0F172A">登戸 Noborito</text>
+    <text x="1181.3" y="394.1" text-anchor="start" font-size="8.6" font-weight="800" fill="#475569">登戸</text>
+    <text class="tt-min" x="54" y="428.2" text-anchor="end" font-size="8.6" font-weight="600" fill="#475569">15.8</text>
+    <text x="222.3" y="428.4" text-anchor="end" font-size="9.6" font-weight="600" fill="#0F172A">向ヶ丘遊園 Mukogaoka-Yuen</text>
+    <text x="1181.3" y="428.1" text-anchor="start" font-size="8.6" font-weight="600" fill="#475569">向ヶ丘遊園</text>
+    <text class="tt-min" x="54" y="525.1" text-anchor="end" font-size="8.6" font-weight="600" fill="#475569">21.5</text>
+    <text x="222.3" y="525.3" text-anchor="end" font-size="10.8" font-weight="800" fill="#0F172A">新百合ヶ丘 Shin-Yurigaoka</text>
+    <text x="1181.3" y="525" text-anchor="start" font-size="8.6" font-weight="800" fill="#475569">新百合ヶ丘</text>
+  </g>
+  <g id="layer-annotations">
+    <g class="tt-dia-line" data-train-id="6510" transform="translate(372.68,496.31) rotate(-56.97)"><rect x="-12.52" y="-10.5" width="25.04" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.88"/><text x="0" y="-3.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#2563EB">6510</text></g>
+    <g class="tt-dia-line" data-train-id="3504" transform="translate(499.1,345.07) rotate(-59.05)"><rect x="-23.25" y="-10.5" width="46.49" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.88"/><text x="0" y="-3.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#EA580C">3504 快急</text></g>
+    <g class="tt-dia-line" data-train-id="0412" transform="translate(642.74,233.86) rotate(-57.76)"><rect x="-47.33" y="-10.5" width="94.65" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.88"/><text x="0" y="-3.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#DC2626">0412 モーニングウェイ</text></g>
+    <g class="tt-dia-line" data-train-id="6514" transform="translate(868.91,166.03) rotate(-38.99)"><rect x="-12.52" y="-10.5" width="25.04" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.88"/><text x="0" y="-3.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#2563EB">6514</text></g>
+    <g class="tt-dia-line" data-train-id="3806" transform="translate(540.68,496.31) rotate(-56.97)"><rect x="-23.25" y="-10.5" width="46.49" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.88"/><text x="0" y="-3.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#7A1237">3806 通急</text></g>
+    <g class="tt-dia-line" data-train-id="4208" transform="translate(663.95,374.69) rotate(-49.38)"><rect x="-48.64" y="-10.5" width="97.27" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.88"/><text x="0" y="-3.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#15803D">4208 通準(千代田直通)</text></g>
+    <g class="tt-dia-line" data-train-id="3508" transform="translate(757.4,264.53) rotate(-59.05)"><rect x="-23.25" y="-10.5" width="46.49" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.88"/><text x="0" y="-3.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#EA580C">3508 快急</text></g>
+    <g class="tt-dia-line" data-train-id="6518" transform="translate(1023.68,166.03) rotate(-43.36)"><rect x="-12.52" y="-10.5" width="25.04" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.88"/><text x="0" y="-3.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#2563EB">6518</text></g>
+    <g class="tt-dia-line" data-train-id="0416" transform="translate(757.82,417.63) rotate(-57.76)"><rect x="-47.33" y="-10.5" width="94.65" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.88"/><text x="0" y="-3.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#DC2626">0416 モーニングウェイ</text></g>
+    <g class="tt-dia-line" data-train-id="3810" transform="translate(871.64,299.79) rotate(-53.59)"><rect x="-22.26" y="-10.5" width="44.53" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.88"/><text x="0" y="-3.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#7A1237">3810 通急</text></g>
+    <g class="tt-dia-line" data-train-id="3503" transform="translate(401.45,137.47) rotate(48.58)"><rect x="-31.6" y="-10.5" width="63.2" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.88"/><text x="0" y="-3.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#EA580C">3503 下り快急</text></g>
+    <g class="tt-dia-line" data-train-id="0105" transform="translate(710.36,225.87) rotate(59.96)"><rect x="-32.99" y="-10.5" width="65.99" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.88"/><text x="0" y="-3.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#DC2626">0105 はこね5号</text></g>
+    <g class="tt-dia-line" data-train-id="6509" transform="translate(506.66,164.84) rotate(43.36)"><rect x="-31.6" y="-10.5" width="63.2" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.88"/><text x="0" y="-3.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#2563EB">6509 下り各停</text></g>
+  </g>
+  <g id="layer-legend">
+    <line x1="30" y1="562" x2="54" y2="562" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="562" r="2.4" fill="#DC2626"/><text x="60" y="565.5" font-size="9.5" font-weight="700" fill="#0F172A">特急ロマンスカー (Romancecar)</text>
+    <line x1="233.52" y1="562" x2="257.52" y2="562" stroke="#EA580C" stroke-width="2.3" stroke-linecap="round"/><circle cx="245.52" cy="562" r="2.4" fill="#EA580C"/><text x="263.52" y="565.5" font-size="9.5" font-weight="700" fill="#0F172A">快速急行 (Rapid Express)</text>
+    <line x1="409.51" y1="562" x2="433.51" y2="562" stroke="#7A1237" stroke-width="2.3" stroke-linecap="round"/><circle cx="421.51" cy="562" r="2.4" fill="#7A1237"/><text x="439.51" y="565.5" font-size="9.5" font-weight="700" fill="#0F172A">通勤急行 (Commuter Express)</text>
+    <line x1="601.96" y1="562" x2="625.96" y2="562" stroke="#15803D" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="5,2.5"/><circle cx="613.96" cy="562" r="2.4" fill="#15803D"/><text x="631.96" y="565.5" font-size="9.5" font-weight="700" fill="#0F172A">通勤準急 (Commuter Semi-Exp.)</text>
+    <line x1="802.09" y1="562" x2="826.09" y2="562" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round"/><circle cx="814.09" cy="562" r="2.4" fill="#2563EB"/><text x="832.09" y="565.5" font-size="9.5" font-weight="700" fill="#0F172A">各駅停車 (Local)</text>
+    <text x="30" y="583.5" font-size="8.6" fill="#475569">※ 成城学園前駅・経堂駅での緩急接続・通過待避（水平停車ステップ）と複々線区間の並行運行を可視化。</text>
+  </g>
+</svg>

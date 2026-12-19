@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "title": "Frankfurt (Main) Hbf — Abfahrt",
+    "station": "Frankfurt (Main) Hbf",
+    "poster_kind": "Abfahrt / Departures",
+    "subtitle": "Fern- & Regionalverkehr (07:00 – 08:30)",
+    "effective_date": "Fahrplan 2026 · Mo–Fr",
+    "operator": "DB InfraGO / DB Fernverkehr",
+    "footnotes": [
+      "Abschnitt (A–G): Wagenstandsanzeiger beachten / Check platform sector indicators before boarding.",
+      "ICE = Intercity-Express · IC/EC = Intercity/EuroCity · RE = Regional-Express · S = S-Bahn Rhein-Main."
+    ]
+  },
+  "style": {
+    "preset": "db_abfahrt"
+  },
+  "layout": {
+    "type": "abfahrtsplan",
+    "columns": 2
+  },
+  "train_types": {
+    "ice": { "name": "Intercity-Express", "short": "ICE", "color": "#EC0016" },
+    "ic":  { "name": "Intercity / EuroCity", "short": "IC", "color": "#111827" },
+    "re":  { "name": "Regional-Express", "short": "RE", "color": "#005CA9" },
+    "sb":  { "name": "S-Bahn Rhein-Main", "short": "S", "color": "#008940" }
+  },
+  "departures": [
+    { "time": "07:04", "type": "ice", "train": "ICE 577", "destination": "Stuttgart Hbf", "via": ["Mannheim 07:42", "Vaihingen 08:06", "Stuttgart 08:23"], "platform": "7", "sector": "A–F", "notes": "Bordrestaurant" },
+    { "time": "07:08", "type": "re",  "train": "RE 50",   "destination": "Fulda", "via": ["Offenbach 07:19", "Hanau 07:29", "Gelnhausen 07:45"], "platform": "5", "sector": "A–D", "notes": "Fahrrad" },
+    { "time": "07:13", "type": "ice", "train": "ICE 694", "destination": "Berlin Ostbahnhof", "via": ["Kassel-Wilhelmshöhe 08:38", "Göttingen 08:58", "Berlin Hbf 11:24"], "platform": "9", "sector": "A–G", "notes": "Sprinter" },
+    { "time": "07:16", "type": "sb",  "train": "S8",      "destination": "Wiesbaden Hbf", "via": ["Flughafen Reg. 07:27", "Mainz Hbf 07:53"], "platform": "103", "sector": "Tief", "notes": "Airport" },
+    { "time": "07:21", "type": "ice", "train": "ICE 1020","destination": "Köln Hbf", "via": ["Flughafen Fernbf 07:33", "Siegburg/Bonn 08:11", "Köln 08:29"], "platform": "19", "sector": "A–D", "notes": "SFS 300km/h" },
+    { "time": "07:28", "type": "ic",  "train": "EC 113",  "destination": "Klagenfurt Hbf", "via": ["Mannheim 08:12", "Stuttgart 08:52", "München 11:13", "Salzburg 12:55"], "platform": "8", "sector": "B–G", "notes": "ÖBB EuroCity" },
+    { "time": "07:34", "type": "re",  "train": "RE 2",    "destination": "Koblenz Hbf", "via": ["Flughafen Reg. 07:46", "Mainz Hbf 08:11", "Bingen 08:32"], "platform": "21", "sector": "A–D", "notes": "Mittelrhein" },
+    { "time": "07:42", "type": "ice", "train": "ICE 723", "destination": "München Hbf", "via": ["Aschaffenburg 08:12", "Würzburg 08:55", "Nürnberg 09:49", "München 10:56"], "platform": "6", "sector": "A–G", "notes": "Bordrestaurant" },
+    { "time": "07:50", "type": "ice", "train": "ICE 271", "destination": "Basel SBB", "via": ["Mannheim 08:28", "Karlsruhe 08:54", "Freiburg 09:57", "Basel 10:47"], "platform": "7", "sector": "A–F", "notes": "SBB Anschluss" },
+    { "time": "07:56", "type": "ice", "train": "ICE 16",  "destination": "Bruxelles-Midi", "via": ["Flughafen Fernbf 08:08", "Köln 09:05", "Aachen 09:58", "Liège 10:25"], "platform": "18", "sector": "A–D", "notes": "International" },
+    { "time": "08:04", "type": "re",  "train": "RE 30",   "destination": "Kassel Hbf", "via": ["Friedberg 08:27", "Gießen 08:47", "Marburg 09:06"], "platform": "14", "sector": "A–E", "notes": "Main-Weser" },
+    { "time": "08:14", "type": "ice", "train": "ICE 596", "destination": "Hamburg-Altona", "via": ["Kassel-Wilhelmshöhe 09:38", "Hannover 10:33", "Hamburg Hbf 11:51"], "platform": "9", "sector": "A–G", "notes": "Bordrestaurant" }
+  ]
+}

@@ -1,0 +1,413 @@
+{
+  "meta": {
+    "station": "馬車道",
+    "station_secondary": "Bashamichi (Yokohama-Shiyakusho)",
+    "station_code": "MM04",
+    "badge_color": "#1E4388",
+    "line": "みなとみらい線 (Minatomirai Line)",
+    "direction": "横浜・渋谷・池袋方面 (For Yokohama, Shibuya & Ikebukuro)",
+    "day_type": "平日 / Weekdays",
+    "operator": "Yokohama Minatomirai Railway",
+    "effective_date": "馬車道駅 2026.3.14 改正 / As of 2026.3.14",
+    "default_destination": "和光市 (Wakoshi)",
+    "footnotes": [
+      "※ 無印は和光市行きです。 / Unmarked trains are bound for Wakoshi.",
+      "※ 昼間時間帯の「—」は当駅を通過する特急（Fライナー）を示します。 / Orange dashes (—) indicate non-stop F-Liner Limited Express trains passing this station."
+    ]
+  },
+  "style": {
+    "preset": "minatomirai"
+  },
+  "layout": {
+    "type": "station_matrix",
+    "cell_width": 35,
+    "row_height": 44
+  },
+  "train_types": {
+    "local": { "name": "各停 (Local)", "color": "#111827", "box_style": "none" },
+    "express": { "name": "急行 (Express)", "color": "#DC2626", "box_style": "none" },
+    "comm_ltd": { "name": "通勤特急・特急 (Commuter / Ltd. Exp.)", "color": "#EA580C", "box_style": "outlined" },
+    "pass": { "name": "通過列車 (Passing F-Liner Ltd. Exp.)", "color": "#EA580C", "box_style": "none" }
+  },
+  "destinations": {
+    "無印": "和光市 (Wakoshi)",
+    "渋": "渋谷 (Shibuya)",
+    "池": "池袋 (Ikebukuro)",
+    "三": "新宿三丁目 (Shinjuku-sanchome)",
+    "石": "石神井公園 (Shakujii-koen)",
+    "保": "保谷 (Hoya)",
+    "清": "清瀬 (Kiyose)",
+    "所": "所沢 (Tokorozawa)",
+    "小": "小手指 (Kotesashi)",
+    "飯": "飯能 (Hanno)",
+    "志": "志木 (Shiki)",
+    "川": "川越市 (Kawagoeshi)",
+    "森": "森林公園 (Shinrin-koen)",
+    "自": "自由が丘 (Jiyugaoka)",
+    "武": "武蔵小杉 (Musashi-kosugi)",
+    "日": "日吉 (Hiyoshi)",
+    "住": "元住吉 (Motosumiyoshi)",
+    "菊": "菊名 (Kikuna)"
+  },
+  "symbols": {
+    "Q": "有料座席指定サービス「Q SEAT」連結 (With reserved Q SEAT car)",
+    "■": "8両編成または最終接続案内 (8-car formation / last connection notice)"
+  },
+  "hours": [
+    { "hour": 4, "departures": [] },
+    {
+      "hour": 5,
+      "departures": [
+        0, 12, 28,
+        { "minute": 42, "dest": "渋" },
+        { "minute": 52, "dest": "清" },
+        { "minute": 59, "type": "express", "dest": "渋" }
+      ]
+    },
+    {
+      "hour": 6,
+      "departures": [
+        1,
+        { "minute": 11, "dest": "渋" },
+        "—",
+        { "minute": 20, "dest": "石" },
+        { "minute": 27, "dest": "所" },
+        { "minute": 32, "dest": "渋" },
+        { "minute": 36, "type": "comm_ltd", "dest": "清" },
+        { "minute": 40, "dest": "渋" },
+        { "minute": 44, "type": "express", "dest": "小" },
+        47,
+        { "minute": 50, "type": "express", "dest": "小" },
+        { "minute": 53, "dest": "渋" },
+        { "minute": 57, "type": "comm_ltd" }
+      ]
+    },
+    {
+      "hour": 7,
+      "departures": [
+        { "minute": 0, "dest": "池" },
+        5,
+        { "minute": 8, "type": "express", "dest": "保" },
+        { "minute": 10, "dest": "小" },
+        { "minute": 13, "type": "comm_ltd", "dest": "森" },
+        { "minute": 15, "dest": "三" },
+        19,
+        { "minute": 22, "type": "express" },
+        { "minute": 24, "dest": "小" },
+        { "minute": 27, "type": "comm_ltd" },
+        { "minute": 31, "dest": "清" },
+        { "minute": 34, "dest": "池" },
+        { "minute": 37, "type": "express", "dest": "小" },
+        39,
+        { "minute": 43, "type": "comm_ltd", "dest": "森" },
+        46,
+        { "minute": 49, "dest": "池" },
+        { "minute": 52, "type": "express" },
+        { "minute": 54, "dest": "三" },
+        { "minute": 57, "type": "comm_ltd", "dest": "小" }
+      ]
+    },
+    {
+      "hour": 8,
+      "departures": [
+        { "minute": 1, "dest": "保" },
+        { "minute": 4, "dest": "池" },
+        { "minute": 7, "type": "express" },
+        { "minute": 10, "dest": "渋" },
+        { "minute": 12, "type": "comm_ltd", "dest": "所" },
+        16,
+        { "minute": 19, "dest": "石" },
+        { "minute": 23, "type": "express" },
+        26,
+        { "minute": 30, "type": "comm_ltd", "dest": "志" },
+        { "minute": 33, "dest": "渋" },
+        37,
+        { "minute": 40, "type": "express" },
+        { "minute": 42, "dest": "渋" },
+        { "minute": 46, "type": "comm_ltd" },
+        { "minute": 49, "dest": "渋" },
+        { "minute": 53, "type": "express", "dest": "小" },
+        { "minute": 56, "dest": "三" }
+      ]
+    },
+    {
+      "hour": 9,
+      "departures": [
+        { "minute": 1, "type": "comm_ltd", "dest": "小" },
+        { "minute": 4, "dest": "渋" },
+        { "minute": 8, "type": "express", "dest": "保" },
+        11,
+        { "minute": 15, "type": "express" },
+        18, "—",
+        { "minute": 25, "dest": "渋" },
+        { "minute": 29, "type": "express", "dest": "渋" },
+        { "minute": 32, "dest": "石" },
+        "—",
+        { "minute": 38, "dest": "池" },
+        { "minute": 42, "type": "express" },
+        { "minute": 46, "dest": "渋" },
+        "—", 53,
+        { "minute": 58, "type": "express", "dest": "川" }
+      ]
+    },
+    {
+      "hour": 10,
+      "departures": [
+        { "minute": 1, "dest": "渋" }, "—",
+        { "minute": 8, "dest": "石" },
+        { "minute": 14, "type": "express" }, 15, "—",
+        { "minute": 23, "dest": "池" },
+        { "minute": 29, "type": "express", "dest": "渋" },
+        { "minute": 30, "dest": "渋" }, "—",
+        { "minute": 38, "dest": "石" },
+        { "minute": 44, "type": "express" }, 45, "—",
+        { "minute": 53, "dest": "池" },
+        { "minute": 59, "type": "express", "dest": "渋" }
+      ]
+    },
+    {
+      "hour": 11,
+      "departures": [
+        { "minute": 0, "dest": "渋" }, "—",
+        { "minute": 8, "dest": "石" },
+        { "minute": 14, "type": "express" }, 15, "—",
+        { "minute": 23, "dest": "池" },
+        { "minute": 29, "type": "express", "dest": "渋" },
+        { "minute": 30, "dest": "渋" }, "—",
+        { "minute": 38, "dest": "石" },
+        { "minute": 44, "type": "express" }, 45, "—",
+        { "minute": 53, "dest": "池" },
+        { "minute": 59, "type": "express", "dest": "渋" }
+      ]
+    },
+    {
+      "hour": 12,
+      "departures": [
+        { "minute": 0, "dest": "渋" }, "—",
+        { "minute": 8, "dest": "石" },
+        { "minute": 14, "type": "express" }, 15, "—",
+        { "minute": 23, "dest": "池" },
+        { "minute": 29, "type": "express", "dest": "渋" },
+        { "minute": 30, "dest": "渋" }, "—",
+        { "minute": 38, "dest": "石" },
+        { "minute": 44, "type": "express" }, 45, "—",
+        { "minute": 53, "dest": "池" },
+        { "minute": 59, "type": "express", "dest": "渋" }
+      ]
+    },
+    {
+      "hour": 13,
+      "departures": [
+        { "minute": 0, "dest": "渋" }, "—",
+        { "minute": 8, "dest": "石" },
+        { "minute": 14, "type": "express" }, 15, "—",
+        { "minute": 23, "dest": "池" },
+        { "minute": 29, "type": "express", "dest": "渋" },
+        { "minute": 30, "dest": "渋" }, "—",
+        { "minute": 38, "dest": "石" },
+        { "minute": 44, "type": "express" }, 45, "—",
+        { "minute": 53, "dest": "池" },
+        { "minute": 59, "type": "express", "dest": "渋" }
+      ]
+    },
+    {
+      "hour": 14,
+      "departures": [
+        { "minute": 0, "dest": "渋" }, "—",
+        { "minute": 8, "dest": "石" },
+        { "minute": 14, "type": "express" }, 15, "—",
+        { "minute": 23, "dest": "池" },
+        { "minute": 29, "type": "express", "dest": "渋" },
+        { "minute": 30, "dest": "渋" }, "—",
+        { "minute": 38, "dest": "石" },
+        { "minute": 44, "type": "express" }, 45, "—",
+        { "minute": 53, "dest": "池" },
+        { "minute": 59, "type": "express", "dest": "渋" }
+      ]
+    },
+    {
+      "hour": 15,
+      "departures": [
+        { "minute": 0, "dest": "保" }, "—",
+        { "minute": 8, "dest": "渋" },
+        { "minute": 14, "type": "express" },
+        { "minute": 15, "dest": "渋" }, "—",
+        { "minute": 23, "dest": "志" },
+        { "minute": 29, "type": "express", "dest": "渋" },
+        { "minute": 30, "dest": "石" }, "—",
+        38, { "minute": 44, "type": "express" }, 45, "—",
+        { "minute": 53, "dest": "池" },
+        { "minute": 59, "type": "express", "dest": "渋" }
+      ]
+    },
+    {
+      "hour": 16,
+      "departures": [
+        { "minute": 0, "dest": "渋" }, "—",
+        { "minute": 8, "dest": "三" },
+        { "minute": 14, "type": "express", "dest": "石" },
+        { "minute": 15, "dest": "渋" }, "—",
+        { "minute": 23, "dest": "三" },
+        { "minute": 28, "type": "express" },
+        { "minute": 31, "dest": "渋" }, "—",
+        { "minute": 40, "dest": "三" }, "—",
+        { "minute": 48, "dest": "保" },
+        { "minute": 52, "type": "express", "dest": "志" },
+        55,
+        { "minute": 59, "type": "comm_ltd", "dest": "飯" }
+      ]
+    },
+    {
+      "hour": 17,
+      "departures": [
+        { "minute": 3, "dest": "三" },
+        { "minute": 7, "type": "express" },
+        { "minute": 10, "dest": "志" },
+        { "minute": 14, "type": "comm_ltd" },
+        { "minute": 17, "dest": "保" },
+        { "minute": 22, "type": "express", "dest": "渋" },
+        { "minute": 25, "dest": "三" },
+        { "minute": 29, "type": "comm_ltd", "dest": "飯" },
+        33,
+        { "minute": 37, "type": "express" },
+        { "minute": 41, "dest": "三" },
+        { "minute": 46, "type": "comm_ltd", "dest": "川" },
+        { "minute": 48, "dest": "志" },
+        { "minute": 54, "type": "express", "dest": "渋" },
+        { "minute": 56, "dest": "渋" }
+      ]
+    },
+    {
+      "hour": 18,
+      "departures": [
+        { "minute": 1, "type": "comm_ltd", "dest": "所" },
+        { "minute": 4, "dest": "三" },
+        { "minute": 9, "type": "express", "dest": "清" },
+        11,
+        { "minute": 16, "type": "comm_ltd" },
+        { "minute": 18, "dest": "渋" },
+        { "minute": 24, "type": "express", "prefix": "Q", "dest": "渋" },
+        { "minute": 27, "dest": "渋" },
+        { "minute": 31, "type": "comm_ltd", "dest": "飯" },
+        { "minute": 34, "dest": "三" },
+        { "minute": 38, "type": "express", "dest": "石" },
+        41,
+        { "minute": 46, "type": "comm_ltd", "dest": "清" },
+        { "minute": 48, "dest": "渋" },
+        { "minute": 54, "type": "express", "prefix": "Q", "dest": "渋" },
+        { "minute": 56, "dest": "渋" }
+      ]
+    },
+    {
+      "hour": 19,
+      "departures": [
+        { "minute": 1, "type": "comm_ltd", "dest": "小" },
+        4,
+        { "minute": 8, "type": "express", "dest": "清" },
+        11,
+        { "minute": 16, "type": "comm_ltd" },
+        { "minute": 18, "dest": "渋" },
+        { "minute": 24, "type": "express", "prefix": "Q", "dest": "渋" },
+        { "minute": 26, "dest": "渋" },
+        { "minute": 31, "type": "comm_ltd", "dest": "飯" },
+        { "minute": 34, "dest": "三" },
+        { "minute": 38, "type": "express", "dest": "所" },
+        41,
+        { "minute": 46, "type": "comm_ltd" },
+        { "minute": 48, "dest": "渋" },
+        { "minute": 54, "type": "express", "prefix": "Q", "dest": "渋" },
+        { "minute": 57, "dest": "渋" }
+      ]
+    },
+    {
+      "hour": 20,
+      "departures": [
+        { "minute": 1, "type": "comm_ltd", "dest": "小" },
+        { "minute": 4, "dest": "三" },
+        { "minute": 8, "type": "express", "dest": "清" },
+        11,
+        { "minute": 16, "type": "comm_ltd" },
+        { "minute": 18, "dest": "渋" },
+        { "minute": 24, "type": "express", "prefix": "Q", "dest": "渋" },
+        { "minute": 26, "dest": "渋" },
+        { "minute": 31, "type": "comm_ltd", "dest": "保" },
+        { "minute": 34, "dest": "小" },
+        { "minute": 38, "type": "express" },
+        { "minute": 41, "dest": "渋" },
+        { "minute": 46, "type": "comm_ltd" },
+        { "minute": 48, "dest": "渋" },
+        { "minute": 54, "type": "express", "prefix": "Q", "dest": "渋" },
+        { "minute": 56, "dest": "志" }
+      ]
+    },
+    {
+      "hour": 21,
+      "departures": [
+        { "minute": 1, "type": "comm_ltd", "dest": "川" },
+        4,
+        { "minute": 8, "type": "express", "dest": "小" },
+        { "minute": 11, "dest": "石" },
+        { "minute": 16, "type": "comm_ltd", "dest": "渋" },
+        { "minute": 18, "dest": "渋" },
+        { "minute": 24, "type": "express", "dest": "渋" },
+        { "minute": 26, "dest": "渋" },
+        { "minute": 31, "type": "comm_ltd" },
+        34,
+        { "minute": 38, "type": "express", "dest": "渋" },
+        { "minute": 41, "dest": "渋" },
+        { "minute": 46, "type": "comm_ltd" },
+        48,
+        { "minute": 54, "type": "express", "dest": "渋" },
+        { "minute": 56, "dest": "渋" }
+      ]
+    },
+    {
+      "hour": 22,
+      "departures": [
+        { "minute": 1, "type": "comm_ltd", "dest": "渋" },
+        4,
+        { "minute": 8, "type": "express", "dest": "小" },
+        11,
+        { "minute": 16, "type": "comm_ltd" },
+        { "minute": 18, "dest": "渋" },
+        { "minute": 24, "type": "express", "dest": "武" },
+        27,
+        { "minute": 32, "type": "comm_ltd", "dest": "渋" },
+        { "minute": 34, "dest": "石" },
+        { "minute": 41, "dest": "渋" },
+        { "minute": 47, "type": "comm_ltd", "dest": "森" },
+        { "minute": 49, "dest": "渋" },
+        { "minute": 54, "type": "express", "dest": "渋" },
+        57
+      ]
+    },
+    {
+      "hour": 23,
+      "departures": [
+        { "minute": 2, "type": "comm_ltd", "mark": "■" },
+        { "minute": 4, "dest": "武" },
+        { "minute": 9, "type": "express", "dest": "保" },
+        { "minute": 12, "dest": "自" },
+        { "minute": 17, "type": "comm_ltd", "dest": "渋" },
+        { "minute": 19, "dest": "池", "mark": "■" },
+        { "minute": 24, "type": "express", "dest": "武" },
+        { "minute": 27, "dest": "武" },
+        { "minute": 31, "type": "comm_ltd", "dest": "渋" },
+        { "minute": 34, "dest": "三", "mark": "■" },
+        { "minute": 41, "dest": "渋", "mark": "■" },
+        { "minute": 46, "type": "comm_ltd", "dest": "武" },
+        { "minute": 51, "dest": "武" },
+        { "minute": 58, "dest": "日" }
+      ]
+    },
+    {
+      "hour": 24,
+      "departures": [
+        { "minute": 3, "type": "express", "dest": "武" },
+        { "minute": 10, "dest": "武", "mark": "■" },
+        { "minute": 17, "dest": "住", "mark": "■" },
+        { "minute": 22, "dest": "菊", "mark": "■" }
+      ]
+    }
+  ]
+}

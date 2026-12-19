@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "station": "日本橋",
+    "station_secondary": "Nihombashi",
+    "station_code": "G11",
+    "badge_color": "#FF9500",
+    "platform": "1番線",
+    "line": "東京メトロ銀座線 (Tokyo Metro Ginza Line)",
+    "direction": "銀座・表参道・渋谷方面 (For Ginza, Omotesando & Shibuya)",
+    "day_type": "平日 / Weekdays",
+    "operator": "Tokyo Metro (東京地下鉄)",
+    "effective_date": "標準発車時刻表",
+    "default_destination": "渋谷 (Shibuya)",
+    "footnotes": [
+      "※ 無印はすべて渋谷行きです。 / All unmarked departures are bound for Shibuya."
+    ]
+  },
+  "style": {
+    "preset": "tokyo_metro",
+    "accent_color": "#FF9500"
+  },
+  "layout": {
+    "type": "station_matrix",
+    "cell_width": 36,
+    "row_height": 42
+  },
+  "train_types": {
+    "local": { "name": "各駅停車 (Local)", "color": "#111827", "box_style": "none" },
+    "last": { "name": "最終列車 (Last Train)", "color": "#DC2626", "box_style": "outlined" }
+  },
+  "destinations": {
+    "無印": "渋谷 (Shibuya)",
+    "溜": "溜池山王 (Tameike-sanno)"
+  },
+  "symbols": {
+    "終": "当日の最終列車 (Last train of the day)"
+  },
+  "hours": [
+    { "hour": 5, "departures": [12, 24, 34, 44, 52, 59] },
+    { "hour": 6, "departures": [6, 12, 18, 24, 29, 34, 39, 44, 49, 54, 58] },
+    { "hour": 7, "departures": [2, 6, 10, 14, 17, 21, 24, 28, 31, 35, 38, 42, 45, 49, 52, 56, 59] },
+    { "hour": 8, "departures": [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41, 45, 49, 53, 57] },
+    { "hour": 9, "departures": [1, 5, 9, 13, 17, 21, 25, 29, 33, 37, 42, 47, 52, 57] },
+    { "hour": 10, "departures": [2, 7, 12, 17, 22, 27, 32, 37, 42, 47, 52, 57] },
+    { "hour": 12, "departures": [2, 7, 12, 17, 22, 27, 32, 37, 42, 47, 52, 57] },
+    { "hour": 15, "departures": [2, 7, 12, 17, 22, 27, 32, 37, 42, 47, 52, 57] },
+    { "hour": 17, "departures": [1, 5, 9, 13, 17, 21, 25, 28, 32, 35, 39, 42, 46, 49, 53, 56] },
+    { "hour": 18, "departures": [0, 3, 7, 10, 14, 17, 21, 24, 28, 31, 35, 38, 42, 46, 50, 54, 58] },
+    { "hour": 20, "departures": [2, 7, 12, 17, 22, 27, 32, 37, 42, 47, 52, 57] },
+    { "hour": 22, "departures": [3, 9, 15, 21, 27, 34, 41, 48, 55] },
+    { "hour": 23, "departures": [2, 10, 18, 26, 35, 44, { "minute": 53, "type": "last", "mark": "終" }] },
+    { "hour": 24, "departures": [{ "minute": 4, "type": "last", "dest": "溜", "mark": "終" }] }
+  ]
+}

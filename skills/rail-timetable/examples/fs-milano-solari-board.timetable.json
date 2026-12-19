@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "title": "MILANO CENTRALE — PARTENZE / DEPARTURES",
+    "subtitle": "FS Trenitalia · Italo · SBB EuroCity · Solari di Udine Concourse Board",
+    "operator": "RFI / Ferrovie dello Stato",
+    "clock": "09:15"
+  },
+  "station": {
+    "name": "Milano Centrale"
+  },
+  "style": {
+    "preset": "solari_flap"
+  },
+  "layout": {
+    "type": "departure_board",
+    "board_style": "solari"
+  },
+  "departures": [
+    {
+      "time": "09:20",
+      "train_no": "FR 9619",
+      "destination": "ROMA TERMINI",
+      "via": "BOLOGNA · FIRENZE",
+      "platform": "12",
+      "status": "BOARDING"
+    },
+    {
+      "time": "09:25",
+      "train_no": "EC 312",
+      "destination": "ZÜRICH HB",
+      "via": "COMO · LUGANO",
+      "platform": "8",
+      "status": "ON TIME"
+    },
+    {
+      "time": "09:35",
+      "train_no": "FR 9715",
+      "destination": "VENEZIA S. LUCIA",
+      "via": "BRESCIA · VERONA",
+      "platform": "14",
+      "status": "ON TIME"
+    },
+    {
+      "time": "09:42",
+      "train_no": "IT 9975",
+      "destination": "NAPOLI CENTRALE",
+      "via": "REGGIO EM. · ROMA",
+      "platform": "11",
+      "status": "+5 MIN"
+    },
+    {
+      "time": "09:50",
+      "train_no": "TGV 9242",
+      "destination": "PARIS GARE DE LYON",
+      "via": "TORINO · CHAMBÉRY",
+      "platform": "16",
+      "status": "ON TIME"
+    },
+    {
+      "time": "10:00",
+      "train_no": "FR 9527",
+      "destination": "TORINO PORTA NUOVA",
+      "via": "MILANO P. GARIBALDI",
+      "platform": "6",
+      "status": "ON TIME"
+    }
+  ]
+}

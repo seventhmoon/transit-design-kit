@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 882" width="1030" height="882">
+  <title>Railway Timetable</title>
+  <defs>
+    <style>
+      svg { font-family: 'Inter', 'DIN Alternate', 'Bahnschrift', 'Helvetica Neue', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Yu Gothic', Arial, sans-serif; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+      .tt-min { font-family: 'DIN Condensed', 'DIN Alternate', 'Bahnschrift', 'Roboto Condensed', 'Arial Narrow', 'Inter', 'Helvetica Neue', 'Hiragino Sans', sans-serif; font-variant-numeric: tabular-nums; }
+      .tt-cell { cursor: pointer; transition: opacity 0.14s ease; }
+      .tt-train-col, .tt-dia-line { cursor: pointer; transition: opacity 0.14s ease; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1030" height="882" fill="#FFFFFF"/>
+  <g id="layer-cells">
+    <rect x="0" y="0" width="1030" height="882" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="1030" height="94" fill="#1E293B"/>
+    <rect x="0" y="89" width="1030" height="5" fill="#0019A8"/>
+    <rect x="32" y="18" width="121.4" height="24" fill="#000000" rx="12"/>
+    <text x="92.7" y="34" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Northern Line</text>
+    <text x="165.4" y="37" font-size="22" font-weight="800" fill="#FFFFFF">Mill Hill East</text>
+    <text x="32" y="68" font-size="12.5" font-weight="500" fill="#CBD5E1">Southbound towards Finchley Central &amp; Central London</text>
+    <text x="998" y="36" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="end">Transport for London</text>
+    <text x="998" y="62" font-size="11" font-weight="500" fill="#CBD5E1" text-anchor="end">Valid from May 2026</text>
+    <rect x="32" y="118" width="560" height="260" fill="#FFFFFF" rx="8" stroke="#CBD5E1" stroke-width="1.1"/>
+    <rect x="32" y="118" width="560" height="36" fill="#0019A8" rx="8"/>
+    <rect x="32" y="142" width="560" height="12" fill="#0019A8"/>
+    <text x="48" y="141" font-size="13.5" font-weight="800" fill="#FFFFFF">Mondays to Fridays</text>
+    <text x="576" y="141" font-size="10.5" font-weight="600" fill="#E2E8F0" text-anchor="end">Direct to Central London at peaks · Shuttle off-peak</text>
+    <text x="48" y="175" font-size="10.5" font-weight="700" fill="#475569">First trains</text>
+    <text x="182" y="175" font-size="12" font-weight="700" fill="#0F172A" class="tt-min">05:31   05:46   06:01   06:16   06:30</text>
+    <rect x="33" y="182" width="558" height="24" fill="#F1F5F9"/>
+    <text x="48" y="199" font-size="10.5" font-weight="700" fill="#475569">AM Peak (06:45–09:30)</text>
+    <text x="182" y="199" font-size="12" font-weight="700" fill="#0F172A" class="tt-min">Every 11–13 mins (Direct via Charing Cross / Bank)</text>
+    <rect x="44" y="218" width="536" height="44" fill="#EFF6FF" rx="6" stroke="#0019A8" stroke-width="1.2"/>
+    <rect x="44" y="218" width="5" height="44" fill="#0019A8" rx="2"/>
+    <text x="58" y="235" font-size="11" font-weight="800" fill="#0019A8">Daytime (09:45 – 16:00)</text>
+    <text x="58" y="252" font-size="10" font-weight="500" fill="#475569">Every 15 minutes · Shuttle to Finchley Central</text>
+    <text x="568" y="245" font-size="13.5" font-weight="800" fill="#0F172A" text-anchor="end" class="tt-min">:01   :16   :31   :46</text>
+    <rect x="44" y="270" width="536" height="44" fill="#EFF6FF" rx="6" stroke="#0019A8" stroke-width="1.2"/>
+    <rect x="44" y="270" width="5" height="44" fill="#0019A8" rx="2"/>
+    <text x="58" y="287" font-size="11" font-weight="800" fill="#0019A8">Evening (19:30 – 23:45)</text>
+    <text x="58" y="304" font-size="10" font-weight="500" fill="#475569">Every 15 minutes · Shuttle to Finchley Central</text>
+    <text x="568" y="297" font-size="13.5" font-weight="800" fill="#0F172A" text-anchor="end" class="tt-min">:04   :19   :34   :49</text>
+    <text x="48" y="345" font-size="10.5" font-weight="700" fill="#475569">Last trains</text>
+    <text x="182" y="345" font-size="12" font-weight="700" fill="#0F172A" class="tt-min">00:04   00:19   00:34 (Last to Finchley Central)</text>
+    <rect x="32" y="396" width="560" height="184" fill="#FFFFFF" rx="8" stroke="#CBD5E1" stroke-width="1.1"/>
+    <rect x="32" y="396" width="560" height="36" fill="#1E293B" rx="8"/>
+    <rect x="32" y="420" width="560" height="12" fill="#1E293B"/>
+    <text x="48" y="419" font-size="13.5" font-weight="800" fill="#FFFFFF">Saturdays</text>
+    <text x="576" y="419" font-size="10.5" font-weight="600" fill="#E2E8F0" text-anchor="end">Shuttle service connecting at Finchley Central</text>
+    <text x="48" y="453" font-size="10.5" font-weight="700" fill="#475569">First trains</text>
+    <text x="182" y="453" font-size="12" font-weight="700" fill="#0F172A" class="tt-min">05:44   05:59   06:14   06:29</text>
+    <rect x="44" y="472" width="536" height="44" fill="#EFF6FF" rx="6" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="44" y="472" width="5" height="44" fill="#1E293B" rx="2"/>
+    <text x="58" y="489" font-size="11" font-weight="800" fill="#1E293B">All Day (06:45 – 23:45)</text>
+    <text x="58" y="506" font-size="10" font-weight="500" fill="#475569">Every 15 minutes · Same-platform interchange at Finchley Central</text>
+    <text x="568" y="499" font-size="13.5" font-weight="800" fill="#0F172A" text-anchor="end" class="tt-min">:14   :29   :44   :59</text>
+    <text x="48" y="547" font-size="10.5" font-weight="700" fill="#475569">Last trains</text>
+    <text x="182" y="547" font-size="12" font-weight="700" fill="#0F172A" class="tt-min">00:14   00:29 (Last to Finchley Central)</text>
+    <rect x="32" y="598" width="560" height="184" fill="#FFFFFF" rx="8" stroke="#CBD5E1" stroke-width="1.1"/>
+    <rect x="32" y="598" width="560" height="36" fill="#DC2626" rx="8"/>
+    <rect x="32" y="622" width="560" height="12" fill="#DC2626"/>
+    <text x="48" y="621" font-size="13.5" font-weight="800" fill="#FFFFFF">Sundays &amp; Public Holidays</text>
+    <text x="576" y="621" font-size="10.5" font-weight="600" fill="#E2E8F0" text-anchor="end">Shuttle service connecting at Finchley Central</text>
+    <text x="48" y="655" font-size="10.5" font-weight="700" fill="#475569">First trains</text>
+    <text x="182" y="655" font-size="12" font-weight="700" fill="#0F172A" class="tt-min">07:03   07:18   07:33   07:48</text>
+    <rect x="44" y="674" width="536" height="44" fill="#EFF6FF" rx="6" stroke="#DC2626" stroke-width="1.2"/>
+    <rect x="44" y="674" width="5" height="44" fill="#DC2626" rx="2"/>
+    <text x="58" y="691" font-size="11" font-weight="800" fill="#DC2626">All Day (08:00 – 22:45)</text>
+    <text x="58" y="708" font-size="10" font-weight="500" fill="#475569">Every 15 minutes · Shuttle to Finchley Central</text>
+    <text x="568" y="701" font-size="13.5" font-weight="800" fill="#0F172A" text-anchor="end" class="tt-min">:03   :18   :33   :48</text>
+    <text x="48" y="749" font-size="10.5" font-weight="700" fill="#475569">Last trains</text>
+    <text x="182" y="749" font-size="12" font-weight="700" fill="#0F172A" class="tt-min">23:03   23:18   23:33 (Last)</text>
+    <rect x="618" y="118" width="380" height="664" fill="#F8FAFC" rx="8" stroke="#CBD5E1" stroke-width="1.1"/>
+    <rect x="618" y="118" width="380" height="38" fill="#0F172A" rx="8"/>
+    <rect x="618" y="144" width="380" height="12" fill="#0F172A"/>
+    <text x="634" y="142" font-size="13.5" font-weight="800" fill="#FFFFFF">Average Journey Times</text>
+    <text x="982" y="142" font-size="10.5" font-weight="600" fill="#94A3B8" text-anchor="end">(mins)</text>
+    <line x1="808" y1="186" x2="808" y2="346" stroke="#000000" stroke-width="5" stroke-linecap="round"/>
+    <rect x="746" y="175" width="44" height="22" fill="#000000" rx="11"/>
+    <text x="768" y="190" font-size="10.5" font-weight="800" fill="#FFFFFF" text-anchor="middle" class="tt-min">0m</text>
+    <circle cx="808" cy="186" r="7.5" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="824" y="187" font-size="12.5" font-weight="800" fill="#0F172A">Mill Hill East</text>
+    <text x="824" y="200.5" font-size="9.2" font-weight="500" fill="#475569">Zone 4 · Step-free</text>
+    <rect x="746" y="215" width="44" height="22" fill="#E2E8F0" rx="11"/>
+    <text x="768" y="230" font-size="10.5" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">3m</text>
+    <circle cx="808" cy="226" r="5.5" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="824" y="227" font-size="12.5" font-weight="600" fill="#0F172A">Finchley Central</text>
+    <text x="824" y="240.5" font-size="9.2" font-weight="500" fill="#475569">Change off-peak</text>
+    <rect x="746" y="255" width="44" height="22" fill="#E2E8F0" rx="11"/>
+    <text x="768" y="270" font-size="10.5" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">7m</text>
+    <circle cx="808" cy="266" r="5.5" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="824" y="270.5" font-size="12.5" font-weight="600" fill="#0F172A">East Finchley</text>
+    <rect x="746" y="295" width="44" height="22" fill="#E2E8F0" rx="11"/>
+    <text x="768" y="310" font-size="10.5" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">12m</text>
+    <circle cx="808" cy="306" r="5.5" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="824" y="310.5" font-size="12.5" font-weight="600" fill="#0F172A">Archway</text>
+    <rect x="746" y="335" width="44" height="22" fill="#E2E8F0" rx="11"/>
+    <text x="768" y="350" font-size="10.5" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">18m</text>
+    <circle cx="808" cy="346" r="7.5" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="824" y="347" font-size="12.5" font-weight="800" fill="#0F172A">Camden Town</text>
+    <text x="824" y="360.5" font-size="9.2" font-weight="500" fill="#475569">Branches split</text>
+    <path d="M 808.0 354.0 C 808.0 371.0, 684.0 371.0, 684.0 388.0" fill="none" stroke="#0019A8" stroke-width="4" stroke-linecap="round"/>
+    <line x1="684" y1="410" x2="684" y2="556" stroke="#0019A8" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="630.8" y="388" width="106.4" height="22" fill="#0019A8" rx="11"/>
+    <text x="684" y="402.5" font-size="9.8" font-weight="800" fill="#FFFFFF" text-anchor="middle">Charing Cross</text>
+    <circle cx="684" cy="436" r="5.5" fill="#FFFFFF" stroke="#0019A8" stroke-width="2.5"/>
+    <rect x="634" y="426" width="38" height="20" fill="#E2E8F0" rx="10"/>
+    <text x="653" y="439.5" font-size="9.8" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">21m</text>
+    <text x="696" y="440" font-size="11" font-weight="600" fill="#0F172A">Euston</text>
+    <circle cx="684" cy="476" r="5.5" fill="#FFFFFF" stroke="#0019A8" stroke-width="2.5"/>
+    <rect x="634" y="466" width="38" height="20" fill="#E2E8F0" rx="10"/>
+    <text x="653" y="479.5" font-size="9.8" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">25m</text>
+    <text x="696" y="480" font-size="11" font-weight="600" fill="#0F172A">Tottenham Ct Rd</text>
+    <circle cx="684" cy="516" r="5.5" fill="#FFFFFF" stroke="#0019A8" stroke-width="2.5"/>
+    <rect x="634" y="506" width="38" height="20" fill="#E2E8F0" rx="10"/>
+    <text x="653" y="519.5" font-size="9.8" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">30m</text>
+    <text x="696" y="520" font-size="11" font-weight="600" fill="#0F172A">Waterloo</text>
+    <circle cx="684" cy="556" r="5.5" fill="#FFFFFF" stroke="#0019A8" stroke-width="2.5"/>
+    <rect x="634" y="546" width="38" height="20" fill="#E2E8F0" rx="10"/>
+    <text x="653" y="559.5" font-size="9.8" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">39m</text>
+    <text x="696" y="560" font-size="11" font-weight="700" fill="#0F172A">Battersea Power</text>
+    <path d="M 808.0 354.0 C 808.0 371.0, 856.0 371.0, 856.0 388.0" fill="none" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+    <line x1="856" y1="410" x2="856" y2="556" stroke="#DC2626" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="809.6" y="388" width="92.8" height="22" fill="#DC2626" rx="11"/>
+    <text x="856" y="402.5" font-size="9.8" font-weight="800" fill="#FFFFFF" text-anchor="middle">Bank Branch</text>
+    <circle cx="856" cy="436" r="5.5" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
+    <rect x="806" y="426" width="38" height="20" fill="#E2E8F0" rx="10"/>
+    <text x="825" y="439.5" font-size="9.8" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">22m</text>
+    <text x="868" y="440" font-size="11" font-weight="600" fill="#0F172A">King&#x27;s Cross</text>
+    <circle cx="856" cy="476" r="5.5" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
+    <rect x="806" y="466" width="38" height="20" fill="#E2E8F0" rx="10"/>
+    <text x="825" y="479.5" font-size="9.8" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">29m</text>
+    <text x="868" y="480" font-size="11" font-weight="600" fill="#0F172A">Bank</text>
+    <circle cx="856" cy="516" r="5.5" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
+    <rect x="806" y="506" width="38" height="20" fill="#E2E8F0" rx="10"/>
+    <text x="825" y="519.5" font-size="9.8" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">31m</text>
+    <text x="868" y="520" font-size="11" font-weight="600" fill="#0F172A">London Bridge</text>
+    <circle cx="856" cy="556" r="5.5" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
+    <rect x="806" y="546" width="38" height="20" fill="#E2E8F0" rx="10"/>
+    <text x="825" y="559.5" font-size="9.8" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">56m</text>
+    <text x="868" y="560" font-size="11" font-weight="700" fill="#0F172A">Morden</text>
+    <text x="32" y="808" font-size="10" font-weight="500" fill="#475569">• Off-peak journeys require a cross-platform change at Finchley Central (typical wait 3–4 mins, included in times above).</text>
+    <text x="32" y="826" font-size="10" font-weight="500" fill="#475569">• Night Tube operates on the Northern line (High Barnet branch) on Friday &amp; Saturday nights; Mill Hill East shuttle does not run overnight.</text>
+  </g>
+</svg>

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/seventhmoon/rail-timetable/blob/main/skills/rail-timetable/references/timetable.schema.json",
+  "title": "Rail & Transit Timetable Specification (.timetable.json)",
+  "description": "Declarative specification for rail-timetable (9 layout engines, 39 Japanese & international presets).",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "station": { "type": "string" },
+        "station_secondary": { "type": "string" },
+        "station_code": { "type": "string" },
+        "line": { "type": "string" },
+        "direction": { "type": "string" },
+        "day_type": { "type": "string" },
+        "operator": { "type": "string" },
+        "effective_date": { "type": "string" },
+        "revision_date": { "type": "string" },
+        "clock": { "type": "string" },
+        "footnotes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "station": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "name_en": { "type": "string" },
+        "code": { "type": "string" },
+        "line_name": { "type": "string" },
+        "line_color": { "type": "string", "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+        "direction": { "type": "string" }
+      }
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "preset": {
+          "type": "string",
+          "enum": [
+            "jr_east", "jr_west", "jr_central", "jr_kyushu", "jr_hokkaido", "jr_shikoku", "shinkansen",
+            "minatomirai", "tokyu", "odakyu", "keio", "seibu", "tobu", "keisei", "keikyu", "sotetsu",
+            "meitetsu", "kintetsu", "nankai", "keihan", "hankyu", "hanshin", "nishitetsu",
+            "tokyo_metro", "toei_subway", "osaka_metro", "yokohama_subway", "jtb_jikokuhyo", "sujishi_dia",
+            "db_abfahrt", "db_ankunft", "sbb_abfahrt", "tfl_metro_headway", "hk_mtr_headway",
+            "sbb_netzgrafik", "jr_last_train", "tfl_pocket", "jr_led_board", "solari_flap"
+          ]
+        },
+        "background": { "type": "string" },
+        "header_bg": { "type": "string" },
+        "header_text": { "type": "string" },
+        "accent_color": { "type": "string" },
+        "font_family": { "type": "string" },
+        "time_font_family": { "type": "string" }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "station_matrix",
+            "line_jikokuhyo",
+            "train_diagram",
+            "abfahrtsplan",
+            "headway_card",
+            "netzgrafik",
+            "last_train_tree",
+            "clockface_spine",
+            "departure_board"
+          ]
+        },
+        "board_style": { "type": "string", "enum": ["jr_led", "solari"] },
+        "columns": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "shared_center_hours": { "type": "boolean" }
+      }
+    },
+    "train_types": { "type": "object" },
+    "destinations": { "type": "object" },
+    "hours": { "type": "array" },
+    "panels": { "type": "array" },
+    "stations": { "type": "array" },
+    "trains": { "type": "array" },
+    "departures": { "type": "array" },
+    "headway_bands": { "type": "array" },
+    "first_last": { "type": "array" },
+    "hubs": { "type": "array" },
+    "routes": { "type": "array" },
+    "branches": { "type": "array" },
+    "schedules": { "type": "array" },
+    "spine": { "type": "object" },
+    "stops_marquee": { "type": "string" },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  }
+}

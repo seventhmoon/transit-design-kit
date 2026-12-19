@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 654" width="980" height="654">
+  <title>Admiralty — Island Line 港島綫 · Tsuen Wan Line 荃灣綫 · East Rail Line 東鐵綫 Frequency &amp; First/Last Trains</title>
+  <defs>
+    <style>
+      svg { font-family: 'Inter', 'DIN Alternate', 'Bahnschrift', 'Helvetica Neue', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Yu Gothic', Arial, sans-serif; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+      .tt-min { font-family: 'DIN Condensed', 'DIN Alternate', 'Bahnschrift', 'Roboto Condensed', 'Arial Narrow', 'Inter', 'Helvetica Neue', 'Hiragino Sans', sans-serif; font-variant-numeric: tabular-nums; }
+      .tt-cell { cursor: pointer; transition: opacity 0.14s ease; }
+      .tt-train-col, .tt-dia-line { cursor: pointer; transition: opacity 0.14s ease; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="980" height="654" fill="#FFFFFF"/>
+  <g id="layer-grid">
+    <line x1="182" y1="158" x2="182" y2="302" stroke="#E2E8F0" stroke-width="1"/><text class="tt-min" x="182" y="154" text-anchor="middle" font-size="9.0" font-weight="700" fill="#4B5563">05:00</text>
+    <line x1="258.6" y1="158" x2="258.6" y2="302" stroke="#E2E8F0" stroke-width="1"/><text class="tt-min" x="258.6" y="154" text-anchor="middle" font-size="9.0" font-weight="700" fill="#4B5563">07:00</text>
+    <line x1="335.2" y1="158" x2="335.2" y2="302" stroke="#E2E8F0" stroke-width="1"/><text class="tt-min" x="335.2" y="154" text-anchor="middle" font-size="9.0" font-weight="700" fill="#4B5563">09:00</text>
+    <line x1="411.8" y1="158" x2="411.8" y2="302" stroke="#E2E8F0" stroke-width="1"/><text class="tt-min" x="411.8" y="154" text-anchor="middle" font-size="9.0" font-weight="700" fill="#4B5563">11:00</text>
+    <line x1="488.4" y1="158" x2="488.4" y2="302" stroke="#E2E8F0" stroke-width="1"/><text class="tt-min" x="488.4" y="154" text-anchor="middle" font-size="9.0" font-weight="700" fill="#4B5563">13:00</text>
+    <line x1="565" y1="158" x2="565" y2="302" stroke="#E2E8F0" stroke-width="1"/><text class="tt-min" x="565" y="154" text-anchor="middle" font-size="9.0" font-weight="700" fill="#4B5563">15:00</text>
+    <line x1="641.6" y1="158" x2="641.6" y2="302" stroke="#E2E8F0" stroke-width="1"/><text class="tt-min" x="641.6" y="154" text-anchor="middle" font-size="9.0" font-weight="700" fill="#4B5563">17:00</text>
+    <line x1="718.2" y1="158" x2="718.2" y2="302" stroke="#E2E8F0" stroke-width="1"/><text class="tt-min" x="718.2" y="154" text-anchor="middle" font-size="9.0" font-weight="700" fill="#4B5563">19:00</text>
+    <line x1="794.8" y1="158" x2="794.8" y2="302" stroke="#E2E8F0" stroke-width="1"/><text class="tt-min" x="794.8" y="154" text-anchor="middle" font-size="9.0" font-weight="700" fill="#4B5563">21:00</text>
+    <line x1="871.4" y1="158" x2="871.4" y2="302" stroke="#E2E8F0" stroke-width="1"/><text class="tt-min" x="871.4" y="154" text-anchor="middle" font-size="9.0" font-weight="700" fill="#4B5563">23:00</text>
+    <line x1="948" y1="158" x2="948" y2="302" stroke="#E2E8F0" stroke-width="1"/><text class="tt-min" x="948" y="154" text-anchor="middle" font-size="9.0" font-weight="700" fill="#4B5563">01:00</text>
+    <rect x="182" y="170" width="766" height="30" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="182" y="216" width="766" height="30" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="182" y="262" width="766" height="30" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="24" y="378" width="932" height="34" fill="#FFFFFF"/><line x1="24" y1="412" x2="956" y2="412" stroke="#CBD5E1" stroke-width="0.9"/>
+    <rect x="24" y="412" width="932" height="34" fill="#F8FAFC"/><line x1="24" y1="446" x2="956" y2="446" stroke="#CBD5E1" stroke-width="0.9"/>
+    <rect x="24" y="446" width="932" height="34" fill="#FFFFFF"/><line x1="24" y1="480" x2="956" y2="480" stroke="#CBD5E1" stroke-width="0.9"/>
+    <rect x="24" y="480" width="932" height="34" fill="#F8FAFC"/><line x1="24" y1="514" x2="956" y2="514" stroke="#CBD5E1" stroke-width="0.9"/>
+    <rect x="24" y="514" width="932" height="34" fill="#FFFFFF"/><line x1="24" y1="548" x2="956" y2="548" stroke="#CBD5E1" stroke-width="0.9"/>
+    <rect x="24" y="350" width="932" height="198" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+  </g>
+  <g id="layer-header">
+    <rect x="24" y="24" width="932" height="78" rx="6" fill="#AC2E44"/><rect x="24" y="24" width="932" height="6" rx="3" fill="#007DC5"/>
+    <rect x="38.78" y="54.12" width="40.44" height="23.76" rx="11.88" fill="#007DC5" stroke="#FFFFFF" stroke-width="1.6"/><text x="59" y="70.32" text-anchor="middle" font-size="11.88" font-weight="800" fill="#FFFFFF">ADM</text>
+    <text x="96.44" y="60" font-size="21" font-weight="800" fill="#FFFFFF">Admiralty  金鐘</text><text x="96.44" y="82" font-size="11.8" font-weight="600" fill="#FFFFFF" fill-opacity="0.88">Island Line 港島綫 · Tsuen Wan Line 荃灣綫 · East Rail Line 東鐵綫</text>
+    <text x="940" y="58" text-anchor="end" font-size="10.2" font-weight="700" fill="#FFFFFF" fill-opacity="0.88">Service Guide · 2026</text>
+    <text x="940" y="78" text-anchor="end" font-size="9.5" font-weight="600" fill="#FFFFFF" fill-opacity="0.72">MTR Corporation 港鐵</text>
+    <rect x="24" y="350" width="932" height="28" rx="4" fill="#1E293B"/>
+    <text x="34" y="368" font-size="9.8" font-weight="800" fill="#FFFFFF">Direction / Destination · 方面・行先</text>
+    <text x="350.88" y="368" font-size="9.8" font-weight="800" fill="#FFFFFF">Day Type</text>
+    <text x="500" y="368" font-size="9.8" font-weight="800" fill="#FFFFFF">First Train / 始発</text>
+    <text x="630.48" y="368" font-size="9.8" font-weight="800" fill="#FFFFFF">Last Train / 終電</text>
+    <text x="760.96" y="368" font-size="9.8" font-weight="800" fill="#FFFFFF">Notes / 備考</text>
+  </g>
+  <g id="layer-cells">
+    <g class="tt-cell" data-type="interval" data-hour="05" data-minute="00" data-dest="Early"><rect x="218.11" y="171" width="49.07" height="28" rx="4" fill="#0284C7"/><text x="242.64" y="188.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#FFFFFF">4–5m</text></g>
+    <g class="tt-cell" data-type="interval" data-hour="07" data-minute="00" data-dest="AM Peak"><rect x="269.18" y="171" width="93.75" height="28" rx="4" fill="#DC2626"/><text x="316.05" y="183.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#FFFFFF">1.9–2.1m</text><text x="316.05" y="194.5" text-anchor="middle" font-size="7.6" font-weight="600" fill="#FFFFFF" fill-opacity="0.88">AM Peak</text></g>
+    <g class="tt-cell" data-type="interval" data-hour="09" data-minute="00" data-dest="Daytime"><rect x="364.92" y="171" width="275.67" height="28" rx="4" fill="#007DC5"/><text x="502.76" y="183.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#FFFFFF">3.1–3.6m</text><text x="502.76" y="194.5" text-anchor="middle" font-size="7.6" font-weight="600" fill="#FFFFFF" fill-opacity="0.88">Daytime</text></g>
+    <g class="tt-cell" data-type="interval" data-hour="17" data-minute="00" data-dest="PM Peak"><rect x="642.6" y="171" width="112.9" height="28" rx="4" fill="#DC2626"/><text x="699.05" y="183.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#FFFFFF">2.0–2.2m</text><text x="699.05" y="194.5" text-anchor="middle" font-size="7.6" font-weight="600" fill="#FFFFFF" fill-opacity="0.88">PM Peak</text></g>
+    <g class="tt-cell" data-type="interval" data-hour="20" data-minute="00" data-dest="Evening"><rect x="757.5" y="171" width="122.48" height="28" rx="4" fill="#0284C7"/><text x="818.74" y="183.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#FFFFFF">3.6–4.5m</text><text x="818.74" y="194.5" text-anchor="middle" font-size="7.6" font-weight="600" fill="#FFFFFF" fill-opacity="0.88">Evening</text></g>
+    <g class="tt-cell" data-type="interval" data-hour="23" data-minute="00" data-dest="Late"><rect x="881.98" y="171" width="61.83" height="28" rx="4" fill="#475569"/><text x="912.89" y="188.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#FFFFFF">5–6m</text></g>
+    <g class="tt-cell" data-type="interval" data-hour="05" data-minute="00" data-dest="Early"><rect x="218.11" y="217" width="96.94" height="28" rx="4" fill="#0284C7"/><text x="266.58" y="229.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#FFFFFF">4–5m</text><text x="266.58" y="240.5" text-anchor="middle" font-size="7.6" font-weight="600" fill="#FFFFFF" fill-opacity="0.88">Early</text></g>
+    <g class="tt-cell" data-type="interval" data-hour="08" data-minute="00" data-dest="Frequent"><rect x="317.05" y="217" width="495.9" height="28" rx="4" fill="#007DC5"/><text x="565" y="229.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#FFFFFF">2.5–3.3m</text><text x="565" y="240.5" text-anchor="middle" font-size="7.6" font-weight="600" fill="#FFFFFF" fill-opacity="0.88">Frequent</text></g>
+    <g class="tt-cell" data-type="interval" data-hour="21" data-minute="00" data-dest="Evening"><rect x="814.95" y="217" width="74.6" height="28" rx="4" fill="#0284C7"/><text x="852.25" y="229.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#FFFFFF">4.0m</text><text x="852.25" y="240.5" text-anchor="middle" font-size="7.6" font-weight="600" fill="#FFFFFF" fill-opacity="0.88">Evening</text></g>
+    <g class="tt-cell" data-type="interval" data-hour="23" data-minute="00" data-dest="Late"><rect x="891.55" y="217" width="52.26" height="28" rx="4" fill="#475569"/><text x="917.68" y="234.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#FFFFFF">5–6m</text></g>
+    <g class="tt-cell" data-type="interval" data-hour="06" data-minute="00" data-dest="Morning"><rect x="221.3" y="263" width="112.9" height="28" rx="4" fill="#0284C7"/><text x="277.75" y="275.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#FFFFFF">5m</text><text x="277.75" y="286.5" text-anchor="middle" font-size="7.6" font-weight="600" fill="#FFFFFF" fill-opacity="0.88">Morning</text></g>
+    <g class="tt-cell" data-type="interval" data-hour="09" data-minute="00" data-dest="Daytime"><rect x="336.2" y="263" width="495.9" height="28" rx="4" fill="#007DC5"/><text x="584.15" y="275.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#FFFFFF">3.5–4.0m</text><text x="584.15" y="286.5" text-anchor="middle" font-size="7.6" font-weight="600" fill="#FFFFFF" fill-opacity="0.88">Daytime</text></g>
+    <g class="tt-cell" data-type="interval" data-hour="22" data-minute="00" data-dest="Late"><rect x="834.1" y="263" width="109.71" height="28" rx="4" fill="#475569"/><text x="888.95" y="275.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#FFFFFF">5–6m</text><text x="888.95" y="286.5" text-anchor="middle" font-size="7.6" font-weight="600" fill="#FFFFFF" fill-opacity="0.88">Late</text></g>
+    <rect x="32" y="387" width="4.5" height="16" rx="2" fill="#007DC5"/><text x="43" y="399" font-size="11.0" font-weight="800" fill="#111827">Island Line → Chai Wan 柴灣 (Pl. 3)</text>
+    <text x="350.88" y="399" font-size="9.6" font-weight="600" fill="#4B5563">Daily</text>
+    <text class="tt-min" x="500" y="400" font-size="13.5" font-weight="900" fill="#0284C7">06:05</text>
+    <text class="tt-min" x="630.48" y="400" font-size="13.5" font-weight="900" fill="#DC2626">00:52</text>
+    <text x="760.96" y="399" font-size="9.6" font-weight="600" fill="#4B5563">Direct to Causeway Bay / Quarry Bay</text>
+    <rect x="32" y="421" width="4.5" height="16" rx="2" fill="#007DC5"/><text x="43" y="433" font-size="11.0" font-weight="800" fill="#111827">Island Line → Kennedy Town 堅尼地城 (Pl. 2)</text>
+    <text x="350.88" y="433" font-size="9.6" font-weight="600" fill="#4B5563">Daily</text>
+    <text class="tt-min" x="500" y="434" font-size="13.5" font-weight="900" fill="#0284C7">06:03</text>
+    <text class="tt-min" x="630.48" y="434" font-size="13.5" font-weight="900" fill="#DC2626">00:56</text>
+    <text x="760.96" y="433" font-size="9.6" font-weight="600" fill="#4B5563">1 stop to Central 中環</text>
+    <rect x="32" y="455" width="4.5" height="16" rx="2" fill="#E2231A"/><text x="43" y="467" font-size="11.0" font-weight="800" fill="#111827">Tsuen Wan Line → Tsuen Wan 荃灣 (Pl. 1)</text>
+    <text x="350.88" y="467" font-size="9.6" font-weight="600" fill="#4B5563">Daily</text>
+    <text class="tt-min" x="500" y="468" font-size="13.5" font-weight="900" fill="#0284C7">06:06</text>
+    <text class="tt-min" x="630.48" y="468" font-size="13.5" font-weight="900" fill="#DC2626">00:54</text>
+    <text x="760.96" y="467" font-size="9.6" font-weight="600" fill="#4B5563">Cross-harbour via Tsim Sha Tsui</text>
+    <rect x="32" y="489" width="4.5" height="16" rx="2" fill="#53B7E8"/><text x="43" y="501" font-size="11.0" font-weight="800" fill="#111827">East Rail Line → Lo Wu 羅湖 / Lok Ma Chau</text>
+    <text x="350.88" y="501" font-size="9.6" font-weight="600" fill="#4B5563">Daily</text>
+    <text class="tt-min" x="500" y="502" font-size="13.5" font-weight="900" fill="#0284C7">05:28</text>
+    <text class="tt-min" x="630.48" y="502" font-size="13.5" font-weight="900" fill="#DC2626">23:01</text>
+    <text x="760.96" y="501" font-size="9.6" font-weight="600" fill="#4B5563">Last Sheung Shui train 00:25</text>
+    <rect x="32" y="523" width="4.5" height="16" rx="2" fill="#BAC429"/><text x="43" y="535" font-size="11.0" font-weight="800" fill="#111827">South Island Line → South Horizons 海怡半島 (Pl. 5/6)</text>
+    <text x="350.88" y="535" font-size="9.6" font-weight="600" fill="#4B5563">Daily</text>
+    <text class="tt-min" x="500" y="536" font-size="13.5" font-weight="900" fill="#0284C7">06:11</text>
+    <text class="tt-min" x="630.48" y="536" font-size="13.5" font-weight="900" fill="#DC2626">00:48</text>
+    <text x="760.96" y="535" font-size="9.6" font-weight="600" fill="#4B5563">Ocean Park in 4 mins</text>
+  </g>
+  <g id="layer-labels">
+    <text x="24" y="132" font-size="13.5" font-weight="800" fill="#111827">Service Intervals / 班次間隔 (Minutes Between Trains)</text>
+    <text x="28" y="182" font-size="11.2" font-weight="800" fill="#111827">Mon – Fri (平日)</text><text x="28" y="196" font-size="8.6" font-weight="600" fill="#4B5563">Island &amp; Tsuen Wan Lines</text>
+    <text x="28" y="228" font-size="11.2" font-weight="800" fill="#111827">Saturday (星期六)</text><text x="28" y="242" font-size="8.6" font-weight="600" fill="#4B5563">Island &amp; Tsuen Wan Lines</text>
+    <text x="28" y="274" font-size="11.2" font-weight="800" fill="#111827">Sun &amp; PH (星期日及公眾假期)</text><text x="28" y="288" font-size="8.6" font-weight="600" fill="#4B5563">All Lines at Admiralty</text>
+    <text x="24" y="340" font-size="13.5" font-weight="800" fill="#111827">First &amp; Last Trains / 始発・終電時刻</text>
+  </g>
+  <g id="layer-legend">
+    <text x="24" y="576" font-size="8.6" fill="#4B5563">Train frequencies are typical intervals and may be adjusted during major public events or severe weather.</text>
+    <text x="24" y="591" font-size="8.6" fill="#4B5563">Please allow at least 5 minutes before the Last Train departure time for ticket gate entry.</text>
+  </g>
+</svg>

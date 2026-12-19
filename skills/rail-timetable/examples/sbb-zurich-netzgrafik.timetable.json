@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "title": "SBB CFF FFS — Integrated Clockface Netzgrafik",
+    "subtitle": "Symmetrischer Taktfahrplan · Zürich HB / Bern / Olten Timed-Transfer Hubs",
+    "effective_date": "Fahrplan 2026 · 30-Minuten-Takt",
+    "operator": "SBB CFF FFS",
+    "footnotes": [
+      "Symmetry minute :00 / :30 (Knotenbahnhof): trains arrive at :53–:58 and depart at :02–:07 for guaranteed 6-minute connections.",
+      "Line thickness indicates hourly frequency: thin = 1 tph · medium = 2 tph · thick = 4 tph."
+    ]
+  },
+  "style": {
+    "preset": "sbb_netzgrafik"
+  },
+  "layout": {
+    "type": "netzgrafik",
+    "grid_size": 120
+  },
+  "hubs": [
+    { "id": "ge", "name": "Genève", "x": 0.0, "y": 3.0, "symmetry": ":00 / :30", "major": true },
+    { "id": "ls", "name": "Lausanne", "x": 1.6, "y": 2.6, "symmetry": ":15 / :45", "major": false },
+    { "id": "bn", "name": "Bern", "x": 3.2, "y": 2.0, "symmetry": ":00 / :30", "major": true },
+    { "id": "bs", "name": "Basel SBB", "x": 3.2, "y": 0.2, "symmetry": ":00 / :30", "major": true },
+    { "id": "ol", "name": "Olten", "x": 4.5, "y": 1.2, "symmetry": ":00 / :30", "major": false },
+    { "id": "lu", "name": "Luzern", "x": 5.2, "y": 2.8, "symmetry": ":00 / :30", "major": true },
+    { "id": "zh", "name": "Zürich HB", "x": 6.4, "y": 1.2, "symmetry": ":00 / :30", "major": true },
+    { "id": "sg", "name": "St. Gallen", "x": 8.4, "y": 0.6, "symmetry": ":00 / :30", "major": true },
+    { "id": "ch", "name": "Chur", "x": 8.4, "y": 2.4, "symmetry": ":00 / :30", "major": false }
+  ],
+  "routes": [
+    { "from": "ge", "to": "ls", "code": "IC 1", "type": "ic", "color": "#EB0000", "tph": 2, "dep_from": ":12", "arr_from": ":48", "dep_to": ":15", "arr_to": ":45", "duration": "36m" },
+    { "from": "ls", "to": "bn", "code": "IC 1", "type": "ic", "color": "#EB0000", "tph": 2, "dep_from": ":20", "arr_from": ":40", "dep_to": ":34", "arr_to": ":26", "duration": "66m" },
+    { "from": "bn", "to": "ol", "code": "IC 1/8", "type": "ic", "color": "#EB0000", "tph": 4, "dep_from": ":02", "arr_from": ":58", "dep_to": ":32", "arr_to": ":28", "duration": "26m" },
+    { "from": "bs", "to": "ol", "code": "IC 6", "type": "ic", "color": "#005CA9", "tph": 2, "dep_from": ":28", "arr_from": ":32", "dep_to": ":04", "arr_to": ":56", "duration": "26m" },
+    { "from": "bs", "to": "zh", "code": "IC 3", "type": "ic", "color": "#0F766E", "tph": 2, "dep_from": ":07", "arr_from": ":53", "dep_to": ":00", "arr_to": ":00", "duration": "53m" },
+    { "from": "ol", "to": "zh", "code": "IC 1/5", "type": "ic", "color": "#EB0000", "tph": 4, "dep_from": ":30", "arr_from": ":30", "dep_to": ":02", "arr_to": ":58", "duration": "30m" },
+    { "from": "ol", "to": "lu", "code": "IR 27", "type": "ir", "color": "#2563EB", "tph": 1, "dep_from": ":05", "arr_from": ":55", "dep_to": ":18", "arr_to": ":42", "duration": "40m" },
+    { "from": "lu", "to": "zh", "code": "IR 70", "type": "ir", "color": "#D97706", "tph": 2, "dep_from": ":09", "arr_from": ":51", "dep_to": ":10", "arr_to": ":50", "duration": "41m" },
+    { "from": "zh", "to": "sg", "code": "IC 1/5", "type": "ic", "color": "#EB0000", "tph": 2, "dep_from": ":02", "arr_from": ":58", "dep_to": ":58", "arr_to": ":02", "duration": "61m" },
+    { "from": "zh", "to": "ch", "code": "IC 3", "type": "ic", "color": "#0F766E", "tph": 2, "dep_from": ":07", "arr_from": ":53", "dep_to": ":40", "arr_to": ":20", "duration": "75m" }
+  ]
+}

@@ -1,0 +1,838 @@
+{
+  "meta": {
+    "station": "品川",
+    "station_secondary": "Shinagawa",
+    "station_code": "JT03",
+    "badge_color": "#F68B1E",
+    "line": "東海道線 (Tokaido Line)",
+    "direction": "横浜・小田原・熱海方面 (Outbound for Yokohama / Odawara / Atami)",
+    "day_type": "平日 / Weekdays",
+    "operator": "JR East (東日本旅客鉄道)",
+    "effective_date": "2026.3 改正",
+    "default_destination": "熱海 (Atami)",
+    "footnotes": [
+      "※ 無印の列車は普通・熱海行きです。 / Unmarked trains are Local services bound for Atami."
+    ]
+  },
+  "style": {
+    "preset": "jr_east",
+    "underline_minutes": true
+  },
+  "layout": {
+    "type": "station_matrix",
+    "cell_width": 45,
+    "row_height": 47
+  },
+  "train_types": {
+    "local": {
+      "name": "普通 (Local — 無印)",
+      "color": "#111827",
+      "short": ""
+    },
+    "ltd_exp": {
+      "name": "特急 踊り子・サフィール・湘南 (Limited Express)",
+      "color": "#DC2626",
+      "short": "特"
+    }
+  },
+  "destinations": {
+    "無印": "熱海 (Atami)",
+    "小": "小田原 (Odawara)",
+    "平": "平塚 (Hiratsuka)",
+    "国": "国府津 (Kozu)",
+    "沼": "沼津 (Numazu)",
+    "伊": "伊東 (Ito)",
+    "下": "伊豆急下田 (Izukyu-Shimoda)",
+    "下・修": "伊豆急下田・修善寺 (Shimoda / Shuzenji)"
+  },
+  "symbols": {
+    "●": "当駅始発 (Departing from this station)",
+    "◆": "運転日注意 (Does not operate every day — italic)",
+    "■": "時刻変更あり (Schedule varies on certain dates)",
+    "特踊": "特急 踊り子 (Ltd. Exp. Odoriko)",
+    "特S踊": "特急 サフィール踊り子 (Saphir Odoriko)",
+    "特湘": "特急 湘南 (Ltd. Exp. Shonan)"
+  },
+  "hours": [
+    {
+      "hour": 4,
+      "departures": [
+        {
+          "minute": 35,
+          "type": "local",
+          "mark": "●"
+        }
+      ]
+    },
+    {
+      "hour": 5,
+      "departures": [
+        {
+          "minute": 10,
+          "type": "local",
+          "dest": "小",
+          "mark": "●"
+        },
+        {
+          "minute": 29,
+          "type": "local",
+          "dest": "沼"
+        },
+        {
+          "minute": 49,
+          "type": "local",
+          "dest": "沼"
+        }
+      ]
+    },
+    {
+      "hour": 6,
+      "departures": [
+        {
+          "minute": 3,
+          "type": "local",
+          "dest": "小",
+          "mark": "●"
+        },
+        {
+          "minute": 16,
+          "type": "local"
+        },
+        {
+          "minute": 26,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 33,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 43,
+          "type": "local"
+        },
+        {
+          "minute": 55,
+          "type": "local",
+          "dest": "平"
+        }
+      ]
+    },
+    {
+      "hour": 7,
+      "departures": [
+        {
+          "minute": 2,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 10,
+          "type": "local"
+        },
+        {
+          "minute": 19,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 28,
+          "type": "local",
+          "dest": "国"
+        },
+        {
+          "minute": 37,
+          "type": "local"
+        },
+        {
+          "minute": 44,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 53,
+          "type": "local"
+        }
+      ]
+    },
+    {
+      "hour": 8,
+      "departures": [
+        {
+          "minute": 2,
+          "type": "local",
+          "dest": "国",
+          "mark": "■"
+        },
+        {
+          "minute": 10,
+          "type": "local"
+        },
+        {
+          "minute": 18,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 23,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 28,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 34,
+          "type": "local"
+        },
+        {
+          "minute": 41,
+          "type": "local",
+          "dest": "国"
+        },
+        {
+          "minute": 48,
+          "type": "local"
+        },
+        {
+          "minute": 58,
+          "type": "local",
+          "dest": "小"
+        }
+      ]
+    },
+    {
+      "hour": 9,
+      "departures": [
+        {
+          "minute": 5,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 8,
+          "type": "ltd_exp",
+          "label": "特,踊",
+          "dest": "下,修"
+        },
+        {
+          "minute": 15,
+          "type": "local"
+        },
+        {
+          "minute": 25,
+          "type": "local"
+        },
+        {
+          "minute": 34,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 43,
+          "type": "local"
+        },
+        {
+          "minute": 52,
+          "type": "local",
+          "dest": "小"
+        }
+      ]
+    },
+    {
+      "hour": 10,
+      "departures": [
+        {
+          "minute": 3,
+          "type": "local"
+        },
+        {
+          "minute": 8,
+          "type": "ltd_exp",
+          "label": "特,踊",
+          "dest": "下"
+        },
+        {
+          "minute": 14,
+          "type": "local"
+        },
+        {
+          "minute": 26,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 35,
+          "type": "local"
+        },
+        {
+          "minute": 45,
+          "type": "local"
+        },
+        {
+          "minute": 56,
+          "type": "local",
+          "dest": "小"
+        }
+      ]
+    },
+    {
+      "hour": 11,
+      "departures": [
+        {
+          "minute": 5,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 8,
+          "type": "ltd_exp",
+          "label": "特,S踊",
+          "dest": "下"
+        },
+        {
+          "minute": 16,
+          "type": "local"
+        },
+        {
+          "minute": 25,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 35,
+          "type": "local"
+        },
+        {
+          "minute": 45,
+          "type": "local"
+        },
+        {
+          "minute": 55,
+          "type": "local",
+          "dest": "小"
+        }
+      ]
+    },
+    {
+      "hour": 12,
+      "departures": [
+        {
+          "minute": 5,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 8,
+          "type": "ltd_exp",
+          "label": "特,踊",
+          "dest": "下,修"
+        },
+        {
+          "minute": 15,
+          "type": "local"
+        },
+        {
+          "minute": 25,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 35,
+          "type": "local"
+        },
+        {
+          "minute": 45,
+          "type": "local"
+        },
+        {
+          "minute": 55,
+          "type": "local",
+          "dest": "小"
+        }
+      ]
+    },
+    {
+      "hour": 13,
+      "departures": [
+        {
+          "minute": 5,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 8,
+          "type": "ltd_exp",
+          "label": "特,踊",
+          "dest": "下"
+        },
+        {
+          "minute": 15,
+          "type": "local"
+        },
+        {
+          "minute": 26,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 35,
+          "type": "local"
+        },
+        {
+          "minute": 45,
+          "type": "local"
+        },
+        {
+          "minute": 55,
+          "type": "local",
+          "dest": "小"
+        }
+      ]
+    },
+    {
+      "hour": 14,
+      "departures": [
+        {
+          "minute": 5,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 15,
+          "type": "local"
+        },
+        {
+          "minute": 26,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 35,
+          "type": "local"
+        },
+        {
+          "minute": 45,
+          "type": "local"
+        },
+        {
+          "minute": 55,
+          "type": "local",
+          "dest": "小"
+        }
+      ]
+    },
+    {
+      "hour": 15,
+      "departures": [
+        {
+          "minute": 5,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 15,
+          "type": "local",
+          "dest": "伊"
+        },
+        {
+          "minute": 26,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 35,
+          "type": "local"
+        },
+        {
+          "minute": 45,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 55,
+          "type": "local"
+        }
+      ]
+    },
+    {
+      "hour": 16,
+      "departures": [
+        {
+          "minute": 5,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 15,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 26,
+          "type": "local",
+          "dest": "伊"
+        },
+        {
+          "minute": 35,
+          "type": "local"
+        },
+        {
+          "minute": 45,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 56,
+          "type": "local"
+        }
+      ]
+    },
+    {
+      "hour": 17,
+      "departures": [
+        {
+          "minute": 6,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 16,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 26,
+          "type": "local"
+        },
+        {
+          "minute": 34,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 39,
+          "type": "ltd_exp",
+          "label": "特,湘",
+          "dest": "平"
+        },
+        {
+          "minute": 42,
+          "type": "local",
+          "dest": "伊"
+        },
+        {
+          "minute": 50,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 58,
+          "type": "local"
+        }
+      ]
+    },
+    {
+      "hour": 18,
+      "departures": [
+        {
+          "minute": 5,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 9,
+          "type": "ltd_exp",
+          "label": "特,湘",
+          "dest": "小"
+        },
+        {
+          "minute": 12,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 17,
+          "type": "local",
+          "dest": "国"
+        },
+        {
+          "minute": 22,
+          "type": "local"
+        },
+        {
+          "minute": 27,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 31,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 36,
+          "type": "local"
+        },
+        {
+          "minute": 39,
+          "type": "ltd_exp",
+          "label": "特,湘",
+          "dest": "平"
+        },
+        {
+          "minute": 44,
+          "type": "local",
+          "dest": "国"
+        },
+        {
+          "minute": 49,
+          "type": "local",
+          "dest": "国"
+        },
+        {
+          "minute": 57,
+          "type": "local"
+        }
+      ]
+    },
+    {
+      "hour": 19,
+      "departures": [
+        {
+          "minute": 4,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 9,
+          "type": "ltd_exp",
+          "label": "特,湘",
+          "dest": "小"
+        },
+        {
+          "minute": 12,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 19,
+          "type": "local"
+        },
+        {
+          "minute": 26,
+          "type": "local",
+          "dest": "沼"
+        },
+        {
+          "minute": 34,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 39,
+          "type": "ltd_exp",
+          "label": "特,湘",
+          "dest": "小"
+        },
+        {
+          "minute": 42,
+          "type": "local"
+        },
+        {
+          "minute": 49,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 57,
+          "type": "local",
+          "dest": "小"
+        }
+      ]
+    },
+    {
+      "hour": 20,
+      "departures": [
+        {
+          "minute": 2,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 9,
+          "type": "ltd_exp",
+          "label": "特,湘",
+          "dest": "小"
+        },
+        {
+          "minute": 13,
+          "type": "local"
+        },
+        {
+          "minute": 22,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 33,
+          "type": "local"
+        },
+        {
+          "minute": 39,
+          "type": "ltd_exp",
+          "label": "特,湘",
+          "dest": "小"
+        },
+        {
+          "minute": 42,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 52,
+          "type": "local"
+        }
+      ]
+    },
+    {
+      "hour": 21,
+      "departures": [
+        {
+          "minute": 2,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 9,
+          "type": "ltd_exp",
+          "label": "特,湘",
+          "dest": "小"
+        },
+        {
+          "minute": 12,
+          "type": "local",
+          "dest": "伊"
+        },
+        {
+          "minute": 22,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 30,
+          "type": "local",
+          "dest": "沼"
+        },
+        {
+          "minute": 41,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 45,
+          "type": "ltd_exp",
+          "label": "特,湘",
+          "dest": "平"
+        },
+        {
+          "minute": 52,
+          "type": "local",
+          "dest": "国"
+        }
+      ]
+    },
+    {
+      "hour": 22,
+      "departures": [
+        {
+          "minute": 2,
+          "type": "local"
+        },
+        {
+          "minute": 9,
+          "type": "ltd_exp",
+          "label": "特,湘",
+          "dest": "小"
+        },
+        {
+          "minute": 12,
+          "type": "local",
+          "dest": "国"
+        },
+        {
+          "minute": 22,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 34,
+          "type": "local",
+          "dest": "沼"
+        },
+        {
+          "minute": 42,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 52,
+          "type": "local",
+          "dest": "国"
+        }
+      ]
+    },
+    {
+      "hour": 23,
+      "departures": [
+        {
+          "minute": 2,
+          "type": "local"
+        },
+        {
+          "minute": 12,
+          "type": "local",
+          "dest": "平"
+        },
+        {
+          "minute": 22,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 32,
+          "type": "local",
+          "dest": "国"
+        },
+        {
+          "minute": 42,
+          "type": "local",
+          "dest": "国"
+        },
+        {
+          "minute": 48,
+          "type": "local",
+          "dest": "小"
+        },
+        {
+          "minute": 58,
+          "type": "local",
+          "dest": "国"
+        }
+      ]
+    },
+    {
+      "hour": 0,
+      "departures": [
+        {
+          "minute": 4,
+          "type": "local",
+          "dest": "平"
+        }
+      ]
+    }
+  ]
+}

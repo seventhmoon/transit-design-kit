@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "title": "小田急小田原線 朝ラッシュ運行図表（ダイヤグラム）",
+    "subtitle": "Odakyu Odawara Line Morning Peak Train Operation Diagram (Shin-Yurigaoka ⇄ Shinjuku · Express Overtakes)",
+    "effective_date": "07:30 – 08:40 Excerpt",
+    "time_start": "07:30",
+    "time_end": "08:40",
+    "footnote": "※ 成城学園前駅・経堂駅での緩急接続・通過待避（水平停車ステップ）と複々線区間の並行運行を可視化。"
+  },
+  "style": {
+    "preset": "sujishi_dia"
+  },
+  "layout": {
+    "type": "train_diagram",
+    "px_per_minute": 10.5,
+    "px_per_km": 17.0,
+    "min_station_gap": 34.0
+  },
+  "train_types": {
+    "romancecar": { "name": "特急ロマンスカー (Romancecar)", "color": "#DC2626", "stroke_width": 3.2 },
+    "rapid_exp": { "name": "快速急行 (Rapid Express)", "color": "#EA580C", "stroke_width": 2.5 },
+    "comm_exp": { "name": "通勤急行 (Commuter Express)", "color": "#7A1237", "stroke_width": 2.3 },
+    "comm_semi": { "name": "通勤準急 (Commuter Semi-Exp.)", "color": "#15803D", "stroke_width": 1.9, "dasharray": "5,2.5" },
+    "local": { "name": "各駅停車 (Local)", "color": "#2563EB", "stroke_width": 1.5 }
+  },
+  "stations": [
+    { "id": "shinjuku", "name": "新宿", "name_secondary": "Shinjuku", "km": 0.0, "hub": true },
+    { "id": "yoyogi_uehara", "name": "代々木上原", "name_secondary": "Yoyogi-Uehara", "km": 3.5, "hub": true },
+    { "id": "shimokitazawa", "name": "下北沢", "name_secondary": "Shimo-Kitazawa", "km": 4.9, "hub": true },
+    { "id": "kyodo", "name": "経堂", "name_secondary": "Kyodo", "km": 8.0, "hub": true },
+    { "id": "seijo", "name": "成城学園前", "name_secondary": "Seijogakuen-mae", "km": 11.6, "hub": true },
+    { "id": "noborito", "name": "登戸", "name_secondary": "Noborito", "km": 15.2, "hub": true },
+    { "id": "mukogaoka", "name": "向ヶ丘遊園", "name_secondary": "Mukogaoka-Yuen", "km": 15.8 },
+    { "id": "shinyurigaoka", "name": "新百合ヶ丘", "name_secondary": "Shin-Yurigaoka", "km": 21.5, "hub": true }
+  ],
+  "trains": [
+    {
+      "id": "6510", "number": "6510", "type": "local",
+      "times": {
+        "shinyurigaoka": "7:32", "mukogaoka": "7:38", "noborito": "7:40",
+        "seijo": { "arr": "7:45", "dep": "7:49" },
+        "kyodo": { "arr": "7:55", "dep": "7:58" },
+        "shimokitazawa": "8:04", "yoyogi_uehara": "8:07", "shinjuku": "8:14"
+      }
+    },
+    {
+      "id": "3504", "number": "3504", "name": "快急", "type": "rapid_exp",
+      "times": {
+        "shinyurigaoka": "7:37", "noborito": "7:43",
+        "shimokitazawa": "7:53", "yoyogi_uehara": "7:56", "shinjuku": "8:02"
+      }
+    },
+    {
+      "id": "0412", "number": "0412", "name": "モーニングウェイ", "type": "romancecar",
+      "times": {
+        "shinyurigaoka": "7:42", "shinjuku": "8:06"
+      }
+    },
+    {
+      "id": "6514", "number": "6514", "type": "local",
+      "times": {
+        "shinyurigaoka": "7:44", "mukogaoka": "7:50", "noborito": "7:52",
+        "seijo": { "arr": "7:57", "dep": "8:01" },
+        "kyodo": { "arr": "8:07", "dep": "8:10" },
+        "shimokitazawa": "8:16", "yoyogi_uehara": "8:19", "shinjuku": "8:26"
+      }
+    },
+    {
+      "id": "3806", "number": "3806", "name": "通急", "type": "comm_exp",
+      "times": {
+        "shinyurigaoka": "7:48", "mukogaoka": "7:54", "seijo": "7:59",
+        "shimokitazawa": "8:07", "yoyogi_uehara": "8:10", "shinjuku": "8:17"
+      }
+    },
+    {
+      "id": "4208", "number": "4208", "name": "通準(千代田直通)", "type": "comm_semi",
+      "times": {
+        "shinyurigaoka": "7:52", "mukogaoka": "7:58", "noborito": "8:00",
+        "seijo": "8:05", "kyodo": "8:10", "shimokitazawa": "8:15", "yoyogi_uehara": "8:18"
+      }
+    },
+    {
+      "id": "3508", "number": "3508", "name": "快急", "type": "rapid_exp",
+      "times": {
+        "shinyurigaoka": "7:57", "noborito": "8:03",
+        "shimokitazawa": "8:13", "yoyogi_uehara": "8:16", "shinjuku": "8:22"
+      }
+    },
+    {
+      "id": "6518", "number": "6518", "type": "local",
+      "times": {
+        "shinyurigaoka": "7:59", "mukogaoka": "8:05", "noborito": "8:07",
+        "seijo": { "arr": "8:12", "dep": "8:16" },
+        "kyodo": { "arr": "8:22", "dep": "8:25" },
+        "shimokitazawa": "8:31", "yoyogi_uehara": "8:34", "shinjuku": "8:40"
+      }
+    },
+    {
+      "id": "0416", "number": "0416", "name": "モーニングウェイ", "type": "romancecar",
+      "times": {
+        "shinyurigaoka": "8:04", "shinjuku": "8:28"
+      }
+    },
+    {
+      "id": "3810", "number": "3810", "name": "通急", "type": "comm_exp",
+      "times": {
+        "shinyurigaoka": "8:08", "mukogaoka": "8:14", "seijo": "8:19",
+        "shimokitazawa": "8:27", "yoyogi_uehara": "8:30", "shinjuku": "8:37"
+      }
+    },
+    {
+      "id": "3503", "number": "3503", "name": "下り快急", "type": "rapid_exp",
+      "times": {
+        "shinjuku": "7:35", "yoyogi_uehara": "7:40", "shimokitazawa": "7:43",
+        "noborito": "7:52", "shinyurigaoka": "7:58"
+      }
+    },
+    {
+      "id": "0105", "number": "0105", "name": "はこね5号", "type": "romancecar",
+      "times": {
+        "shinjuku": "8:00", "shinyurigaoka": "8:22"
+      }
+    },
+    {
+      "id": "6509", "number": "6509", "name": "下り各停", "type": "local",
+      "times": {
+        "shinjuku": "7:42", "yoyogi_uehara": "7:48", "shimokitazawa": "7:51",
+        "kyodo": "7:57", "seijo": "8:03", "noborito": "8:08",
+        "mukogaoka": "8:10", "shinyurigaoka": "8:16"
+      }
+    }
+  ]
+}

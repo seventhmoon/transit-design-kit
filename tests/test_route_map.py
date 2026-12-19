@@ -14,8 +14,10 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = REPO_ROOT / "skills" / "rail-route-map" / "scripts"
-if str(SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS_DIR))
+sys.path = [p for p in sys.path if p != str(SCRIPTS_DIR)]
+sys.path.insert(0, str(SCRIPTS_DIR))
+for _mod in [m for m in list(sys.modules) if m == "lib" or m.startswith("lib.")]:
+    del sys.modules[_mod]
 
 from export_map import _sanitize_svg_for_browser, _validate_scale  # noqa: E402
 from gtfs_extract import inspect_gtfs  # noqa: E402

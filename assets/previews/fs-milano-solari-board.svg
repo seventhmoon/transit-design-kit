@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 512" width="1040" height="512">
+  <title>Railway Timetable</title>
+  <defs>
+    <style>
+      svg { font-family: 'Inter', 'DIN Alternate', 'Bahnschrift', 'Helvetica Neue', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Yu Gothic', Arial, sans-serif; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+      .tt-min { font-family: 'DIN Condensed', 'DIN Alternate', 'Bahnschrift', 'Roboto Condensed', 'Arial Narrow', 'Inter', 'Helvetica Neue', 'Hiragino Sans', sans-serif; font-variant-numeric: tabular-nums; }
+      .tt-cell { cursor: pointer; transition: opacity 0.14s ease; }
+      .tt-train-col, .tt-dia-line { cursor: pointer; transition: opacity 0.14s ease; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1040" height="512" fill="#18181B"/>
+  <g id="layer-cells">
+    <rect x="0" y="0" width="1040" height="512" fill="#27272A" rx="10"/>
+    <rect x="20" y="20" width="1000" height="472" fill="#18181B" rx="6"/>
+    <rect x="20" y="20" width="1000" height="82" fill="#09090B" rx="6"/>
+    <rect x="20" y="99" width="1000" height="3" fill="#F59E0B"/>
+    <text x="34" y="62" font-size="22" font-weight="800" fill="#F59E0B">MILANO CENTRALE — PARTENZE / DEPARTURES</text>
+    <text x="34" y="84" font-size="11.5" font-weight="600" fill="#A1A1AA">FS Trenitalia · Italo · SBB EuroCity · Solari di Udine Concourse Board</text>
+    <rect x="904" y="40" width="102" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="905" y="41" width="100" height="20" fill="#141417" rx="2"/>
+    <text x="955" y="68.92" font-size="22" font-weight="800" fill="#F59E0B" text-anchor="middle" class="tt-min">09:15</text>
+    <line x1="904" y1="61" x2="1006" y2="61" stroke="#000000" stroke-width="1.3"/>
+    <text x="38" y="122" font-size="10.5" font-weight="700" fill="#A1A1AA">TIME</text>
+    <text x="148" y="122" font-size="10.5" font-weight="700" fill="#A1A1AA">TRAIN</text>
+    <text x="292" y="122" font-size="10.5" font-weight="700" fill="#A1A1AA">DESTINATION</text>
+    <text x="620" y="122" font-size="10.5" font-weight="700" fill="#A1A1AA">VIA / NOTES</text>
+    <text x="846" y="122" font-size="10.5" font-weight="700" fill="#A1A1AA" text-anchor="middle">PLAT</text>
+    <text x="892" y="122" font-size="10.5" font-weight="700" fill="#A1A1AA">STATUS</text>
+    <rect x="34" y="136" width="98" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="35" y="137" width="96" height="20" fill="#141417" rx="2"/>
+    <text x="83" y="163.84" font-size="19" font-weight="800" fill="#F59E0B" text-anchor="middle" class="tt-min">09:20</text>
+    <line x1="34" y1="157" x2="132" y2="157" stroke="#000000" stroke-width="1.3"/>
+    <rect x="144" y="136" width="134" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="145" y="137" width="132" height="20" fill="#141417" rx="2"/>
+    <text x="211" y="162.4" font-size="15" font-weight="800" fill="#FAFAFA" text-anchor="middle" class="tt-min">FR 9619</text>
+    <line x1="144" y1="157" x2="278" y2="157" stroke="#000000" stroke-width="1.3"/>
+    <rect x="290" y="136" width="316" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="291" y="137" width="314" height="20" fill="#141417" rx="2"/>
+    <text x="300" y="162.94" font-size="16.5" font-weight="800" fill="#FAFAFA">ROMA TERMINI</text>
+    <line x1="290" y1="157" x2="606" y2="157" stroke="#000000" stroke-width="1.3"/>
+    <rect x="618" y="136" width="194" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="619" y="137" width="192" height="20" fill="#141417" rx="2"/>
+    <text x="628" y="161.5" font-size="12.5" font-weight="800" fill="#D4D4D8">BOLOGNA · FIRENZE</text>
+    <line x1="618" y1="157" x2="812" y2="157" stroke="#000000" stroke-width="1.3"/>
+    <rect x="824" y="136" width="52" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="825" y="137" width="50" height="20" fill="#141417" rx="2"/>
+    <text x="850" y="163.48" font-size="18" font-weight="800" fill="#F59E0B" text-anchor="middle" class="tt-min">12</text>
+    <line x1="824" y1="157" x2="876" y2="157" stroke="#000000" stroke-width="1.3"/>
+    <rect x="888" y="136" width="118" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="889" y="137" width="116" height="20" fill="#141417" rx="2"/>
+    <text x="947" y="161.5" font-size="12.5" font-weight="800" fill="#4ADE80" text-anchor="middle">BOARDING</text>
+    <line x1="888" y1="157" x2="1006" y2="157" stroke="#000000" stroke-width="1.3"/>
+    <rect x="34" y="192" width="98" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="35" y="193" width="96" height="20" fill="#141417" rx="2"/>
+    <text x="83" y="219.84" font-size="19" font-weight="800" fill="#F59E0B" text-anchor="middle" class="tt-min">09:25</text>
+    <line x1="34" y1="213" x2="132" y2="213" stroke="#000000" stroke-width="1.3"/>
+    <rect x="144" y="192" width="134" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="145" y="193" width="132" height="20" fill="#141417" rx="2"/>
+    <text x="211" y="218.4" font-size="15" font-weight="800" fill="#FAFAFA" text-anchor="middle" class="tt-min">EC 312</text>
+    <line x1="144" y1="213" x2="278" y2="213" stroke="#000000" stroke-width="1.3"/>
+    <rect x="290" y="192" width="316" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="291" y="193" width="314" height="20" fill="#141417" rx="2"/>
+    <text x="300" y="218.94" font-size="16.5" font-weight="800" fill="#FAFAFA">ZÜRICH HB</text>
+    <line x1="290" y1="213" x2="606" y2="213" stroke="#000000" stroke-width="1.3"/>
+    <rect x="618" y="192" width="194" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="619" y="193" width="192" height="20" fill="#141417" rx="2"/>
+    <text x="628" y="217.5" font-size="12.5" font-weight="800" fill="#D4D4D8">COMO · LUGANO</text>
+    <line x1="618" y1="213" x2="812" y2="213" stroke="#000000" stroke-width="1.3"/>
+    <rect x="824" y="192" width="52" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="825" y="193" width="50" height="20" fill="#141417" rx="2"/>
+    <text x="850" y="219.48" font-size="18" font-weight="800" fill="#F59E0B" text-anchor="middle" class="tt-min">8</text>
+    <line x1="824" y1="213" x2="876" y2="213" stroke="#000000" stroke-width="1.3"/>
+    <rect x="888" y="192" width="118" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="889" y="193" width="116" height="20" fill="#141417" rx="2"/>
+    <text x="947" y="217.5" font-size="12.5" font-weight="800" fill="#4ADE80" text-anchor="middle">ON TIME</text>
+    <line x1="888" y1="213" x2="1006" y2="213" stroke="#000000" stroke-width="1.3"/>
+    <rect x="34" y="248" width="98" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="35" y="249" width="96" height="20" fill="#141417" rx="2"/>
+    <text x="83" y="275.84" font-size="19" font-weight="800" fill="#F59E0B" text-anchor="middle" class="tt-min">09:35</text>
+    <line x1="34" y1="269" x2="132" y2="269" stroke="#000000" stroke-width="1.3"/>
+    <rect x="144" y="248" width="134" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="145" y="249" width="132" height="20" fill="#141417" rx="2"/>
+    <text x="211" y="274.4" font-size="15" font-weight="800" fill="#FAFAFA" text-anchor="middle" class="tt-min">FR 9715</text>
+    <line x1="144" y1="269" x2="278" y2="269" stroke="#000000" stroke-width="1.3"/>
+    <rect x="290" y="248" width="316" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="291" y="249" width="314" height="20" fill="#141417" rx="2"/>
+    <text x="300" y="274.94" font-size="16.5" font-weight="800" fill="#FAFAFA">VENEZIA S. LUCIA</text>
+    <line x1="290" y1="269" x2="606" y2="269" stroke="#000000" stroke-width="1.3"/>
+    <rect x="618" y="248" width="194" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="619" y="249" width="192" height="20" fill="#141417" rx="2"/>
+    <text x="628" y="273.5" font-size="12.5" font-weight="800" fill="#D4D4D8">BRESCIA · VERONA</text>
+    <line x1="618" y1="269" x2="812" y2="269" stroke="#000000" stroke-width="1.3"/>
+    <rect x="824" y="248" width="52" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="825" y="249" width="50" height="20" fill="#141417" rx="2"/>
+    <text x="850" y="275.48" font-size="18" font-weight="800" fill="#F59E0B" text-anchor="middle" class="tt-min">14</text>
+    <line x1="824" y1="269" x2="876" y2="269" stroke="#000000" stroke-width="1.3"/>
+    <rect x="888" y="248" width="118" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="889" y="249" width="116" height="20" fill="#141417" rx="2"/>
+    <text x="947" y="273.5" font-size="12.5" font-weight="800" fill="#4ADE80" text-anchor="middle">ON TIME</text>
+    <line x1="888" y1="269" x2="1006" y2="269" stroke="#000000" stroke-width="1.3"/>
+    <rect x="34" y="304" width="98" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="35" y="305" width="96" height="20" fill="#141417" rx="2"/>
+    <text x="83" y="331.84" font-size="19" font-weight="800" fill="#F59E0B" text-anchor="middle" class="tt-min">09:42</text>
+    <line x1="34" y1="325" x2="132" y2="325" stroke="#000000" stroke-width="1.3"/>
+    <rect x="144" y="304" width="134" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="145" y="305" width="132" height="20" fill="#141417" rx="2"/>
+    <text x="211" y="330.4" font-size="15" font-weight="800" fill="#FAFAFA" text-anchor="middle" class="tt-min">IT 9975</text>
+    <line x1="144" y1="325" x2="278" y2="325" stroke="#000000" stroke-width="1.3"/>
+    <rect x="290" y="304" width="316" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="291" y="305" width="314" height="20" fill="#141417" rx="2"/>
+    <text x="300" y="330.94" font-size="16.5" font-weight="800" fill="#FAFAFA">NAPOLI CENTRALE</text>
+    <line x1="290" y1="325" x2="606" y2="325" stroke="#000000" stroke-width="1.3"/>
+    <rect x="618" y="304" width="194" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="619" y="305" width="192" height="20" fill="#141417" rx="2"/>
+    <text x="628" y="329.5" font-size="12.5" font-weight="800" fill="#D4D4D8">REGGIO EM. · ROMA</text>
+    <line x1="618" y1="325" x2="812" y2="325" stroke="#000000" stroke-width="1.3"/>
+    <rect x="824" y="304" width="52" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="825" y="305" width="50" height="20" fill="#141417" rx="2"/>
+    <text x="850" y="331.48" font-size="18" font-weight="800" fill="#F59E0B" text-anchor="middle" class="tt-min">11</text>
+    <line x1="824" y1="325" x2="876" y2="325" stroke="#000000" stroke-width="1.3"/>
+    <rect x="888" y="304" width="118" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="889" y="305" width="116" height="20" fill="#141417" rx="2"/>
+    <text x="947" y="329.5" font-size="12.5" font-weight="800" fill="#EF4444" text-anchor="middle">+5 MIN</text>
+    <line x1="888" y1="325" x2="1006" y2="325" stroke="#000000" stroke-width="1.3"/>
+    <rect x="34" y="360" width="98" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="35" y="361" width="96" height="20" fill="#141417" rx="2"/>
+    <text x="83" y="387.84" font-size="19" font-weight="800" fill="#F59E0B" text-anchor="middle" class="tt-min">09:50</text>
+    <line x1="34" y1="381" x2="132" y2="381" stroke="#000000" stroke-width="1.3"/>
+    <rect x="144" y="360" width="134" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="145" y="361" width="132" height="20" fill="#141417" rx="2"/>
+    <text x="211" y="386.4" font-size="15" font-weight="800" fill="#FAFAFA" text-anchor="middle" class="tt-min">TGV 9242</text>
+    <line x1="144" y1="381" x2="278" y2="381" stroke="#000000" stroke-width="1.3"/>
+    <rect x="290" y="360" width="316" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="291" y="361" width="314" height="20" fill="#141417" rx="2"/>
+    <text x="300" y="386.94" font-size="16.5" font-weight="800" fill="#FAFAFA">PARIS GARE DE LYON</text>
+    <line x1="290" y1="381" x2="606" y2="381" stroke="#000000" stroke-width="1.3"/>
+    <rect x="618" y="360" width="194" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="619" y="361" width="192" height="20" fill="#141417" rx="2"/>
+    <text x="628" y="385.5" font-size="12.5" font-weight="800" fill="#D4D4D8">TORINO · CHAMBÉRY</text>
+    <line x1="618" y1="381" x2="812" y2="381" stroke="#000000" stroke-width="1.3"/>
+    <rect x="824" y="360" width="52" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="825" y="361" width="50" height="20" fill="#141417" rx="2"/>
+    <text x="850" y="387.48" font-size="18" font-weight="800" fill="#F59E0B" text-anchor="middle" class="tt-min">16</text>
+    <line x1="824" y1="381" x2="876" y2="381" stroke="#000000" stroke-width="1.3"/>
+    <rect x="888" y="360" width="118" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="889" y="361" width="116" height="20" fill="#141417" rx="2"/>
+    <text x="947" y="385.5" font-size="12.5" font-weight="800" fill="#4ADE80" text-anchor="middle">ON TIME</text>
+    <line x1="888" y1="381" x2="1006" y2="381" stroke="#000000" stroke-width="1.3"/>
+    <rect x="34" y="416" width="98" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="35" y="417" width="96" height="20" fill="#141417" rx="2"/>
+    <text x="83" y="443.84" font-size="19" font-weight="800" fill="#F59E0B" text-anchor="middle" class="tt-min">10:00</text>
+    <line x1="34" y1="437" x2="132" y2="437" stroke="#000000" stroke-width="1.3"/>
+    <rect x="144" y="416" width="134" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="145" y="417" width="132" height="20" fill="#141417" rx="2"/>
+    <text x="211" y="442.4" font-size="15" font-weight="800" fill="#FAFAFA" text-anchor="middle" class="tt-min">FR 9527</text>
+    <line x1="144" y1="437" x2="278" y2="437" stroke="#000000" stroke-width="1.3"/>
+    <rect x="290" y="416" width="316" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="291" y="417" width="314" height="20" fill="#141417" rx="2"/>
+    <text x="300" y="442.94" font-size="16.5" font-weight="800" fill="#FAFAFA">TORINO PORTA NUOVA</text>
+    <line x1="290" y1="437" x2="606" y2="437" stroke="#000000" stroke-width="1.3"/>
+    <rect x="618" y="416" width="194" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="619" y="417" width="192" height="20" fill="#141417" rx="2"/>
+    <text x="628" y="441.5" font-size="12.5" font-weight="800" fill="#D4D4D8">MILANO P. GARIBALDI</text>
+    <line x1="618" y1="437" x2="812" y2="437" stroke="#000000" stroke-width="1.3"/>
+    <rect x="824" y="416" width="52" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="825" y="417" width="50" height="20" fill="#141417" rx="2"/>
+    <text x="850" y="443.48" font-size="18" font-weight="800" fill="#F59E0B" text-anchor="middle" class="tt-min">6</text>
+    <line x1="824" y1="437" x2="876" y2="437" stroke="#000000" stroke-width="1.3"/>
+    <rect x="888" y="416" width="118" height="42" fill="#09090B" rx="3" stroke="#27272A" stroke-width="1"/>
+    <rect x="889" y="417" width="116" height="20" fill="#141417" rx="2"/>
+    <text x="947" y="441.5" font-size="12.5" font-weight="800" fill="#4ADE80" text-anchor="middle">ON TIME</text>
+    <line x1="888" y1="437" x2="1006" y2="437" stroke="#000000" stroke-width="1.3"/>
+  </g>
+</svg>

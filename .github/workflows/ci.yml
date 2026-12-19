@@ -21,21 +21,37 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Run unit, security, geometry & regression tests
+      - name: Run unified unit, security, geometry & regression tests
         run: python3 -m unittest discover -s tests -v
 
-      - name: Validate all bundled example specs (zero errors & zero warnings)
+      - name: Validate all 17 route-map examples (zero errors & zero warnings)
         run: |
           python3 -c '
           import json, pathlib, sys
           sys.path.insert(0, "skills/rail-route-map/scripts")
           from validate_spec import validate_spec_dict
           examples = sorted(pathlib.Path("skills/rail-route-map/examples").glob("*.route-map.json"))
-          assert examples, "No examples found"
+          assert examples, "No route-map examples found"
           for p in examples:
               errs, warns = validate_spec_dict(json.loads(p.read_text(encoding="utf-8")))
               if errs or warns:
                   print(f"FAIL {p.name}: errors={errs} warnings={warns}")
                   sys.exit(1)
-          print(f"Validated {len(examples)} example specs cleanly.")
+          print(f"Validated {len(examples)} route-map specs cleanly.")
+          '
+
+      - name: Validate all 13 timetable examples (zero errors)
+        run: |
+          python3 -c '
+          import json, pathlib, sys
+          sys.path.insert(0, "skills/rail-timetable/scripts")
+          from validate_timetable import validate_timetable_dict
+          examples = sorted(pathlib.Path("skills/rail-timetable/examples").glob("*.timetable.json"))
+          assert examples, "No timetable examples found"
+          for p in examples:
+              errs, _ = validate_timetable_dict(json.loads(p.read_text(encoding="utf-8")))
+              if errs:
+                  print(f"FAIL {p.name}: errors={errs}")
+                  sys.exit(1)
+          print(f"Validated {len(examples)} timetable specs cleanly.")
           '

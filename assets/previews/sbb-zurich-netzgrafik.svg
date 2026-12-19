@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296 692" width="1296" height="692">
+  <title>SBB CFF FFS — Integrated Clockface Netzgrafik</title>
+  <defs>
+    <style>
+      svg { font-family: 'Inter', 'DIN Alternate', 'Bahnschrift', 'Helvetica Neue', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Yu Gothic', Arial, sans-serif; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+      .tt-min { font-family: 'DIN Condensed', 'DIN Alternate', 'Bahnschrift', 'Roboto Condensed', 'Arial Narrow', 'Inter', 'Helvetica Neue', 'Hiragino Sans', sans-serif; font-variant-numeric: tabular-nums; }
+      .tt-cell { cursor: pointer; transition: opacity 0.14s ease; }
+      .tt-train-col, .tt-dia-line { cursor: pointer; transition: opacity 0.14s ease; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1296" height="692" fill="#FFFFFF"/>
+  <g id="layer-header">
+    <rect x="24" y="24" width="1248" height="64" rx="6" fill="#111827"/><rect x="24" y="24" width="1248" height="6" rx="3" fill="#EB0000"/><text x="42" y="54" font-size="19.5" font-weight="800" fill="#FFFFFF">SBB CFF FFS — Integrated Clockface Netzgrafik</text><text x="42" y="74" font-size="11.0" font-weight="600" fill="#FFFFFF" fill-opacity="0.86">Symmetrischer Taktfahrplan · Zürich HB / Bern / Olten Timed-Transfer Hubs</text>
+    <text x="1256" y="60" text-anchor="end" font-size="10.2" font-weight="700" fill="#FFFFFF" fill-opacity="0.86">Fahrplan 2026 · 30-Minuten-Takt</text>
+  </g>
+  <g id="layer-lines">
+    <line class="tt-dia-line" data-train-id="IC 1" data-type="ic" x1="144" y1="508" x2="336" y2="460" stroke="#EB0000" stroke-width="4" stroke-linecap="round"/>
+    <line class="tt-dia-line" data-train-id="IC 1" data-type="ic" x1="336" y1="460" x2="528" y2="388" stroke="#EB0000" stroke-width="4" stroke-linecap="round"/>
+    <line class="tt-dia-line" data-train-id="IC 1/8" data-type="ic" x1="528" y1="388" x2="684" y2="292" stroke="#EB0000" stroke-width="5.4" stroke-linecap="round"/>
+    <line class="tt-dia-line" data-train-id="IC 6" data-type="ic" x1="528" y1="172" x2="684" y2="292" stroke="#005CA9" stroke-width="4" stroke-linecap="round"/>
+    <line class="tt-dia-line" data-train-id="IC 3" data-type="ic" x1="528" y1="172" x2="912" y2="292" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+    <line class="tt-dia-line" data-train-id="IC 1/5" data-type="ic" x1="684" y1="292" x2="912" y2="292" stroke="#EB0000" stroke-width="5.4" stroke-linecap="round"/>
+    <line class="tt-dia-line" data-train-id="IR 27" data-type="ir" x1="684" y1="292" x2="768" y2="484" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round"/>
+    <line class="tt-dia-line" data-train-id="IR 70" data-type="ir" x1="768" y1="484" x2="912" y2="292" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+    <line class="tt-dia-line" data-train-id="IC 1/5" data-type="ic" x1="912" y1="292" x2="1152" y2="220" stroke="#EB0000" stroke-width="4" stroke-linecap="round"/>
+    <line class="tt-dia-line" data-train-id="IC 3" data-type="ic" x1="912" y1="292" x2="1152" y2="436" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="layer-cells">
+    <rect x="224" y="475" width="32" height="18" rx="3.5" fill="#EB0000" stroke="#FFFFFF" stroke-width="1.4"/><text x="240" y="487.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFFFFF">IC 1</text>
+    <rect x="416" y="415" width="32" height="18" rx="3.5" fill="#EB0000" stroke="#FFFFFF" stroke-width="1.4"/><text x="432" y="427.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFFFFF">IC 1</text>
+    <rect x="587.82" y="331" width="36.37" height="18" rx="3.5" fill="#EB0000" stroke="#FFFFFF" stroke-width="1.4"/><text x="606" y="343.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFFFFF">IC 1/8</text>
+    <rect x="590" y="223" width="32" height="18" rx="3.5" fill="#005CA9" stroke="#FFFFFF" stroke-width="1.4"/><text x="606" y="235.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFFFFF">IC 6</text>
+    <rect x="704" y="223" width="32" height="18" rx="3.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.4"/><text x="720" y="235.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFFFFF">IC 3</text>
+    <rect x="779.82" y="283" width="36.37" height="18" rx="3.5" fill="#EB0000" stroke="#FFFFFF" stroke-width="1.4"/><text x="798" y="295.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFFFFF">IC 1/5</text>
+    <rect x="709.28" y="379" width="33.44" height="18" rx="3.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.4"/><text x="726" y="391.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFFFFF">IR 27</text>
+    <rect x="823.28" y="379" width="33.44" height="18" rx="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.4"/><text x="840" y="391.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFFFFF">IR 70</text>
+    <rect x="1013.82" y="247" width="36.37" height="18" rx="3.5" fill="#EB0000" stroke="#FFFFFF" stroke-width="1.4"/><text x="1032" y="259.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFFFFF">IC 1/5</text>
+    <rect x="1016" y="355" width="32" height="18" rx="3.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.4"/><text x="1032" y="367.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFFFFF">IC 3</text>
+  </g>
+  <g id="layer-labels">
+    <rect x="108" y="490" width="72" height="36" rx="6" fill="#111827" stroke="#EB0000" stroke-width="2.2"/><text x="144" y="506" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Genève</text><text class="tt-min" x="144" y="520" text-anchor="middle" font-size="8.6" font-weight="700" fill="#FDE047">Knoten :00 / :30</text>
+    <rect x="298.6" y="442" width="74.8" height="36" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/><text x="336" y="458" text-anchor="middle" font-size="11.2" font-weight="800" fill="#111827">Lausanne</text><text class="tt-min" x="336" y="472" text-anchor="middle" font-size="8.6" font-weight="700" fill="#EB0000">Knoten :15 / :45</text>
+    <rect x="492" y="370" width="72" height="36" rx="6" fill="#111827" stroke="#EB0000" stroke-width="2.2"/><text x="528" y="386" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Bern</text><text class="tt-min" x="528" y="400" text-anchor="middle" font-size="8.6" font-weight="700" fill="#FDE047">Knoten :00 / :30</text>
+    <rect x="488.25" y="154" width="79.51" height="36" rx="6" fill="#111827" stroke="#EB0000" stroke-width="2.2"/><text x="528" y="170" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Basel SBB</text><text class="tt-min" x="528" y="184" text-anchor="middle" font-size="8.6" font-weight="700" fill="#FDE047">Knoten :00 / :30</text>
+    <rect x="648" y="274" width="72" height="36" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/><text x="684" y="290" text-anchor="middle" font-size="11.2" font-weight="800" fill="#111827">Olten</text><text class="tt-min" x="684" y="304" text-anchor="middle" font-size="8.6" font-weight="700" fill="#EB0000">Knoten :00 / :30</text>
+    <rect x="732" y="466" width="72" height="36" rx="6" fill="#111827" stroke="#EB0000" stroke-width="2.2"/><text x="768" y="482" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Luzern</text><text class="tt-min" x="768" y="496" text-anchor="middle" font-size="8.6" font-weight="700" fill="#FDE047">Knoten :00 / :30</text>
+    <rect x="872.78" y="274" width="78.45" height="36" rx="6" fill="#111827" stroke="#EB0000" stroke-width="2.2"/><text x="912" y="290" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">Zürich HB</text><text class="tt-min" x="912" y="304" text-anchor="middle" font-size="8.6" font-weight="700" fill="#FDE047">Knoten :00 / :30</text>
+    <rect x="1113.13" y="202" width="77.74" height="36" rx="6" fill="#111827" stroke="#EB0000" stroke-width="2.2"/><text x="1152" y="218" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">St. Gallen</text><text class="tt-min" x="1152" y="232" text-anchor="middle" font-size="8.6" font-weight="700" fill="#FDE047">Knoten :00 / :30</text>
+    <rect x="1116" y="418" width="72" height="36" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/><text x="1152" y="434" text-anchor="middle" font-size="11.2" font-weight="800" fill="#111827">Chur</text><text class="tt-min" x="1152" y="448" text-anchor="middle" font-size="8.6" font-weight="700" fill="#EB0000">Knoten :00 / :30</text>
+  </g>
+  <g id="layer-annotations">
+    <text x="240" y="502" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">36m</text>
+    <rect x="187.43" y="498.73" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="200.43" y="508.43" text-anchor="middle" font-size="8.8" font-weight="900" fill="#EB0000">:12</text>
+    <rect x="182.09" y="477.39" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="195.09" y="487.09" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:48</text>
+    <rect x="271.91" y="477.61" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="284.91" y="487.31" text-anchor="middle" font-size="8.8" font-weight="900" fill="#EB0000">:15</text>
+    <rect x="266.57" y="456.27" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="279.57" y="465.97" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:45</text>
+    <text x="432" y="442" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">66m</text>
+    <rect x="380.62" y="443.64" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="393.62" y="453.34" text-anchor="middle" font-size="8.8" font-weight="900" fill="#EB0000">:20</text>
+    <rect x="372.9" y="423.04" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="385.9" y="432.74" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:40</text>
+    <rect x="465.1" y="411.96" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="478.1" y="421.66" text-anchor="middle" font-size="8.8" font-weight="900" fill="#EB0000">:34</text>
+    <rect x="457.38" y="391.36" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="470.38" y="401.06" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:26</text>
+    <text x="606" y="358" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">26m</text>
+    <rect x="564.45" y="363.99" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="577.45" y="373.69" text-anchor="middle" font-size="8.8" font-weight="900" fill="#EB0000">:02</text>
+    <rect x="552.91" y="345.25" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="565.91" y="354.95" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:58</text>
+    <rect x="633.09" y="321.75" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="646.09" y="331.45" text-anchor="middle" font-size="8.8" font-weight="900" fill="#EB0000">:32</text>
+    <rect x="621.55" y="303.01" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="634.55" y="312.71" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:28</text>
+    <text x="606" y="250" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">26m</text>
+    <rect x="551.97" y="207.82" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="564.97" y="217.52" text-anchor="middle" font-size="8.8" font-weight="900" fill="#005CA9">:28</text>
+    <rect x="565.39" y="190.38" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="578.39" y="200.08" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:32</text>
+    <rect x="620.61" y="260.62" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="633.61" y="270.32" text-anchor="middle" font-size="8.8" font-weight="900" fill="#005CA9">:04</text>
+    <rect x="634.03" y="243.18" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="647.03" y="252.88" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:56</text>
+    <text x="720" y="250" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">53m</text>
+    <rect x="570.9" y="194.49" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="583.9" y="204.19" text-anchor="middle" font-size="8.8" font-weight="900" fill="#0F766E">:07</text>
+    <rect x="577.46" y="173.49" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="590.46" y="183.19" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:53</text>
+    <rect x="836.54" y="277.51" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="849.54" y="287.21" text-anchor="middle" font-size="8.8" font-weight="900" fill="#0F766E">:00</text>
+    <rect x="843.1" y="256.51" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="856.1" y="266.21" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:00</text>
+    <text x="798" y="310" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">30m</text>
+    <rect x="733" y="296.5" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="746" y="306.2" text-anchor="middle" font-size="8.8" font-weight="900" fill="#EB0000">:30</text>
+    <rect x="733" y="274.5" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="746" y="284.2" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:30</text>
+    <rect x="837" y="296.5" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="850" y="306.2" text-anchor="middle" font-size="8.8" font-weight="900" fill="#EB0000">:02</text>
+    <rect x="837" y="274.5" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="850" y="284.2" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:58</text>
+    <text x="726" y="406" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">40m</text>
+    <rect x="684.44" y="343.67" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="697.44" y="353.37" text-anchor="middle" font-size="8.8" font-weight="900" fill="#2563EB">:05</text>
+    <rect x="704.6" y="334.85" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="717.6" y="344.55" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:55</text>
+    <rect x="721.4" y="428.15" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="734.4" y="437.85" text-anchor="middle" font-size="8.8" font-weight="900" fill="#2563EB">:18</text>
+    <rect x="741.56" y="419.33" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="754.56" y="429.03" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:42</text>
+    <text x="840" y="406" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">41m</text>
+    <rect x="801" y="434.5" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="814" y="444.2" text-anchor="middle" font-size="8.8" font-weight="900" fill="#D97706">:09</text>
+    <rect x="783.4" y="421.3" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="796.4" y="431" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:51</text>
+    <rect x="870.6" y="341.7" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="883.6" y="351.4" text-anchor="middle" font-size="8.8" font-weight="900" fill="#D97706">:10</text>
+    <rect x="853" y="328.5" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="866" y="338.2" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:50</text>
+    <text x="1032" y="274" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">61m</text>
+    <rect x="961.55" y="278.22" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="974.55" y="287.92" text-anchor="middle" font-size="8.8" font-weight="900" fill="#EB0000">:02</text>
+    <rect x="955.22" y="257.15" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="968.22" y="266.85" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:58</text>
+    <rect x="1082.78" y="241.85" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="1095.78" y="251.55" text-anchor="middle" font-size="8.8" font-weight="900" fill="#EB0000">:58</text>
+    <rect x="1076.45" y="220.78" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="1089.45" y="230.48" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:02</text>
+    <text x="1032" y="382" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">75m</text>
+    <rect x="946.51" y="326.83" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="959.51" y="336.53" text-anchor="middle" font-size="8.8" font-weight="900" fill="#0F766E">:07</text>
+    <rect x="957.82" y="307.97" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="970.82" y="317.67" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:53</text>
+    <rect x="1080.18" y="407.03" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="1093.18" y="416.73" text-anchor="middle" font-size="8.8" font-weight="900" fill="#0F766E">:40</text>
+    <rect x="1091.49" y="388.17" width="26" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/><text class="tt-min" x="1104.49" y="397.87" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">:20</text>
+  </g>
+  <g id="layer-legend">
+    <line x1="24" y1="586" x2="1272" y2="586" stroke="#E2E8F0" stroke-width="1"/><text x="32" y="600" font-size="9.4" font-weight="700" fill="#111827">Clockface Key:  Bold colored minute = Departure (:02)  ·  Muted grey minute = Arrival (:58)  ·  Line thickness = Frequency (1 / 2 / 4 tph)</text>
+    <text x="32" y="618" font-size="8.6" fill="#475569">Symmetry minute :00 / :30 (Knotenbahnhof): trains arrive at :53–:58 and depart at :02–:07 for guaranteed 6-minute connections.</text>
+    <text x="32" y="633" font-size="8.6" fill="#475569">Line thickness indicates hourly frequency: thin = 1 tph · medium = 2 tph · thick = 4 tph.</text>
+  </g>
+</svg>

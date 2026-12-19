@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1132 676" width="1132" height="676">
+  <title>Railway Timetable</title>
+  <defs>
+    <style>
+      svg { font-family: 'Inter', 'DIN Alternate', 'Bahnschrift', 'Helvetica Neue', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Yu Gothic', Arial, sans-serif; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+      .tt-min { font-family: 'DIN Condensed', 'DIN Alternate', 'Bahnschrift', 'Roboto Condensed', 'Arial Narrow', 'Inter', 'Helvetica Neue', 'Hiragino Sans', sans-serif; font-variant-numeric: tabular-nums; }
+      .tt-cell { cursor: pointer; transition: opacity 0.14s ease; }
+      .tt-train-col, .tt-dia-line { cursor: pointer; transition: opacity 0.14s ease; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1132" height="676" fill="#0F172A"/>
+  <g id="layer-cells">
+    <rect x="0" y="0" width="1132" height="676" fill="#0F172A"/>
+    <rect x="0" y="0" width="1132" height="104" fill="#1E293B"/>
+    <rect x="0" y="100" width="1132" height="4" fill="#F59E0B"/>
+    <rect x="34" y="18" width="136" height="26" fill="#F59E0B" rx="4"/>
+    <text x="102" y="35" font-size="11" font-weight="800" fill="#0F172A" text-anchor="middle">終電案内 · LAST TRAIN</text>
+    <text x="182" y="37" font-size="22" font-weight="800" fill="#FFFFFF">新宿駅 最終電車接続案内図</text>
+    <text x="34" y="68" font-size="12.5" font-weight="500" fill="#94A3B8">Latest departures from Shinjuku Station to reach major suburban stations</text>
+    <text x="1098" y="34" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="end">JR東日本 / JR East</text>
+    <text x="1098" y="56" font-size="12" font-weight="700" fill="#F59E0B" text-anchor="end">平日 / Weekdays</text>
+    <text x="1098" y="76" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="end">改正 2026.03.14</text>
+    <rect x="34" y="122" width="1064" height="54" fill="#1E293B" rx="8" stroke="#334155" stroke-width="1.2"/>
+    <rect x="50" y="133" width="56" height="32" fill="#F59E0B" rx="6"/>
+    <text x="78" y="154" font-size="13" font-weight="800" fill="#0F172A" text-anchor="middle">SJK</text>
+    <text x="118" y="148" font-size="16.5" font-weight="800" fill="#F8FAFC">当駅発：新宿駅</text>
+    <text x="118" y="165" font-size="11" font-weight="500" fill="#94A3B8">Departing from Shinjuku Station</text>
+    <text x="1082" y="153" font-size="10.5" font-weight="600" fill="#FCD34D" text-anchor="end">表示時刻はすべて当駅の発車時刻です / All times are departures from this station</text>
+    <rect x="34" y="198" width="340" height="334" fill="#162033" rx="10" stroke="#334155" stroke-width="1.1"/>
+    <rect x="34" y="198" width="340" height="6" fill="#F15A22" rx="3"/>
+    <rect x="48" y="213" width="34" height="24" fill="#F15A22" rx="5"/>
+    <text x="65" y="229" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">JC</text>
+    <text x="90" y="225" font-size="14" font-weight="800" fill="#F8FAFC">中央線（下り・高尾方面）</text>
+    <text x="90" y="242" font-size="10" font-weight="500" fill="#94A3B8">Chuo Line Westbound</text>
+    <line x1="46" y1="254" x2="362" y2="254" stroke="#334155" stroke-width="0.9"/>
+    <line x1="62" y1="280" x2="62" y2="488" stroke="#F15A22" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="62" cy="280" r="6" fill="#FFFFFF" stroke="#F15A22" stroke-width="2.5"/>
+    <text x="82" y="276" font-size="13.5" font-weight="700" fill="#F8FAFC">吉祥寺</text>
+    <text x="82" y="293" font-size="9.5" font-weight="500" fill="#94A3B8">Kichijoji · 着0:53</text>
+    <rect x="288" y="263" width="72" height="26" fill="#2563EB" rx="5"/>
+    <text x="324" y="281" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle" class="tt-min">0:37</text>
+    <text x="324" y="300.5" font-size="8.8" font-weight="600" fill="#94A3B8" text-anchor="middle">各停 武蔵小金井行</text>
+    <line x1="80" y1="306" x2="362" y2="306" stroke="#1E293B" stroke-width="0.8"/>
+    <circle cx="62" cy="332" r="6" fill="#FFFFFF" stroke="#F15A22" stroke-width="2.5"/>
+    <text x="82" y="328" font-size="13.5" font-weight="700" fill="#F8FAFC">立川</text>
+    <text x="82" y="345" font-size="9.5" font-weight="500" fill="#94A3B8">Tachikawa · 着1:04</text>
+    <rect x="288" y="315" width="72" height="26" fill="#2563EB" rx="5"/>
+    <text x="324" y="333" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle" class="tt-min">0:25</text>
+    <text x="324" y="352.5" font-size="8.8" font-weight="600" fill="#94A3B8" text-anchor="middle">各停 高尾行</text>
+    <line x1="80" y1="358" x2="362" y2="358" stroke="#1E293B" stroke-width="0.8"/>
+    <circle cx="62" cy="384" r="6" fill="#FFFFFF" stroke="#F15A22" stroke-width="2.5"/>
+    <text x="82" y="380" font-size="13.5" font-weight="700" fill="#F8FAFC">八王子</text>
+    <text x="82" y="397" font-size="9.5" font-weight="500" fill="#94A3B8">Hachioji · 着1:15</text>
+    <rect x="288" y="367" width="72" height="26" fill="#2563EB" rx="5"/>
+    <text x="324" y="385" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle" class="tt-min">0:25</text>
+    <text x="324" y="404.5" font-size="8.8" font-weight="600" fill="#94A3B8" text-anchor="middle">各停 高尾行</text>
+    <line x1="80" y1="410" x2="362" y2="410" stroke="#1E293B" stroke-width="0.8"/>
+    <circle cx="62" cy="436" r="6" fill="#FFFFFF" stroke="#F15A22" stroke-width="2.5"/>
+    <text x="82" y="432" font-size="13.5" font-weight="700" fill="#F8FAFC">高尾</text>
+    <text x="82" y="449" font-size="9.5" font-weight="500" fill="#94A3B8">Takao · 着1:22</text>
+    <rect x="288" y="419" width="72" height="26" fill="#2563EB" rx="5"/>
+    <text x="324" y="437" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle" class="tt-min">0:25</text>
+    <text x="324" y="456.5" font-size="8.8" font-weight="600" fill="#94A3B8" text-anchor="middle">各停 高尾行</text>
+    <line x1="80" y1="462" x2="362" y2="462" stroke="#1E293B" stroke-width="0.8"/>
+    <circle cx="62" cy="488" r="7" fill="#0F172A" stroke="#F59E0B" stroke-width="2.5"/>
+    <circle cx="62" cy="488" r="2.5" fill="#F59E0B"/>
+    <text x="82" y="484" font-size="13.5" font-weight="700" fill="#F8FAFC">大月</text>
+    <text x="82" y="501" font-size="9.5" font-weight="500" fill="#94A3B8">Otsuki · 乗換:高尾 · 着0:58</text>
+    <rect x="288" y="471" width="72" height="26" fill="#F59E0B" rx="5"/>
+    <text x="324" y="489" font-size="14" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">23:45</text>
+    <text x="324" y="508.5" font-size="8.8" font-weight="600" fill="#94A3B8" text-anchor="middle">快速＋普通</text>
+    <rect x="396" y="198" width="340" height="334" fill="#162033" rx="10" stroke="#334155" stroke-width="1.1"/>
+    <rect x="396" y="198" width="340" height="6" fill="#00AC9A" rx="3"/>
+    <rect x="410" y="213" width="34" height="24" fill="#00AC9A" rx="5"/>
+    <text x="427" y="229" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">JA</text>
+    <text x="452" y="225" font-size="14" font-weight="800" fill="#F8FAFC">埼京・湘南新宿（北行）</text>
+    <text x="452" y="242" font-size="10" font-weight="500" fill="#94A3B8">Saikyo / Shonan-Shinjuku North</text>
+    <line x1="408" y1="254" x2="724" y2="254" stroke="#334155" stroke-width="0.9"/>
+    <line x1="424" y1="280" x2="424" y2="488" stroke="#00AC9A" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="424" cy="280" r="6" fill="#FFFFFF" stroke="#00AC9A" stroke-width="2.5"/>
+    <text x="444" y="276" font-size="13.5" font-weight="700" fill="#F8FAFC">赤羽</text>
+    <text x="444" y="293" font-size="9.5" font-weight="500" fill="#94A3B8">Akabane · 着0:48</text>
+    <rect x="650" y="263" width="72" height="26" fill="#2563EB" rx="5"/>
+    <text x="686" y="281" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle" class="tt-min">0:34</text>
+    <text x="686" y="300.5" font-size="8.8" font-weight="600" fill="#94A3B8" text-anchor="middle">各停 赤羽行</text>
+    <line x1="442" y1="306" x2="724" y2="306" stroke="#1E293B" stroke-width="0.8"/>
+    <circle cx="424" cy="332" r="6" fill="#FFFFFF" stroke="#00AC9A" stroke-width="2.5"/>
+    <text x="444" y="328" font-size="13.5" font-weight="700" fill="#F8FAFC">武蔵浦和</text>
+    <text x="444" y="345" font-size="9.5" font-weight="500" fill="#94A3B8">Musashi-Urawa · 着0:45</text>
+    <rect x="650" y="315" width="72" height="26" fill="#2563EB" rx="5"/>
+    <text x="686" y="333" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle" class="tt-min">0:19</text>
+    <text x="686" y="352.5" font-size="8.8" font-weight="600" fill="#94A3B8" text-anchor="middle">各停 大宮行</text>
+    <line x1="442" y1="358" x2="724" y2="358" stroke="#1E293B" stroke-width="0.8"/>
+    <circle cx="424" cy="384" r="6" fill="#FFFFFF" stroke="#00AC9A" stroke-width="2.5"/>
+    <text x="444" y="380" font-size="13.5" font-weight="700" fill="#F8FAFC">大宮</text>
+    <text x="444" y="397" font-size="9.5" font-weight="500" fill="#94A3B8">Omiya · 着0:57</text>
+    <rect x="650" y="367" width="72" height="26" fill="#2563EB" rx="5"/>
+    <text x="686" y="385" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle" class="tt-min">0:19</text>
+    <text x="686" y="404.5" font-size="8.8" font-weight="600" fill="#94A3B8" text-anchor="middle">各停 大宮行</text>
+    <line x1="442" y1="410" x2="724" y2="410" stroke="#1E293B" stroke-width="0.8"/>
+    <circle cx="424" cy="436" r="7" fill="#0F172A" stroke="#F59E0B" stroke-width="2.5"/>
+    <circle cx="424" cy="436" r="2.5" fill="#F59E0B"/>
+    <text x="444" y="432" font-size="13.5" font-weight="700" fill="#F8FAFC">川越</text>
+    <text x="444" y="449" font-size="9.5" font-weight="500" fill="#94A3B8">Kawagoe · 乗換:大宮 · 着0:48</text>
+    <rect x="650" y="419" width="72" height="26" fill="#F59E0B" rx="5"/>
+    <text x="686" y="437" font-size="14" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">23:48</text>
+    <text x="686" y="456.5" font-size="8.8" font-weight="600" fill="#94A3B8" text-anchor="middle">埼京・川越線</text>
+    <line x1="442" y1="462" x2="724" y2="462" stroke="#1E293B" stroke-width="0.8"/>
+    <circle cx="424" cy="488" r="7" fill="#0F172A" stroke="#F59E0B" stroke-width="2.5"/>
+    <circle cx="424" cy="488" r="2.5" fill="#F59E0B"/>
+    <text x="444" y="484" font-size="13.5" font-weight="700" fill="#F8FAFC">高崎</text>
+    <text x="444" y="501" font-size="9.5" font-weight="500" fill="#94A3B8">Takasaki · 乗換:大宮 · 着0:49</text>
+    <rect x="650" y="471" width="72" height="26" fill="#F59E0B" rx="5"/>
+    <text x="686" y="489" font-size="14" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">23:02</text>
+    <text x="686" y="508.5" font-size="8.8" font-weight="600" fill="#94A3B8" text-anchor="middle">高崎線最終</text>
+    <rect x="758" y="198" width="340" height="334" fill="#162033" rx="10" stroke="#334155" stroke-width="1.1"/>
+    <rect x="758" y="198" width="340" height="6" fill="#E21F26" rx="3"/>
+    <rect x="772" y="213" width="34" height="24" fill="#E21F26" rx="5"/>
+    <text x="789" y="229" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">JS</text>
+    <text x="814" y="225" font-size="14" font-weight="800" fill="#F8FAFC">湘南新宿・横須賀（南行）</text>
+    <text x="814" y="242" font-size="10" font-weight="500" fill="#94A3B8">Shonan-Shinjuku Southbound</text>
+    <line x1="770" y1="254" x2="1086" y2="254" stroke="#334155" stroke-width="0.9"/>
+    <line x1="786" y1="280" x2="786" y2="488" stroke="#E21F26" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="786" cy="280" r="6" fill="#FFFFFF" stroke="#E21F26" stroke-width="2.5"/>
+    <text x="806" y="276" font-size="13.5" font-weight="700" fill="#F8FAFC">渋谷・恵比寿</text>
+    <text x="806" y="293" font-size="9.5" font-weight="500" fill="#94A3B8">Shibuya / Ebisu · 着0:47</text>
+    <rect x="1012" y="263" width="72" height="26" fill="#2563EB" rx="5"/>
+    <text x="1048" y="281" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle" class="tt-min">0:41</text>
+    <text x="1048" y="300.5" font-size="8.8" font-weight="600" fill="#94A3B8" text-anchor="middle">山手線 内回り</text>
+    <line x1="804" y1="306" x2="1086" y2="306" stroke="#1E293B" stroke-width="0.8"/>
+    <circle cx="786" cy="332" r="6" fill="#FFFFFF" stroke="#E21F26" stroke-width="2.5"/>
+    <text x="806" y="328" font-size="13.5" font-weight="700" fill="#F8FAFC">横浜</text>
+    <text x="806" y="345" font-size="9.5" font-weight="500" fill="#94A3B8">Yokohama · 着0:39</text>
+    <rect x="1012" y="315" width="72" height="26" fill="#2563EB" rx="5"/>
+    <text x="1048" y="333" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle" class="tt-min">0:03</text>
+    <text x="1048" y="352.5" font-size="8.8" font-weight="600" fill="#94A3B8" text-anchor="middle">普通 小田原行</text>
+    <line x1="804" y1="358" x2="1086" y2="358" stroke="#1E293B" stroke-width="0.8"/>
+    <circle cx="786" cy="384" r="6" fill="#FFFFFF" stroke="#E21F26" stroke-width="2.5"/>
+    <text x="806" y="380" font-size="13.5" font-weight="700" fill="#F8FAFC">大船</text>
+    <text x="806" y="397" font-size="9.5" font-weight="500" fill="#94A3B8">Ofuna · 着0:56</text>
+    <rect x="1012" y="367" width="72" height="26" fill="#2563EB" rx="5"/>
+    <text x="1048" y="385" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle" class="tt-min">0:03</text>
+    <text x="1048" y="404.5" font-size="8.8" font-weight="600" fill="#94A3B8" text-anchor="middle">普通 小田原行</text>
+    <line x1="804" y1="410" x2="1086" y2="410" stroke="#1E293B" stroke-width="0.8"/>
+    <circle cx="786" cy="436" r="7" fill="#0F172A" stroke="#F59E0B" stroke-width="2.5"/>
+    <circle cx="786" cy="436" r="2.5" fill="#F59E0B"/>
+    <text x="806" y="432" font-size="13.5" font-weight="700" fill="#F8FAFC">逗子</text>
+    <text x="806" y="449" font-size="9.5" font-weight="500" fill="#94A3B8">Zushi · 乗換:大船 · 着0:38</text>
+    <rect x="1012" y="419" width="72" height="26" fill="#F59E0B" rx="5"/>
+    <text x="1048" y="437" font-size="14" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">23:39</text>
+    <text x="1048" y="456.5" font-size="8.8" font-weight="600" fill="#94A3B8" text-anchor="middle">横須賀線乗換</text>
+    <line x1="804" y1="462" x2="1086" y2="462" stroke="#1E293B" stroke-width="0.8"/>
+    <circle cx="786" cy="488" r="6" fill="#FFFFFF" stroke="#E21F26" stroke-width="2.5"/>
+    <text x="806" y="484" font-size="13.5" font-weight="700" fill="#F8FAFC">小田原</text>
+    <text x="806" y="501" font-size="9.5" font-weight="500" fill="#94A3B8">Odawara · 着0:45</text>
+    <rect x="1012" y="471" width="72" height="26" fill="#2563EB" rx="5"/>
+    <text x="1048" y="489" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle" class="tt-min">23:31</text>
+    <text x="1048" y="508.5" font-size="8.8" font-weight="600" fill="#94A3B8" text-anchor="middle">普通 小田原行</text>
+    <rect x="34" y="552" width="1064" height="46" fill="#1E293B" rx="6" stroke="#334155" stroke-width="0.9"/>
+    <circle cx="52" cy="575" r="5.5" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2.2"/>
+    <rect x="66" y="566" width="44" height="18" fill="#2563EB" rx="4"/>
+    <text x="88" y="578.5" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle" class="tt-min">0:12</text>
+    <text x="118" y="579" font-size="11" font-weight="600" fill="#F8FAFC">直通最終 / Direct Last Train</text>
+    <circle cx="307" cy="575" r="6" fill="#0F172A" stroke="#F59E0B" stroke-width="2.2"/>
+    <circle cx="307" cy="575" r="2.2" fill="#F59E0B"/>
+    <rect x="321" y="566" width="44" height="18" fill="#F59E0B" rx="4"/>
+    <text x="343" y="578.5" font-size="10" font-weight="800" fill="#0F172A" text-anchor="middle" class="tt-min">23:48</text>
+    <text x="373" y="579" font-size="11" font-weight="600" fill="#F8FAFC">乗換接続最終 / Last Train with Transfer</text>
+    <text x="34" y="618" font-size="10" font-weight="500" fill="#94A3B8">※ 表示時刻はすべて新宿駅の発車時刻です。乗換が必要な駅は標準乗換時間を含みます。</text>
+    <text x="34" y="636" font-size="10" font-weight="500" fill="#94A3B8">※ ダイヤ乱れ時は最終接続を行わない場合があります / Connections are not guaranteed during service disruptions.</text>
+  </g>
+</svg>

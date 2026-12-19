@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "title": "東京駅 東海道線（下り）発車標",
+    "subtitle": "Tokaido Line Southbound · Yokohama / Odawara / Atami",
+    "operator": "JR東日本 · Tokyo Station",
+    "clock": "18:24"
+  },
+  "station": {
+    "name": "東京駅",
+    "line_color": "#F68B1E",
+    "direction": "横浜・小田原・熱海方面"
+  },
+  "style": {
+    "preset": "jr_led_board"
+  },
+  "layout": {
+    "type": "departure_board",
+    "board_style": "jr_led"
+  },
+  "departures": [
+    {
+      "order": "先発",
+      "train_type": "普通",
+      "train_type_en": "Local",
+      "color": "#F68B1E",
+      "time": "18:27",
+      "destination": "小田原",
+      "destination_en": "Odawara",
+      "platform": "9",
+      "formation": "15両 · グリーン車 4・5号車",
+      "status": "まもなく発車 / Boarding"
+    },
+    {
+      "order": "次発",
+      "train_type": "特急 湘南5号",
+      "train_type_en": "Ltd. Exp. Shonan",
+      "color": "#DC2626",
+      "time": "18:30",
+      "destination": "小田原",
+      "destination_en": "Odawara (All Reserved)",
+      "platform": "10",
+      "formation": "9両 · 全車指定席",
+      "status": "当駅始発 / Originates here"
+    },
+    {
+      "order": "次々発",
+      "train_type": "普通",
+      "train_type_en": "Local",
+      "color": "#F68B1E",
+      "time": "18:36",
+      "destination": "熱海",
+      "destination_en": "Atami",
+      "platform": "9",
+      "formation": "15両 · 1–10号車 熱海行",
+      "status": "定刻 / On Time"
+    },
+    {
+      "order": "4番",
+      "train_type": "快速 アクティー",
+      "train_type_en": "Rapid Acty",
+      "color": "#0284C7",
+      "time": "18:45",
+      "destination": "小田原",
+      "destination_en": "Odawara",
+      "platform": "10",
+      "formation": "15両 · グリーン車 4・5号車",
+      "status": "定刻 / On Time"
+    },
+    {
+      "order": "5番",
+      "train_type": "普通",
+      "train_type_en": "Local",
+      "color": "#F68B1E",
+      "time": "18:52",
+      "destination": "平塚",
+      "destination_en": "Hiratsuka",
+      "platform": "9",
+      "formation": "10両 · グリーン車 4・5号車",
+      "status": "+2分遅れ / Delayed 2m"
+    }
+  ],
+  "stops_marquee": "▶ 先発 18:27 普通 小田原行 停車駅：新橋・品川・川崎・横浜・戸塚・大船・藤沢・辻堂・茅ケ崎・平塚・大磯・二宮・国府津・鴨宮・小田原"
+}
