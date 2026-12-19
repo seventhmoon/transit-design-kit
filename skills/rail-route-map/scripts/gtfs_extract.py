@@ -15,15 +15,46 @@ import collections
 import csv
 import io
 import json
+import math
+import re
 import sys
 import zipfile
 from pathlib import Path
-from typing import Any, Counter, Dict, Iterable, List, Optional, Set, Tuple
+from typing import Any, Counter, Dict, Iterator, List, Optional, Set, Tuple
+
+HEX6_RE = re.compile(r"^[0-9a-fA-F]{6}$")
+HEX3_RE = re.compile(r"^[0-9a-fA-F]{3}$")
+MAX_GTFS_TABLE_BYTES = 256 * 1024 * 1024  # 256 MiB per table anti-zip-bomb limit
+
+
+def _safe_hex_color(raw: str, fallback: str = "#0072BC") -> str:
+    s = (raw or "").strip().lstrip("#")
+    if HEX6_RE.match(s) or HEX3_RE.match(s):
+        return f"#{s.upper()}"
+    return fallback
+
+
+def _safe_int(raw: Optional[str], default: int = 0) -> int:
+    try:
+        return int((raw or "").strip())
+    except (ValueError, TypeError):
+        return default
+
+
+def _safe_float(raw: Optional[str]) -> Optional[float]:
+    if not raw or not raw.strip():
+        return None
+    try:
+        val = float(raw.strip())
+        return val if math.isfinite(val) else None
+    except (ValueError, TypeError):
+        return None
 
 
 class GtfsSource:
-    def __init__(self, path: Path) -> None:
+    def __init__(self, path: Path, max_table_bytes: int = MAX_GTFS_TABLE_BYTES) -> None:
         self.path = path
+        self.max_table_bytes = max_table_bytes
         self.is_zip = path.is_file() and zipfile.is_zipfile(path)
         self._zf = zipfile.ZipFile(path, "r") if self.is_zip else None
 
@@ -31,23 +62,53 @@ class GtfsSource:
         if self._zf:
             self._zf.close()
 
+    def _find_zip_member(self, filename: str) -> Optional[zipfile.ZipInfo]:
+        if not self._zf:
+            return None
+        for info in self._zf.infolist():
+            name = info.filename
+            # Reject directory traversal entries
+            if ".." in Path(name).parts:
+                continue
+            if name == filename or name.endswith(f"/{filename}"):
+                if info.file_size > self.max_table_bytes:
+                    raise ValueError(
+                        f"GTFS archive member '{name}' uncompressed size ({info.file_size} bytes) "
+                        f"exceeds safety limit ({self.max_table_bytes} bytes)."
+                    )
+                return info
+        return None
+
     def has_table(self, filename: str) -> bool:
         if self._zf:
-            return any(n == filename or n.endswith(f"/{filename}") for n in self._zf.namelist())
+            return self._find_zip_member(filename) is not None
         return (self.path / filename).is_file()
 
-    def read_rows(self, filename: str) -> Iterable[Dict[str, str]]:
+    def read_rows(self, filename: str) -> Iterator[Dict[str, str]]:
         if self._zf:
-            match = next((n for n in self._zf.namelist() if n == filename or n.endswith(f"/{filename}")), None)
-            if not match:
-                return []
-            raw = self._zf.open(match, "r")
-            text_stream = io.TextIOWrapper(raw, encoding="utf-8-sig", errors="replace")
-            return csv.DictReader(text_stream)
-        target = self.path / filename
+            info = self._find_zip_member(filename)
+            if not info:
+                return
+            with self._zf.open(info, "r") as raw:
+                with io.TextIOWrapper(raw, encoding="utf-8-sig", errors="replace") as text_stream:
+                    reader = csv.DictReader(text_stream)
+                    bytes_seen = 0
+                    for row in reader:
+                        bytes_seen += sum(len(v or "") for v in row.values())
+                        if bytes_seen > self.max_table_bytes:
+                            raise ValueError(f"GTFS table '{filename}' exceeded byte safety cap while streaming.")
+                        yield row
+            return
+
+        target = (self.path / filename).resolve()
         if not target.is_file():
-            return []
-        return csv.DictReader(target.open("r", encoding="utf-8-sig", errors="replace"))
+            return
+        if self.path.resolve() not in target.parents:
+            raise ValueError(f"Refusing to read path outside GTFS directory: {target}")
+        if target.stat().st_size > self.max_table_bytes:
+            raise ValueError(f"GTFS file '{filename}' exceeds {self.max_table_bytes} byte safety limit.")
+        with target.open("r", encoding="utf-8-sig", errors="replace") as fh:
+            yield from csv.DictReader(fh)
 
 
 def _slug(text: str) -> str:
@@ -73,14 +134,11 @@ def inspect_gtfs(
             long_n = row.get("route_long_name", "").strip()
             hay = f"{rid} {short} {long_n}".lower()
             if not q or q in hay:
-                color = row.get("route_color", "").strip()
-                if color and not color.startswith("#"):
-                    color = f"#{color}"
                 routes[rid] = {
                     "route_id": rid,
                     "short_name": short,
                     "long_name": long_n,
-                    "color": color or "#0072BC",
+                    "color": _safe_hex_color(row.get("route_color", "")),
                     "type": row.get("route_type", ""),
                 }
 
@@ -108,7 +166,7 @@ def inspect_gtfs(
                 continue
             if row.get("pickup_type", "0") == "1" and row.get("drop_off_type", "0") == "1":
                 continue
-            seq = int(row.get("stop_sequence", "0") or 0)
+            seq = _safe_int(row.get("stop_sequence"), 0)
             sid = row.get("stop_id", "").strip()
             trip_stops[tid].append((seq, sid))
             needed_stops.add(sid)
@@ -176,8 +234,8 @@ def inspect_gtfs(
                     "id": _slug(st.get("stop_name", sid)) + "_" + _slug(sid)[-4:],
                     "name": st.get("stop_name", sid),
                     "code": st.get("stop_code", ""),
-                    "lat": float(st["stop_lat"]) if st.get("stop_lat") else None,
-                    "lon": float(st["stop_lon"]) if st.get("stop_lon") else None,
+                    "lat": _safe_float(st.get("stop_lat")),
+                    "lon": _safe_float(st.get("stop_lon")),
                 }
             )
 
@@ -199,18 +257,59 @@ def main() -> int:
     parser.add_argument("--max-patterns", type=int, default=8, help="Max distinct stopping patterns to return")
     parser.add_argument("--min-trips", type=int, default=3, help="Minimum trip count for a pattern")
     parser.add_argument("--json-out", type=Path, help="Write extracted summary JSON to file")
+    parser.add_argument("--emit-spec", type=Path, help="Write a starter .route-map.json specification file")
     args = parser.parse_args()
 
     if not args.gtfs.exists():
         print(f"ERROR: GTFS path not found: {args.gtfs}", file=sys.stderr)
         return 1
 
-    result = inspect_gtfs(args.gtfs, args.route, args.max_patterns, args.min_trips)
+    try:
+        result = inspect_gtfs(args.gtfs, args.route, args.max_patterns, args.min_trips)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+
+    if args.emit_spec:
+        gtfs_id_to_slug = {s["gtfs_stop_id"]: s["id"] for s in result.get("stations", [])}
+        stations_spec = [
+            {
+                "id": s["id"],
+                "name": s["name"],
+                **({"code": s["code"]} if s.get("code") else {}),
+                **({"lat": s["lat"], "lon": s["lon"]} if s.get("lat") is not None and s.get("lon") is not None else {}),
+            }
+            for s in result.get("stations", [])
+        ]
+        services_spec = [
+            {
+                "id": pat["pattern_id"],
+                "name": pat["headsign"],
+                "sublabel": pat["route_name"],
+                "color": pat["color"],
+                "stops": [gtfs_id_to_slug[sid] for sid in pat["stops"] if sid in gtfs_id_to_slug],
+            }
+            for pat in result.get("stopping_patterns", [])
+        ]
+        spec_skeleton = {
+            "meta": {
+                "title": f"{args.route or 'GTFS'} Route Map",
+                "subtitle": "Extracted from GTFS feed",
+            },
+            "style": {"preset": "nankai"},
+            "layout": {"type": "vertical_corridor"},
+            "stations": stations_spec,
+            "services": services_spec,
+        }
+        args.emit_spec.parent.mkdir(parents=True, exist_ok=True)
+        args.emit_spec.write_text(json.dumps(spec_skeleton, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"Wrote starter spec -> {args.emit_spec}")
+
     if args.json_out:
         args.json_out.parent.mkdir(parents=True, exist_ok=True)
         args.json_out.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"Wrote GTFS summary -> {args.json_out}")
-    else:
+    elif not args.emit_spec:
         print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 

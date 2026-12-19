@@ -7,6 +7,7 @@ from typing import Any, Dict, List
 
 from .render_corridor import _normalize_stops
 from .render_network import _resolve_line_stop_map
+from .svg_primitives import sanitize_color
 
 
 def build_interactive_html(svg_text: str, spec: Dict[str, Any], style: Dict[str, Any]) -> str:
@@ -36,7 +37,7 @@ def build_interactive_html(svg_text: str, spec: Dict[str, Any], style: Dict[str,
         for sv in services:
             sv_id = sv.get("id", "")
             sname = f"{sv.get('sublabel', '')} {sv.get('name', sv_id)}".strip()
-            scol = sv.get("color", "#334155")
+            scol = sanitize_color(sv.get("color"), "#334155")
             stops = _normalize_stops(sv)
             filter_items.append({"id": sv_id, "label": sname, "color": scol, "stops": list(stops.keys())})
             for sid, stype in stops.items():
@@ -51,7 +52,7 @@ def build_interactive_html(svg_text: str, spec: Dict[str, Any], style: Dict[str,
             lname = f"[{lsym}] {ln.get('name', lid)}".strip() if lsym else ln.get("name", lid)
             if ln.get("tph") is not None:
                 lname += f" ({ln['tph']} tph)"
-            lcol = ln.get("color", "#334155")
+            lcol = sanitize_color(ln.get("color"), "#334155")
             l_sids: List[str] = list(ln.get("stations") or [])
             merged_stop_map: Dict[str, str] = {}
             if l_sids:
@@ -88,10 +89,15 @@ def build_interactive_html(svg_text: str, spec: Dict[str, Any], style: Dict[str,
             (t.get("name") or t.get("sublabel") or t.get("symbol", "")) if isinstance(t, dict) else str(t)
             for t in (s.get("transfers") or [])
         ]
+        sec_parts = [
+            x
+            for x in (s.get("name_en"), s.get("name_secondary"), s.get("name_multilingual"))
+            if x and x != s.get("name")
+        ]
         stations_payload[sid] = {
             "id": sid,
-            "name": s.get("name", sid),
-            "secondary": s.get("name_secondary") or "",
+            "name": str(s.get("name", sid)),
+            "secondary": " · ".join(str(x) for x in sec_parts),
             "codes": codes,
             "transfers": transfers,
             "served_by": station_services.get(sid, []),
@@ -102,20 +108,27 @@ def build_interactive_html(svg_text: str, spec: Dict[str, Any], style: Dict[str,
     if inline_svg.lstrip().startswith("<?xml"):
         inline_svg = inline_svg.split("?>", 1)[1].lstrip()
 
-    payload_json = json.dumps(
-        {
-            "filterMode": filter_mode,
-            "filters": filter_items,
-            "stations": stations_payload,
-        },
-        ensure_ascii=False,
-    ).replace("</", "<\\/")
+    payload_json = (
+        json.dumps(
+            {
+                "filterMode": filter_mode,
+                "filters": filter_items,
+                "stations": stations_payload,
+            },
+            ensure_ascii=False,
+        )
+        .replace("</", "<\\/")
+        .replace("<!--", "<\\!--")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data: local; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';"/>
 <title>{html.escape(title)}</title>
 <style>
   :root {{
@@ -292,13 +305,33 @@ document.getElementById('btn-dl').onclick = () => {{
     el.classList.remove('dimmed', 'highlighted-station');
   }});
   const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\\n' + clone.outerHTML], {{type: 'image/svg+xml'}});
+  const objUrl = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
+  a.href = objUrl;
   a.download = 'route-map.svg';
   a.click();
+  setTimeout(() => URL.revokeObjectURL(objUrl), 1000);
 }};
 
-// Build filter chips
+function escHtml(val) {{
+  return String(val == null ? '' : val)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}}
+
+function safeColor(val) {{
+  const s = String(val == null ? '' : val).trim();
+  return /^#(?:[0-9a-fA-F]{{3}}|[0-9a-fA-F]{{6}})$/.test(s) ? s : '#334155';
+}}
+
+function cssEsc(val) {{
+  return (window.CSS && CSS.escape) ? CSS.escape(String(val)) : String(val).replace(/["\\\\\\]]/g, '\\\\$&');
+}}
+
+// Build filter chips using safe DOM nodes (no innerHTML injection)
 const chipsEl = document.getElementById('chips');
 let activeFilter = null;
 if (DATA.filters.length > 1) {{
@@ -311,7 +344,11 @@ if (DATA.filters.length > 1) {{
   DATA.filters.forEach(f => {{
     const btn = document.createElement('button');
     btn.className = 'chip';
-    btn.innerHTML = `<span class="swatch" style="background:${{f.color}}"></span>${{f.label}}`;
+    const sw = document.createElement('span');
+    sw.className = 'swatch';
+    sw.style.backgroundColor = safeColor(f.color);
+    btn.appendChild(sw);
+    btn.appendChild(document.createTextNode(String(f.label || '')));
     btn.onclick = () => setFilter(f, btn);
     chipsEl.appendChild(btn);
   }});
@@ -341,29 +378,29 @@ function setFilter(filterObj, btnEl) {{
   }});
 }}
 
-// Station hover tooltips
+// Station hover tooltips (strictly escaped)
 svg.querySelectorAll('[data-station-id]').forEach(el => {{
   el.addEventListener('mousemove', (e) => {{
     const sid = el.getAttribute('data-station-id');
     const info = DATA.stations[sid];
     if (!info) return;
-    let htmlStr = `<div class="tt-title">${{info.name}}</div>`;
-    if (info.secondary) htmlStr += `<div class="tt-sub">${{info.secondary}}</div>`;
+    let htmlStr = `<div class="tt-title">${{escHtml(info.name)}}</div>`;
+    if (info.secondary) htmlStr += `<div class="tt-sub">${{escHtml(info.secondary)}}</div>`;
     if (info.codes && info.codes.length) {{
-      htmlStr += `<div class="tt-codes">` + info.codes.map(c => `<span class="tt-code">${{c}}</span>`).join('') + `</div>`;
+      htmlStr += `<div class="tt-codes">` + info.codes.map(c => `<span class="tt-code">${{escHtml(c)}}</span>`).join('') + `</div>`;
     }}
     if (info.served_by && info.served_by.length) {{
       const items = info.served_by.map(sv => {{
         if (sv.type === 'pass') {{
-          return `<span style="color:#64748b">─ ${{sv.name}} (passes)</span>`;
+          return `<span style="color:#64748b">─ ${{escHtml(sv.name)}} (passes)</span>`;
         }}
         const mark = sv.type === 'conditional' ? '◎' : '●';
-        return `<span style="color:${{sv.color}};font-weight:700">${{mark}}</span> ${{sv.name}}`;
+        return `<span style="color:${{safeColor(sv.color)}};font-weight:700">${{mark}}</span> ${{escHtml(sv.name)}}`;
       }}).join('<br/>');
       htmlStr += `<div class="tt-sec">${{items}}</div>`;
     }}
     if (info.transfers && info.transfers.length) {{
-      htmlStr += `<div class="tt-sec" style="color:#cbd5e1">⇄ ${{info.transfers.join(' · ')}}</div>`;
+      htmlStr += `<div class="tt-sec" style="color:#cbd5e1">⇄ ${{info.transfers.map(escHtml).join(' · ')}}</div>`;
     }}
     tooltip.innerHTML = htmlStr;
     tooltip.style.display = 'block';
@@ -373,7 +410,7 @@ svg.querySelectorAll('[data-station-id]').forEach(el => {{
   el.addEventListener('mouseleave', () => {{ tooltip.style.display = 'none'; }});
 }});
 
-// Search box
+// Search box (DOM-safe rendering + CSS.escape selector lookup)
 const searchIn = document.getElementById('search');
 const searchRes = document.getElementById('search-results');
 const stationList = Object.values(DATA.stations);
@@ -387,18 +424,33 @@ searchIn.addEventListener('input', () => {{
     s.codes.some(c => c.toLowerCase().includes(q))
   ).slice(0, 12);
   if (!matches.length) {{ searchRes.style.display = 'none'; return; }}
-  searchRes.innerHTML = matches.map(m =>
-    `<div class="search-item" data-sid="${{m.id}}"><strong>${{m.name}}</strong> ${{m.secondary ? '(' + m.secondary + ')' : ''}} <span style="color:#38bdf8">${{m.codes.join(' ')}}</span></div>`
-  ).join('');
-  searchRes.style.display = 'block';
-  searchRes.querySelectorAll('.search-item').forEach(item => {{
-    item.onclick = () => focusStation(item.getAttribute('data-sid'));
+  searchRes.textContent = '';
+  matches.forEach(m => {{
+    const row = document.createElement('div');
+    row.className = 'search-item';
+    const strong = document.createElement('strong');
+    strong.textContent = m.name;
+    row.appendChild(strong);
+    if (m.secondary) {{
+      row.appendChild(document.createTextNode(` (${{m.secondary}}) `));
+    }} else {{
+      row.appendChild(document.createTextNode(' '));
+    }}
+    if (m.codes.length) {{
+      const span = document.createElement('span');
+      span.style.color = '#38bdf8';
+      span.textContent = m.codes.join(' ');
+      row.appendChild(span);
+    }}
+    row.onclick = () => focusStation(m.id);
+    searchRes.appendChild(row);
   }});
+  searchRes.style.display = 'block';
 }});
 
 function focusStation(sid) {{
   searchRes.style.display = 'none';
-  const nodes = svg.querySelectorAll(`[data-station-id="${{sid}}"]`);
+  const nodes = svg.querySelectorAll(`[data-station-id="${{cssEsc(sid)}}"]`);
   if (!nodes.length) return;
   const target = nodes[0];
   const bbox = target.getBBox();

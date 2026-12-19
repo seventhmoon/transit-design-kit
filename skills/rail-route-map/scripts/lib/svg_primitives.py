@@ -21,12 +21,38 @@ LAYER_ORDER = [
 ]
 
 
+HEX_SAFE_RE = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
+FONT_UNSAFE_RE = re.compile(r"[<>{};\\@]|url\s*\(|/\*|\*/", re.IGNORECASE)
+
+
+def sanitize_color(val: Any, fallback: str = "#334155") -> str:
+    """Return a validated #RGB or #RRGGBB hex color string, or fallback if unsafe/malformed."""
+    if isinstance(val, str):
+        s = val.strip()
+        if HEX_SAFE_RE.match(s):
+            return s
+    return fallback
+
+
+def sanitize_font_family(val: Any, fallback: str = "sans-serif") -> str:
+    """Sanitize a CSS font-family value to prevent <style> breakout or CSS url() injection."""
+    if not isinstance(val, str) or not val.strip():
+        return fallback
+    s = val.strip()
+    if FONT_UNSAFE_RE.search(s) or "\n" in s or "\r" in s:
+        return fallback
+    return s
+
+
 def esc(text: Any) -> str:
     return html.escape(str(text if text is not None else ""), quote=True)
 
 
 def fmt(val: float) -> str:
-    s = f"{val:.2f}"
+    f = float(val)
+    if not math.isfinite(f):
+        return "0"
+    s = f"{f:.2f}"
     if "." in s:
         s = s.rstrip("0").rstrip(".")
     return "0" if s == "-0" else s
@@ -272,13 +298,14 @@ class SvgCanvas:
         return def_id
 
     def ensure_pinstripe_pattern(self, color: str) -> str:
-        clean = color.lstrip("#").lower()
+        safe_color = sanitize_color(color, "#334155")
+        clean = re.sub(r"[^0-9a-fA-F]", "", safe_color).lower() or "334155"
         pid = f"pinstripe-{clean}"
         if pid not in self._def_ids:
             self.add_def(
                 pid,
                 f'<pattern id="{pid}" width="4" height="8" patternUnits="userSpaceOnUse">'
-                f'<rect width="4" height="8" fill="{esc(color)}"/>'
+                f'<rect width="4" height="8" fill="{esc(safe_color)}"/>'
                 f'<rect x="2.4" y="0" width="1.2" height="8" fill="#FFFFFF" fill-opacity="0.88"/>'
                 f"</pattern>",
             )
@@ -290,8 +317,8 @@ class SvgCanvas:
         self.layers[layer].append(markup)
 
     def render(self) -> str:
-        font_family = self.style.get("font_family", "sans-serif")
-        bg = self.style.get("background", "#FFFFFF")
+        font_family = sanitize_font_family(self.style.get("font_family"), "sans-serif")
+        bg = sanitize_color(self.style.get("background"), "#FFFFFF")
         w_str, h_str = fmt(self.width), fmt(self.height)
         lines: List[str] = [
             '<?xml version="1.0" encoding="UTF-8"?>',

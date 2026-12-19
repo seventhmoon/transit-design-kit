@@ -4,6 +4,7 @@
 from __future__ import annotations
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -14,13 +15,64 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from lib.presets import LAYOUT_TYPES, PRESETS, resolve_style  # noqa: E402
+from lib.svg_primitives import FONT_UNSAFE_RE  # noqa: E402
 
 HEX_COLOR_RE = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
+
+STYLE_COLOR_FIELDS = (
+    "background",
+    "card_bg",
+    "header_bg",
+    "header_text",
+    "text_primary",
+    "text_secondary",
+    "muted_color",
+    "accent_color",
+    "line_color",
+    "medallion_ring_color",
+    "brand_primary",
+    "brand_secondary",
+    "express_badge_fill",
+    "origin_color",
+    "water_color",
+    "land_color",
+    "park_color",
+    "road_color",
+    "context_rail_color",
+    "context_track_color",
+    "zone_fill",
+    "zone_stroke",
+    "hub_fill",
+    "hub_text",
+    "pillar_stroke",
+    "pillar_muted_stroke",
+    "transfer_line_color",
+)
 
 
 def _check_color(val: Any, ctx: str, errors: List[str]) -> None:
     if val is not None and (not isinstance(val, str) or not HEX_COLOR_RE.match(val.strip())):
         errors.append(f"{ctx}: invalid hex color '{val}' (expected #RGB or #RRGGBB)")
+
+
+def _check_finite_number(
+    val: Any,
+    ctx: str,
+    errors: List[str],
+    min_val: float | None = None,
+    max_val: float | None = None,
+) -> bool:
+    if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(float(val)):
+        errors.append(f"{ctx}: expected a finite number, got '{val}'")
+        return False
+    f = float(val)
+    if min_val is not None and f < min_val:
+        errors.append(f"{ctx}: value {f} must be >= {min_val}")
+        return False
+    if max_val is not None and f > max_val:
+        errors.append(f"{ctx}: value {f} must be <= {max_val}")
+        return False
+    return True
 
 
 def validate_spec_dict(spec: Dict[str, Any]) -> Tuple[List[str], List[str]]:
@@ -32,16 +84,43 @@ def validate_spec_dict(spec: Dict[str, Any]) -> Tuple[List[str], List[str]]:
         return (["Root of specification must be a JSON object."], [])
 
     style_in = spec.get("style") or {}
+    if not isinstance(style_in, dict):
+        errors.append("`style` must be a JSON object.")
+        style_in = {}
     preset = style_in.get("preset")
     if preset and preset not in PRESETS:
         warnings.append(
             f"style.preset '{preset}' is not a built-in preset ({', '.join(sorted(PRESETS))}); falling back to 'jr_west'."
         )
+    for cfield in STYLE_COLOR_FIELDS:
+        _check_color(style_in.get(cfield), f"style.{cfield}", errors)
+    ff = style_in.get("font_family")
+    if ff is not None and (not isinstance(ff, str) or FONT_UNSAFE_RE.search(ff) or "\n" in ff or "\r" in ff):
+        errors.append("style.font_family contains unsafe CSS characters.")
 
     layout_in = spec.get("layout") or {}
+    if not isinstance(layout_in, dict):
+        errors.append("`layout` must be a JSON object.")
+        layout_in = {}
     ltype = layout_in.get("type")
     if ltype and ltype not in LAYOUT_TYPES:
         errors.append(f"layout.type '{ltype}' must be one of: {', '.join(sorted(LAYOUT_TYPES))}")
+    for dim_key, lo, hi in (
+        ("grid_size", 8.0, 500.0),
+        ("station_pitch", 8.0, 400.0),
+        ("band_pitch", 4.0, 200.0),
+        ("bar_pitch", 4.0, 200.0),
+        ("bar_height", 2.0, 120.0),
+        ("track_width", 1.0, 100.0),
+        ("track_spacing", 1.0, 150.0),
+        ("corner_radius", 0.0, 200.0),
+        ("width", 200.0, 12000.0),
+        ("height", 160.0, 12000.0),
+        ("map_height", 160.0, 12000.0),
+    ):
+        for src_name, src_d in (("style", style_in), ("layout", layout_in)):
+            if src_d.get(dim_key) is not None:
+                _check_finite_number(src_d[dim_key], f"{src_name}.{dim_key}", errors, lo, hi)
 
     resolved = resolve_style(spec)
     eff_layout = resolved["layout_type"]
@@ -70,13 +149,30 @@ def validate_spec_dict(spec: Dict[str, Any]) -> Tuple[List[str], List[str]]:
         if not st.get("name"):
             warnings.append(f"Station '{sid}' has no `name`; id will be displayed.")
         _check_color(st.get("badge_color"), f"station '{sid}' badge_color", errors)
+        _check_color(st.get("badge_fill"), f"station '{sid}' badge_fill", errors)
+        for ci, cobj in enumerate(st.get("codes") or []):
+            if isinstance(cobj, dict):
+                _check_color(cobj.get("color"), f"station '{sid}'.codes[{ci}].color", errors)
+        for ti, tobj in enumerate(st.get("transfers") or []):
+            if isinstance(tobj, dict):
+                _check_color(tobj.get("color"), f"station '{sid}'.transfers[{ti}].color", errors)
+
+        has_xy = ("x" in st and "y" in st)
+        has_ll = ("lat" in st and "lon" in st)
+        if has_xy:
+            xy_ok = _check_finite_number(st["x"], f"station '{sid}'.x", errors) and _check_finite_number(
+                st["y"], f"station '{sid}'.y", errors
+            )
+        else:
+            xy_ok = False
+        if has_ll:
+            _check_finite_number(st["lat"], f"station '{sid}'.lat", errors, -90.0, 90.0)
+            _check_finite_number(st["lon"], f"station '{sid}'.lon", errors, -180.0, 180.0)
 
         if eff_layout in ("octilinear_network", "frequency_network"):
-            has_xy = ("x" in st and "y" in st)
-            has_ll = ("lat" in st and "lon" in st)
             if not (has_xy or has_ll):
                 errors.append(f"Station '{sid}' requires `x` and `y` coordinates for layout '{eff_layout}'.")
-            elif has_xy:
+            elif has_xy and xy_ok:
                 key = (round(float(st["x"]), 3), round(float(st["y"]), 3))
                 if key in coord_seen:
                     warnings.append(
@@ -85,7 +181,7 @@ def validate_spec_dict(spec: Dict[str, Any]) -> Tuple[List[str], List[str]]:
                     )
                 coord_seen[key] = sid
         elif eff_layout in ("geographic_overlay", "urban_corridor"):
-            if not (("lat" in st and "lon" in st) or ("x" in st and "y" in st)):
+            if not (has_ll or has_xy):
                 errors.append(f"Station '{sid}' requires `lat`/`lon` (or `x`/`y`) for '{eff_layout}'.")
 
     # Register branch stations
@@ -188,11 +284,18 @@ def validate_spec_dict(spec: Dict[str, Any]) -> Tuple[List[str], List[str]]:
                     if str(sid) not in station_ids:
                         errors.append(f"{lctx}.{field_n} references unknown station id '{sid}'.")
 
-    # Check transfer clusters
+    # Check transfer clusters & auxiliary colored layers
     for ci, cl in enumerate(spec.get("transfer_clusters") or []):
         for sid in cl.get("stations") or []:
             if str(sid) not in station_ids:
                 errors.append(f"transfer_clusters[{ci}] references unknown station id '{sid}'.")
+
+    for group_key in ("context_lines", "companion_lines", "service_cards", "water_bodies", "zones"):
+        for gi, gitem in enumerate(spec.get(group_key) or []):
+            if isinstance(gitem, dict):
+                _check_color(gitem.get("color"), f"{group_key}[{gi}].color", errors)
+                _check_color(gitem.get("fill"), f"{group_key}[{gi}].fill", errors)
+                _check_color(gitem.get("stroke"), f"{group_key}[{gi}].stroke", errors)
 
     return (errors, warnings)
 

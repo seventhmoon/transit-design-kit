@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Deterministic zero-dependency transit route map SVG + Interactive HTML compiler.
 
-Supports 6 layout families and 34 authentic operator visual presets:
+Supports 9 layout families and 37 authentic operator visual presets:
   Layouts:
     - vertical_corridor   (Nankai / Odakyu / Keisei / Keikyu / Meitetsu / Nishitetsu parallel service-dot matrix)
-    - horizontal_strip    (Hankyu / Keihan / Hanshin / Keio / Tobu / Seibu / Sotetsu split-pillar stopping strip)
+    - horizontal_strip    (Hankyu split-pillar & Hanshin dot-matrix horizontal stopping strips)
     - in_car_lcd          (Tokyo Metro / JR East / Toei single-line over-door & LCD route strip)
+    - platform_guide      (JR East / TfL origin-centric travel-minute & split-diamond platform pillar guide)
+    - dual_spine          (Taoyuan Airport MRT badge-centered Express/Commuter dual-track poster)
+    - urban_corridor      (Tokyo Metro urban-planning smooth Catmull-Rom geographic corridor sheet)
     - octilinear_network  (JR Group, Tokyo/Osaka Subway, Tokyu, Kintetsu, & 9 international metro/rail presets)
     - frequency_network   (London Frequency Map tph-scaled bundled schematic)
     - geographic_overlay  (Lat/Lon equirectangular regional & tourist rail maps, e.g. JR Hokkaido)
@@ -33,7 +36,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from export_map import export_pdf, export_png  # noqa: E402
+from export_map import _validate_scale, export_pdf, export_png  # noqa: E402
 from lib.html_viewer import build_interactive_html  # noqa: E402
 from lib.presets import LAYOUT_TYPES, PRESETS, resolve_style  # noqa: E402
 from lib.render_corridor import (  # noqa: E402
@@ -91,6 +94,15 @@ def main() -> int:
     if not args.spec.exists():
         print(f"ERROR: Spec file not found: {args.spec}", file=sys.stderr)
         return 1
+    if args.spec.stat().st_size > 32 * 1024 * 1024:
+        print("ERROR: Spec file exceeds 32 MiB safety limit.", file=sys.stderr)
+        return 1
+    if args.png or args.all:
+        try:
+            _validate_scale(args.scale)
+        except ValueError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 1
 
     try:
         raw_spec = json.loads(args.spec.read_text(encoding="utf-8"))

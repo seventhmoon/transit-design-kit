@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+"""Zero-dependency security hardening and rendering regression test suite for rail-route-map."""
+
+from __future__ import annotations
+import io
+import json
+import math
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+import zipfile
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = REPO_ROOT / "skills" / "rail-route-map" / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from export_map import _sanitize_svg_for_browser, _validate_scale  # noqa: E402
+from gtfs_extract import inspect_gtfs  # noqa: E402
+from lib.html_viewer import build_interactive_html  # noqa: E402
+from lib.presets import PRESETS  # noqa: E402
+from lib.svg_primitives import SvgCanvas, fmt, sanitize_color, sanitize_font_family  # noqa: E402
+from render_route_map import compile_route_map  # noqa: E402
+from validate_spec import validate_spec_dict  # noqa: E402
+
+
+class SecurityHardeningTests(unittest.TestCase):
+    def test_svg_style_breakout_and_pinstripe_injection_blocked(self) -> None:
+        malicious_style = {
+            "background": "red;}</style><script>alert(1)</script>",
+            "font_family": "Arial; }</style><script>alert('xss')</script><style>a{",
+        }
+        canvas = SvgCanvas(400, 300, malicious_style, title='Map"><script>alert(1)</script>')
+        pid = canvas.ensure_pinstripe_pattern('"#fff"/><script>alert(1)</script>')
+        self.assertRegex(pid, r"^pinstripe-[0-9a-f]+$")
+        svg = canvas.render()
+        # Must remain strict well-formed XML with zero <script> elements
+        root = ET.fromstring(svg)
+        scripts = [el for el in root.iter() if el.tag.endswith("script")]
+        self.assertEqual(scripts, [])
+        self.assertNotIn("<script>", svg.lower())
+        self.assertEqual(sanitize_font_family("url(https://evil.example/font.woff)"), "sans-serif")
+        self.assertEqual(sanitize_color("javascript:alert(1)", "#123456"), "#123456")
+
+    def test_fmt_handles_nan_and_infinity(self) -> None:
+        self.assertEqual(fmt(float("nan")), "0")
+        self.assertEqual(fmt(float("inf")), "0")
+        self.assertEqual(fmt(float("-inf")), "0")
+        self.assertEqual(fmt(-0.0), "0")
+
+    def test_html_viewer_escapes_xss_payloads_and_enforces_csp(self) -> None:
+        xss = '<img src=x onerror=alert(1)> </script><script>evil()</script> <!-- \u2028'
+        spec = {
+            "meta": {"title": f"Title {xss}", "subtitle": f"Sub {xss}"},
+            "style": {"preset": "nankai"},
+            "layout": {"type": "vertical_corridor"},
+            "stations": [
+                {"id": 'st_1"]', "name": f"Station {xss}", "name_secondary": xss, "code": xss},
+                {"id": "st_2", "name": "Normal", "transfers": [{"name": xss, "color": "red;evil:1"}]},
+            ],
+            "services": [
+                {"id": "sv1", "name": xss, "color": "expression(alert(1))", "stops": ['st_1"]', "st_2"]},
+                {"id": "sv2", "name": "Express", "color": "#E60012", "stops": ["st_2"]},
+            ],
+        }
+        svg, style = compile_route_map(spec)
+        html_doc = build_interactive_html(svg, spec, style)
+        self.assertIn("Content-Security-Policy", html_doc)
+        self.assertIn("connect-src 'none'", html_doc)
+        # Ensure raw </script> or U+2028 line separator cannot break out of <script> DATA block
+        self.assertEqual(html_doc.lower().count("</script>"), 1)
+        script_block = html_doc.split("<script>", 1)[1].split("</script>", 1)[0]
+        self.assertNotIn("\u2028", script_block)
+        self.assertNotIn("\u2029", script_block)
+        # Verify innerHTML interpolations use escHtml / DOM APIs rather than raw f.label / m.name
+        self.assertNotIn("${f.label}", html_doc)
+        self.assertNotIn("${info.name}", html_doc)
+        self.assertNotIn("${m.name}", html_doc)
+
+    def test_export_browser_svg_sanitizer_and_scale_bounds(self) -> None:
+        untrusted_svg = (
+            '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)">'
+            '<script>fetch("file:///etc/passwd")</script>'
+            '<foreignObject><iframe src="https://evil.example"></iframe></foreignObject>'
+            '<image href="https://evil.example/track.png" width="10" height="10"/>'
+            '<a xlink:href="javascript:alert(1)"><rect width="10" height="10" onclick="evil()"/></a>'
+            '<use href="#safe-local-def"/>'
+            "</svg>"
+        )
+        cleaned = _sanitize_svg_for_browser(untrusted_svg)
+        self.assertNotIn("<script", cleaned.lower())
+        self.assertNotIn("foreignobject", cleaned.lower())
+        self.assertNotIn("onload=", cleaned.lower())
+        self.assertNotIn("onclick=", cleaned.lower())
+        self.assertNotIn("https://evil.example", cleaned)
+        self.assertNotIn("javascript:", cleaned.lower())
+        self.assertIn('href="#safe-local-def"', cleaned)
+
+        with self.assertRaises(ValueError):
+            _validate_scale(0.0)
+        with self.assertRaises(ValueError):
+            _validate_scale(50.0)
+        with self.assertRaises(ValueError):
+            _validate_scale(float("nan"))
+
+    def test_validator_rejects_unsafe_css_colors_and_nonfinite_numbers(self) -> None:
+        bad_spec = {
+            "style": {
+                "preset": "jr_west",
+                "background": "url(javascript:1)",
+                "font_family": "Inter; }</style><script>1</script>",
+            },
+            "layout": {"type": "octilinear_network", "grid_size": -10},
+            "stations": [
+                {"id": "a", "name": "A", "x": float("nan"), "y": 1},
+                {"id": "b", "name": "B", "x": 2, "y": 2, "transfers": [{"name": "T", "color": "bad"}]},
+            ],
+            "lines": [{"id": "l1", "name": "L1", "color": "#0072BC", "stations": ["a", "b"]}],
+        }
+        errors, _ = validate_spec_dict(bad_spec)
+        self.assertTrue(any("style.background" in e for e in errors))
+        self.assertTrue(any("style.font_family" in e for e in errors))
+        self.assertTrue(any("layout.grid_size" in e for e in errors))
+        self.assertTrue(any("station 'a'.x" in e for e in errors))
+        self.assertTrue(any("transfers[0].color" in e for e in errors))
+
+    def test_gtfs_zip_bomb_and_dirty_values_handled_safely(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            zpath = Path(td) / "feed.zip"
+            with zipfile.ZipFile(zpath, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+                zf.writestr(
+                    "routes.txt",
+                    'route_id,route_short_name,route_long_name,route_color\nR1,EXP,Express,"badcolor;evil"\n',
+                )
+                zf.writestr("trips.txt", "route_id,service_id,trip_id,trip_headsign\nR1,WKD,T1,Central\n")
+                zf.writestr(
+                    "stop_times.txt",
+                    "trip_id,arrival_time,departure_time,stop_id,stop_sequence\n"
+                    "T1,08:00:00,08:00:00,S1,not_an_int\n"
+                    "T1,08:10:00,08:10:00,S2,2\n",
+                )
+                zf.writestr(
+                    "stops.txt",
+                    "stop_id,stop_name,stop_lat,stop_lon\nS1,Alpha,NaN,139.7\nS2,Beta,35.68,139.76\n",
+                )
+                # Traversal member must be ignored
+                zf.writestr("../outside.txt", "evil")
+
+            res = inspect_gtfs(zpath, route_query="EXP", min_trips=1)
+            self.assertEqual(res["matched_routes"][0]["color"], "#0072BC")
+            self.assertIsNone(res["stations"][0]["lat"])
+
+            # Verify oversized member triggers anti-zip-bomb limit
+            from gtfs_extract import GtfsSource
+
+            src_small_cap = GtfsSource(zpath, max_table_bytes=10)
+            try:
+                with self.assertRaises(ValueError):
+                    list(src_small_cap.read_rows("routes.txt"))
+            finally:
+                src_small_cap.close()
+
+
+class AllPresetsAndExamplesRegressionTests(unittest.TestCase):
+    def test_all_examples_and_presets_compile_to_valid_xml(self) -> None:
+        ex_dir = REPO_ROOT / "skills" / "rail-route-map" / "examples"
+        examples = sorted(ex_dir.glob("*.route-map.json"))
+        self.assertGreaterEqual(len(examples), 17)
+
+        for p in examples:
+            spec = json.loads(p.read_text(encoding="utf-8"))
+            errs, warns = validate_spec_dict(spec)
+            self.assertEqual(errs, [], f"{p.name} errors: {errs}")
+            self.assertEqual(warns, [], f"{p.name} warnings: {warns}")
+            svg, style = compile_route_map(spec)
+            ET.fromstring(svg)
+            html_out = build_interactive_html(svg, spec, style)
+            self.assertIn("<!DOCTYPE html>", html_out)
+
+        layout_to_example = {
+            "vertical_corridor": ex_dir / "nankai-airport-corridor.route-map.json",
+            "horizontal_strip": ex_dir / "hankyu-kobe-strip.route-map.json",
+            "in_car_lcd": ex_dir / "tokyo-ginza-lcd.route-map.json",
+            "platform_guide": ex_dir / "jr-east-kumagaya-platform.route-map.json",
+            "dual_spine": ex_dir / "taoyuan-airport-mrt.route-map.json",
+            "urban_corridor": ex_dir / "tokyo-metro-65-corridor.route-map.json",
+            "octilinear_network": ex_dir / "osaka-metro-grid.route-map.json",
+            "frequency_network": ex_dir / "london-central-frequency.route-map.json",
+            "geographic_overlay": ex_dir / "jr-hokkaido-regional.route-map.json",
+        }
+        for preset_name, cfg in sorted(PRESETS.items()):
+            ltype = cfg["default_layout"]
+            spec = json.loads(layout_to_example[ltype].read_text(encoding="utf-8"))
+            spec.setdefault("style", {})["preset"] = preset_name
+            spec.setdefault("layout", {})["type"] = ltype
+            errs, warns = validate_spec_dict(spec)
+            self.assertEqual(errs, [], f"Preset {preset_name} errors: {errs}")
+            svg, _ = compile_route_map(spec)
+            ET.fromstring(svg)
+
+
+if __name__ == "__main__":
+    unittest.main()
