@@ -2,7 +2,7 @@
 """Zero-pip-dependency cross-platform SVG -> PDF & high-DPI PNG exporter.
 
 Security-hardened:
-  - Validates SVG XML & blocks active scripts, iframes, foreignObject, XXE DOCTYPE/ENTITY, and remote URLs
+  - Validates SVG XML, rejects XXE DOCTYPE/ENTITY, and strips active scripts, event handlers, and external URLs
   - Injects strict Content-Security-Policy (`default-src 'none'`) into headless browser wrapper
   - Isolates headless Chrome in a disposable `--user-data-dir` with networking disabled and 35s timeout
   - Clamps viewport dimensions and scale factor to prevent pixel-flood OOM DoS
@@ -40,11 +40,52 @@ BROWSER_CANDIDATES: List[str] = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
 ]
 
-_FORBIDDEN_SVG_PATTERNS = re.compile(
-    r"<!ENTITY|<!DOCTYPE|<\s*script\b|<\s*iframe\b|<\s*object\b|<\s*embed\b|<\s*foreignObject\b"
-    r"|\bon[a-z]+\s*=|(?:href|src)\s*=\s*[\"']\s*(?:https?:|file:|javascript:|ftp:)",
-    re.IGNORECASE,
-)
+_FORBIDDEN_XML_DECL_RE = re.compile(r"<!ENTITY|<!DOCTYPE", re.IGNORECASE)
+_DANGEROUS_TAGS = {"script", "foreignobject", "iframe", "object", "embed", "applet", "meta", "link"}
+
+
+def _local_tag(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1].lower() if "}" in tag else tag.lower()
+
+
+def _sanitize_svg_for_browser(svg_text: str) -> str:
+    """Parse SVG as strict XML, reject XXE/DOCTYPE, and strip active scripts, event handlers, and external URLs."""
+    if _FORBIDDEN_XML_DECL_RE.search(svg_text):
+        raise ValueError("Refusing to process SVG containing <!DOCTYPE> or <!ENTITY> declarations.")
+    if "xlink:" in svg_text and "xmlns:xlink" not in svg_text:
+        svg_text = re.sub(r"<svg\b", '<svg xmlns:xlink="http://www.w3.org/1999/xlink"', svg_text, count=1)
+    try:
+        root = ET.fromstring(svg_text)
+    except ET.ParseError as exc:
+        raise ValueError(f"Malformed SVG XML: {exc}") from exc
+    if _local_tag(root.tag) != "svg":
+        raise ValueError(f"Root element must be <svg>, got '{root.tag}'")
+
+    ET.register_namespace("", "http://www.w3.org/2000/svg")
+    ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
+
+    def _clean_elem(el: ET.Element) -> None:
+        for child in list(el):
+            if _local_tag(child.tag) in _DANGEROUS_TAGS:
+                el.remove(child)
+            else:
+                _clean_elem(child)
+        for attr_k in list(el.attrib.keys()):
+            local_k = _local_tag(attr_k)
+            val = el.attrib[attr_k].strip()
+            if local_k.startswith("on"):
+                del el.attrib[attr_k]
+            elif local_k in ("href", "src"):
+                low_v = val.lower()
+                if not (val.startswith("#") or low_v.startswith("data:image/")):
+                    del el.attrib[attr_k]
+            elif local_k == "style" and (
+                "url(" in val.lower() or "expression(" in val.lower() or "javascript:" in val.lower()
+            ):
+                del el.attrib[attr_k]
+
+    _clean_elem(root)
+    return ET.tostring(root, encoding="unicode")
 
 
 def find_browser() -> Optional[str]:
@@ -57,20 +98,16 @@ def find_browser() -> Optional[str]:
     return None
 
 
-def _read_and_verify_safe_svg(svg_path: Path) -> str:
-    svg_text = svg_path.read_text(encoding="utf-8")
-    m = _FORBIDDEN_SVG_PATTERNS.search(svg_text)
-    if m:
-        raise ValueError(f"Refusing to export SVG containing potentially unsafe construct: '{m.group(0)}'")
-    try:
-        root = ET.fromstring(svg_text)
-    except ET.ParseError as exc:
-        raise ValueError(f"Malformed SVG XML in {svg_path}: {exc}") from exc
-    if not (root.tag == "svg" or root.tag.endswith("}svg")):
-        raise ValueError(f"Root element of {svg_path} must be <svg>, got '{root.tag}'")
-    if svg_text.lstrip().startswith("<?xml"):
-        svg_text = svg_text.split("?>", 1)[1].lstrip()
-    return svg_text
+def _validate_scale(scale: float) -> float:
+    if (
+        not isinstance(scale, (int, float))
+        or isinstance(scale, bool)
+        or not math.isfinite(scale)
+        or scale < MIN_SCALE
+        or scale > MAX_SCALE
+    ):
+        raise ValueError(f"Scale factor {scale} must be between {MIN_SCALE} and {MAX_SCALE}.")
+    return float(scale)
 
 
 def parse_svg_dimensions(svg_path: Path) -> Tuple[int, int]:
@@ -85,12 +122,6 @@ def parse_svg_dimensions(svg_path: Path) -> Tuple[int, int]:
         w = math.ceil(float(m_w.group(1))) if m_w else 1200
         h = math.ceil(float(m_h.group(1))) if m_h else 800
     return (max(100, min(MAX_DIMENSION_PX, w)), max(100, min(MAX_DIMENSION_PX, h)))
-
-
-def _clamp_scale(scale: float) -> float:
-    if not math.isfinite(scale) or scale < MIN_SCALE or scale > MAX_SCALE:
-        raise ValueError(f"Scale factor {scale} must be between {MIN_SCALE} and {MAX_SCALE}.")
-    return scale
 
 
 def _write_wrapper_html(tmp_dir: Path, svg_content: str, w: int, h: int) -> Path:
@@ -120,7 +151,7 @@ def _write_wrapper_html(tmp_dir: Path, svg_content: str, w: int, h: int) -> Path
 
 def export_pdf(svg_path: Path, pdf_path: Path) -> str:
     """Export SVG to vector PDF. Returns the backend name used."""
-    svg_content = _read_and_verify_safe_svg(svg_path)
+    svg_content = _sanitize_svg_for_browser(svg_path.read_text(encoding="utf-8"))
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
     w, h = parse_svg_dimensions(svg_path)
 
@@ -168,8 +199,8 @@ def export_pdf(svg_path: Path, pdf_path: Path) -> str:
 
 def export_png(svg_path: Path, png_path: Path, scale: float = 2.0) -> str:
     """Export SVG to high-DPI PNG. Returns the backend name used."""
-    scale = _clamp_scale(scale)
-    svg_content = _read_and_verify_safe_svg(svg_path)
+    scale = _validate_scale(scale)
+    svg_content = _sanitize_svg_for_browser(svg_path.read_text(encoding="utf-8"))
     png_path.parent.mkdir(parents=True, exist_ok=True)
     w, h = parse_svg_dimensions(svg_path)
     if w * scale > MAX_DIMENSION_PX * 2 or h * scale > MAX_DIMENSION_PX * 2:
