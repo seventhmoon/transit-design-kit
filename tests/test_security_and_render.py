@@ -328,6 +328,59 @@ class NewFeaturesTests(unittest.TestCase):
         self.assertAlmostEqual(w / h, 0.75, places=2)
         self.assertIn('id="aspect-frame"', framed)
 
+    def test_timetable_bridge_and_station_poster_composer(self) -> None:
+        from bridge_timetable import routemap_to_timetable, timetable_to_routemap
+        from compose_station_poster import build_linked_station_html, compose_svg_poster
+        from validate_spec import check_a11y_contrast
+
+        tt_spec = {
+            "meta": {"title": "Tokaido Sample", "effective_date": "2026-03"},
+            "train_types": {
+                "local": {"name": "Local", "short": "普通", "color": "#1E293B"},
+                "rapid": {"name": "Rapid", "short": "快速", "color": "#DC2626"},
+            },
+            "stations": [
+                {"id": "tokyo", "name": "Tokyo", "km": 0.0, "hub": True},
+                {"id": "shimbashi", "name": "Shimbashi", "km": 1.9},
+                {"id": "shinagawa", "name": "Shinagawa", "km": 6.8, "hub": True},
+                {"id": "yokohama", "name": "Yokohama", "km": 28.8, "hub": True},
+            ],
+            "trains": [
+                {"id": "L1", "type": "local", "times": {"tokyo": "8:00", "shimbashi": "8:03", "shinagawa": "8:08", "yokohama": "8:26"}},
+                {"id": "R1", "type": "rapid", "times": {"tokyo": "8:10", "shinagawa": "8:17", "yokohama": "8:33"}},
+            ],
+        }
+        rm_spec = timetable_to_routemap(tt_spec, layout_type="vertical_corridor")
+        errs, warns = validate_spec_dict(rm_spec)
+        self.assertEqual(errs, [])
+        rm_svg, _ = compile_route_map(rm_spec)
+        ET.fromstring(rm_svg)
+
+        # Round-trip back to timetable scaffold
+        tt_back = routemap_to_timetable(rm_spec, mode="line_jikokuhyo")
+        self.assertEqual(len(tt_back["stations"]), 4)
+        self.assertIn("rapid", tt_back["train_types"])
+
+        # Compose unified SVG poster + linked HTML hub
+        poster_svg = compose_svg_poster(rm_svg, rm_svg, title="Combined Station Poster", subtitle="Test")
+        ET.fromstring(poster_svg)
+        self.assertIn('id="panel-timetable"', poster_svg)
+        self.assertIn('id="panel-routemap"', poster_svg)
+
+        hub_html = build_linked_station_html(rm_svg, rm_svg, title="Station Hub")
+        self.assertIn("Content-Security-Policy", hub_html)
+        self.assertIn("pane-tt", hub_html)
+
+        # A11Y contrast check flags low-contrast yellow-on-white
+        low_contrast = {
+            "meta": {"title": "Contrast"},
+            "style": {"background": "#FFFFFF"},
+            "stations": [{"id": "a", "name": "A", "x": 1, "y": 1}, {"id": "b", "name": "B", "x": 3, "y": 1}],
+            "lines": [{"id": "l1", "name": "Yellow", "color": "#FEF08A", "stations": ["a", "b"]}],
+        }
+        a11y_warns = check_a11y_contrast(low_contrast)
+        self.assertTrue(any("A11Y:" in w for w in a11y_warns))
+
 
 if __name__ == "__main__":
     unittest.main()

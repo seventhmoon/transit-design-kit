@@ -29,7 +29,15 @@ Never hand-write raw SVG path coordinates from scratch for multi-station transit
 When the user attaches a **station photo, route-map screenshot, or PDF** and asks to generate a clean route map image, follow [Photo-to-Map Guide](./references/photo-to-map-guide.md):
 - **Classify intent**: **Digitize / Clean Redraw / Translate** (preserve exact stations, stopping dots `●`/`○`, branches, and notes while cross-verifying any glared/angled station text against official live data) vs. **Style-Transfer Reference** (extract layout family, palette roles, badge shape, and aspect ratio, then apply to the user's requested line).
 - **Normalize lighting & colors**: Never copy fluorescent-tinted or glared photo colors verbatim—use official operator hex palettes from [Style Catalog](./references/style-catalog.md) for known operators or clean high-contrast swatches for custom signs.
+- **Slice dense photos first**: For wide over-door maps or tall platform boards, slice into overlapping high-res strips with `python3 <path/to/skill>/scripts/slice_photo.py <photo.jpg> --rows 4 --overlap 0.12 -o ./strips` before reading.
 - **Emit clean image output**: When the user asks for an image/PNG only, render directly with `--image-only --png <out>.png --scale 2.5` (and optional `--aspect portrait|landscape|poster|W:H` to match the reference framing without stretching vectors), then perform a side-by-side visual QA against the input photo.
+
+### Companion Skill Integration (`rail-timetable`)
+
+When paired with the **`rail-timetable`** skill (station departure boards, *Jikokuhyo* tables, *Dia* diagrams):
+- **Derive route maps from timetables (or vice versa)**: Use [`bridge_timetable.py`](./scripts/bridge_timetable.py) (`from-timetable` to auto-extract stopping patterns & cumulative travel minutes from `.timetable.json`; `to-timetable` to scaffold a synchronized `.timetable.json` with matching station IDs and service colors).
+- **Compose unified Station Pillar Posters & Linked HTML Hubs**: Use [`compose_station_poster.py`](./scripts/compose_station_poster.py) (`--timetable-svg ... --routemap-svg ... --png poster.png --html hub.html`) to combine both SVGs into one print-ready poster and a cross-highlighting interactive web viewer.
+- **WCAG Contrast Check**: Run `validate_spec.py --strict --a11y` to mirror `rail-timetable`'s accessibility checks.
 
 ---
 

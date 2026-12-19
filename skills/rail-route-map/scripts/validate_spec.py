@@ -331,10 +331,52 @@ def validate_spec_dict(spec: Dict[str, Any]) -> Tuple[List[str], List[str]]:
     return (errors, warnings)
 
 
+def _srgb_luminance(hex_color: str) -> float:
+    c = hex_color.lstrip("#")
+    if len(c) == 3:
+        c = "".join(ch * 2 for ch in c)
+    if len(c) != 6:
+        return 0.0
+    vals = []
+    for i in (0, 2, 4):
+        v = int(c[i : i + 2], 16) / 255.0
+        vals.append(v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * vals[0] + 0.7152 * vals[1] + 0.0722 * vals[2]
+
+
+def _contrast_ratio(c1: str, c2: str) -> float:
+    l1, l2 = _srgb_luminance(c1), _srgb_luminance(c2)
+    hi, lo = max(l1, l2), min(l1, l2)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def check_a11y_contrast(spec: Dict[str, Any]) -> List[str]:
+    """Check WCAG AA contrast ratios for resolved text/background and line/service colors."""
+    a11y_warnings: List[str] = []
+    style = resolve_style(spec)
+    bg = style.get("background", "#FFFFFF")
+    fg = style.get("text_primary", "#111827")
+    if HEX_COLOR_RE.match(bg) and HEX_COLOR_RE.match(fg):
+        cr = _contrast_ratio(bg, fg)
+        if cr < 4.5:
+            a11y_warnings.append(f"A11Y: Low text contrast {cr:.2f}:1 between text_primary ({fg}) and background ({bg}) (WCAG AA >= 4.5:1).")
+    for group in ("lines", "services"):
+        for idx, item in enumerate(spec.get(group) or []):
+            col = item.get("color")
+            if isinstance(col, str) and HEX_COLOR_RE.match(col) and HEX_COLOR_RE.match(bg):
+                cr = _contrast_ratio(col, bg)
+                if cr < 2.2:
+                    a11y_warnings.append(
+                        f"A11Y: {group}[{idx}] ({item.get('name', item.get('id', ''))}) color {col} has low contrast ({cr:.2f}:1) against background {bg}."
+                    )
+    return a11y_warnings
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate a .route-map.json specification.")
     parser.add_argument("spec", type=Path, help="Path to .route-map.json file")
     parser.add_argument("--strict", action="store_true", help="Treat warnings as errors")
+    parser.add_argument("--a11y", action="store_true", help="Also run WCAG AA color contrast checks")
     args = parser.parse_args()
 
     if not args.spec.exists():
@@ -348,6 +390,8 @@ def main() -> int:
         return 1
 
     errors, warnings = validate_spec_dict(data)
+    if args.a11y:
+        warnings.extend(check_a11y_contrast(data))
     for w in warnings:
         print(f"WARN:  {w}")
     for e in errors:
