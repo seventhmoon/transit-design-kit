@@ -300,6 +300,34 @@ class NewFeaturesTests(unittest.TestCase):
         self.assertIn('"adjacency"', html_doc)
         self.assertIn("Content-Security-Policy", html_doc)
 
+    def test_aspect_frame_and_parser_preserve_valid_xml(self) -> None:
+        from render_route_map import apply_aspect_frame, parse_aspect_ratio
+
+        self.assertAlmostEqual(parse_aspect_ratio("portrait"), 0.75)
+        self.assertAlmostEqual(parse_aspect_ratio("16:9"), 16.0 / 9.0)
+        with self.assertRaises(ValueError):
+            parse_aspect_ratio("100:1")
+        with self.assertRaises(ValueError):
+            parse_aspect_ratio("bad-ratio")
+
+        spec = {
+            "meta": {"title": "Aspect Test"},
+            "style": {"preset": "tfl_tube"},
+            "layout": {"type": "octilinear_network"},
+            "stations": [
+                {"id": "a", "name": "Alpha", "x": 1, "y": 1},
+                {"id": "b", "name": "Beta", "x": 5, "y": 1},
+            ],
+            "lines": [{"id": "l1", "name": "Main", "color": "#003688", "stations": ["a", "b"]}],
+        }
+        svg, style = compile_route_map(spec)
+        framed = apply_aspect_frame(svg, parse_aspect_ratio("portrait"), bg_color=style.get("background", "#FFFFFF"))
+        root = ET.fromstring(framed)
+        w = float(root.attrib["width"])
+        h = float(root.attrib["height"])
+        self.assertAlmostEqual(w / h, 0.75, places=2)
+        self.assertIn('id="aspect-frame"', framed)
+
 
 if __name__ == "__main__":
     unittest.main()

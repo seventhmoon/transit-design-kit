@@ -24,6 +24,15 @@ Never hand-write raw SVG path coordinates from scratch for multi-station transit
 
 ## Workflow
 
+### Step 0: Photo / Reference Image Input Mode (When User Attaches a Photo or PDF)
+
+When the user attaches a **station photo, route-map screenshot, or PDF** and asks to generate a clean route map image, follow [Photo-to-Map Guide](./references/photo-to-map-guide.md):
+- **Classify intent**: **Digitize / Clean Redraw / Translate** (preserve exact stations, stopping dots `●`/`○`, branches, and notes while cross-verifying any glared/angled station text against official live data) vs. **Style-Transfer Reference** (extract layout family, palette roles, badge shape, and aspect ratio, then apply to the user's requested line).
+- **Normalize lighting & colors**: Never copy fluorescent-tinted or glared photo colors verbatim—use official operator hex palettes from [Style Catalog](./references/style-catalog.md) for known operators or clean high-contrast swatches for custom signs.
+- **Emit clean image output**: When the user asks for an image/PNG only, render directly with `--image-only --png <out>.png --scale 2.5` (and optional `--aspect portrait|landscape|poster|W:H` to match the reference framing without stretching vectors), then perform a side-by-side visual QA against the input photo.
+
+---
+
 ### Step 1: Select Layout Family & Visual Preset
 
 Match the user's goal to one of the **9 layout engines** and **37 operator presets** (see [Style Catalog](./references/style-catalog.md) for visual anatomy and official palettes):
@@ -78,6 +87,10 @@ Run [`render_route_map.py`](./scripts/render_route_map.py):
 # Generate all 4 outputs (.svg, .html, .png, .pdf) + overlap diagnostics in one step:
 python3 <path/to/skill>/scripts/render_route_map.py <name>.route-map.json --all --check-overlaps
 
+# Generate image-only high-DPI PNG (ideal for photo-to-map requests; optional --aspect framing):
+python3 <path/to/skill>/scripts/render_route_map.py <name>.route-map.json \
+  --image-only --png <name>.png --scale 2.5 --aspect portrait --check-overlaps
+
 # Or select specific outputs / override preset or PNG retina scale:
 python3 <path/to/skill>/scripts/render_route_map.py <name>.route-map.json \
   --svg <name>.svg \
@@ -109,5 +122,6 @@ Always inspect the rendered `.png` (or `.pdf`) visually with `read_file` before 
 
 - **[Schema Reference](./references/schema.md)** & **[JSON Schema](./references/route-map.schema.json)** — Complete JSON structure and IDE-validatable schema for `meta`, `style`, `layout`, `stations` (including `step_free`/`facilities`), `services`, `branches`, `lines` (including `loop`/`loop_direction`), `context_lines`, `transfer_clusters`, `zones`, `water_bodies`, `annotations`, and `service_cards`.
 - **[Style Catalog & Official Palettes](./references/style-catalog.md)** — Cartographic rules and official hex color / numbering tables for all 16 Japanese Major Private Railways, all 6 JR passenger companies, Tokyo Metro, Toei Subway, Osaka Metro, and 10 international transit systems.
+- **[Photo-to-Map Guide](./references/photo-to-map-guide.md)** — Playbook for digitizing, translating, or style-transferring attached station photos, screenshots, and PDFs into clean high-DPI PNGs.
 - **[Data Research Playbook](./references/data-research-playbook.md)** — Best practices for sourcing accurate station lists, stopping patterns, through-services, and train frequencies.
 - **[Runnable Examples](./examples/)** — Seventeen complete `.route-map.json` reference specs covering every layout engine.
