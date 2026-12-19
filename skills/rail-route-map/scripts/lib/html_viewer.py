@@ -108,12 +108,50 @@ def build_interactive_html(svg_text: str, spec: Dict[str, Any], style: Dict[str,
     if inline_svg.lstrip().startswith("<?xml"):
         inline_svg = inline_svg.split("?>", 1)[1].lstrip()
 
+    # Build adjacency graph for interactive Origin -> Destination journey highlighting
+    adjacency: Dict[str, List[Dict[str, str]]] = {}
+    def _add_adj(u_id: str, v_id: str, svc_id: str, svc_label: str, svc_col: str) -> None:
+        if u_id == v_id:
+            return
+        adjacency.setdefault(u_id, []).append({"to": v_id, "id": svc_id, "label": svc_label, "color": svc_col})
+        adjacency.setdefault(v_id, []).append({"to": u_id, "id": svc_id, "label": svc_label, "color": svc_col})
+
+    if services:
+        for fi in filter_items:
+            seq = fi["stops"]
+            for i in range(len(seq) - 1):
+                _add_adj(seq[i], seq[i + 1], fi["id"], fi["label"], fi["color"])
+    else:
+        for ln in lines:
+            lid = ln.get("id", "")
+            lcol = sanitize_color(ln.get("color"), "#334155")
+            lsym = ln.get("symbol", "")
+            lname = f"[{lsym}] {ln.get('name', lid)}".strip() if lsym else ln.get("name", lid)
+            seqs: List[List[str]] = []
+            if ln.get("segments"):
+                for seg in ln["segments"]:
+                    seqs.append([str(x) for x in (seg.get("stations") or [])])
+            elif ln.get("stations"):
+                st_l = [str(x) for x in ln["stations"]]
+                if ln.get("loop") and len(st_l) >= 3 and st_l[0] != st_l[-1]:
+                    st_l.append(st_l[0])
+                seqs.append(st_l)
+            for seq in seqs:
+                for i in range(len(seq) - 1):
+                    _add_adj(seq[i], seq[i + 1], lid, lname, lcol)
+        for tc in spec.get("transfer_clusters") or []:
+            t_sids = [str(x) for x in (tc.get("stations") or [])]
+            for i in range(len(t_sids)):
+                for j in range(i + 1, len(t_sids)):
+                    _add_adj(t_sids[i], t_sids[j], "__transfer__", "Transfer", "#64748B")
+
     payload_json = (
         json.dumps(
             {
                 "filterMode": filter_mode,
                 "filters": filter_items,
                 "stations": stations_payload,
+                "adjacency": adjacency,
             },
             ensure_ascii=False,
         )
@@ -211,13 +249,24 @@ def build_interactive_html(svg_text: str, spec: Dict[str, Any], style: Dict[str,
     100% {{ filter: drop-shadow(0 0 0px #0ea5e9); }}
   }}
   .highlighted-station {{ animation: pulseRing 1.2s ease-in-out 3; }}
+  #journey-bar {{
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    display: none; align-items: center; gap: 10px; z-index: 45;
+    background: var(--panel); backdrop-filter: blur(8px); color: #f8fafc;
+    border: 1px solid var(--border); border-radius: 10px; padding: 9px 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35); font-size: 12.5px; max-width: 90vw;
+  }}
+  #journey-bar .jb-pill {{
+    display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px;
+    border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff;
+  }}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">
     <h1>{html.escape(title)}</h1>
-    <span>{html.escape(subtitle or "Scroll to zoom · Drag to pan · Click chips to filter")}</span>
+    <span>{html.escape(subtitle or "Scroll to zoom · Drag to pan · Click station to highlight stops or trace a journey")}</span>
   </div>
   <div class="search-wrap">
     <input id="search" type="text" placeholder="Search station or code..." autocomplete="off"/>
@@ -235,6 +284,7 @@ def build_interactive_html(svg_text: str, spec: Dict[str, Any], style: Dict[str,
   <div id="stage">{inline_svg}</div>
 </div>
 <div id="tooltip"></div>
+<div id="journey-bar"></div>
 <script>
 const DATA = {payload_json};
 const viewport = document.getElementById('viewport');
@@ -355,9 +405,10 @@ if (DATA.filters.length > 1) {{
 }}
 
 function setFilter(filterObj, btnEl) {{
+  clearJourney(false);
   activeFilter = filterObj;
   chipsEl.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-  btnEl.classList.add('active');
+  if (btnEl) btnEl.classList.add('active');
   const attr = DATA.filterMode === 'service' ? 'data-service-id' : 'data-line-id';
   const stopSet = filterObj ? new Set(filterObj.stops) : null;
 
@@ -378,8 +429,142 @@ function setFilter(filterObj, btnEl) {{
   }});
 }}
 
-// Station hover tooltips (strictly escaped)
+// Interactive Station Stop & Origin->Destination Journey Highlighting
+const journeyBar = document.getElementById('journey-bar');
+let journeyOrigin = null;
+let journeyDest = null;
+
+function clearJourney(resetDim = true) {{
+  journeyOrigin = null;
+  journeyDest = null;
+  journeyBar.style.display = 'none';
+  journeyBar.textContent = '';
+  if (resetDim) {{
+    svg.querySelectorAll('.dimmed').forEach(el => el.classList.remove('dimmed'));
+  }}
+}}
+
+function findShortestJourney(startId, endId) {{
+  const adj = DATA.adjacency || {{}};
+  const queue = [{{ node: startId, path: [startId], edges: [] }}];
+  const visited = new Set([startId]);
+  while (queue.length) {{
+    const cur = queue.shift();
+    if (cur.node === endId) return cur;
+    for (const edge of (adj[cur.node] || [])) {{
+      if (!visited.has(edge.to)) {{
+        visited.add(edge.to);
+        queue.push({{ node: edge.to, path: [...cur.path, edge.to], edges: [...cur.edges, edge] }});
+      }}
+    }}
+  }}
+  return null;
+}}
+
+function highlightByStationClick(sid) {{
+  const info = DATA.stations[sid];
+  if (!info) return;
+  const attr = DATA.filterMode === 'service' ? 'data-service-id' : 'data-line-id';
+
+  if (journeyOrigin === sid && !journeyDest) {{
+    clearJourney(true);
+    return;
+  }}
+
+  if (!journeyOrigin || journeyDest) {{
+    journeyOrigin = sid;
+    journeyDest = null;
+    const servingIds = new Set(
+      DATA.filters.filter(f => (f.stops || []).includes(sid)).map(f => f.id)
+    );
+    const reachableStations = new Set([sid]);
+    DATA.filters.forEach(f => {{
+      if (servingIds.has(f.id)) (f.stops || []).forEach(st => reachableStations.add(st));
+    }});
+    svg.querySelectorAll(`[${{attr}}]`).forEach(el => {{
+      el.classList.toggle('dimmed', !servingIds.has(el.getAttribute(attr)));
+    }});
+    svg.querySelectorAll('[data-station-id]').forEach(el => {{
+      const sId = el.getAttribute('data-station-id');
+      const ownSvc = el.getAttribute(attr);
+      if (ownSvc) el.classList.toggle('dimmed', !servingIds.has(ownSvc));
+      else el.classList.toggle('dimmed', !reachableStations.has(sId));
+    }});
+
+    journeyBar.textContent = '';
+    const msg = document.createElement('span');
+    msg.textContent = 'From: ' + info.name + ' · Showing ' + servingIds.size + ' stopping ' + (DATA.filterMode === 'service' ? 'service(s)' : 'line(s)') + ' · Click another station to trace a journey';
+    const clr = document.createElement('button');
+    clr.className = 'btn';
+    clr.textContent = 'Clear';
+    clr.onclick = () => clearJourney(true);
+    journeyBar.appendChild(msg);
+    journeyBar.appendChild(clr);
+    journeyBar.style.display = 'flex';
+    return;
+  }}
+
+  // Second station clicked: compute shortest journey
+  journeyDest = sid;
+  const destInfo = DATA.stations[sid];
+  const origInfo = DATA.stations[journeyOrigin];
+  const res = findShortestJourney(journeyOrigin, journeyDest);
+  journeyBar.textContent = '';
+  if (!res) {{
+    const msg = document.createElement('span');
+    msg.textContent = `No rail connection found between ${{origInfo.name}} and ${{destInfo.name}}.`;
+    const clr = document.createElement('button');
+    clr.className = 'btn';
+    clr.textContent = 'Clear';
+    clr.onclick = () => clearJourney(true);
+    journeyBar.appendChild(msg);
+    journeyBar.appendChild(clr);
+    journeyBar.style.display = 'flex';
+    return;
+  }}
+
+  const pathSet = new Set(res.path);
+  const usedIds = new Set(res.edges.map(e => e.id).filter(id => id !== '__transfer__'));
+  svg.querySelectorAll(`[${{attr}}]`).forEach(el => {{
+    el.classList.toggle('dimmed', !usedIds.has(el.getAttribute(attr)));
+  }});
+  svg.querySelectorAll('[data-station-id]').forEach(el => {{
+    const sId = el.getAttribute('data-station-id');
+    el.classList.toggle('dimmed', !pathSet.has(sId));
+  }});
+
+  const summary = document.createElement('span');
+  const hopCount = res.edges.filter(e => e.id !== '__transfer__').length;
+  summary.textContent = `${{origInfo.name}} → ${{destInfo.name}} (${{hopCount}} stop${{hopCount === 1 ? '' : 's'}}) via `;
+  journeyBar.appendChild(summary);
+
+  const seenLegs = [];
+  res.edges.forEach(e => {{
+    if (e.id === '__transfer__') return;
+    if (!seenLegs.length || seenLegs[seenLegs.length - 1].id !== e.id) seenLegs.push(e);
+  }});
+  seenLegs.forEach(leg => {{
+    const pill = document.createElement('span');
+    pill.className = 'jb-pill';
+    pill.style.backgroundColor = safeColor(leg.color);
+    pill.textContent = leg.label;
+    journeyBar.appendChild(pill);
+  }});
+  const clr = document.createElement('button');
+  clr.className = 'btn';
+  clr.textContent = 'Clear';
+  clr.onclick = () => clearJourney(true);
+  journeyBar.appendChild(clr);
+  journeyBar.style.display = 'flex';
+}}
+
+// Station hover tooltips (strictly escaped) + click-to-highlight
 svg.querySelectorAll('[data-station-id]').forEach(el => {{
+  el.addEventListener('click', (e) => {{
+    e.stopPropagation();
+    const sid = el.getAttribute('data-station-id');
+    if (sid) highlightByStationClick(sid);
+  }});
   el.addEventListener('mousemove', (e) => {{
     const sid = el.getAttribute('data-station-id');
     const info = DATA.stations[sid];

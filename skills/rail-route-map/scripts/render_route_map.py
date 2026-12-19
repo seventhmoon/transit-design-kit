@@ -51,8 +51,8 @@ from lib.render_urban_corridor import render_urban_corridor  # noqa: E402
 from validate_spec import validate_spec_dict  # noqa: E402
 
 
-def compile_route_map(spec: Dict[str, Any]) -> tuple[str, Dict[str, Any]]:
-    """Compile a validated route-map specification dict into (svg_string, resolved_style)."""
+def compile_route_map_with_diagnostics(spec: Dict[str, Any]) -> tuple[str, Dict[str, Any], list[str]]:
+    """Compile a validated route-map specification dict into (svg_string, resolved_style, diagnostics)."""
     style = resolve_style(spec)
     layout_type = style["layout_type"]
 
@@ -73,7 +73,13 @@ def compile_route_map(spec: Dict[str, Any]) -> tuple[str, Dict[str, Any]]:
     else:
         raise ValueError(f"Unsupported layout.type: {layout_type}")
 
-    return (canvas.render(), style)
+    return (canvas.render(), style, list(getattr(canvas, "diagnostics", [])))
+
+
+def compile_route_map(spec: Dict[str, Any]) -> tuple[str, Dict[str, Any]]:
+    """Compile a validated route-map specification dict into (svg_string, resolved_style)."""
+    svg_text, style, _ = compile_route_map_with_diagnostics(spec)
+    return (svg_text, style)
 
 
 def main() -> int:
@@ -89,6 +95,11 @@ def main() -> int:
     parser.add_argument("--preset", choices=sorted(PRESETS.keys()), help="Override style.preset")
     parser.add_argument("--layout", choices=sorted(LAYOUT_TYPES), help="Override layout.type")
     parser.add_argument("--scale", type=float, default=2.0, help="PNG export scale factor (default: 2.0)")
+    parser.add_argument(
+        "--check-overlaps",
+        action="store_true",
+        help="Report any remaining label/element overlap diagnostics detected during rendering",
+    )
     args = parser.parse_args()
 
     if not args.spec.exists():
@@ -136,13 +147,19 @@ def main() -> int:
     png_out = args.png or ((base_dir / f"{stem}.png") if args.all else None)
     pdf_out = args.pdf or ((base_dir / f"{stem}.pdf") if args.all else None)
 
-    svg_text, resolved_style = compile_route_map(spec)
+    svg_text, resolved_style, diagnostics = compile_route_map_with_diagnostics(spec)
     svg_out.parent.mkdir(parents=True, exist_ok=True)
     svg_out.write_text(svg_text, encoding="utf-8")
     print(
         f"Rendered SVG  -> {svg_out} "
         f"(preset='{resolved_style['preset']}', layout='{resolved_style['layout_type']}')"
     )
+    if args.check_overlaps:
+        if diagnostics:
+            for diag in diagnostics:
+                print(f"OVERLAP: {diag}")
+        else:
+            print("OVERLAP CHECK: 0 label overlaps detected.")
 
     if html_out:
         html_out.parent.mkdir(parents=True, exist_ok=True)

@@ -14,6 +14,7 @@ from .svg_primitives import (
     SvgCanvas,
     contrast_text_color,
     dedupe_consecutive,
+    draw_facility_icon,
     draw_line_symbol_badge,
     draw_station_badge,
     draw_track_path,
@@ -365,6 +366,7 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
     station_visits: Dict[str, List[Dict[str, Any]]] = {s["id"]: [] for s in stations}
     segment_obstacles: List[Tuple[Point, Point, float]] = []
     placed_bboxes: List[Rect] = []
+    loop_centroids: Dict[str, Point] = {}
 
     # 6. Render Tracks (assembling the full continuous unshifted polyline per run FIRST so corner miter
     #    intersections keep every straight segment 100% axis-true across turns and bundle lane changes!)
@@ -466,6 +468,29 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
             layer="tracks",
             points_for_markers=c_pts if run["one_way"] else None,
         )
+
+        # First-class circular loop helpers: outward radial centroid + optional directional loop badges
+        if is_closed_single and len(c_pts) >= 3:
+            lx_c = sum(p[0] for p in c_pts) / len(c_pts)
+            ly_c = sum(p[1] for p in c_pts) / len(c_pts)
+            for s_loop_id in run["stations"]:
+                loop_centroids.setdefault(s_loop_id, (lx_c, ly_c))
+            ln_obj = run["line"]
+            loop_dir = str(ln_obj.get("loop_direction", "")).lower().strip()
+            inner_lbl = ln_obj.get("inner_label", "")
+            outer_lbl = ln_obj.get("outer_label", "")
+            if loop_dir in ("cw", "ccw", "both") or inner_lbl or outer_lbl:
+                _draw_loop_direction_markers(
+                    canvas=canvas,
+                    c_pts=c_pts,
+                    cx_l=lx_c,
+                    cy_l=ly_c,
+                    color=run["color"],
+                    loop_dir=loop_dir or "both",
+                    inner_label=str(inner_lbl),
+                    outer_label=str(outer_lbl),
+                    placed_bboxes=placed_bboxes,
+                )
 
         # Optional inline line-symbol badges placed along tracks (JR West / JR Central style)
         if style.get("inline_line_badges", style.get("preset") in ("jr_west",)) and run["line"].get("symbol") and hop_geoms:
@@ -629,6 +654,21 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
             station_anchor_centers[sid] = (cx, cy, box_w * 0.5, box_h * 0.5)
             if not st.get("external_label"):
                 stations_with_internal_label.add(sid)
+                hub_facs: List[str] = []
+                if st.get("step_free") or str(st.get("accessibility", "")).lower() in ("step_free", "wheelchair", "accessible", "ada"):
+                    hub_facs.append("step_free")
+                for f_item in st.get("facilities") or []:
+                    f_str = str(f_item).strip().lower()
+                    if f_str and f_str not in hub_facs:
+                        hub_facs.append(f_str)
+                if hub_facs:
+                    # Place cleanly above the top-right shoulder of the hub pill (clear of horizontal & vertical center tracks)
+                    ix_h = bx1 + box_w - 4.0
+                    iy_h = by1 - 6.5
+                    for f_kind in reversed(hub_facs):
+                        w_ic = draw_facility_icon(canvas, ix_h, iy_h, f_kind, size=11.0, layer="labels")
+                        ix_h -= w_ic
+                    placed_bboxes.append((ix_h, iy_h - 6.5, bx1 + box_w + 2.0, iy_h + 6.5))
 
         elif network_has_stopping_patterns:
             # 2D Stopping-Pattern Mode: draw individual ● (stop) and ◎ (conditional/peak) markers ONLY on stopping tracks,
@@ -783,10 +823,19 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
         secondary = st.get("name_secondary") or ""
         ext_transfers = (st.get("transfers") or []) if style.get("show_transfer_notes", True) else []
         t_names = ", ".join(t["name"] if isinstance(t, dict) else str(t) for t in ext_transfers[:2])
+        fac_icons: List[str] = []
+        if st.get("step_free") or str(st.get("accessibility", "")).lower() in ("step_free", "wheelchair", "accessible", "ada"):
+            fac_icons.append("step_free")
+        for f_item in st.get("facilities") or []:
+            f_str = str(f_item).strip().lower()
+            if f_str and f_str not in fac_icons:
+                fac_icons.append(f_str)
+        icon_strip_w = len(fac_icons) * 13.0 + (3.0 if fac_icons else 0.0)
         fs_p = 10.8 if is_major else 9.4
         fs_s = 8.0
+        w_primary_txt = estimate_text_width(primary, fs_p, bold=is_major)
         w_lbl = max(
-            estimate_text_width(primary, fs_p, bold=is_major),
+            w_primary_txt + icon_strip_w,
             estimate_text_width(secondary, fs_s, bold=False),
             estimate_text_width(f"⇄ {t_names}", 7.4, bold=False) if t_names else 0.0,
         )
@@ -799,6 +848,14 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
         if pref in ("ANGLE_SE", "+45", "45", "SE45"):
             _draw_angled_station_label(canvas, sid, cx + hw + 4.0, cy + hh + 3.0, 45.0, primary, secondary, fs_p, fs_s, is_major, style)
             continue
+
+        outward_dir: Optional[Point] = None
+        if sid in loop_centroids:
+            lcx, lcy = loop_centroids[sid]
+            odx, ody = cx - lcx, cy - lcy
+            olen = math.hypot(odx, ody)
+            if olen > 1e-3:
+                outward_dir = (odx / olen, ody / olen)
 
         best_slot = _choose_best_label_slot(
             cx=cx,
@@ -814,9 +871,20 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
             canvas_h=canvas_h - bottom_legend_h,
             min_x=left_sidebar_w + 8.0,
             min_y=top_header_h + 4.0,
+            outward_dir=outward_dir,
         )
-        tx, ty, anchor, bbox = best_slot
+        tx, ty, anchor, bbox, leader_pt, overlap_score = best_slot
         placed_bboxes.append(bbox)
+        if overlap_score >= 120.0:
+            canvas.diagnostics.append(
+                f"Label overlap/crowding on station '{sid}' ({primary}) at ({tx:.0f}, {ty:.0f}); score={overlap_score:.0f}"
+            )
+        if leader_pt is not None:
+            canvas.add(
+                "callouts",
+                f'<line x1="{fmt(cx)}" y1="{fmt(cy)}" x2="{fmt(leader_pt[0])}" y2="{fmt(leader_pt[1])}" '
+                f'stroke="#94A3B8" stroke-width="1.0" stroke-dasharray="2.5,2.5"/>',
+            )
 
         fw = "800" if is_major else "600"
         p_col = style.get("text_primary", "#111827")
@@ -838,6 +906,21 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
                 f'x="{fmt(tx)}" y="{fmt(ty)}" text-anchor="{anchor}" '
                 f'font-size="{fmt(fs_p)}" font-weight="{fw}" fill="{esc(p_col)}">{esc(primary)}</text>',
             )
+
+        if fac_icons:
+            icon_y = ty - fs_p * 0.32
+            if anchor == "start":
+                ix_cur = tx + w_primary_txt + 8.5
+                for f_kind in fac_icons:
+                    ix_cur += draw_facility_icon(canvas, ix_cur, icon_y, f_kind, size=10.5, layer="labels")
+            elif anchor == "end":
+                ix_cur = tx - w_primary_txt - 8.5
+                for f_kind in reversed(fac_icons):
+                    ix_cur -= draw_facility_icon(canvas, ix_cur, icon_y, f_kind, size=10.5, layer="labels")
+            else:
+                ix_cur = tx + 0.5 * w_primary_txt + 8.5
+                for f_kind in fac_icons:
+                    ix_cur += draw_facility_icon(canvas, ix_cur, icon_y, f_kind, size=10.5, layer="labels")
 
         if t_names:
             ty_tr = ty + (fs_s + 11.0 if secondary else 10.0)
@@ -1069,6 +1152,62 @@ def _draw_geographic_and_zone_backdrops(
             )
 
 
+def _draw_loop_direction_markers(
+    canvas: SvgCanvas,
+    c_pts: List[Point],
+    cx_l: float,
+    cy_l: float,
+    color: str,
+    loop_dir: str,
+    inner_label: str,
+    outer_label: str,
+    placed_bboxes: List[Rect],
+) -> None:
+    """Render clean directional arrows and optional inner/outer loop callouts for circular lines."""
+    # Place 2 subtle directional chevrons on opposite sides of the loop
+    if len(c_pts) >= 4:
+        indices = [0, len(c_pts) // 2]
+        for idx in indices:
+            p1 = c_pts[idx]
+            p2 = c_pts[(idx + 1) % len(c_pts)]
+            seg_len = math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+            if seg_len < 28.0:
+                continue
+            mx, my = 0.5 * (p1[0] + p2[0]), 0.5 * (p1[1] + p2[1])
+            ang = math.degrees(math.atan2(p2[1] - p1[1], p2[0] - p1[0]))
+            if loop_dir == "ccw":
+                ang += 180.0
+            canvas.add(
+                "tracks",
+                f'<g transform="translate({fmt(mx)},{fmt(my)}) rotate({fmt(ang)})">'
+                f'<polygon points="-4,-3.2 4.5,0 -4,3.2" fill="#FFFFFF" stroke="{esc(color)}" stroke-width="0.9"/>'
+                f"</g>",
+            )
+
+    if inner_label or outer_label:
+        lines_l: List[str] = []
+        if outer_label:
+            lines_l.append(f"↻ {outer_label}")
+        if inner_label:
+            lines_l.append(f"↺ {inner_label}")
+        w_box = max(estimate_text_width(t, 8.6, bold=True) for t in lines_l) + 18.0
+        h_box = len(lines_l) * 13.0 + 10.0
+        bx = cx_l - 0.5 * w_box
+        by = cy_l - 0.5 * h_box
+        canvas.add(
+            "callouts",
+            f'<rect x="{fmt(bx)}" y="{fmt(by)}" width="{fmt(w_box)}" height="{fmt(h_box)}" '
+            f'rx="8" fill="#FFFFFF" fill-opacity="0.92" stroke="{esc(color)}" stroke-width="1.3"/>',
+        )
+        for li, txt in enumerate(lines_l):
+            canvas.add(
+                "callouts",
+                f'<text x="{fmt(cx_l)}" y="{fmt(by + 14.0 + li * 13.0)}" text-anchor="middle" '
+                f'font-size="8.6" font-weight="700" fill="{esc(color)}">{esc(txt)}</text>',
+            )
+        placed_bboxes.append((bx, by, bx + w_box, by + h_box))
+
+
 def _choose_best_label_slot(
     cx: float,
     cy: float,
@@ -1083,47 +1222,68 @@ def _choose_best_label_slot(
     canvas_h: float,
     min_x: float,
     min_y: float,
-) -> Tuple[float, float, str, Rect]:
-    pad = 5.5
-    # Candidate slots: (name, text_x, baseline_y, anchor, bbox)
-    candidates: List[Tuple[str, float, float, str, Rect]] = [
-        ("E", cx + hw + pad, cy + 3.5, "start", (cx + hw + pad, cy - 7.5, cx + hw + pad + w_lbl, cy - 7.5 + h_lbl)),
-        ("W", cx - hw - pad, cy + 3.5, "end", (cx - hw - pad - w_lbl, cy - 7.5, cx - hw - pad, cy - 7.5 + h_lbl)),
-        ("N", cx, cy - hh - pad - (h_lbl - 10.5), "middle", (cx - 0.5 * w_lbl, cy - hh - pad - h_lbl, cx + 0.5 * w_lbl, cy - hh - pad)),
-        ("S", cx, cy + hh + pad + 9.5, "middle", (cx - 0.5 * w_lbl, cy + hh + pad, cx + 0.5 * w_lbl, cy + hh + pad + h_lbl)),
-        ("NE", cx + hw + pad - 1.0, cy - hh - 3.5 - (h_lbl - 10.5), "start", (cx + hw + pad - 1.0, cy - hh - 3.5 - h_lbl, cx + hw + pad - 1.0 + w_lbl, cy - hh - 3.5)),
-        ("NW", cx - hw - pad + 1.0, cy - hh - 3.5 - (h_lbl - 10.5), "end", (cx - hw - pad + 1.0 - w_lbl, cy - hh - 3.5 - h_lbl, cx - hw - pad + 1.0, cy - hh - 3.5)),
-        ("SE", cx + hw + pad - 1.0, cy + hh + 11.5, "start", (cx + hw + pad - 1.0, cy + hh + 1.5, cx + hw + pad - 1.0 + w_lbl, cy + hh + 1.5 + h_lbl)),
-        ("SW", cx - hw - pad + 1.0, cy + hh + 11.5, "end", (cx - hw - pad + 1.0 - w_lbl, cy + hh + 1.5, cx - hw - pad + 1.0, cy + hh + 1.5 + h_lbl)),
-    ]
+    outward_dir: Optional[Point] = None,
+) -> Tuple[float, float, str, Rect, Optional[Point], float]:
+    def _build_ring(pad_d: float) -> List[Tuple[str, float, float, str, Rect, Point, Point]]:
+        # (name, text_x, baseline_y, anchor, bbox, dir_unit, leader_anchor_pt)
+        return [
+            ("E", cx + hw + pad_d, cy + 3.5, "start", (cx + hw + pad_d, cy - 7.5, cx + hw + pad_d + w_lbl, cy - 7.5 + h_lbl), (1.0, 0.0), (cx + hw + pad_d - 2.0, cy)),
+            ("W", cx - hw - pad_d, cy + 3.5, "end", (cx - hw - pad_d - w_lbl, cy - 7.5, cx - hw - pad_d, cy - 7.5 + h_lbl), (-1.0, 0.0), (cx - hw - pad_d + 2.0, cy)),
+            ("N", cx, cy - hh - pad_d - (h_lbl - 10.5), "middle", (cx - 0.5 * w_lbl, cy - hh - pad_d - h_lbl, cx + 0.5 * w_lbl, cy - hh - pad_d), (0.0, -1.0), (cx, cy - hh - pad_d + 1.0)),
+            ("S", cx, cy + hh + pad_d + 9.5, "middle", (cx - 0.5 * w_lbl, cy + hh + pad_d, cx + 0.5 * w_lbl, cy + hh + pad_d + h_lbl), (0.0, 1.0), (cx, cy + hh + pad_d - 1.0)),
+            ("NE", cx + hw + pad_d - 1.0, cy - hh - pad_d + 2.0 - (h_lbl - 10.5), "start", (cx + hw + pad_d - 1.0, cy - hh - pad_d + 2.0 - h_lbl, cx + hw + pad_d - 1.0 + w_lbl, cy - hh - pad_d + 2.0), (0.707, -0.707), (cx + hw + pad_d - 3.0, cy - hh - pad_d + 4.0)),
+            ("NW", cx - hw - pad_d + 1.0, cy - hh - pad_d + 2.0 - (h_lbl - 10.5), "end", (cx - hw - pad_d + 1.0 - w_lbl, cy - hh - pad_d + 2.0 - h_lbl, cx - hw - pad_d + 1.0, cy - hh - pad_d + 2.0), (-0.707, -0.707), (cx - hw - pad_d + 3.0, cy - hh - pad_d + 4.0)),
+            ("SE", cx + hw + pad_d - 1.0, cy + hh + pad_d + 6.0, "start", (cx + hw + pad_d - 1.0, cy + hh + pad_d - 4.0, cx + hw + pad_d - 1.0 + w_lbl, cy + hh + pad_d - 4.0 + h_lbl), (0.707, 0.707), (cx + hw + pad_d - 3.0, cy + hh + pad_d - 2.0)),
+            ("SW", cx - hw - pad_d + 1.0, cy + hh + pad_d + 6.0, "end", (cx - hw - pad_d + 1.0 - w_lbl, cy + hh + pad_d - 4.0, cx - hw - pad_d + 1.0, cy + hh + pad_d - 4.0 + h_lbl), (-0.707, 0.707), (cx - hw - pad_d + 3.0, cy + hh + pad_d - 2.0)),
+        ]
 
-    if preferred and preferred != "AUTO":
-        for cname, tx, ty, anc, bb in candidates:
-            if cname == preferred:
-                return (tx, ty, anc, bb)
-
-    best_score = float("inf")
-    best_res = (candidates[0][1], candidates[0][2], candidates[0][3], candidates[0][4])
-
-    for idx, (_cname, tx, ty, anc, bb) in enumerate(candidates):
-        score = idx * 1.2  # gentle tie-break toward E, W, N, S
-        # Out of canvas penalty
+    def _score_bbox(bb: Rect, idx: int, dir_u: Point, ring_penalty: float) -> Tuple[float, float]:
+        tie = idx * 1.2 + ring_penalty
+        if outward_dir is not None:
+            dot = dir_u[0] * outward_dir[0] + dir_u[1] * outward_dir[1]
+            tie += (1.0 - dot) * 4.5  # gently favor outward radial labels on loop lines
+        overlap_pen = 0.0
         if bb[0] < min_x or bb[1] < min_y or bb[2] > canvas_w - 8.0 or bb[3] > canvas_h - 6.0:
-            score += 4000.0
-        # Overlap with other labels & station badges
+            overlap_pen += 4000.0
         for ob in placed_bboxes:
             area = _rects_overlap(bb, ob, pad=2.0)
             if area > 0:
-                score += 180.0 + area * 8.0
-        # Overlap with transit track segments
+                overlap_pen += 180.0 + area * 8.0
         for seg in segment_obstacles:
-            score += _rect_to_seg_penalty(bb, seg)
+            overlap_pen += _rect_to_seg_penalty(bb, seg)
+        return (tie + overlap_pen, overlap_pen)
 
-        if score < best_score:
-            best_score = score
-            best_res = (tx, ty, anc, bb)
-            if score < 2.0:
-                break
+    inner_ring = _build_ring(5.5)
+    if preferred and preferred != "AUTO":
+        for cname, tx, ty, anc, bb, dir_u, _lp in inner_ring:
+            if cname == preferred:
+                _, ov = _score_bbox(bb, 0, dir_u, 0.0)
+                return (tx, ty, anc, bb, None, ov)
+
+    best_score = float("inf")
+    best_ov = 0.0
+    best_res: Tuple[float, float, str, Rect, Optional[Point], float] = (
+        inner_ring[0][1], inner_ring[0][2], inner_ring[0][3], inner_ring[0][4], None, 0.0
+    )
+
+    for idx, (_cname, tx, ty, anc, bb, dir_u, _lp) in enumerate(inner_ring):
+        sc, ov = _score_bbox(bb, idx, dir_u, 0.0)
+        if sc < best_score:
+            best_score = sc
+            best_ov = ov
+            best_res = (tx, ty, anc, bb, None, ov)
+            if sc < 2.0:
+                return best_res
+
+    # If all 8 immediate slots collide, try an extended outer ring with a subtle dotted leader line
+    if best_ov >= 120.0:
+        outer_ring = _build_ring(24.0)
+        for idx, (_cname, tx, ty, anc, bb, dir_u, lp) in enumerate(outer_ring):
+            sc, ov = _score_bbox(bb, idx, dir_u, 40.0)
+            if sc < best_score:
+                best_score = sc
+                best_ov = ov
+                best_res = (tx, ty, anc, bb, lp, ov)
 
     return best_res
 

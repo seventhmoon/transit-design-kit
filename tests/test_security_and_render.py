@@ -222,5 +222,84 @@ class AllPresetsAndExamplesRegressionTests(unittest.TestCase):
             ET.fromstring(svg)
 
 
+class NewFeaturesTests(unittest.TestCase):
+    def test_loop_line_and_facility_pictograms_render_clean_svg(self) -> None:
+        from render_route_map import compile_route_map_with_diagnostics
+
+        spec = {
+            "meta": {"title": "Ring Loop Test"},
+            "style": {"preset": "jr_east"},
+            "layout": {"type": "octilinear_network"},
+            "stations": [
+                {"id": "n", "name": "North Hub", "x": 4, "y": 1, "hub": True, "step_free": True, "facilities": ["hsr"]},
+                {"id": "e", "name": "East Gate", "x": 7, "y": 3, "facilities": ["airport"]},
+                {"id": "s", "name": "South Port", "x": 4, "y": 5, "facilities": ["ferry"]},
+                {"id": "w", "name": "West Park", "x": 1, "y": 3, "accessibility": "wheelchair"},
+            ],
+            "lines": [
+                {
+                    "id": "ring",
+                    "name": "City Loop",
+                    "color": "#9ACD32",
+                    "loop": True,
+                    "loop_direction": "both",
+                    "outer_label": "Clockwise",
+                    "inner_label": "Counter-CW",
+                    "stations": ["n", "e", "s", "w"],
+                }
+            ],
+        }
+        errs, warns = validate_spec_dict(spec)
+        self.assertEqual(errs, [])
+        self.assertEqual(warns, [])
+        svg, _, diags = compile_route_map_with_diagnostics(spec)
+        ET.fromstring(svg)
+        self.assertIn("↻ Clockwise", svg)
+        self.assertIn("↺ Counter-CW", svg)
+        self.assertEqual(diags, [])
+
+    def test_auto_layout_snaps_latlon_without_collisions(self) -> None:
+        from layout_network import auto_layout_spec
+
+        spec = {
+            "meta": {"title": "Geo Snap Test"},
+            "layout": {"type": "geographic_overlay"},
+            "stations": [
+                {"id": "a", "name": "Central", "lat": 51.5074, "lon": -0.1278, "hub": True},
+                {"id": "b", "name": "Near Central", "lat": 51.5075, "lon": -0.1277},
+                {"id": "c", "name": "West", "lat": 51.5100, "lon": -0.2500},
+                {"id": "d", "name": "East", "lat": 51.5120, "lon": 0.0200},
+            ],
+            "lines": [{"id": "l1", "name": "Cross", "color": "#0072BC", "stations": ["c", "a", "b", "d"]}],
+        }
+        out = auto_layout_spec(spec, cols=10, rows=6, grid_step=0.5, fisheye=0.35)
+        self.assertEqual(out["layout"]["type"], "octilinear_network")
+        coords = [(s["x"], s["y"]) for s in out["stations"]]
+        # Every station must land on a distinct snapped grid cell
+        self.assertEqual(len(coords), len(set(coords)))
+        for x, y in coords:
+            self.assertAlmostEqual((x * 2) % 1.0, 0.0)
+            self.assertAlmostEqual((y * 2) % 1.0, 0.0)
+
+    def test_html_viewer_includes_journey_highlighting(self) -> None:
+        spec = {
+            "meta": {"title": "Journey Test"},
+            "style": {"preset": "tfl_tube"},
+            "layout": {"type": "octilinear_network"},
+            "stations": [
+                {"id": "a", "name": "Alpha", "x": 1, "y": 1},
+                {"id": "b", "name": "Beta", "x": 3, "y": 1},
+                {"id": "c", "name": "Gamma", "x": 5, "y": 1},
+            ],
+            "lines": [{"id": "l1", "name": "Main", "color": "#003688", "stations": ["a", "b", "c"]}],
+        }
+        svg, style = compile_route_map(spec)
+        html_doc = build_interactive_html(svg, spec, style)
+        self.assertIn("journey-bar", html_doc)
+        self.assertIn("findShortestJourney", html_doc)
+        self.assertIn('"adjacency"', html_doc)
+        self.assertIn("Content-Security-Policy", html_doc)
+
+
 if __name__ == "__main__":
     unittest.main()

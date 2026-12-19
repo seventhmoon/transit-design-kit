@@ -4,6 +4,7 @@ from __future__ import annotations
 import html
 import math
 import re
+import unicodedata
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 Point = Tuple[float, float]
@@ -78,21 +79,33 @@ def is_cjk_only(text: str) -> bool:
 
 
 def estimate_text_width(text: str, font_size: float, bold: bool = False) -> float:
+    """Estimate rendered SVG text width using Unicode East Asian Width + proportional Latin metrics."""
     if not text:
         return 0.0
     total = 0.0
     for ch in text:
-        if is_cjk_char(ch):
-            total += 1.02 * font_size
-        elif ch in "iltIj1.,:;!|' ":
-            total += 0.33 * font_size
-        elif ch in "MW@%QGO":
-            total += 0.76 * font_size
+        if ch == " ":
+            total += 0.28 * font_size
+            continue
+        eaw = unicodedata.east_asian_width(ch)
+        if eaw in ("W", "F") or is_cjk_char(ch):
+            # Full-width CJK ideographs, Kana, Hangul, full-width punctuation
+            total += (0.86 if ch in "・ー「」『』（）【】、。" else 1.00) * font_size
+        elif ch in "ilIj1.,:;!|'\"`":
+            total += 0.28 * font_size
+        elif ch in "ftJr()[]{}-/\\":
+            total += 0.36 * font_size
+        elif ch in "mMwW@%#&":
+            total += 0.80 * font_size
+        elif ch in "OQGDHU":
+            total += 0.72 * font_size
+        elif ch.isdigit():
+            total += 0.56 * font_size
         elif ch.isupper():
             total += 0.64 * font_size
         else:
-            total += 0.55 * font_size
-    return total * (1.06 if bold else 1.0)
+            total += 0.53 * font_size
+    return total * (1.07 if bold else 1.0)
 
 
 def luminance(hex_color: str) -> float:
@@ -397,6 +410,7 @@ class SvgCanvas:
         self.defs: List[str] = []
         self._def_ids: set[str] = set()
         self.layers: Dict[str, List[str]] = {name: [] for name in LAYER_ORDER}
+        self.diagnostics: List[str] = []
         self._init_standard_defs()
 
     def _init_standard_defs(self) -> None:
@@ -728,3 +742,82 @@ def draw_line_symbol_badge(
         f'font-size="{fmt(9.2 * scale)}" font-weight="800" fill="{tc}">{esc(symbol)}</text>',
     )
     return s + 2.0
+
+
+def draw_facility_icon(
+    canvas: SvgCanvas,
+    cx: float,
+    cy: float,
+    kind: str,
+    size: float = 11.0,
+    layer: str = "callouts",
+) -> float:
+    """Draw a compact vector transit pictogram (step_free/wheelchair, airport, hsr, ferry, bus).
+
+    Returns the horizontal width consumed.
+    """
+    k = str(kind).strip().lower()
+    r = size * 0.5
+    if k in ("step_free", "wheelchair", "accessible", "ada"):
+        canvas.add(
+            layer,
+            f'<g transform="translate({fmt(cx)},{fmt(cy)})">'
+            f'<circle cx="0" cy="0" r="{fmt(r)}" fill="#0284C7"/>'
+            f'<circle cx="0.2" cy="{fmt(-r * 0.42)}" r="{fmt(r * 0.19)}" fill="#FFFFFF"/>'
+            f'<path d="M {fmt(-r * 0.12)} {fmt(-r * 0.15)} L {fmt(-r * 0.05)} {fmt(r * 0.25)} '
+            f'L {fmt(r * 0.34)} {fmt(r * 0.25)} L {fmt(r * 0.46)} {fmt(r * 0.52)}" '
+            f'fill="none" stroke="#FFFFFF" stroke-width="{fmt(max(1.0, size * 0.11))}" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="M {fmt(-r * 0.38)} {fmt(r * 0.05)} A {fmt(r * 0.36)} {fmt(r * 0.36)} 0 1 0 {fmt(r * 0.22)} {fmt(r * 0.48)}" '
+            f'fill="none" stroke="#FFFFFF" stroke-width="{fmt(max(1.0, size * 0.11))}" stroke-linecap="round"/>'
+            f"</g>",
+        )
+        return size + 2.0
+    if k in ("airport", "flight", "air"):
+        canvas.add(
+            layer,
+            f'<g transform="translate({fmt(cx)},{fmt(cy)})">'
+            f'<circle cx="0" cy="0" r="{fmt(r)}" fill="#1E293B"/>'
+            f'<path d="M 0 {fmt(-r * 0.62)} L {fmt(r * 0.14)} {fmt(-r * 0.12)} L {fmt(r * 0.62)} {fmt(r * 0.12)} '
+            f'L {fmt(r * 0.62)} {fmt(r * 0.28)} L {fmt(r * 0.14)} {fmt(r * 0.12)} L {fmt(r * 0.12)} {fmt(r * 0.46)} '
+            f'L {fmt(r * 0.32)} {fmt(r * 0.58)} L {fmt(r * 0.32)} {fmt(r * 0.68)} L 0 {fmt(r * 0.58)} '
+            f'L {fmt(-r * 0.32)} {fmt(r * 0.68)} L {fmt(-r * 0.32)} {fmt(r * 0.58)} L {fmt(-r * 0.12)} {fmt(r * 0.46)} '
+            f'L {fmt(-r * 0.14)} {fmt(r * 0.12)} L {fmt(-r * 0.62)} {fmt(r * 0.28)} L {fmt(-r * 0.62)} {fmt(r * 0.12)} '
+            f'L {fmt(-r * 0.14)} {fmt(-r * 0.12)} Z" fill="#FFFFFF"/>'
+            f"</g>",
+        )
+        return size + 2.0
+    if k in ("hsr", "shinkansen", "high_speed"):
+        canvas.add(
+            layer,
+            f'<g transform="translate({fmt(cx)},{fmt(cy)})">'
+            f'<rect x="{fmt(-r)}" y="{fmt(-r)}" width="{fmt(size)}" height="{fmt(size)}" rx="{fmt(size * 0.22)}" fill="#0369A1"/>'
+            f'<path d="M {fmt(-r * 0.65)} {fmt(r * 0.35)} L {fmt(r * 0.25)} {fmt(r * 0.35)} '
+            f'Q {fmt(r * 0.72)} {fmt(r * 0.35)} {fmt(r * 0.72)} {fmt(r * 0.05)} '
+            f'Q {fmt(r * 0.55)} {fmt(-r * 0.35)} {fmt(r * 0.05)} {fmt(-r * 0.35)} '
+            f'L {fmt(-r * 0.65)} {fmt(-r * 0.35)} Z" fill="#FFFFFF"/>'
+            f'<line x1="{fmt(-r * 0.55)}" y1="{fmt(r * 0.05)}" x2="{fmt(r * 0.45)}" y2="{fmt(r * 0.05)}" '
+            f'stroke="#0369A1" stroke-width="{fmt(max(0.9, size * 0.10))}"/>'
+            f"</g>",
+        )
+        return size + 2.0
+    if k in ("ferry", "boat", "ship"):
+        canvas.add(
+            layer,
+            f'<g transform="translate({fmt(cx)},{fmt(cy)})">'
+            f'<circle cx="0" cy="0" r="{fmt(r)}" fill="#0E7490"/>'
+            f'<path d="M {fmt(-r * 0.58)} {fmt(r * 0.10)} L {fmt(r * 0.58)} {fmt(r * 0.10)} '
+            f'L {fmt(r * 0.40)} {fmt(r * 0.45)} L {fmt(-r * 0.40)} {fmt(r * 0.45)} Z" fill="#FFFFFF"/>'
+            f'<rect x="{fmt(-r * 0.30)}" y="{fmt(-r * 0.34)}" width="{fmt(r * 0.60)}" height="{fmt(r * 0.36)}" rx="1" fill="#FFFFFF"/>'
+            f"</g>",
+        )
+        return size + 2.0
+    # Generic bus/tram pill
+    canvas.add(
+        layer,
+        f'<g transform="translate({fmt(cx)},{fmt(cy)})">'
+        f'<rect x="{fmt(-r)}" y="{fmt(-r)}" width="{fmt(size)}" height="{fmt(size)}" rx="{fmt(size * 0.22)}" fill="#475569"/>'
+        f'<rect x="{fmt(-r * 0.50)}" y="{fmt(-r * 0.52)}" width="{fmt(r * 1.0)}" height="{fmt(r * 0.92)}" rx="1.4" fill="#FFFFFF"/>'
+        f'<rect x="{fmt(-r * 0.38)}" y="{fmt(-r * 0.40)}" width="{fmt(r * 0.76)}" height="{fmt(r * 0.36)}" fill="#475569"/>'
+        f"</g>",
+    )
+    return size + 2.0

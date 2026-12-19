@@ -1,7 +1,7 @@
 {
   "name": "rail-route-map",
   "displayName": "Rail & Transit Route Map Designer",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Draws publication-grade train, subway, and transit route maps in SVG, PDF, PNG, and interactive HTML — supporting lines-and-stations schematics, service stopping-pattern diagrams, urban-planning geographic corridor sheets, Taoyuan Airport MRT dual-spine posters, JR East platform travel-time guides, and frequency (tph) maps across 37 presets.",
   "logo": "assets/logo.svg",
   "author": {

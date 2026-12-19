@@ -50,7 +50,7 @@ If the user has not specified whether they want **lines & stations only**, **ser
 
 - **Real-world line, operator, or region**: Always verify live data in this priority order (detailed endpoints & recipes in [Data Research Playbook](./references/data-research-playbook.md)):
   1. **GTFS / NeTEx Open Data Feeds**: If a local or downloadable GTFS `.zip` / directory is available, run [`gtfs_extract.py`](./scripts/gtfs_extract.py) (`python3 <path/to/skill>/scripts/gtfs_extract.py <feed.zip> --route "<name>"`) to cluster exact stopping patterns, trip counts, official hex colors, and coordinates deterministically.
-  2. **Public Transit Open-Data APIs**: Query zero-key / open REST endpoints directly where available (e.g., TfL Unified API `https://api.tfl.gov.uk/Line/<id>/Route/Sequence/all` for London Underground, Overground, Elizabeth Line, DLR, and Thameslink; `DATA.GOV.HK` MTR CSVs; EU National Access Points; OpenStreetMap Overpass `route=train|subway`).
+  2. **Public Transit Open-Data APIs**: Use [`fetch_transit_data.py`](./scripts/fetch_transit_data.py) (`tfl --lines northern victoria --auto-layout` or `osm --relations <id> --auto-layout`) to pull live station sequences, coordinates, and official hex colors from the zero-key TfL Unified API or OpenStreetMap Overpass API into a ready-to-edit `.route-map.json`, or run [`layout_network.py`](./scripts/layout_network.py) to snap `lat`/`lon` specs onto an octilinear schematic grid with optional Beck-style fish-eye core expansion.
   3. **Official Operator Websites & Timetable PDFs**: Search and fetch the operator's current route map (`路線図・停車駅ご案内`) and timetable tables (e.g., `thameslinkrailway.com`, `nationalrail.co.uk`, `jreast.co.jp`, `westjr.co.jp`, `jr-central.co.jp`, `tokyometro.jp`, `osakametro.co.jp`, `hankyu.co.jp`, `nankai.co.jp`) to confirm exact Express/Rapid/Local stops, peak-only extensions, conditional stops (`○`), station codes (`JY17`, `M16`, `NK32`, `STP`), and official hex colors ([Style Catalog](./references/style-catalog.md)).
 - **Custom or fictional system**: Design coherent station codes, distinct high-contrast line/service hex colors, and balanced schematic grid coordinates (`x`, `y` integer or half-integer steps where `0°`, `45°`, and `90°` alignments are favored).
 
@@ -75,8 +75,8 @@ Fix all reported errors (unknown station IDs in `stops` or `lines`, invalid hex 
 Run [`render_route_map.py`](./scripts/render_route_map.py):
 
 ```bash
-# Generate all 4 outputs (.svg, .html, .png, .pdf) in one step:
-python3 <path/to/skill>/scripts/render_route_map.py <name>.route-map.json --all
+# Generate all 4 outputs (.svg, .html, .png, .pdf) + overlap diagnostics in one step:
+python3 <path/to/skill>/scripts/render_route_map.py <name>.route-map.json --all --check-overlaps
 
 # Or select specific outputs / override preset or PNG retina scale:
 python3 <path/to/skill>/scripts/render_route_map.py <name>.route-map.json \
@@ -107,7 +107,7 @@ Always inspect the rendered `.png` (or `.pdf`) visually with `read_file` before 
 
 ## Bundled References & Examples
 
-- **[Schema Reference](./references/schema.md)** — Complete JSON structure for `meta`, `style`, `layout`, `stations`, `services`, `branches`, `lines`, `context_lines`, `transfer_clusters`, `zones`, `water_bodies`, `annotations`, and `service_cards`.
+- **[Schema Reference](./references/schema.md)** & **[JSON Schema](./references/route-map.schema.json)** — Complete JSON structure and IDE-validatable schema for `meta`, `style`, `layout`, `stations` (including `step_free`/`facilities`), `services`, `branches`, `lines` (including `loop`/`loop_direction`), `context_lines`, `transfer_clusters`, `zones`, `water_bodies`, `annotations`, and `service_cards`.
 - **[Style Catalog & Official Palettes](./references/style-catalog.md)** — Cartographic rules and official hex color / numbering tables for all 16 Japanese Major Private Railways, all 6 JR passenger companies, Tokyo Metro, Toei Subway, Osaka Metro, and 10 international transit systems.
 - **[Data Research Playbook](./references/data-research-playbook.md)** — Best practices for sourcing accurate station lists, stopping patterns, through-services, and train frequencies.
 - **[Runnable Examples](./examples/)** — Seventeen complete `.route-map.json` reference specs covering every layout engine.
