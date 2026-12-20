@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1526.4" height="214" viewBox="0 0 1526.4 214" role="img" aria-label="Tokyo Station Concourse Wayfinding Sign">
+  <title>Tokyo Station Concourse Wayfinding Sign</title>
+  <defs>
+    <style>
+      svg { font-family: Inter, -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+    </style>
+  </defs>
+  <rect id="canvas-bg" x="0" y="0" width="1526.4" height="214" fill="#0F172A"/>
+  <rect x="6" y="6" width="1514.4" height="202" rx="10" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text x="46" y="78" text-anchor="middle" font-size="44" font-weight="900" fill="#F8FAFC">←</text>
+  <rect x="76" y="34" width="72.34" height="54" rx="8" fill="#F15A22"/><text x="112.17" y="71" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF">1·2</text>
+  <text x="162.34" y="58" font-size="22" font-weight="800" fill="#F8FAFC">中央線快速</text>
+  <text x="162.34" y="80" font-size="13" font-weight="600" fill="#CBD5E1">Chuo Line (Rapid) · Shinjuku / Takao</text>
+  <rect x="36" y="113" width="32" height="24" rx="5" fill="#F15A22"/><text x="52" y="129" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">JC</text>
+  <text x="76" y="129" font-size="13" font-weight="700" fill="#F8FAFC">Chuo Rapid / Limited Express Azusa</text>
+  <line x1="482.82" y1="22" x2="482.82" y2="192" stroke="#475569" stroke-width="1.5"/>
+  <text x="516.82" y="78" text-anchor="middle" font-size="44" font-weight="900" fill="#F8FAFC">↑</text>
+  <rect x="546.82" y="34" width="81.38" height="54" rx="8" fill="#9ACD32"/><text x="587.51" y="71" text-anchor="middle" font-size="26" font-weight="900" fill="#111827">4·5</text>
+  <text x="642.2" y="58" font-size="22" font-weight="800" fill="#F8FAFC">山手線・京浜東北線</text>
+  <text x="642.2" y="80" font-size="13" font-weight="600" fill="#CBD5E1">Yamanote / Keihin-Tohoku Lines</text>
+  <rect x="506.82" y="113" width="32" height="24" rx="5" fill="#9ACD32"/><text x="522.82" y="129" text-anchor="middle" font-size="12" font-weight="800" fill="#111827">JY</text>
+  <text x="546.82" y="129" font-size="13" font-weight="700" fill="#F8FAFC">Ueno / Ikebukuro / Shinagawa</text>
+  <rect x="506.82" y="145" width="32" height="24" rx="5" fill="#00B2E5"/><text x="522.82" y="161" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">JK</text>
+  <text x="546.82" y="161" font-size="13" font-weight="700" fill="#F8FAFC">Omiya / Yokohama</text>
+  <line x1="928.87" y1="22" x2="928.87" y2="192" stroke="#475569" stroke-width="1.5"/>
+  <text x="962.87" y="78" text-anchor="middle" font-size="44" font-weight="900" fill="#F8FAFC">→</text>
+  <rect x="992.87" y="34" width="81.18" height="54" rx="8" fill="#0072BC"/><text x="1033.46" y="68" text-anchor="middle" font-size="19" font-weight="900" fill="#FFFFFF">14–19</text>
+  <text x="1088.04" y="58" font-size="22" font-weight="800" fill="#F8FAFC">東海道新幹線</text>
+  <text x="1088.04" y="80" font-size="13" font-weight="600" fill="#CBD5E1">Tokaido Shinkansen · Nagoya / Kyoto / Shin-Osaka</text>
+  <rect x="952.87" y="113" width="32" height="24" rx="5" fill="#0072BC"/><text x="968.87" y="129" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">EX</text>
+  <text x="992.87" y="129" font-size="13" font-weight="700" fill="#F8FAFC">Nozomi · Hikari · Kodama · ♿ Elevator</text>
+</svg>

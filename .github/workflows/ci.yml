@@ -55,3 +55,17 @@ jobs:
                   sys.exit(1)
           print(f"Validated {len(examples)} timetable specs cleanly.")
           '
+
+      - name: Verify all README.md preview image links exist
+        run: |
+          python3 -c '
+          import pathlib, re, sys
+          readme = pathlib.Path("README.md").read_text(encoding="utf-8")
+          links = re.findall(r"!\[[^\]]*\]\((\./assets/[^)]+)\)", readme)
+          assert links, "No preview links found in README.md"
+          missing = [l for l in links if not pathlib.Path(l).exists()]
+          if missing:
+              print("Broken README image links:", missing)
+              sys.exit(1)
+          print(f"Verified all {len(links)} README.md image links exist.")
+          '

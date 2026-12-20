@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "title": "東海道新幹線 運賃・特急料金表（東京発）",
+    "subtitle": "Tokaido Shinkansen — Base Fare + Express Surcharge Totals from Tokyo (Nozomi / Hikari / Kodama)",
+    "origin": "東京 Tokyo",
+    "effective_date": "Regular Season",
+    "currency": "¥",
+    "row_header": "Destination Station",
+    "footnotes": [
+      "• Reserved totals reflect Regular Season Nozomi / Hikari seat fares (Peak +¥200, Super Peak +¥400, Off-Peak −¥200).",
+      "• SmartEX / EX-IC online bookings offer discounted advance fares (Hayatoku-21 / Hayatoku-28)."
+    ]
+  },
+  "style": { "preset": "jr_central" },
+  "layout": { "type": "distance_surcharge_table" },
+  "destinations": [
+    { "name": "新横浜", "name_secondary": "Shin-Yokohama", "km": 28.8, "base_fare": 510, "non_reserved_total": 1380, "reserved_total": 2690, "green_total": 3460, "time": "18 min" },
+    { "name": "小田原", "name_secondary": "Odawara", "km": 83.9, "base_fare": 1520, "non_reserved_total": 3280, "reserved_total": 3810, "green_total": 4580, "time": "33 min" },
+    { "name": "静岡", "name_secondary": "Shizuoka", "km": 180.2, "base_fare": 3410, "non_reserved_total": 5940, "reserved_total": 6470, "green_total": 8740, "time": "58 min" },
+    { "name": "名古屋", "name_secondary": "Nagoya", "km": 366.0, "base_fare": 6380, "non_reserved_total": 10560, "reserved_total": 11300, "green_total": 14960, "time": "1h 34m" },
+    { "name": "京都", "name_secondary": "Kyoto", "km": 513.6, "base_fare": 8360, "non_reserved_total": 13320, "reserved_total": 14170, "green_total": 18870, "time": "2h 11m" },
+    { "name": "新大阪", "name_secondary": "Shin-Osaka", "km": 552.6, "base_fare": 8910, "non_reserved_total": 13870, "reserved_total": 14720, "green_total": 19590, "time": "2h 27m" }
+  ]
+}

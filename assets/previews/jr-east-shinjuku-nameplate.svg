@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="340" viewBox="0 0 860 340" role="img" aria-label="新宿 駅名標">
+  <title>新宿 駅名標</title>
+  <defs>
+    <style>
+      svg { font-family: Inter, -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+    </style>
+  </defs>
+  <rect id="canvas-bg" x="0" y="0" width="860" height="340" fill="#FFFFFF"/>
+  <rect x="10" y="10" width="840" height="320" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="42" y="36" width="70" height="70" rx="8" fill="#FFFFFF" stroke="#9ACD32" stroke-width="5.5"/>
+  <text x="77" y="62" text-anchor="middle" font-size="18" font-weight="800" fill="#111827">JY</text><text x="77" y="92" text-anchor="middle" font-size="28" font-weight="900" fill="#111827">17</text>
+  <rect x="42" y="112" width="70" height="24" rx="4" fill="#111827"/><text x="77" y="129" text-anchor="middle" font-size="14" font-weight="800" letter-spacing="1.2" fill="#FFFFFF">SJK</text>
+  <text x="430" y="114" text-anchor="middle" font-size="64" font-weight="900" letter-spacing="8" fill="#111827">新宿</text>
+  <text x="430" y="150" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="4" fill="#334155">しんじゅく</text>
+  <text x="430" y="182" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">Shinjuku</text>
+  <rect x="12" y="208" width="836" height="44" fill="#008803"/>
+  <rect x="408" y="208" width="44" height="44" fill="#9ACD32" stroke="#FFFFFF" stroke-width="3"/>
+  <polygon points="34,230 58,218 58,242" fill="#FFFFFF"/><text x="72" y="237" font-size="21" font-weight="800" fill="#FFFFFF">代々木</text>
+  <text x="72" y="276" font-size="14" font-weight="600" fill="#475569">Yoyogi (JY18)</text>
+  <polygon points="826,230 802,218 802,242" fill="#FFFFFF"/><text x="788" y="237" text-anchor="end" font-size="21" font-weight="800" fill="#FFFFFF">新大久保</text>
+  <text x="788" y="276" text-anchor="end" font-size="14" font-weight="600" fill="#475569">Shin-Okubo (JY16)</text>
+  <text x="430" y="280" text-anchor="middle" font-size="13" font-weight="600" fill="#64748B">東京都新宿区 / Shinjuku-ku, Tokyo</text>
+</svg>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="458" viewBox="0 0 860 458" role="img" aria-label="London Underground &amp; TfL Rail — Zones 1–6 Fare &amp; Cap Chart">
+  <title>London Underground &amp; TfL Rail — Zones 1–6 Fare &amp; Cap Chart</title>
+  <defs>
+    <style>
+      svg { font-family: Inter, -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+    </style>
+  </defs>
+  <rect id="canvas-bg" x="0" y="0" width="860" height="458" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="860" height="72" fill="#0019A8"/>
+  <text x="26" y="34" font-size="13.9" font-weight="800" fill="#FFFFFF">London Underground &amp; TfL Rail — Zones 1–6 Fare &amp; Cap Chart</text>
+  <text x="26" y="56" font-size="12" font-weight="500" fill="#E2E8F0">Adult Pay As You Go (Contactless / Oyster) Single Fares, Daily Caps &amp; Weekly Caps</text>
+  <rect x="587.49" y="20" width="248.51" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-opacity="0.45"/><text x="711.75" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">TfL Zones 1–6 · Standard TfL Tariffs</text>
+  <rect x="24" y="92" width="812" height="44" rx="6" fill="#1E293B"/>
+  <text x="38" y="118" font-size="12" font-weight="800" fill="#FFFFFF">Zones Travelled</text>
+  <text x="309.25" y="111" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Peak Single</text>
+  <text x="309.25" y="126" text-anchor="middle" font-size="8.8" font-weight="600" fill="#E2E8F0">Contactless / Oyster</text>
+  <text x="459.75" y="111" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Off-Peak Single</text>
+  <text x="459.75" y="126" text-anchor="middle" font-size="8.8" font-weight="600" fill="#E2E8F0">Contactless / Oyster</text>
+  <rect x="535" y="92" width="150.5" height="44" fill="#DC241F"/>
+  <text x="610.25" y="111" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Daily Cap</text>
+  <text x="610.25" y="126" text-anchor="middle" font-size="8.8" font-weight="600" fill="#E2E8F0">Anytime All-Day</text>
+  <text x="760.75" y="111" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Weekly Cap</text>
+  <text x="760.75" y="126" text-anchor="middle" font-size="8.8" font-weight="600" fill="#E2E8F0">Mon–Sun Travelcard</text>
+  <rect x="24" y="136" width="812" height="38" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+  <rect x="24" y="136" width="6" height="38" fill="#DC241F"/>
+  <text x="40" y="159" font-size="12" font-weight="700" fill="#0F172A">Zone 1 only</text>
+  <text x="309.25" y="159" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£2.80</text>
+  <text x="459.75" y="159" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£2.70</text>
+  <rect x="536" y="137" width="148.5" height="36" fill="#F8FAFC"/>
+  <text x="610.25" y="159" text-anchor="middle" font-size="12.2" font-weight="800" fill="#0F172A">£8.50</text>
+  <text x="760.75" y="159" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£42.70</text>
+  <rect x="24" y="174" width="812" height="38" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+  <rect x="24" y="174" width="6" height="38" fill="#0019A8"/>
+  <text x="40" y="197" font-size="12" font-weight="700" fill="#0F172A">Zones 1–2</text>
+  <text x="309.25" y="197" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£3.40</text>
+  <text x="459.75" y="197" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£2.80</text>
+  <rect x="536" y="175" width="148.5" height="36" fill="#F8FAFC"/>
+  <text x="610.25" y="197" text-anchor="middle" font-size="12.2" font-weight="800" fill="#0F172A">£8.50</text>
+  <text x="760.75" y="197" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£42.70</text>
+  <rect x="24" y="212" width="812" height="38" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+  <rect x="24" y="212" width="6" height="38" fill="#00782A"/>
+  <text x="40" y="235" font-size="12" font-weight="700" fill="#0F172A">Zones 1–3</text>
+  <text x="309.25" y="235" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£3.70</text>
+  <text x="459.75" y="235" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£3.00</text>
+  <rect x="536" y="213" width="148.5" height="36" fill="#F8FAFC"/>
+  <text x="610.25" y="235" text-anchor="middle" font-size="12.2" font-weight="800" fill="#0F172A">£10.00</text>
+  <text x="760.75" y="235" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£50.20</text>
+  <rect x="24" y="250" width="812" height="38" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+  <rect x="24" y="250" width="6" height="38" fill="#B36305"/>
+  <text x="40" y="273" font-size="12" font-weight="700" fill="#0F172A">Zones 1–4</text>
+  <text x="309.25" y="273" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£4.40</text>
+  <text x="459.75" y="273" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£3.20</text>
+  <rect x="536" y="251" width="148.5" height="36" fill="#F8FAFC"/>
+  <text x="610.25" y="273" text-anchor="middle" font-size="12.2" font-weight="800" fill="#0F172A">£12.30</text>
+  <text x="760.75" y="273" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£61.40</text>
+  <rect x="24" y="288" width="812" height="38" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+  <rect x="24" y="288" width="6" height="38" fill="#9B0056"/>
+  <text x="40" y="311" font-size="12" font-weight="700" fill="#0F172A">Zones 1–5</text>
+  <text x="309.25" y="311" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£5.10</text>
+  <text x="459.75" y="311" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£3.50</text>
+  <rect x="536" y="289" width="148.5" height="36" fill="#F8FAFC"/>
+  <text x="610.25" y="311" text-anchor="middle" font-size="12.2" font-weight="800" fill="#0F172A">£14.60</text>
+  <text x="760.75" y="311" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£73.00</text>
+  <rect x="24" y="326" width="812" height="38" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+  <rect x="24" y="326" width="6" height="38" fill="#6950A1"/>
+  <text x="40" y="349" font-size="12" font-weight="700" fill="#0F172A">Zones 1–6 (incl. Heathrow)</text>
+  <text x="309.25" y="349" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£5.60</text>
+  <text x="459.75" y="349" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£3.60</text>
+  <rect x="536" y="327" width="148.5" height="36" fill="#F8FAFC"/>
+  <text x="610.25" y="349" text-anchor="middle" font-size="12.2" font-weight="800" fill="#0F172A">£15.60</text>
+  <text x="760.75" y="349" text-anchor="middle" font-size="12.2" font-weight="600" fill="#334155">£78.00</text>
+  <text x="24" y="410" font-size="10" fill="#475569">• Peak hours: Mon–Fri 06:30–09:30 and 16:00–19:00 (excluding public holidays). Off-Peak applies at all other times.</text>
+  <text x="24" y="428" font-size="10" fill="#475569">• Daily &amp; Monday–Sunday Weekly Caps apply automatically when tapping the same Contactless card or device.</text>
+</svg>

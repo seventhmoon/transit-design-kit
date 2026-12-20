@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="894" height="516" viewBox="0 0 894 516" role="img" aria-label="新宿駅 きっぷうりば 運賃表">
+  <title>新宿駅 きっぷうりば 運賃表</title>
+  <defs>
+    <style>
+      svg { font-family: Inter, -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+    </style>
+  </defs>
+  <rect id="canvas-bg" x="0" y="0" width="894" height="516" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="894" height="72" fill="#008803"/>
+  <text x="26" y="34" font-size="22" font-weight="800" fill="#FFFFFF">新宿駅 きっぷうりば 運賃表</text>
+  <text x="26" y="56" font-size="12" font-weight="500" fill="#E2E8F0">JR East Shinjuku Station — Ticket Machine Fare Board (Adult Paper / IC Card)</text>
+  <rect x="575.32" y="20" width="294.68" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-opacity="0.45"/><text x="722.66" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">新宿 Shinjuku (JY17) · JR East Standard Fares</text>
+  <rect x="24" y="90" width="270" height="332" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <path d="M 24 98 Q 24 90 32 90 L 286 90 Q 294 90 294 98 L 294 128 L 24 128 Z" fill="#9ACD32"/>
+  <text x="36" y="108" font-size="12.5" font-weight="800" fill="#111827">山手線 Yamanote (Outer/Inner)</text>
+  <text x="36" y="122" font-size="9.5" font-weight="600" fill="#111827" opacity="0.88">Ikebukuro / Shibuya / Tokyo</text>
+  <line x1="42" y1="152" x2="42" y2="392" stroke="#9ACD32" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="42" cy="152" r="6.2" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="56" y="143.5" width="28" height="17" rx="3.5" fill="#9ACD32"/><text x="70" y="155.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#111827">JY17</text>
+  <text x="90" y="150.5" font-size="11.5" font-weight="700" fill="#0F172A">新宿</text><text x="90" y="162.5" font-size="8.6" font-weight="500" fill="#64748B">Shinjuku</text>
+  <rect x="230" y="141" width="54" height="22" rx="11" fill="#DC2626"/><text x="257" y="155.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">HERE</text>
+  <rect x="25" y="172" width="268" height="40" fill="#F8FAFC"/>
+  <circle cx="42" cy="192" r="4.5" fill="#FFFFFF" stroke="#9ACD32" stroke-width="2.2"/>
+  <rect x="56" y="183.5" width="28" height="17" rx="3.5" fill="#9ACD32"/><text x="70" y="195.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#111827">JY16</text>
+  <text x="90" y="190.5" font-size="11.5" font-weight="700" fill="#0F172A">新大久保</text><text x="90" y="202.5" font-size="8.6" font-weight="500" fill="#64748B">Shin-Okubo</text>
+  <rect x="218" y="179" width="66" height="26" rx="5" fill="#1E293B"/><text x="251" y="193" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥150</text>
+  <text x="251" y="202.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥146</text>
+  <circle cx="42" cy="232" r="4.5" fill="#FFFFFF" stroke="#9ACD32" stroke-width="2.2"/>
+  <rect x="56" y="223.5" width="28" height="17" rx="3.5" fill="#9ACD32"/><text x="70" y="235.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#111827">JY15</text>
+  <text x="90" y="230.5" font-size="11.5" font-weight="700" fill="#0F172A">高田馬場</text><text x="90" y="242.5" font-size="8.6" font-weight="500" fill="#64748B">Takadanobaba</text>
+  <rect x="218" y="219" width="66" height="26" rx="5" fill="#1E293B"/><text x="251" y="233" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥150</text>
+  <text x="251" y="242.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥146</text>
+  <rect x="25" y="252" width="268" height="40" fill="#F8FAFC"/>
+  <circle cx="42" cy="272" r="4.5" fill="#FFFFFF" stroke="#9ACD32" stroke-width="2.2"/>
+  <rect x="56" y="263.5" width="28" height="17" rx="3.5" fill="#9ACD32"/><text x="70" y="275.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#111827">JY13</text>
+  <text x="90" y="270.5" font-size="11.5" font-weight="700" fill="#0F172A">池袋</text><text x="90" y="282.5" font-size="8.6" font-weight="500" fill="#64748B">Ikebukuro</text>
+  <rect x="218" y="259" width="66" height="26" rx="5" fill="#1E293B"/><text x="251" y="273" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥170</text>
+  <text x="251" y="282.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥167</text>
+  <circle cx="42" cy="312" r="4.5" fill="#FFFFFF" stroke="#9ACD32" stroke-width="2.2"/>
+  <rect x="56" y="303.5" width="28" height="17" rx="3.5" fill="#9ACD32"/><text x="70" y="315.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#111827">JY20</text>
+  <text x="90" y="310.5" font-size="11.5" font-weight="700" fill="#0F172A">渋谷</text><text x="90" y="322.5" font-size="8.6" font-weight="500" fill="#64748B">Shibuya</text>
+  <rect x="218" y="299" width="66" height="26" rx="5" fill="#1E293B"/><text x="251" y="313" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥170</text>
+  <text x="251" y="322.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥167</text>
+  <rect x="25" y="332" width="268" height="40" fill="#F8FAFC"/>
+  <circle cx="42" cy="352" r="4.5" fill="#FFFFFF" stroke="#9ACD32" stroke-width="2.2"/>
+  <rect x="56" y="343.5" width="28" height="17" rx="3.5" fill="#9ACD32"/><text x="70" y="355.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#111827">JY25</text>
+  <text x="90" y="350.5" font-size="11.5" font-weight="700" fill="#0F172A">品川</text><text x="90" y="362.5" font-size="8.6" font-weight="500" fill="#64748B">Shinagawa</text>
+  <rect x="218" y="339" width="66" height="26" rx="5" fill="#1E293B"/><text x="251" y="353" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥210</text>
+  <text x="251" y="362.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥208</text>
+  <circle cx="42" cy="392" r="4.5" fill="#FFFFFF" stroke="#9ACD32" stroke-width="2.2"/>
+  <rect x="56" y="383.5" width="28" height="17" rx="3.5" fill="#9ACD32"/><text x="70" y="395.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#111827">JY01</text>
+  <text x="90" y="390.5" font-size="11.5" font-weight="700" fill="#0F172A">東京</text><text x="90" y="402.5" font-size="8.6" font-weight="500" fill="#64748B">Tokyo</text>
+  <rect x="218" y="379" width="66" height="26" rx="5" fill="#1E293B"/><text x="251" y="393" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥210</text>
+  <text x="251" y="402.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥208</text>
+  <rect x="312" y="90" width="270" height="332" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <path d="M 312 98 Q 312 90 320 90 L 574 90 Q 582 90 582 98 L 582 128 L 312 128 Z" fill="#F15A22"/>
+  <text x="324" y="108" font-size="12.5" font-weight="800" fill="#FFFFFF">中央線快速 Chuo Rapid</text>
+  <text x="324" y="122" font-size="9.5" font-weight="600" fill="#FFFFFF" opacity="0.88">Nakano / Kichijoji / Tachikawa</text>
+  <line x1="330" y1="152" x2="330" y2="392" stroke="#F15A22" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="330" cy="152" r="6.2" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="344" y="143.5" width="28" height="17" rx="3.5" fill="#F15A22"/><text x="358" y="155.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">JC05</text>
+  <text x="378" y="150.5" font-size="11.5" font-weight="700" fill="#0F172A">新宿</text><text x="378" y="162.5" font-size="8.6" font-weight="500" fill="#64748B">Shinjuku</text>
+  <rect x="518" y="141" width="54" height="22" rx="11" fill="#DC2626"/><text x="545" y="155.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">HERE</text>
+  <rect x="313" y="172" width="268" height="40" fill="#F8FAFC"/>
+  <circle cx="330" cy="192" r="4.5" fill="#FFFFFF" stroke="#F15A22" stroke-width="2.2"/>
+  <rect x="344" y="183.5" width="28" height="17" rx="3.5" fill="#F15A22"/><text x="358" y="195.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">JC06</text>
+  <text x="378" y="190.5" font-size="11.5" font-weight="700" fill="#0F172A">中野</text><text x="378" y="202.5" font-size="8.6" font-weight="500" fill="#64748B">Nakano</text>
+  <rect x="506" y="179" width="66" height="26" rx="5" fill="#1E293B"/><text x="539" y="193" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥170</text>
+  <text x="539" y="202.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥167</text>
+  <circle cx="330" cy="232" r="4.5" fill="#FFFFFF" stroke="#F15A22" stroke-width="2.2"/>
+  <rect x="344" y="223.5" width="28" height="17" rx="3.5" fill="#F15A22"/><text x="358" y="235.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">JC07</text>
+  <text x="378" y="230.5" font-size="11.5" font-weight="700" fill="#0F172A">高円寺</text><text x="378" y="242.5" font-size="8.6" font-weight="500" fill="#64748B">Koenji</text>
+  <rect x="506" y="219" width="66" height="26" rx="5" fill="#1E293B"/><text x="539" y="233" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥170</text>
+  <text x="539" y="242.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥167</text>
+  <rect x="313" y="252" width="268" height="40" fill="#F8FAFC"/>
+  <circle cx="330" cy="272" r="4.5" fill="#FFFFFF" stroke="#F15A22" stroke-width="2.2"/>
+  <rect x="344" y="263.5" width="28" height="17" rx="3.5" fill="#F15A22"/><text x="358" y="275.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">JC11</text>
+  <text x="378" y="270.5" font-size="11.5" font-weight="700" fill="#0F172A">吉祥寺</text><text x="378" y="282.5" font-size="8.6" font-weight="500" fill="#64748B">Kichijoji</text>
+  <rect x="506" y="259" width="66" height="26" rx="5" fill="#1E293B"/><text x="539" y="273" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥230</text>
+  <text x="539" y="282.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥230</text>
+  <circle cx="330" cy="312" r="4.5" fill="#FFFFFF" stroke="#F15A22" stroke-width="2.2"/>
+  <rect x="344" y="303.5" width="28" height="17" rx="3.5" fill="#F15A22"/><text x="358" y="315.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">JC12</text>
+  <text x="378" y="310.5" font-size="11.5" font-weight="700" fill="#0F172A">三鷹</text><text x="378" y="322.5" font-size="8.6" font-weight="500" fill="#64748B">Mitaka</text>
+  <rect x="506" y="299" width="66" height="26" rx="5" fill="#1E293B"/><text x="539" y="313" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥230</text>
+  <text x="539" y="322.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥230</text>
+  <rect x="313" y="332" width="268" height="40" fill="#F8FAFC"/>
+  <circle cx="330" cy="352" r="4.5" fill="#FFFFFF" stroke="#F15A22" stroke-width="2.2"/>
+  <rect x="344" y="343.5" width="28" height="17" rx="3.5" fill="#F15A22"/><text x="358" y="355.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">JC19</text>
+  <text x="378" y="350.5" font-size="11.5" font-weight="700" fill="#0F172A">立川</text><text x="378" y="362.5" font-size="8.6" font-weight="500" fill="#64748B">Tachikawa</text>
+  <rect x="506" y="339" width="66" height="26" rx="5" fill="#1E293B"/><text x="539" y="353" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥490</text>
+  <text x="539" y="362.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥483</text>
+  <circle cx="330" cy="392" r="4.5" fill="#FFFFFF" stroke="#F15A22" stroke-width="2.2"/>
+  <rect x="344" y="383.5" width="28" height="17" rx="3.5" fill="#F15A22"/><text x="358" y="395.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">JC22</text>
+  <text x="378" y="390.5" font-size="11.5" font-weight="700" fill="#0F172A">八王子</text><text x="378" y="402.5" font-size="8.6" font-weight="500" fill="#64748B">Hachioji</text>
+  <rect x="506" y="379" width="66" height="26" rx="5" fill="#1E293B"/><text x="539" y="393" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥500</text>
+  <text x="539" y="402.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥493</text>
+  <rect x="600" y="90" width="270" height="332" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <path d="M 600 98 Q 600 90 608 90 L 862 90 Q 870 90 870 98 L 870 128 L 600 128 Z" fill="#E21F26"/>
+  <text x="612" y="108" font-size="12.5" font-weight="800" fill="#FFFFFF">湘南新宿ライン Shonan-Shinjuku</text>
+  <text x="612" y="122" font-size="9.5" font-weight="600" fill="#FFFFFF" opacity="0.88">Yokohama / Kamakura / Omiya</text>
+  <line x1="618" y1="152" x2="618" y2="392" stroke="#E21F26" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="618" cy="152" r="6.2" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="632" y="143.5" width="28" height="17" rx="3.5" fill="#E21F26"/><text x="646" y="155.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">JS20</text>
+  <text x="666" y="150.5" font-size="11.5" font-weight="700" fill="#0F172A">新宿</text><text x="666" y="162.5" font-size="8.6" font-weight="500" fill="#64748B">Shinjuku</text>
+  <rect x="806" y="141" width="54" height="22" rx="11" fill="#DC2626"/><text x="833" y="155.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">HERE</text>
+  <rect x="601" y="172" width="268" height="40" fill="#F8FAFC"/>
+  <circle cx="618" cy="192" r="4.5" fill="#FFFFFF" stroke="#E21F26" stroke-width="2.2"/>
+  <rect x="632" y="183.5" width="28" height="17" rx="3.5" fill="#E21F26"/><text x="646" y="195.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">JS16</text>
+  <text x="666" y="190.5" font-size="11.5" font-weight="700" fill="#0F172A">武蔵小杉</text><text x="666" y="202.5" font-size="8.6" font-weight="500" fill="#64748B">Musashi-Kosugi</text>
+  <rect x="794" y="179" width="66" height="26" rx="5" fill="#1E293B"/><text x="827" y="193" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥320</text>
+  <text x="827" y="202.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥318</text>
+  <circle cx="618" cy="232" r="4.5" fill="#FFFFFF" stroke="#E21F26" stroke-width="2.2"/>
+  <rect x="632" y="223.5" width="28" height="17" rx="3.5" fill="#E21F26"/><text x="646" y="235.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">JS13</text>
+  <text x="666" y="230.5" font-size="11.5" font-weight="700" fill="#0F172A">横浜</text><text x="666" y="242.5" font-size="8.6" font-weight="500" fill="#64748B">Yokohama</text>
+  <rect x="794" y="219" width="66" height="26" rx="5" fill="#1E293B"/><text x="827" y="233" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥580</text>
+  <text x="827" y="242.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥571</text>
+  <rect x="601" y="252" width="268" height="40" fill="#F8FAFC"/>
+  <circle cx="618" cy="272" r="4.5" fill="#FFFFFF" stroke="#E21F26" stroke-width="2.2"/>
+  <rect x="632" y="263.5" width="28" height="17" rx="3.5" fill="#E21F26"/><text x="646" y="275.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">JS09</text>
+  <text x="666" y="270.5" font-size="11.5" font-weight="700" fill="#0F172A">大船</text><text x="666" y="282.5" font-size="8.6" font-weight="500" fill="#64748B">Ofuna</text>
+  <rect x="794" y="259" width="66" height="26" rx="5" fill="#1E293B"/><text x="827" y="273" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥820</text>
+  <text x="827" y="282.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥814</text>
+  <circle cx="618" cy="312" r="4.5" fill="#FFFFFF" stroke="#E21F26" stroke-width="2.2"/>
+  <rect x="632" y="303.5" width="28" height="17" rx="3.5" fill="#E21F26"/><text x="646" y="315.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">JS07</text>
+  <text x="666" y="310.5" font-size="11.5" font-weight="700" fill="#0F172A">鎌倉</text><text x="666" y="322.5" font-size="8.6" font-weight="500" fill="#64748B">Kamakura</text>
+  <rect x="794" y="299" width="66" height="26" rx="5" fill="#1E293B"/><text x="827" y="313" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥950</text>
+  <text x="827" y="322.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥945</text>
+  <rect x="601" y="332" width="268" height="40" fill="#F8FAFC"/>
+  <circle cx="618" cy="352" r="4.5" fill="#FFFFFF" stroke="#E21F26" stroke-width="2.2"/>
+  <rect x="632" y="343.5" width="28" height="17" rx="3.5" fill="#E21F26"/><text x="646" y="355.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">JS24</text>
+  <text x="666" y="350.5" font-size="11.5" font-weight="700" fill="#0F172A">大宮</text><text x="666" y="362.5" font-size="8.6" font-weight="500" fill="#64748B">Omiya</text>
+  <rect x="794" y="339" width="66" height="26" rx="5" fill="#1E293B"/><text x="827" y="353" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥490</text>
+  <text x="827" y="362.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥483</text>
+  <circle cx="618" cy="392" r="4.5" fill="#FFFFFF" stroke="#E21F26" stroke-width="2.2"/>
+  <rect x="632" y="383.5" width="28" height="17" rx="3.5" fill="#E21F26"/><text x="646" y="395.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">JU07</text>
+  <text x="666" y="390.5" font-size="11.5" font-weight="700" fill="#0F172A">高崎</text><text x="666" y="402.5" font-size="8.6" font-weight="500" fill="#64748B">Takasaki</text>
+  <rect x="794" y="379" width="66" height="26" rx="5" fill="#1E293B"/><text x="827" y="393" text-anchor="middle" font-size="12.2" font-weight="800" fill="#FFFFFF">¥1980</text>
+  <text x="827" y="402.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#93C5FD">IC ¥1980</text>
+  <line x1="24" y1="448" x2="870" y2="448" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="26" y="466" font-size="10" font-weight="500" fill="#475569">• Large bold figures = Paper Ticket Adult fare (きっぷ); blue sub-figures = Suica / PASMO IC card fare (IC運賃).</text>
+  <text x="26" y="484" font-size="10" font-weight="500" fill="#475569">• Child fares are 50% of adult fare (rounded down to the nearest ¥10 for paper, ¥1 for IC).</text>
+</svg>

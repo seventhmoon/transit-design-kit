@@ -1,0 +1,38 @@
+{
+  "meta": { "title": "Tokyo Station Concourse Wayfinding Sign" },
+  "style": { "preset": "dark_wayfinding" },
+  "layout": { "type": "wayfinding_sign" },
+  "panels": [
+    {
+      "arrow": "←",
+      "platform": "1·2",
+      "accent": "#F15A22",
+      "title": "中央線快速",
+      "subtitle": "Chuo Line (Rapid) · Shinjuku / Takao",
+      "chips": [
+        { "symbol": "JC", "color": "#F15A22", "label": "Chuo Rapid / Limited Express Azusa" }
+      ]
+    },
+    {
+      "arrow": "↑",
+      "platform": "4·5",
+      "accent": "#9ACD32",
+      "title": "山手線・京浜東北線",
+      "subtitle": "Yamanote / Keihin-Tohoku Lines",
+      "chips": [
+        { "symbol": "JY", "color": "#9ACD32", "label": "Ueno / Ikebukuro / Shinagawa" },
+        { "symbol": "JK", "color": "#00B2E5", "label": "Omiya / Yokohama" }
+      ]
+    },
+    {
+      "arrow": "→",
+      "platform": "14–19",
+      "accent": "#0072BC",
+      "title": "東海道新幹線",
+      "subtitle": "Tokaido Shinkansen · Nagoya / Kyoto / Shin-Osaka",
+      "chips": [
+        { "symbol": "EX", "color": "#0072BC", "label": "Nozomi · Hikari · Kodama · ♿ Elevator" }
+      ]
+    }
+  ]
+}

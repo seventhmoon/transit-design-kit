@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "title": "London Underground & TfL Rail — Zones 1–6 Fare & Cap Chart",
+    "subtitle": "Adult Pay As You Go (Contactless / Oyster) Single Fares, Daily Caps & Weekly Caps",
+    "origin": "TfL Zones 1–6",
+    "effective_date": "Standard TfL Tariffs",
+    "row_header": "Zones Travelled",
+    "footnotes": [
+      "• Peak hours: Mon–Fri 06:30–09:30 and 16:00–19:00 (excluding public holidays). Off-Peak applies at all other times.",
+      "• Daily & Monday–Sunday Weekly Caps apply automatically when tapping the same Contactless card or device."
+    ]
+  },
+  "style": { "preset": "tfl_london" },
+  "layout": { "type": "zone_matrix" },
+  "columns": [
+    { "id": "peak", "label": "Peak Single", "sublabel": "Contactless / Oyster" },
+    { "id": "offpeak", "label": "Off-Peak Single", "sublabel": "Contactless / Oyster" },
+    { "id": "daily_cap", "label": "Daily Cap", "sublabel": "Anytime All-Day", "highlight": true },
+    { "id": "weekly_cap", "label": "Weekly Cap", "sublabel": "Mon–Sun Travelcard" }
+  ],
+  "rows": [
+    { "label": "Zone 1 only", "color": "#DC241F", "values": { "peak": "£2.80", "offpeak": "£2.70", "daily_cap": "£8.50", "weekly_cap": "£42.70" } },
+    { "label": "Zones 1–2", "color": "#0019A8", "values": { "peak": "£3.40", "offpeak": "£2.80", "daily_cap": "£8.50", "weekly_cap": "£42.70" } },
+    { "label": "Zones 1–3", "color": "#00782A", "values": { "peak": "£3.70", "offpeak": "£3.00", "daily_cap": "£10.00", "weekly_cap": "£50.20" } },
+    { "label": "Zones 1–4", "color": "#B36305", "values": { "peak": "£4.40", "offpeak": "£3.20", "daily_cap": "£12.30", "weekly_cap": "£61.40" } },
+    { "label": "Zones 1–5", "color": "#9B0056", "values": { "peak": "£5.10", "offpeak": "£3.50", "daily_cap": "£14.60", "weekly_cap": "£73.00" } },
+    { "label": "Zones 1–6 (incl. Heathrow)", "color": "#6950A1", "values": { "peak": "£5.60", "offpeak": "£3.60", "daily_cap": "£15.60", "weekly_cap": "£78.00" } }
+  ]
+}

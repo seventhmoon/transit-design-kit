@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "title": "東海道・山陽新幹線 のぞみ / ひかり 編成案内",
+    "subtitle": "N700S Formation & Platform Boarding Guide (Cars 1–10 Excerpt · Tokyo Platform 16)",
+    "direction": "← Bound for Shin-Osaka / Hakata (新大阪・博多方面)"
+  },
+  "style": { "preset": "shinkansen" },
+  "layout": { "type": "train_formation" },
+  "cars": [
+    { "number": 1, "type": "non_reserved", "label": "Non-Res", "platform_note": "Stairs" },
+    { "number": 2, "type": "non_reserved", "label": "Non-Res" },
+    { "number": 3, "type": "non_reserved", "label": "Non-Res", "icons": ["WC"] },
+    { "number": 4, "type": "reserved", "label": "Reserved", "platform_note": "Escalator" },
+    { "number": 5, "type": "reserved", "label": "Reserved", "icons": ["WC"] },
+    { "number": 6, "type": "reserved", "label": "Reserved" },
+    { "number": 7, "type": "accessible", "label": "S-Work / ♿", "icons": ["♿", "WiFi"], "platform_note": "Elevator ♿" },
+    { "number": 8, "type": "green", "label": "Green Car", "icons": ["★"] },
+    { "number": 9, "type": "green", "label": "Green Car", "icons": ["★", "WC"], "platform_note": "Central Transfer" },
+    { "number": 10, "type": "green", "label": "Green Car", "icons": ["★"] }
+  ]
+}

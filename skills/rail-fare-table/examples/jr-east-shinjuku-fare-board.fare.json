@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "新宿駅 きっぷうりば 運賃表",
+    "subtitle": "JR East Shinjuku Station — Ticket Machine Fare Board (Adult Paper / IC Card)",
+    "origin": "新宿 Shinjuku (JY17)",
+    "effective_date": "JR East Standard Fares",
+    "currency": "¥",
+    "footnotes": [
+      "• Large bold figures = Paper Ticket Adult fare (きっぷ); blue sub-figures = Suica / PASMO IC card fare (IC運賃).",
+      "• Child fares are 50% of adult fare (rounded down to the nearest ¥10 for paper, ¥1 for IC)."
+    ]
+  },
+  "style": { "preset": "jr_east" },
+  "layout": { "type": "ticket_machine_board" },
+  "corridors": [
+    {
+      "name": "山手線 Yamanote (Outer/Inner)",
+      "direction": "Ikebukuro / Shibuya / Tokyo",
+      "color": "#9ACD32",
+      "stations": [
+        { "code": "JY17", "name": "新宿", "name_secondary": "Shinjuku", "is_origin": true },
+        { "code": "JY16", "name": "新大久保", "name_secondary": "Shin-Okubo", "adult": 150, "ic": 146 },
+        { "code": "JY15", "name": "高田馬場", "name_secondary": "Takadanobaba", "adult": 150, "ic": 146 },
+        { "code": "JY13", "name": "池袋", "name_secondary": "Ikebukuro", "adult": 170, "ic": 167 },
+        { "code": "JY20", "name": "渋谷", "name_secondary": "Shibuya", "adult": 170, "ic": 167 },
+        { "code": "JY25", "name": "品川", "name_secondary": "Shinagawa", "adult": 210, "ic": 208 },
+        { "code": "JY01", "name": "東京", "name_secondary": "Tokyo", "adult": 210, "ic": 208 }
+      ]
+    },
+    {
+      "name": "中央線快速 Chuo Rapid",
+      "direction": "Nakano / Kichijoji / Tachikawa",
+      "color": "#F15A22",
+      "stations": [
+        { "code": "JC05", "name": "新宿", "name_secondary": "Shinjuku", "is_origin": true },
+        { "code": "JC06", "name": "中野", "name_secondary": "Nakano", "adult": 170, "ic": 167 },
+        { "code": "JC07", "name": "高円寺", "name_secondary": "Koenji", "adult": 170, "ic": 167 },
+        { "code": "JC11", "name": "吉祥寺", "name_secondary": "Kichijoji", "adult": 230, "ic": 230 },
+        { "code": "JC12", "name": "三鷹", "name_secondary": "Mitaka", "adult": 230, "ic": 230 },
+        { "code": "JC19", "name": "立川", "name_secondary": "Tachikawa", "adult": 490, "ic": 483 },
+        { "code": "JC22", "name": "八王子", "name_secondary": "Hachioji", "adult": 500, "ic": 493 }
+      ]
+    },
+    {
+      "name": "湘南新宿ライン Shonan-Shinjuku",
+      "direction": "Yokohama / Kamakura / Omiya",
+      "color": "#E21F26",
+      "stations": [
+        { "code": "JS20", "name": "新宿", "name_secondary": "Shinjuku", "is_origin": true },
+        { "code": "JS16", "name": "武蔵小杉", "name_secondary": "Musashi-Kosugi", "adult": 320, "ic": 318 },
+        { "code": "JS13", "name": "横浜", "name_secondary": "Yokohama", "adult": 580, "ic": 571 },
+        { "code": "JS09", "name": "大船", "name_secondary": "Ofuna", "adult": 820, "ic": 814 },
+        { "code": "JS07", "name": "鎌倉", "name_secondary": "Kamakura", "adult": 950, "ic": 945 },
+        { "code": "JS24", "name": "大宮", "name_secondary": "Omiya", "adult": 490, "ic": 483 },
+        { "code": "JU07", "name": "高崎", "name_secondary": "Takasaki", "adult": 1980, "ic": 1980 }
+      ]
+    }
+  ]
+}

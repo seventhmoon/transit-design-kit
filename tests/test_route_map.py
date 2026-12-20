@@ -19,13 +19,16 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 for _mod in [m for m in list(sys.modules) if m == "lib" or m.startswith("lib.")]:
     del sys.modules[_mod]
 
+from bridge_timetable import routemap_to_timetable, timetable_to_routemap  # noqa: E402
+from compose_station_poster import build_linked_station_html, compose_svg_poster  # noqa: E402
 from export_map import _sanitize_svg_for_browser, _validate_scale  # noqa: E402
 from gtfs_extract import inspect_gtfs  # noqa: E402
+from layout_network import auto_layout_spec  # noqa: E402
 from lib.html_viewer import build_interactive_html  # noqa: E402
 from lib.presets import PRESETS  # noqa: E402
 from lib.svg_primitives import SvgCanvas, fmt, offset_variable_polyline, sanitize_color, sanitize_font_family  # noqa: E402
-from render_route_map import compile_route_map  # noqa: E402
-from validate_spec import validate_spec_dict  # noqa: E402
+from render_route_map import apply_aspect_frame, compile_route_map, compile_route_map_with_diagnostics, parse_aspect_ratio  # noqa: E402
+from validate_spec import check_a11y_contrast, validate_spec_dict  # noqa: E402
 
 
 class GeometryStraightnessTests(unittest.TestCase):
@@ -331,10 +334,6 @@ class NewFeaturesTests(unittest.TestCase):
         self.assertIn('id="aspect-frame"', framed)
 
     def test_timetable_bridge_and_station_poster_composer(self) -> None:
-        from bridge_timetable import routemap_to_timetable, timetable_to_routemap
-        from compose_station_poster import build_linked_station_html, compose_svg_poster
-        from validate_spec import check_a11y_contrast
-
         tt_spec = {
             "meta": {"title": "Tokaido Sample", "effective_date": "2026-03"},
             "train_types": {

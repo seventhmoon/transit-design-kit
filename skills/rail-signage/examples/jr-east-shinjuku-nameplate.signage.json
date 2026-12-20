@@ -1,0 +1,18 @@
+{
+  "style": {
+    "preset": "jr_east",
+    "band_color": "#008803",
+    "line_color": "#9ACD32"
+  },
+  "layout": { "type": "station_nameplate" },
+  "station": {
+    "name": "新宿",
+    "kana": "しんじゅく",
+    "name_en": "Shinjuku",
+    "code": "JY17",
+    "three_letter_code": "SJK",
+    "ward": "東京都新宿区 / Shinjuku-ku, Tokyo",
+    "prev": { "name": "代々木", "name_en": "Yoyogi (JY18)" },
+    "next": { "name": "新大久保", "name_en": "Shin-Okubo (JY16)" }
+  }
+}
