@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="760.4" viewBox="0 0 948 760.4" role="img" aria-label="Great Northern Route">
+  <title>Great Northern Route</title>
+  <defs>
+    <style>
+      svg { font-family: 'Inter', 'Helvetica Neue', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Yu Gothic', Arial, sans-serif; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+      .halo { paint-order: stroke fill; stroke: #FFFFFF; stroke-width: 3.6px; stroke-linejoin: round; stroke-linecap: round; }
+      .halo-white { paint-order: stroke fill; stroke: #FFFFFF; stroke-width: 3.4px; stroke-linejoin: round; }
+      .station-node { cursor: pointer; }
+      .route-track, .service-band { transition: opacity 0.18s ease; }
+    </style>
+    <filter id="shadow-soft" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+    <pattern id="hatch-cable" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#FFFFFF" stroke-width="2.2"/></pattern>
+  </defs>
+  <rect id="canvas-bg" x="0" y="0" width="948" height="760.4" fill="#FFFFFF"/>
+  <g id="layer-zones">
+    <rect x="113.6" y="413.8" width="260" height="260" rx="14" fill="#E0F2FE" fill-opacity="0.46" stroke="#93C5FD" stroke-width="1.4" stroke-dasharray="6,4"/>
+    <text x="121.4" y="666" font-size="10.5" font-weight="800" fill="#64748B">Oyster &amp; Contactless Zone</text>
+  </g>
+  <g id="layer-context">
+    <path d="M 176 122.6 L 250.2 83.02 A 12.8 12.8 0 0 1 258.25 81.68 L 384 101.8" fill="none" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+    <path d="M 176 174.6 L 248.8 174.6" fill="none" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+  </g>
+  <g id="layer-tracks">
+    <path d="M 384 101.8 L 332 153.8 L 283.09 202.71 A 5.97 5.97 0 0 0 281.34 206.93 L 281.34 207.36 A 5.97 5.97 0 0 1 279.6 211.58 L 230.69 260.49 L 186.62 304.56 A 10.3 10.3 0 0 0 183.6 311.84 L 183.6 349.36 A 10.3 10.3 0 0 0 186.62 356.64 L 200 370.03 A 19.8 19.8 0 0 1 205.8 384.03 L 205.8 565.43 A 5.97 5.97 0 0 0 207.55 569.65 L 207.85 569.95 A 5.97 5.97 0 0 1 209.6 574.17 L 209.6 642.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="kings_lynn_cambridge" stroke="#0072CE" stroke-width="6.4"/>
+    <path d="M 277.31 203.11 L 225.31 255.11 L 181.24 299.18 A 17.9 17.9 0 0 0 176 311.84 L 176 351.4 L 176 399.03 A 5.97 5.97 0 0 0 177.75 403.25 L 178.05 403.55 A 5.97 5.97 0 0 1 179.8 407.77 L 179.8 434.6 L 179.8 469.57 A 12.2 12.2 0 0 0 183.37 478.2 L 200 494.83 A 19.8 19.8 0 0 1 205.8 508.83 L 205.8 523.83 A 5.97 5.97 0 0 0 207.55 528.05 L 207.85 528.35 A 5.97 5.97 0 0 1 209.6 532.57 L 209.6 561.06 A 11.94 11.94 0 0 1 206.1 569.5 L 205.5 570.1 A 11.94 11.94 0 0 0 202 578.54 L 202 642.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="cambridge_local" stroke="#EE1C25" stroke-width="6.4"/>
+    <path d="M 176 122.6 L 176 174.6 L 176 226.6 L 176 268.2 L 176 301.06 A 11.94 11.94 0 0 1 172.5 309.5 L 171.9 310.1 A 11.94 11.94 0 0 0 168.4 318.54 L 168.4 340.19 A 21.7 21.7 0 0 0 174.76 355.53 L 194.63 375.4 A 12.2 12.2 0 0 1 198.2 384.03 L 198.2 565.43 A 5.97 5.97 0 0 1 196.45 569.65 L 196.15 569.95 A 5.97 5.97 0 0 0 194.4 574.17 L 194.4 642.6" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="peterborough_route" stroke="#4A235A" stroke-width="6.4"/>
+    <path d="M 176 351.4 L 223.31 398.71 A 16 16 0 0 0 234.63 403.4 L 242.04 403.4 A 11.96 11.96 0 0 1 254 415.36 L 254 455.4 L 254 490.37 A 16 16 0 0 1 249.31 501.69 L 227.49 523.51 A 16 16 0 0 1 216.17 528.2 L 211.57 528.2 A 9.57 9.57 0 0 0 202 537.77 L 202 560.49 A 5.51 5.51 0 0 0 207.51 566 L 208.47 566 A 13.3 13.3 0 0 1 217.87 569.89 L 252.19 604.22 A 11.55 11.55 0 0 0 260.36 607.6 L 261.19 607.6 A 11.55 11.55 0 0 1 269.36 610.98 L 293.09 634.71 L 306.39 648.02 A 4.03 4.03 0 0 0 309.24 649.2 L 311.2 649.2" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="hertford_loop" stroke="#8DC63F" stroke-width="6.4"/>
+    <path d="M 172.2 403.4 L 172.2 434.6 L 172.2 469.57 A 19.8 19.8 0 0 0 178 483.57 L 194.63 500.2 A 12.2 12.2 0 0 1 198.2 508.83 L 198.2 523.83 A 5.97 5.97 0 0 1 196.45 528.05 L 196.15 528.35 A 5.97 5.97 0 0 0 194.4 532.57 L 194.4 566.04 A 7.56 7.56 0 0 0 201.96 573.6 L 205.77 573.6 A 12.2 12.2 0 0 1 214.4 577.17 L 249.04 611.82 A 11.55 11.55 0 0 0 257.21 615.2 L 258.04 615.2 A 11.55 11.55 0 0 1 266.21 618.58 L 287.71 640.09 L 302.22 654.6 A 7.52 7.52 0 0 0 307.54 656.8 L 311.2 656.8" class="route-track" fill="none" stroke-linejoin="round" stroke-linecap="round" data-line-id="welwyn_route" stroke="#F7941D" stroke-width="6.4"/>
+  </g>
+  <g id="layer-interchanges">
+    <circle class="station-node" data-station-id="ely" cx="332" cy="153.8" r="5.71" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="cambridge" x="-8.56" y="-5.71" width="17.12" height="11.42" rx="5.71" transform="translate(279.33,205.13) rotate(45)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="royston" x="-9.51" y="-5.71" width="19.02" height="11.42" rx="5.71" transform="translate(228,257.8) rotate(45)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="hitchin" x="-11.52" y="-5.71" width="23.04" height="11.42" rx="5.71" transform="translate(177.9,308.69) rotate(-11.05)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="stevenage" x="-13.63" y="-5.71" width="27.26" height="11.42" rx="5.71" transform="translate(176,351.4) rotate(16.32)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="welwyn_gc" x="-8.56" y="-5.71" width="17.12" height="11.42" rx="5.71" transform="translate(175.05,403.4) rotate(0)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="hatfield" x="-9.51" y="-5.71" width="19.02" height="11.42" rx="5.71" transform="translate(176,434.6) rotate(0)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="potters_bar" x="-9.83" y="-5.71" width="19.65" height="11.42" rx="5.71" transform="translate(176,476.2) rotate(-22.5)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <circle class="station-node" data-station-id="hertford_north" cx="254" cy="403.4" r="5.71" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="alexandra_pal" x="-11.41" y="-5.71" width="22.82" height="11.42" rx="5.71" transform="translate(202,528.2) rotate(0)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="finsbury_park" x="-12.63" y="-5.71" width="25.26" height="11.42" rx="5.71" transform="translate(201.05,571.7) rotate(-15.95)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="highbury" x="-9.83" y="-5.71" width="19.65" height="11.42" rx="5.71" transform="translate(254,611.4) rotate(-67.5)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="old_street" x="-9.51" y="-5.71" width="19.02" height="11.42" rx="5.71" transform="translate(290.4,637.4) rotate(-45)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="moorgate" x="-9.51" y="-5.71" width="19.02" height="11.42" rx="5.71" transform="translate(311.2,653) rotate(90)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <rect class="station-node" data-station-id="kings_cross" x="-13.31" y="-5.71" width="26.62" height="11.42" rx="5.71" transform="translate(202,642.6) rotate(0)" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+  </g>
+  <g id="layer-stations">
+    <g class="station-node" data-station-id="peterborough"><circle cx="176" cy="122.6" r="3.17" fill="#FFFFFF" stroke="#4A235A" stroke-width="1.8"/></g>
+    <line x1="185.94" y1="125.6" x2="166.06" y2="125.6" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
+    <g class="station-node" data-station-id="huntingdon"><circle cx="176" cy="174.6" r="3.17" fill="#FFFFFF" stroke="#4A235A" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="st_neots"><circle cx="176" cy="226.6" r="3.17" fill="#FFFFFF" stroke="#4A235A" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="biggleswade"><circle cx="176" cy="268.2" r="3.17" fill="#FFFFFF" stroke="#4A235A" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="kings_lynn"><circle cx="384" cy="101.8" r="3.17" fill="#FFFFFF" stroke="#0072CE" stroke-width="1.8"/></g>
+    <line x1="388.91" y1="110.95" x2="374.85" y2="96.89" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
+    <g class="station-node" data-station-id="cuffley"><circle cx="254" cy="455.4" r="3.17" fill="#FFFFFF" stroke="#8DC63F" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="enfield_chase"><circle cx="254" cy="497" r="3.17" fill="#FFFFFF" stroke="#8DC63F" stroke-width="1.8"/></g>
+    <line x1="314.2" y1="643.06" x2="314.2" y2="662.94" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="212.01" y1="645.34" x2="192.14" y2="645.86" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
+    <g class="station-node" data-station-id="wisbech"><circle cx="254" cy="81" r="3.17" fill="#FFFFFF" stroke="#0072CE" stroke-width="1.8"/></g>
+    <g class="station-node" data-station-id="st_ives"><circle cx="248.8" cy="174.6" r="3.17" fill="#FFFFFF" stroke="#0072CE" stroke-width="1.8"/></g>
+  </g>
+  <g id="layer-labels">
+    <text class="station-node halo" data-station-id="peterborough" x="165.83" y="126.1" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">PETERBOROUGH</text>
+    <g transform="translate(63.96,122.64)" fill="none" stroke="#E41E26" stroke-width="1.36" stroke-linecap="square" stroke-linejoin="miter"><line x1="-6.28" y1="-1.91" x2="6.28" y2="-1.91"/><line x1="-6.28" y1="1.91" x2="6.28" y2="1.91"/><polyline points="-1.91,-4.26 2.29,-1.91 -2.29,1.91 1.91,4.26"/></g>
+    <text class="station-node halo" data-station-id="huntingdon" x="165.83" y="178.1" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Huntingdon</text>
+    <text class="station-node halo" data-station-id="st_neots" x="165.83" y="230.1" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">St Neots</text>
+    <text class="station-node halo" data-station-id="biggleswade" x="165.83" y="271.7" text-anchor="end" font-size="9.4" font-weight="600" fill="#111827">Biggleswade</text>
+    <text class="station-node halo" data-station-id="kings_lynn" x="394.17" y="105.3" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">KING&#x27;S LYNN</text>
+    <text class="station-node halo" data-station-id="ely" x="343.21" y="157.3" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">ELY</text>
+    <g transform="translate(373.9,153.84)" fill="none" stroke="#E41E26" stroke-width="1.36" stroke-linecap="square" stroke-linejoin="miter"><line x1="-6.28" y1="-1.91" x2="6.28" y2="-1.91"/><line x1="-6.28" y1="1.91" x2="6.28" y2="1.91"/><polyline points="-1.91,-4.26 2.29,-1.91 -2.29,1.91 1.91,4.26"/></g>
+    <text class="station-node halo" data-station-id="cambridge" x="294.56" y="208.63" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">CAMBRIDGE</text>
+    <g transform="translate(369.16,205.17)" fill="none" stroke="#E41E26" stroke-width="1.36" stroke-linecap="square" stroke-linejoin="miter"><line x1="-6.28" y1="-1.91" x2="6.28" y2="-1.91"/><line x1="-6.28" y1="1.91" x2="6.28" y2="1.91"/><polyline points="-1.91,-4.26 2.29,-1.91 -2.29,1.91 1.91,4.26"/></g>
+    <text class="station-node halo" data-station-id="royston" x="243.9" y="261.3" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">Royston</text>
+    <text class="station-node halo" data-station-id="hitchin" x="196.81" y="312.19" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">HITCHIN</text>
+    <text class="station-node halo" data-station-id="stevenage" x="196.81" y="354.9" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">STEVENAGE</text>
+    <g transform="translate(272.8,351.44)" fill="none" stroke="#E41E26" stroke-width="1.36" stroke-linecap="square" stroke-linejoin="miter"><line x1="-6.28" y1="-1.91" x2="6.28" y2="-1.91"/><line x1="-6.28" y1="1.91" x2="6.28" y2="1.91"/><polyline points="-1.91,-4.26 2.29,-1.91 -2.29,1.91 1.91,4.26"/></g>
+    <text class="station-node halo" data-station-id="welwyn_gc" x="158.99" y="406.9" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">WELWYN GARDEN CITY</text>
+    <text class="station-node halo" data-station-id="hatfield" x="158.99" y="438.1" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">Hatfield</text>
+    <text class="station-node halo" data-station-id="potters_bar" x="158.99" y="479.7" text-anchor="end" font-size="10.8" font-weight="800" fill="#111827">Potters Bar</text>
+    <text class="station-node halo" data-station-id="hertford_north" x="265.21" y="406.9" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">HERTFORD NORTH</text>
+    <text class="station-node halo" data-station-id="cuffley" x="264.17" y="458.9" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Cuffley</text>
+    <text class="station-node halo" data-station-id="enfield_chase" x="264.17" y="500.5" text-anchor="start" font-size="9.4" font-weight="600" fill="#111827">Enfield Chase</text>
+    <text class="station-node halo" data-station-id="alexandra_pal" x="220.91" y="531.7" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">Alexandra Palace</text>
+    <text class="station-node halo" data-station-id="finsbury_park" x="220.91" y="575.2" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">FINSBURY PARK</text>
+    <g transform="translate(318.16,571.74)"><circle cx="0" cy="0" r="4.09" fill="none" stroke="#DC241F" stroke-width="2.31"/><rect x="-5.51" y="-1.16" width="11.03" height="2.31" fill="#0019A8"/></g>
+    <text class="station-node halo" data-station-id="highbury" x="268.79" y="614.9" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">Highbury &amp; Islington</text>
+    <g transform="translate(383.83,611.44)"><circle cx="0" cy="0" r="4.09" fill="none" stroke="#DC241F" stroke-width="2.31"/><rect x="-5.51" y="-1.16" width="11.03" height="2.31" fill="#0019A8"/></g>
+    <g transform="translate(397.33,611.44)" fill="none" stroke="#E41E26" stroke-width="1.36" stroke-linecap="square" stroke-linejoin="miter"><line x1="-6.28" y1="-1.91" x2="6.28" y2="-1.91"/><line x1="-6.28" y1="1.91" x2="6.28" y2="1.91"/><polyline points="-1.91,-4.26 2.29,-1.91 -2.29,1.91 1.91,4.26"/></g>
+    <text class="station-node halo" data-station-id="old_street" x="306.3" y="640.9" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">Old Street</text>
+    <g transform="translate(367.84,637.44)"><circle cx="0" cy="0" r="4.09" fill="none" stroke="#DC241F" stroke-width="2.31"/><rect x="-5.51" y="-1.16" width="11.03" height="2.31" fill="#0019A8"/></g>
+    <text class="station-node halo" data-station-id="moorgate" x="324.41" y="656.5" text-anchor="start" font-size="10.8" font-weight="800" fill="#111827">MOORGATE</text>
+    <g transform="translate(396.7,653.04)"><circle cx="0" cy="0" r="4.09" fill="none" stroke="#DC241F" stroke-width="2.31"/><rect x="-5.51" y="-1.16" width="11.03" height="2.31" fill="#0019A8"/></g>
+    <text class="station-node halo" data-station-id="kings_cross" x="202" y="665.31" text-anchor="middle" font-size="10.8" font-weight="800" fill="#111827">LONDON KING&#x27;S CROSS</text>
+    <g transform="translate(274.75,661.86)"><circle cx="0" cy="0" r="4.09" fill="none" stroke="#DC241F" stroke-width="2.31"/><rect x="-5.51" y="-1.16" width="11.03" height="2.31" fill="#0019A8"/></g>
+    <g transform="translate(288.25,661.86)" fill="none" stroke="#E41E26" stroke-width="1.36" stroke-linecap="square" stroke-linejoin="miter"><line x1="-6.28" y1="-1.91" x2="6.28" y2="-1.91"/><line x1="-6.28" y1="1.91" x2="6.28" y2="1.91"/><polyline points="-1.91,-4.26 2.29,-1.91 -2.29,1.91 1.91,4.26"/></g>
+    <text class="station-node halo" data-station-id="wisbech" x="254" y="70.93" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">Wisbech (Bus)</text>
+    <text class="station-node halo" data-station-id="st_ives" x="248.8" y="164.53" text-anchor="middle" font-size="9.4" font-weight="600" fill="#111827">St Ives (Bus)</text>
+  </g>
+  <g id="layer-legend">
+    <polygon points="770,16 930,16 930,42 782,42" fill="#4A235A"/><text x="852" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">Great Northern</text>
+    <text x="543" y="96" font-size="22" font-weight="800" fill="#0072CE">Great Northern Route</text>
+    <text x="543" y="118" font-size="10.2" font-weight="600" fill="#334155">This is a general guide to the basic daily</text>
+    <text x="543" y="132.5" font-size="10.2" font-weight="600" fill="#334155">service. Great Northern routes are shown in</text>
+    <text x="543" y="147" font-size="10.2" font-weight="600" fill="#334155">five different colours to help identify the</text>
+    <text x="543" y="161.5" font-size="10.2" font-weight="600" fill="#334155">general pattern.</text>
+    <g data-line-id="kings_lynn_cambridge"><polygon points="543,175.5 563,175.5 569,190.5 549,190.5" fill="#0072CE"/><text x="579" y="187.5" font-size="12.5" font-weight="800" fill="#0F172A">1  King&#x27;s Lynn and Cambridge</text>
+    <text x="589" y="204.5" font-size="9.5" font-weight="500" fill="#334155">• Fast semi-fast &amp; express trains to London King&#x27;s Cross</text>
+    </g>
+    <g data-line-id="cambridge_local"><polygon points="543,219 563,219 569,234 549,234" fill="#EE1C25"/><text x="579" y="231" font-size="12.5" font-weight="800" fill="#0F172A">2  Cambridge local</text>
+    <text x="589" y="248" font-size="9.5" font-weight="500" fill="#334155">• Stopping service calling at intermediate Hertfordshire stations</text>
+    </g>
+    <g data-line-id="peterborough_route"><polygon points="543,262.5 563,262.5 569,277.5 549,277.5" fill="#4A235A"/><text x="579" y="274.5" font-size="12.5" font-weight="800" fill="#0F172A">3  Peterborough</text>
+    <text x="589" y="291.5" font-size="9.5" font-weight="500" fill="#334155">• Trains do not serve Potters Bar or Hatfield on Sundays</text>
+    </g>
+    <g data-line-id="hertford_loop"><polygon points="543,306 563,306 569,321 549,321" fill="#8DC63F"/><text x="579" y="318" font-size="12.5" font-weight="800" fill="#0F172A">4  Hertford</text>
+    <text x="589" y="335" font-size="9.5" font-weight="500" fill="#334155">• Mon–Fri until 22:00 serves Moorgate; evenings &amp; weekends King&#x27;s Cross</text>
+    </g>
+    <g data-line-id="welwyn_route"><polygon points="543,349.5 563,349.5 569,364.5 549,364.5" fill="#F7941D"/><text x="579" y="361.5" font-size="12.5" font-weight="800" fill="#0F172A">5  Welwyn</text>
+    <text x="589" y="378.5" font-size="9.5" font-weight="500" fill="#334155">• Serves Moorgate Mon–Fri; King&#x27;s Cross at peak &amp; weekends</text>
+    </g>
+  </g>
+</svg>

@@ -811,6 +811,50 @@ def draw_facility_icon(
             f"</g>",
         )
         return size + 2.0
+    if k in ("national_rail", "nr", "uk_rail", "br"):
+        # Authentic British Rail / National Rail red double-arrow emblem
+        s = size * 0.52
+        canvas.add(
+            layer,
+            f'<g transform="translate({fmt(cx)},{fmt(cy)})" fill="none" stroke="#E41E26" stroke-width="{fmt(max(1.3, size * 0.13))}" stroke-linecap="square" stroke-linejoin="miter">'
+            f'<line x1="{fmt(-s * 1.15)}" y1="{fmt(-s * 0.35)}" x2="{fmt(s * 1.15)}" y2="{fmt(-s * 0.35)}"/>'
+            f'<line x1="{fmt(-s * 1.15)}" y1="{fmt(s * 0.35)}" x2="{fmt(s * 1.15)}" y2="{fmt(s * 0.35)}"/>'
+            f'<polyline points="{fmt(-s * 0.35)},{fmt(-s * 0.78)} {fmt(s * 0.42)},{fmt(-s * 0.35)} {fmt(-s * 0.42)},{fmt(s * 0.35)} {fmt(s * 0.35)},{fmt(s * 0.78)}"/>'
+            f"</g>",
+        )
+        return size * 1.35 + 2.0
+    if k in ("tfl_roundel", "underground", "tube"):
+        # London Underground red ring + navy bar roundel
+        canvas.add(
+            layer,
+            f'<g transform="translate({fmt(cx)},{fmt(cy)})">'
+            f'<circle cx="0" cy="0" r="{fmt(r * 0.78)}" fill="none" stroke="#DC241F" stroke-width="{fmt(max(1.8, size * 0.22))}"/>'
+            f'<rect x="{fmt(-r * 1.05)}" y="{fmt(-r * 0.22)}" width="{fmt(r * 2.10)}" height="{fmt(r * 0.44)}" fill="#0019A8"/>'
+            f"</g>",
+        )
+        return size + 3.0
+    if k in ("oyster",):
+        # TfL Oyster split-blue circle icon
+        canvas.add(
+            layer,
+            f'<g transform="translate({fmt(cx)},{fmt(cy)})">'
+            f'<circle cx="0" cy="0" r="{fmt(r)}" fill="#0019A8"/>'
+            f'<path d="M 0 {fmt(-r)} A {fmt(r)} {fmt(r)} 0 0 1 0 {fmt(r)} Z" fill="#00A0E2"/>'
+            f'<circle cx="0" cy="0" r="{fmt(r * 0.32)}" fill="#FFFFFF"/>'
+            f"</g>",
+        )
+        return size + 2.0
+    if k in ("contactless", "payg"):
+        # Contactless payment radio-wave symbol
+        canvas.add(
+            layer,
+            f'<g transform="translate({fmt(cx)},{fmt(cy)})" fill="none" stroke="#111827" stroke-width="{fmt(max(1.1, size * 0.11))}" stroke-linecap="round">'
+            f'<path d="M {fmt(-r * 0.35)} {fmt(-r * 0.26)} A {fmt(r * 0.35)} {fmt(r * 0.35)} 0 0 1 {fmt(-r * 0.35)} {fmt(r * 0.26)}"/>'
+            f'<path d="M {fmt(-r * 0.05)} {fmt(-r * 0.48)} A {fmt(r * 0.62)} {fmt(r * 0.62)} 0 0 1 {fmt(-r * 0.05)} {fmt(r * 0.48)}"/>'
+            f'<path d="M {fmt(r * 0.26)} {fmt(-r * 0.68)} A {fmt(r * 0.90)} {fmt(r * 0.90)} 0 0 1 {fmt(r * 0.26)} {fmt(r * 0.68)}"/>'
+            f"</g>",
+        )
+        return size + 2.0
     # Generic bus/tram pill
     canvas.add(
         layer,
@@ -821,3 +865,50 @@ def draw_facility_icon(
         f"</g>",
     )
     return size + 2.0
+
+
+def catmull_rom_path(points: Sequence[Point], tension: float = 0.5) -> str:
+    """Build a smooth SVG cubic Bezier path passing through all control points."""
+    pts = dedupe_consecutive(points)
+    if len(pts) < 2:
+        return ""
+    if len(pts) == 2:
+        return f"M {fmt(pts[0][0])} {fmt(pts[0][1])} L {fmt(pts[1][0])} {fmt(pts[1][1])}"
+    cmds = [f"M {fmt(pts[0][0])} {fmt(pts[0][1])}"]
+    n = len(pts)
+    for i in range(n - 1):
+        p0 = pts[i - 1] if i > 0 else pts[i]
+        p1 = pts[i]
+        p2 = pts[i + 1]
+        p3 = pts[i + 2] if i + 2 < n else pts[i + 1]
+        c1x = p1[0] + (p2[0] - p0[0]) * tension / 3.0
+        c1y = p1[1] + (p2[1] - p0[1]) * tension / 3.0
+        c2x = p2[0] - (p3[0] - p1[0]) * tension / 3.0
+        c2y = p2[1] - (p3[1] - p1[1]) * tension / 3.0
+        cmds.append(f"C {fmt(c1x)} {fmt(c1y)}, {fmt(c2x)} {fmt(c2y)}, {fmt(p2[0])} {fmt(p2[1])}")
+    return " ".join(cmds)
+
+
+def draw_br_double_arrow(
+    canvas: SvgCanvas,
+    cx: float,
+    cy: float,
+    width: float = 112.0,
+    color: str = "#FF4500",
+    layer: str = "callouts",
+) -> None:
+    """Draw the iconic British Rail / National Rail double-arrow logo centered at (cx, cy)."""
+    hw = width * 0.5
+    h = width * 0.58
+    sw = max(4.0, width * 0.088)
+    safe_c = sanitize_color(color, "#FF4500")
+    canvas.add(
+        layer,
+        f'<g transform="translate({fmt(cx)},{fmt(cy)})" fill="none" stroke="{esc(safe_c)}" '
+        f'stroke-width="{fmt(sw)}" stroke-linecap="butt" stroke-linejoin="miter">'
+        f'<line x1="{fmt(-hw)}" y1="{fmt(-h * 0.24)}" x2="{fmt(hw)}" y2="{fmt(-h * 0.24)}"/>'
+        f'<line x1="{fmt(-hw)}" y1="{fmt(h * 0.24)}" x2="{fmt(hw)}" y2="{fmt(h * 0.24)}"/>'
+        f'<polyline points="{fmt(-hw * 0.34)},{fmt(-h * 0.52)} {fmt(hw * 0.38)},{fmt(-h * 0.24)} '
+        f'{fmt(-hw * 0.38)},{fmt(h * 0.24)} {fmt(hw * 0.34)},{fmt(h * 0.52)}"/>'
+        f"</g>",
+    )

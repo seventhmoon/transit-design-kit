@@ -1,8 +1,8 @@
 {
   "name": "transit-design-kit",
   "displayName": "Transit Design Kit",
-  "version": "1.1.0",
-  "description": "Zero-dependency vector publishing suite for railway, metro, subway, and transit graphics — combining rail-route-map (9 engines, 37 presets), rail-timetable (9 engines, 39 presets), rail-fare-table (3 fare engines, 12 presets), and rail-signage (3 signage engines, 10 presets).",
+  "version": "1.2.0",
+  "description": "Zero-dependency vector publishing suite for railway, metro, subway, and transit graphics — combining rail-route-map (9 engines, 40 presets), rail-timetable (9 engines, 39 presets), rail-fare-table (3 fare engines, 12 presets), and rail-signage (3 signage engines, 10 presets).",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Fung Lam",

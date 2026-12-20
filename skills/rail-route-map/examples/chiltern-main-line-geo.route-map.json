@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "title": "THE CHILTERN MAIN LINE",
+    "stacked_title": "THE\nCHILTERN\nMAIN LINE",
+    "operator": "British Rail / National Rail"
+  },
+  "style": {
+    "preset": "uk_mainline_geo",
+    "accent_color": "#FF4500",
+    "track_width": 7.6
+  },
+  "layout": { "type": "geographic_overlay" },
+  "inset_locator": {
+    "width": 144,
+    "height": 176,
+    "highlight_box": [0.47, 0.62, 0.24, 0.20]
+  },
+  "water_bodies": [
+    {
+      "name": "River Thames",
+      "type": "river",
+      "color": "#BAE6FD",
+      "width": 8,
+      "points": [
+        { "lat": 51.75, "lon": -1.26 },
+        { "lat": 51.46, "lon": -0.97 },
+        { "lat": 51.48, "lon": -0.61 },
+        { "lat": 51.50, "lon": -0.12 },
+        { "lat": 51.50, "lon": 0.15 }
+      ]
+    }
+  ],
+  "stations": [
+    { "id": "snow_hill", "name": "Birmingham Snow Hill", "lat": 52.4832, "lon": -1.8992, "interchange": true, "label_pos": "N" },
+    { "id": "moor_street", "name": "Moor Street", "lat": 52.4790, "lon": -1.8926, "interchange": true, "label_pos": "E" },
+    { "id": "solihull", "name": "Solihull", "lat": 52.4119, "lon": -1.7878, "interchange": true, "label_pos": "E" },
+    { "id": "warwick", "name": "Warwick", "lat": 52.2889, "lon": -1.5806, "interchange": true, "label_pos": "S" },
+    { "id": "leamington", "name": "Leamington Spa", "lat": 52.2852, "lon": -1.5364, "interchange": true, "label_pos": "NE" },
+    { "id": "banbury", "name": "Banbury", "lat": 52.0615, "lon": -1.3282, "interchange": true, "label_pos": "E" },
+    { "id": "bicester_north", "name": "Bicester North", "lat": 51.9056, "lon": -1.1476, "interchange": true, "label_pos": "E" },
+    { "id": "haddenham", "name": "Haddenham & Thame Parkway", "lat": 51.7664, "lon": -0.9410, "interchange": true, "label_pos": "NE" },
+    { "id": "princes_ris", "name": "Princes Risborough", "lat": 51.7202, "lon": -0.8442, "interchange": true, "label_pos": "W" },
+    { "id": "high_wycombe", "name": "High Wycombe", "lat": 51.6295, "lon": -0.7423, "interchange": true, "label_pos": "SW" },
+    { "id": "beaconsfield", "name": "Beaconsfield", "lat": 51.6119, "lon": -0.6423, "interchange": true, "label_pos": "NE" },
+    { "id": "gerrards_cross", "name": "Gerrards Cross", "lat": 51.5877, "lon": -0.5542, "interchange": true, "label_pos": "S" },
+    { "id": "west_ruislip", "name": "West Ruislip", "lat": 51.5696, "lon": -0.4376, "interchange": true, "label_pos": "N" },
+    { "id": "marylebone", "name": "London Marylebone", "lat": 51.5225, "lon": -0.1631, "interchange": true, "label_pos": "S" }
+  ],
+  "lines": [
+    {
+      "id": "chiltern_main_line",
+      "name": "Chiltern Main Line",
+      "color": "#FF4500",
+      "smooth_curve": true,
+      "stations": [
+        "snow_hill",
+        "moor_street",
+        "solihull",
+        "warwick",
+        "leamington",
+        "banbury",
+        "bicester_north",
+        "haddenham",
+        "princes_ris",
+        "high_wycombe",
+        "beaconsfield",
+        "gerrards_cross",
+        "west_ruislip",
+        "marylebone"
+      ]
+    }
+  ]
+}

@@ -10,8 +10,10 @@ description: >-
   geographic rail maps across 37 authentic presets (all 16 Japanese Major Private Railways,
   all 6 JR companies, Tokyo/Toei/Osaka Subways, Taoyuan & Taipei MRT, London TfL/Beck,
   NYC Subway, Paris Metro, Berlin U/S-Bahn, Hong Kong MTR, Singapore MRT, Seoul Metro,
-  and Swiss SBB). Activate whenever the user asks to draw, design, generate, or export a
-  train, subway, metro, or transit route map or stopping diagram.
+  and Swiss SBB, plus UK National Rail presets: Chiltern Railways, Great Northern,
+  and British Rail Geographic Main-Line Atlas). Activate whenever the user asks to
+  draw, design, generate, or export a train, subway, metro, or transit route map
+  or stopping diagram.
 ---
 
 # Rail & Transit Route Map Designer (`rail-route-map`)
@@ -43,7 +45,7 @@ When paired with the **`rail-timetable`** skill (station departure boards, *Jiko
 
 ### Step 1: Select Layout Family & Visual Preset
 
-Match the user's goal to one of the **9 layout engines** and **37 operator presets** (see [Style Catalog](./references/style-catalog.md) for visual anatomy and official palettes):
+Match the user's goal to one of the **9 layout engines** and **40 operator presets** (see [Style Catalog](./references/style-catalog.md) for visual anatomy and official palettes):
 
 | Information Goal | `layout.type` | Recommended `style.preset` | Key Visual Grammar |
 | :--- | :--- | :--- | :--- |
@@ -53,9 +55,9 @@ Match the user's goal to one of the **9 layout engines** and **37 operator prese
 | **Corridor stopping patterns** (vertical spine + branches, Local/Express/Ltd. Exp. stop dots) | `vertical_corridor` | `nankai`, `odakyu`, `keisei`, `keikyu`, `meitetsu`, `nishitetsu` | Parallel colored vertical service bands, solid `●` & conditional `○` stop dots, circular station-code rings (`NK01`), concentric 90°-curved merging/diverging branches, right-hand transfer callouts. |
 | **Horizontal stopping strip** (Japanese over-door / website service-tier comb diagram) | `horizontal_strip` | `hankyu`, `keihan`, `hanshin`, `keio`, `tobu`, `seibu`, `sotetsu` | Stacked horizontal service bars (`solid`, `pinstripe`, `dotted_center`, `chevron_left`/`right`) with vertical white **split-pillar station boxes** that span stopping services and gap cleanly over skipping services. |
 | **Single-line station & transfer strip** (in-car LCD / over-door line guide) | `in_car_lcd` | `in_car_lcd` | Dark header banner, thick horizontal line ribbon with sequential station-number badges (`G01`), optional inter-station travel minutes, angled bilingual names, and colored transfer chips below. |
-| **Regional or urban network schematic** (lines, stations, numbering, transfers, zones — or 2D express/local stopping patterns) | `octilinear_network` | `jr_west`, `jr_east`, `jr_central`, `tokyo_subway`, `tokyo_metro`, `toei_subway`, `osaka_metro`, `tokyu`, `kintetsu`, `tfl_tube`, `nyc_subway`, `paris_metro`, `berlin_sbahn`, `hk_mtr`, `taipei_mrt`, `singapore_mrt`, `seoul_metro`, `sbb_swiss` | `0°/45°/90°` octilinear geometry with concentric rounded fillets, auto-bundled parallel shared corridors, optional 2D stopping dots (`●`/`◎`/skip), Shinkansen sleeper tracks, dark hub boxes or white solid/dashed transfer capsules, water & IC zones. |
+| **Regional or urban network schematic** (lines, stations, numbering, transfers, zones — or 2D express/local stopping patterns) | `octilinear_network` | `jr_west`, `jr_east`, `jr_central`, `tokyo_subway`, `tokyo_metro`, `toei_subway`, `osaka_metro`, `tokyu`, `kintetsu`, `tfl_tube`, `chiltern_railways`, `great_northern`, `nyc_subway`, `paris_metro`, `berlin_sbahn`, `hk_mtr`, `taipei_mrt`, `singapore_mrt`, `seoul_metro`, `sbb_swiss` | `0°/45°/90°` octilinear geometry with concentric rounded fillets, auto-bundled parallel shared corridors, optional 2D stopping dots (`●`/`◎`/skip), Shinkansen sleeper tracks, right-hand TOC editorial legends, UK/global pictograms (`national_rail`, `tfl_roundel`, `oyster`, `contactless`), water & fare zones. |
 | **Frequency-encoded network map** (stroke width = trains per hour `tph`) | `frequency_network` | `london_frequency` | Beck octilinear schematic where ribbon width (`1 tph` to `24+ tph`) & dashes (`irregular`, `no_off_peak`) encode service level, variable-width corridor packing, `=` termini, one-way arrows, 3-panel `tph` footer. |
-| **True-geography regional / tourist rail map** (`lat`/`lon` + Limited Express route cards) | `geographic_overlay` | `jr_regional` | Equirectangular `cos(lat)` projection over landmass/water polygons with regional station badges (`H75`, `JA01`, `Y01`) and Limited Express travel-time callout cards. |
+| **True-geography regional / main-line atlas** (`lat`/`lon`, organic Catmull-Rom curves, locator inset & Limited Express cards) | `geographic_overlay` | `jr_regional`, `uk_mainline_geo` | Equirectangular `cos(lat)` projection over landmass/water polygons with optional smooth organic curves (`smooth_curve: true`), British Rail double-arrow emblem + stacked uppercase title (`br_emblem: true`), mini region locator inset (`inset_locator`), or JR regional station badges & Limited Express cards. |
 
 If the user has not specified whether they want **lines & stations only**, **service stopping patterns (Local/Rapid/Express)**, or **service frequency (`tph`)**, ask briefly before building large datasets.
 

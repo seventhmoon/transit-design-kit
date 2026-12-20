@@ -12,8 +12,10 @@ from .presets import tph_to_stroke
 from .svg_primitives import (
     Point,
     SvgCanvas,
+    catmull_rom_path,
     contrast_text_color,
     dedupe_consecutive,
+    draw_br_double_arrow,
     draw_facility_icon,
     draw_line_symbol_badge,
     draw_station_badge,
@@ -177,9 +179,14 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
         )
         title_w = estimate_text_width(title, 18.0, bold=True)
         left_sidebar_w = max(295.0, max_ln_w + 84.0, title_w + 68.0)
+        right_sidebar_w = 0.0
+    elif legend_pos == "right":
+        left_sidebar_w = 0.0
+        right_sidebar_w = float(style.get("right_sidebar_width", 360.0))
     else:
         left_sidebar_w = 0.0
-    top_header_h = 108.0 if legend_pos == "top" else 72.0
+        right_sidebar_w = 0.0
+    top_header_h = 108.0 if legend_pos == "top" else (18.0 if legend_pos in ("none", "right") else 72.0)
     if legend_pos == "bottom_frequency":
         n_ops = max(1, len(primary_lines))
         op_rows = math.ceil(n_ops / 3.0)
@@ -192,6 +199,16 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
         bottom_legend_h = 36.0
 
     pad_map = 128.0 if is_geo else 84.0
+    extra_left_pad = 0.0
+    if not is_geo and stations:
+        xs_raw = [float(s["x"]) for s in stations if "x" in s]
+        if xs_raw:
+            min_x_raw = min(xs_raw)
+            if any(
+                "x" in s and abs(float(s["x"]) - min_x_raw) < 0.6 and str(s.get("label_pos", "")).upper() in ("W", "NW", "SW")
+                for s in stations
+            ):
+                extra_left_pad = 92.0
 
     # 2. Coordinate Projection / Grid Scaling -> Map Pixel Coordinates
     st_xy, proj_fn = _compute_station_coordinates(
@@ -199,7 +216,7 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
         spec=spec,
         style=style,
         is_geo=is_geo,
-        offset_x=left_sidebar_w + pad_map,
+        offset_x=left_sidebar_w + pad_map + extra_left_pad,
         offset_y=top_header_h + pad_map * 0.75,
     )
 
@@ -218,10 +235,13 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
         )
         rows_px = sum(32.0 if ln.get("name_secondary") else 24.0 for ln in primary_lines)
         left_min_h = 112.0 + rows_px + (136.0 if any_stops_mode else 24.0)
-    canvas_w = max(min_w, float(style.get("width") or 0), map_max_x)
+    canvas_w = max(min_w, float(style.get("width") or 0), map_max_x + right_sidebar_w)
     if legend_pos == "bottom_frequency" and canvas_w < 1080.0:
         bottom_legend_h += 58.0
-    canvas_h = max(560.0, float(style.get("height") or 0), map_max_y + bottom_legend_h, left_min_h)
+    right_min_h = 0.0
+    if legend_pos == "right":
+        right_min_h = 180.0 + sum(32.0 + len(ln.get("notes") or []) * 16.0 for ln in primary_lines)
+    canvas_h = max(560.0, float(style.get("height") or 0), map_max_y + bottom_legend_h, left_min_h, right_min_h)
 
     canvas = SvgCanvas(canvas_w, canvas_h, style, title=title)
     station_by_id = {s["id"]: s for s in stations}
@@ -451,12 +471,16 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
         if is_closed_single and len(c_pts) >= 4 and math.hypot(c_pts[0][0] - c_pts[-1][0], c_pts[0][1] - c_pts[-1][1]) < 2.0:
             c_pts = c_pts[:-1]
             c_offs = c_offs[:-1]
-        path_d = fillet_polyline_path(
-            c_pts,
-            base_radius=corner_r,
-            closed=is_closed_single,
-            concentric_offsets=c_offs,
-        )
+        use_smooth = bool(run["line"].get("smooth_curve", style.get("smooth_curve", False))) and not is_closed_single
+        if use_smooth:
+            path_d = catmull_rom_path(c_pts, tension=0.45)
+        else:
+            path_d = fillet_polyline_path(
+                c_pts,
+                base_radius=corner_r,
+                closed=is_closed_single,
+                concentric_offsets=c_offs,
+            )
         draw_track_path(
             canvas=canvas,
             path_d=path_d,
@@ -867,7 +891,7 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
             preferred=pref,
             placed_bboxes=placed_bboxes,
             segment_obstacles=segment_obstacles,
-            canvas_w=canvas_w,
+            canvas_w=canvas_w - right_sidebar_w,
             canvas_h=canvas_h - bottom_legend_h,
             min_x=left_sidebar_w + 8.0,
             min_y=top_header_h + 4.0,
@@ -938,9 +962,11 @@ def render_network_map(spec: Dict[str, Any], style: Dict[str, Any]) -> SvgCanvas
         style=style,
         legend_pos=legend_pos,
         left_sidebar_w=left_sidebar_w,
+        right_sidebar_w=right_sidebar_w,
         top_header_h=top_header_h,
         bottom_legend_h=bottom_legend_h,
         has_stopping_patterns=network_has_stopping_patterns,
+        inset_locator=spec.get("inset_locator"),
     )
 
     return canvas
@@ -1419,15 +1445,121 @@ def _draw_network_header_and_legend(
     style: Dict[str, Any],
     legend_pos: str,
     left_sidebar_w: float,
+    right_sidebar_w: float,
     top_header_h: float,
     bottom_legend_h: float,
     has_stopping_patterns: bool = False,
+    inset_locator: Optional[Dict[str, Any]] = None,
 ) -> None:
     title = meta.get("title", "Transit Route Map")
     subtitle = meta.get("subtitle", "")
     operator = meta.get("operator", "")
     accent = style.get("accent_color", "#0072BC")
     line_badge_style = style.get("line_badge_style", "jr_square")
+
+    # Optional British Rail / National Rail Top-Right Emblem + Stacked Uppercase Title (uk_mainline_geo style)
+    if style.get("br_emblem"):
+        em_x = canvas.width - 115.0
+        draw_br_double_arrow(canvas, em_x, 58.0, width=124.0, color=accent, layer="legend")
+        title_lines = str(meta.get("stacked_title") or title).split("\n")
+        if len(title_lines) == 1 and len(title_lines[0]) > 14:
+            words = title_lines[0].upper().split()
+            if len(words) >= 3:
+                title_lines = [words[0], words[1], " ".join(words[2:])]
+        for ti, tline in enumerate(title_lines):
+            canvas.add(
+                "legend",
+                f'<text class="halo-white" x="{fmt(canvas.width - 28.0)}" y="{fmt(146.0 + ti * 34.0)}" '
+                f'text-anchor="end" font-size="28" font-weight="900" letter-spacing="1.0" fill="#0F172A">{esc(tline.upper())}</text>',
+            )
+
+    # Optional Bottom-Left Mini Geographic Locator Inset (showing region outline + red route bounding box)
+    if isinstance(inset_locator, dict):
+        iw = float(inset_locator.get("width", 142.0))
+        ih = float(inset_locator.get("height", 172.0))
+        ix = 18.0
+        iy = canvas.height - ih - 18.0
+        canvas.add(
+            "legend",
+            f'<rect x="{fmt(ix)}" y="{fmt(iy)}" width="{fmt(iw)}" height="{fmt(ih)}" '
+            f'fill="#BAE6FD" stroke="#0F172A" stroke-width="1.4"/>',
+        )
+        outline = inset_locator.get("outline") or [
+            [0.36, 0.08], [0.52, 0.06], [0.58, 0.16], [0.64, 0.30], [0.58, 0.42],
+            [0.74, 0.56], [0.84, 0.72], [0.86, 0.84], [0.68, 0.88], [0.46, 0.90],
+            [0.24, 0.95], [0.18, 0.88], [0.34, 0.80], [0.24, 0.72], [0.34, 0.62],
+            [0.30, 0.46], [0.24, 0.30], [0.30, 0.16],
+        ]
+        o_pts = [(ix + float(p[0]) * iw, iy + float(p[1]) * ih) for p in outline]
+        if len(o_pts) >= 3:
+            pd_out = fillet_polyline_path(o_pts, base_radius=4.0, closed=True)
+            canvas.add("legend", f'<path d="{pd_out}" fill="#F8FAFC" stroke="#64748B" stroke-width="1.0"/>')
+        hb = inset_locator.get("highlight_box") or [0.48, 0.64, 0.24, 0.20]
+        canvas.add(
+            "legend",
+            f'<rect x="{fmt(ix + float(hb[0]) * iw)}" y="{fmt(iy + float(hb[1]) * ih)}" '
+            f'width="{fmt(float(hb[2]) * iw)}" height="{fmt(float(hb[3]) * ih)}" '
+            f'fill="none" stroke="#DC2626" stroke-width="2.2"/>',
+        )
+
+    if legend_pos == "none":
+        return
+
+    if legend_pos == "right":
+        # Great Northern / UK TOC Editorial Right-Hand Route Guide with Numbered Slanted Flags & Service Notes
+        rx = canvas.width - right_sidebar_w + 10.0
+        rw = right_sidebar_w - 26.0
+        # Top-right operator ribbon pill
+        if operator:
+            canvas.add(
+                "legend",
+                f'<polygon points="{fmt(canvas.width - 178)},16 {fmt(canvas.width - 18)},16 {fmt(canvas.width - 18)},42 {fmt(canvas.width - 166)},42" fill="#4A235A"/>'
+                f'<text x="{fmt(canvas.width - 96)}" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">{esc(operator)}</text>',
+            )
+        y_cur = 96.0
+        canvas.add(
+            "legend",
+            f'<text x="{fmt(rx)}" y="{fmt(y_cur)}" font-size="22" font-weight="800" fill="{esc(accent)}">{esc(title)}</text>',
+        )
+        y_cur += 22.0
+        if subtitle:
+            # Wrap subtitle cleanly at ~44 chars
+            words = str(subtitle).split()
+            cur_l = ""
+            for wd in words:
+                if len(cur_l) + len(wd) + 1 > 46:
+                    canvas.add("legend", f'<text x="{fmt(rx)}" y="{fmt(y_cur)}" font-size="10.2" font-weight="600" fill="#334155">{esc(cur_l)}</text>')
+                    y_cur += 14.5
+                    cur_l = wd
+                else:
+                    cur_l = (cur_l + " " + wd).strip()
+            if cur_l:
+                canvas.add("legend", f'<text x="{fmt(rx)}" y="{fmt(y_cur)}" font-size="10.2" font-weight="600" fill="#334155">{esc(cur_l)}</text>')
+                y_cur += 24.0
+        else:
+            y_cur += 10.0
+
+        for idx, ln in enumerate(lines):
+            lid = ln.get("id", f"line_{idx}")
+            lcol = ln.get("color", accent)
+            lnum = ln.get("symbol") or str(idx + 1)
+            lname = ln.get("name", lid)
+            canvas.add(
+                "legend",
+                f'<g data-line-id="{esc(lid)}">'
+                f'<polygon points="{fmt(rx)},{fmt(y_cur - 10)} {fmt(rx + 20)},{fmt(y_cur - 10)} {fmt(rx + 26)},{fmt(y_cur + 5)} {fmt(rx + 6)},{fmt(y_cur + 5)}" fill="{esc(lcol)}"/>'
+                f'<text x="{fmt(rx + 36)}" y="{fmt(y_cur + 2)}" font-size="12.5" font-weight="800" fill="#0F172A">{esc(lnum)}  {esc(lname)}</text>',
+            )
+            y_cur += 19.0
+            for note in ln.get("notes") or []:
+                canvas.add(
+                    "legend",
+                    f'<text x="{fmt(rx + 46)}" y="{fmt(y_cur)}" font-size="9.5" font-weight="500" fill="#334155">• {esc(note)}</text>',
+                )
+                y_cur += 14.5
+            canvas.add("legend", "</g>")
+            y_cur += 10.0
+        return
 
     if legend_pos == "left":
         # JR West `ubn_en.pdf` style Left Sidebar Line Index + Title

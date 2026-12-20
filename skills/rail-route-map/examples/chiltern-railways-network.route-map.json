@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "title": "Chiltern Railways Route Map",
+    "subtitle": "London Marylebone to Oxford, Stratford-upon-Avon, Birmingham & Aylesbury (with Fare Zones)",
+    "operator": "Chiltern Railways"
+  },
+  "style": { "preset": "chiltern_railways", "grid_size": 52, "track_width": 7.4, "track_gap": 1.6 },
+  "layout": { "type": "octilinear_network" },
+  "zones": [
+    { "name": "Transport for West Midlands Fare Zones 1–5", "rect": [0.5, 0.4, 9.5, 2.5], "fill": "#E0F2FE", "stroke": "#BAE6FD", "radius": 10 },
+    { "name": "London Travelcard Zones 1–6", "rect": [0.5, 11.4, 9.5, 14.5], "fill": "#E0F2FE", "stroke": "#BAE6FD", "radius": 10 }
+  ],
+  "stations": [
+    { "id": "stourbridge", "name": "Stourbridge Junction", "x": 2.0, "y": 2.0, "terminus": true, "facilities": ["national_rail"], "label_pos": "W" },
+    { "id": "smethwick", "name": "Smethwick Galton Bridge", "x": 2.0, "y": 1.0, "facilities": ["national_rail"], "label_pos": "W" },
+    { "id": "snow_hill", "name": "Birmingham Snow Hill", "x": 5.0, "y": 1.0, "interchange": true, "facilities": ["national_rail"], "label_pos": "E" },
+    { "id": "moor_street", "name": "Birmingham Moor Street", "name_secondary": "Walk 10m to New Street", "x": 5.0, "y": 1.8, "interchange": true, "facilities": ["national_rail"], "label_pos": "E" },
+    { "id": "solihull", "name": "Solihull", "x": 5.0, "y": 2.6, "facilities": ["national_rail"], "label_pos": "E" },
+    { "id": "stratford", "name": "Stratford-upon-Avon", "x": 2.0, "y": 4.2, "terminus": true, "label_pos": "W" },
+    { "id": "warwick_pkwy", "name": "Warwick Parkway", "x": 5.0, "y": 3.6, "label_pos": "E" },
+    { "id": "leamington", "name": "Leamington Spa", "x": 5.0, "y": 4.6, "interchange": true, "facilities": ["national_rail"], "label_pos": "E" },
+    { "id": "banbury", "name": "Banbury", "x": 5.0, "y": 5.6, "interchange": true, "facilities": ["national_rail"], "label_pos": "E" },
+    { "id": "bicester_north", "name": "Bicester North", "x": 5.0, "y": 6.6, "label_pos": "E" },
+    { "id": "bicester_village", "name": "Bicester Village", "x": 2.0, "y": 6.6, "label_pos": "W" },
+    { "id": "oxford_pkwy", "name": "Oxford Parkway", "x": 2.0, "y": 7.6, "label_pos": "W" },
+    { "id": "oxford", "name": "Oxford", "x": 2.0, "y": 8.6, "terminus": true, "facilities": ["national_rail"], "label_pos": "W" },
+    { "id": "haddenham", "name": "Haddenham & Thame Pkwy", "x": 5.0, "y": 7.6, "label_pos": "E" },
+    { "id": "princes_ris", "name": "Princes Risborough", "x": 5.0, "y": 9.0, "interchange": true, "facilities": ["contactless"], "label_pos": "W" },
+    { "id": "high_wycombe", "name": "High Wycombe", "x": 5.0, "y": 10.0, "interchange": true, "facilities": ["contactless"], "label_pos": "W" },
+    { "id": "beaconsfield", "name": "Beaconsfield", "x": 5.0, "y": 10.8, "facilities": ["contactless"], "label_pos": "W" },
+    { "id": "gerrards_cross", "name": "Gerrards Cross", "x": 5.0, "y": 11.6, "facilities": ["contactless"], "label_pos": "W" },
+    { "id": "west_ruislip", "name": "West Ruislip", "x": 5.0, "y": 12.6, "facilities": ["tfl_roundel", "oyster", "contactless"], "label_pos": "W" },
+    { "id": "wembley_stad", "name": "Wembley Stadium", "x": 5.0, "y": 13.4, "facilities": ["oyster", "contactless"], "label_pos": "W" },
+    { "id": "marylebone", "name": "London Marylebone", "name_secondary": "Baker Street 5m walk", "x": 5.0, "y": 14.2, "terminus": true, "interchange": true, "facilities": ["national_rail", "tfl_roundel", "contactless"], "label_pos": "W" },
+    { "id": "aylesbury_vp", "name": "Aylesbury Vale Parkway", "x": 8.0, "y": 8.2, "terminus": true, "facilities": ["contactless"], "label_pos": "E" },
+    { "id": "aylesbury", "name": "Aylesbury", "x": 8.0, "y": 9.0, "interchange": true, "facilities": ["contactless"], "label_pos": "E" },
+    { "id": "amersham", "name": "Amersham", "x": 8.0, "y": 10.8, "facilities": ["tfl_roundel", "oyster", "contactless"], "label_pos": "E" },
+    { "id": "rickmansworth", "name": "Rickmansworth", "x": 8.0, "y": 12.2, "facilities": ["tfl_roundel", "oyster", "contactless"], "label_pos": "E" },
+    { "id": "harrow", "name": "Harrow-on-the-Hill", "x": 8.0, "y": 13.4, "facilities": ["tfl_roundel", "oyster", "contactless"], "label_pos": "E" }
+  ],
+  "lines": [
+    {
+      "id": "oxford_line",
+      "name": "London Marylebone to Oxford",
+      "color": "#0072BC",
+      "stations": ["oxford", "oxford_pkwy", "bicester_village", "haddenham", "princes_ris", "high_wycombe", "beaconsfield", "gerrards_cross", "wembley_stad", "marylebone"],
+      "waypoints": { "bicester_village->haddenham": [[4.0, 6.6], [4.0, 7.6]] }
+    },
+    {
+      "id": "stratford_line",
+      "name": "Leamington Spa to Stratford-upon-Avon",
+      "color": "#F59E0B",
+      "stations": ["stratford", "leamington", "banbury", "haddenham", "high_wycombe", "marylebone"],
+      "waypoints": { "stratford->leamington": [[2.0, 3.6], [4.0, 3.6], [4.0, 4.6]] }
+    },
+    {
+      "id": "birmingham_line",
+      "name": "London Marylebone to Birmingham",
+      "color": "#38BDF8",
+      "stations": ["stourbridge", "smethwick", "snow_hill", "moor_street", "solihull", "warwick_pkwy", "leamington", "banbury", "bicester_north", "haddenham", "high_wycombe", "marylebone"]
+    },
+    {
+      "id": "banbury_line",
+      "name": "London Marylebone to Banbury",
+      "color": "#7E22CE",
+      "stations": ["banbury", "bicester_north", "haddenham", "princes_ris", "high_wycombe", "beaconsfield", "gerrards_cross", "marylebone"]
+    },
+    {
+      "id": "wycombe_line",
+      "name": "London Marylebone to High Wycombe",
+      "color": "#007A5E",
+      "stations": ["high_wycombe", "beaconsfield", "gerrards_cross", "west_ruislip", "wembley_stad", "marylebone"]
+    },
+    {
+      "id": "aylesbury_pr",
+      "name": "Princes Risborough to Aylesbury",
+      "color": "#84CC16",
+      "stations": ["aylesbury", "princes_ris", "high_wycombe", "marylebone"]
+    },
+    {
+      "id": "amersham_line",
+      "name": "London Marylebone to Aylesbury via Amersham",
+      "color": "#9CA3AF",
+      "stations": ["aylesbury_vp", "aylesbury", "amersham", "rickmansworth", "harrow", "marylebone"],
+      "waypoints": { "harrow->marylebone": [[8.0, 14.2]] }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "title": "Great Northern Route",
+    "subtitle": "This is a general guide to the basic daily service. Great Northern routes are shown in five different colours to help identify the general pattern.",
+    "operator": "Great Northern"
+  },
+  "style": { "preset": "great_northern", "grid_size": 52, "right_sidebar_width": 415 },
+  "layout": { "type": "octilinear_network" },
+  "zones": [
+    { "name": "Oyster & Contactless Zone", "rect": [0.8, 7.6, 5.8, 12.6], "label_at": [0.95, 12.45], "fill": "#E0F2FE", "stroke": "#93C5FD", "radius": 14 }
+  ],
+  "stations": [
+    { "id": "peterborough", "name": "PETERBOROUGH", "x": 2.0, "y": 2.0, "terminus": true, "facilities": ["national_rail"], "label_pos": "W" },
+    { "id": "huntingdon", "name": "Huntingdon", "x": 2.0, "y": 3.0, "label_pos": "W" },
+    { "id": "st_neots", "name": "St Neots", "x": 2.0, "y": 4.0, "label_pos": "W" },
+    { "id": "biggleswade", "name": "Biggleswade", "x": 2.0, "y": 4.8, "label_pos": "W" },
+    { "id": "kings_lynn", "name": "KING'S LYNN", "x": 6.0, "y": 1.6, "terminus": true, "label_pos": "E" },
+    { "id": "ely", "name": "ELY", "x": 5.0, "y": 2.6, "interchange": true, "facilities": ["national_rail"], "label_pos": "E" },
+    { "id": "cambridge", "name": "CAMBRIDGE", "x": 4.0, "y": 3.6, "interchange": true, "facilities": ["national_rail"], "label_pos": "E" },
+    { "id": "royston", "name": "Royston", "x": 3.0, "y": 4.6, "label_pos": "E" },
+    { "id": "hitchin", "name": "HITCHIN", "x": 2.0, "y": 5.6, "interchange": true, "label_pos": "E" },
+    { "id": "stevenage", "name": "STEVENAGE", "x": 2.0, "y": 6.4, "interchange": true, "facilities": ["national_rail"], "label_pos": "E" },
+    { "id": "welwyn_gc", "name": "WELWYN GARDEN CITY", "x": 2.0, "y": 7.4, "interchange": true, "label_pos": "W" },
+    { "id": "hatfield", "name": "Hatfield", "x": 2.0, "y": 8.0, "label_pos": "W" },
+    { "id": "potters_bar", "name": "Potters Bar", "x": 2.0, "y": 8.8, "label_pos": "W" },
+    { "id": "hertford_north", "name": "HERTFORD NORTH", "x": 3.5, "y": 7.4, "interchange": true, "label_pos": "E" },
+    { "id": "cuffley", "name": "Cuffley", "x": 3.5, "y": 8.4, "label_pos": "E" },
+    { "id": "enfield_chase", "name": "Enfield Chase", "x": 3.5, "y": 9.2, "label_pos": "E" },
+    { "id": "alexandra_pal", "name": "Alexandra Palace", "x": 2.5, "y": 9.8, "label_pos": "E" },
+    { "id": "finsbury_park", "name": "FINSBURY PARK", "x": 2.5, "y": 10.6, "interchange": true, "facilities": ["tfl_roundel"], "label_pos": "E" },
+    { "id": "highbury", "name": "Highbury & Islington", "x": 3.5, "y": 11.4, "facilities": ["tfl_roundel", "national_rail"], "label_pos": "E" },
+    { "id": "old_street", "name": "Old Street", "x": 4.2, "y": 11.9, "facilities": ["tfl_roundel"], "label_pos": "E" },
+    { "id": "moorgate", "name": "MOORGATE", "x": 4.6, "y": 12.2, "terminus": true, "facilities": ["tfl_roundel"], "label_pos": "E" },
+    { "id": "kings_cross", "name": "LONDON KING'S CROSS", "x": 2.5, "y": 12.0, "terminus": true, "interchange": true, "facilities": ["tfl_roundel", "national_rail"], "label_pos": "S" },
+    { "id": "wisbech", "name": "Wisbech (Bus)", "x": 3.5, "y": 1.2, "label_pos": "N" },
+    { "id": "st_ives", "name": "St Ives (Bus)", "x": 3.4, "y": 3.0, "label_pos": "N" }
+  ],
+  "context_lines": [
+    { "color": "#1E293B", "width": 1.8, "stations": ["peterborough", "wisbech", "kings_lynn"] },
+    { "color": "#1E293B", "width": 1.8, "stations": ["huntingdon", "st_ives"] }
+  ],
+  "lines": [
+    {
+      "id": "kings_lynn_cambridge",
+      "symbol": "1",
+      "name": "King's Lynn and Cambridge",
+      "color": "#0072CE",
+      "stations": ["kings_lynn", "ely", "cambridge", "royston", "hitchin", "stevenage", "finsbury_park", "kings_cross"],
+      "notes": ["Fast semi-fast & express trains to London King's Cross"]
+    },
+    {
+      "id": "cambridge_local",
+      "symbol": "2",
+      "name": "Cambridge local",
+      "color": "#EE1C25",
+      "stations": ["cambridge", "royston", "hitchin", "stevenage", "welwyn_gc", "hatfield", "potters_bar", "alexandra_pal", "finsbury_park", "kings_cross"],
+      "notes": ["Stopping service calling at intermediate Hertfordshire stations"]
+    },
+    {
+      "id": "peterborough_route",
+      "symbol": "3",
+      "name": "Peterborough",
+      "color": "#4A235A",
+      "stations": ["peterborough", "huntingdon", "st_neots", "biggleswade", "hitchin", "stevenage", "finsbury_park", "kings_cross"],
+      "notes": ["Trains do not serve Potters Bar or Hatfield on Sundays"]
+    },
+    {
+      "id": "hertford_loop",
+      "symbol": "4",
+      "name": "Hertford",
+      "color": "#8DC63F",
+      "stations": ["stevenage", "hertford_north", "cuffley", "enfield_chase", "alexandra_pal", "finsbury_park", "highbury", "old_street", "moorgate"],
+      "notes": ["Mon–Fri until 22:00 serves Moorgate; evenings & weekends King's Cross"]
+    },
+    {
+      "id": "welwyn_route",
+      "symbol": "5",
+      "name": "Welwyn",
+      "color": "#F7941D",
+      "stations": ["welwyn_gc", "hatfield", "potters_bar", "alexandra_pal", "finsbury_park", "highbury", "old_street", "moorgate"],
+      "notes": ["Serves Moorgate Mon–Fri; King's Cross at peak & weekends"]
+    }
+  ]
+}
